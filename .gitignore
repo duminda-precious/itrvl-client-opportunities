@@ -11,3 +11,5 @@ project/sources/
 # Installed packages and build output.
 node_modules/
 dist/
+
+.vercel
