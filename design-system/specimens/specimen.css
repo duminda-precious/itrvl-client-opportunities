@@ -1,0 +1,268 @@
+/* The frame around every specimen page: headings, option boxes, figure
+   tables. It is not part of the product. It reads the tokens so the frame
+   and the samples change together, and it may hold a few raw sizes of its own. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-surface-page);
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+.sp-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 32px 28px 120px;
+}
+
+.sp-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 28px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-caption);
+}
+
+.sp-nav a,
+.sp-wrap a {
+  color: var(--color-action);
+}
+
+.sp-nav [aria-current='page'] {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.sp-h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-family-title);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-title);
+}
+
+.sp-lede {
+  max-width: 76ch;
+  margin: 0 0 8px;
+}
+
+.sp-decision {
+  margin-top: 44px;
+}
+
+.sp-h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-family-title);
+  font-size: var(--font-size-name);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-name);
+}
+
+.sp-h3 {
+  margin: 0;
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-value);
+}
+
+.sp-why {
+  max-width: 76ch;
+  margin: 0 0 16px;
+}
+
+.sp-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.sp-options--wide {
+  grid-template-columns: 1fr;
+}
+
+.sp-option {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+.sp-option__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The two markers. Both are words in a box, so they do not rest on colour. */
+.sp-mark {
+  padding: 2px 8px;
+  border: 1px solid var(--color-text);
+  border-radius: 4px;
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.sp-mark--applied {
+  border-style: dashed;
+}
+
+/* The option the owner chose. */
+.sp-mark--chosen {
+  background: var(--color-text);
+  color: var(--color-paper);
+}
+
+.sp-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: var(--radius-medium);
+  background: var(--color-surface-page);
+}
+
+.sp-stage--paper {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.sp-stage--column {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.sp-stage--tall {
+  align-items: flex-start;
+  min-height: 300px;
+}
+
+.sp-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.sp-list li + li {
+  margin-top: 4px;
+}
+
+.sp-small {
+  margin: 0;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+.sp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-table th,
+.sp-table td {
+  padding: 8px 12px 8px 0;
+  border-top: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.sp-table th {
+  border-top: 0;
+  font-weight: var(--font-weight-medium);
+}
+
+.sp-table .sp-num {
+  white-space: nowrap;
+}
+
+.sp-swatch {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  vertical-align: middle;
+}
+
+/* Sample content, not from any source. */
+.sp-sample {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 4px;
+  border: 1px dashed var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.sp-banner {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border: 1px dashed var(--color-text);
+  border-radius: var(--radius-small);
+  max-width: 76ch;
+}
+
+/* A dialog drawn in the flow of the page, so it can be looked at without opening it. */
+.sp-static-dialog {
+  position: static;
+  margin: 0;
+}
+
+.sp-component {
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.sp-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.sp-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.sp-grid-2 {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .sp-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

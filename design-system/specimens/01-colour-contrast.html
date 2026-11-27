@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specimen 01: two brand colours that fail contrast</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="specimen.css">
+<link rel="stylesheet" href="../components/Button/Button.css">
+<link rel="stylesheet" href="../components/Status/Status.css">
+<link rel="stylesheet" href="../components/Facts/Facts.css">
+<link rel="stylesheet" href="../components/OpportunityRow/OpportunityRow.css">
+<link rel="stylesheet" href="../components/Field/Field.css">
+<link rel="stylesheet" href="../components/Label/Label.css">
+</head>
+<body>
+<div class="sp-wrap">
+
+<nav class="sp-nav" aria-label="Specimen pages">
+  <a href="index.html">All choices</a>
+  <a href="01-colour-contrast.html" aria-current="page">01 Colour</a>
+  <a href="02-type.html">02 Type</a>
+  <a href="03-labels-status.html">03 Labels and status</a>
+  <a href="04-tabs-notice.html">04 Tabs and notice</a>
+  <a href="05-values-not-in-the-short-sheet.html">05 Values the short sheet does not give</a>
+  <a href="06-source-differences.html">06 Where the sources differ</a>
+  <a href="../components/all-components.html">Base components</a>
+</nav>
+
+<h1 class="sp-h1">01 Colour: two brand colours that fail contrast</h1>
+<p class="sp-lede">Every colour in <code>tokens.css</code> is the short style sheet's own. Two of them, used the way the sheet says to use them, measure below what the accessibility standard (WCAG AA) asks: 4.5 to 1 for normal text, 3 to 1 for large text and for the edge of a control. Both were first applied as the sheet gives them. On 2026-11-27 the owner chose option B for each, and <code>tokens.css</code> now holds those values. The figures were measured, not estimated.</p>
+<p class="sp-banner"><b>Decided 2026-11-27.</b> The owner accepted every suggestion on these pages (<code>project/decisions.md</code>). In each choice the chosen option is marked. The other options are kept as a record of what was considered.</p>
+<p class="sp-banner"><b>SAMPLE.</b> The names, dates and prices in the samples are sample content from the wireframe.</p>
+
+<!-- ============================ Decision 1 ============================ -->
+<section class="sp-decision" aria-labelledby="d1">
+  <h2 class="sp-h2" id="d1">Decision 1. The muted text colour</h2>
+  <p class="sp-why">The sheet gives "Text muted #928272" for labels, hints, captions and small labels. All of those are small text. Token: <code>--color-text-secondary</code>.</p>
+
+  <div class="sp-options">
+
+    <div class="sp-option" style="--color-text-secondary:#928272">
+      <div class="sp-option__head"><h3 class="sp-h3">A. Keep the sheet's #928272</h3><span class="sp-mark sp-mark--applied">The sheet's value. In place until 2026-11-27</span></div>
+      <div class="sp-stage sp-stage--column">
+        <ul class="ds-opp-list"><li class="ds-opp-list__item"><span class="ds-opp-row">
+          <span class="ds-opp-row__top"><span class="ds-opp-row__name">Claire Whitman Botswana</span></span>
+          <span class="ds-opp-row__line">12 Mar to 22 Mar 2027</span>
+          <span class="ds-opp-row__meta">Test agent Two, 4 itineraries</span>
+        </span></li></ul>
+        <dl class="ds-facts ds-facts--line">
+          <div class="ds-facts__item"><dt class="ds-facts__label">Booking Reference</dt><dd class="ds-facts__value">274567</dd></div>
+          <div class="ds-facts__item"><dt class="ds-facts__label">Travelers</dt><dd class="ds-facts__value">2 Adults</dd></div>
+        </dl>
+        <p class="sp-small" style="color:var(--color-text-secondary)">A caption on the page colour, 12 px.</p>
+      </div>
+      <table class="sp-table">
+        <tr><th>On</th><th>Measured</th><th>Needs</th><th>Result</th></tr>
+        <tr><td>Paper #FFFFFF</td><td class="sp-num">3.71 : 1</td><td>4.5</td><td>Fails</td></tr>
+        <tr><td>Page #F9F6F4</td><td class="sp-num">3.45 : 1</td><td>4.5</td><td>Fails</td></tr>
+        <tr><td>Sand 80 #F0ECE9</td><td class="sp-num">3.16 : 1</td><td>4.5</td><td>Fails</td></tr>
+      </table>
+      <ul class="sp-list">
+        <li><b>For:</b> exactly the client's value; matches the builder.</li>
+        <li><b>Against:</b> fails for every small label and caption. It passes only for large text (3 to 1), and nothing here is large.</li>
+        <li><b>Could be mistaken for:</b> the pale grey captions of any light interface.</li>
+        <li><b>What makes it itrvl's:</b> it is their own sand-brown, not a grey.</li>
+      </ul>
+    </div>
+
+    <div class="sp-option" style="--color-text-secondary:#76695C">
+      <div class="sp-option__head"><h3 class="sp-h3">B. The same sand-brown, darker: #76695C</h3><span class="sp-mark sp-mark--chosen">Chosen by the owner, 2026-11-27</span></div>
+      <div class="sp-stage sp-stage--column">
+        <ul class="ds-opp-list"><li class="ds-opp-list__item"><span class="ds-opp-row">
+          <span class="ds-opp-row__top"><span class="ds-opp-row__name">Claire Whitman Botswana</span></span>
+          <span class="ds-opp-row__line">12 Mar to 22 Mar 2027</span>
+          <span class="ds-opp-row__meta">Test agent Two, 4 itineraries</span>
+        </span></li></ul>
+        <dl class="ds-facts ds-facts--line">
+          <div class="ds-facts__item"><dt class="ds-facts__label">Booking Reference</dt><dd class="ds-facts__value">274567</dd></div>
+          <div class="ds-facts__item"><dt class="ds-facts__label">Travelers</dt><dd class="ds-facts__value">2 Adults</dd></div>
+        </dl>
+        <p class="sp-small" style="color:var(--color-text-secondary)">A caption on the page colour, 12 px.</p>
+      </div>
+      <table class="sp-table">
+        <tr><th>On</th><th>Measured</th><th>Needs</th><th>Result</th></tr>
+        <tr><td>Paper #FFFFFF</td><td class="sp-num">5.32 : 1</td><td>4.5</td><td>Passes</td></tr>
+        <tr><td>Page #F9F6F4</td><td class="sp-num">4.95 : 1</td><td>4.5</td><td>Passes</td></tr>
+        <tr><td>Sand 80 #F0ECE9</td><td class="sp-num">4.53 : 1</td><td>4.5</td><td>Passes</td></tr>
+      </table>
+      <ul class="sp-list">
+        <li><b>For:</b> the sheet's colour with its brightness lowered by about a fifth, nothing else changed. It is the lightest step on that hue that passes on all three surfaces.</li>
+        <li><b>Against:</b> a value the client has not seen. It should go back to Nick, because the builder uses #928272.</li>
+        <li><b>Could be mistaken for:</b> the same as A.</li>
+        <li><b>What makes it itrvl's:</b> still their sand-brown; only the lightness moved.</li>
+      </ul>
+    </div>
+
+    <div class="sp-option" style="--color-text-secondary:#494139">
+      <div class="sp-option__head"><h3 class="sp-h3">C. The brown the full style sheet's own page uses: #494139</h3></div>
+      <div class="sp-stage sp-stage--column">
+        <ul class="ds-opp-list"><li class="ds-opp-list__item"><span class="ds-opp-row">
+          <span class="ds-opp-row__top"><span class="ds-opp-row__name">Claire Whitman Botswana</span></span>
+          <span class="ds-opp-row__line">12 Mar to 22 Mar 2027</span>
+          <span class="ds-opp-row__meta">Test agent Two, 4 itineraries</span>
+        </span></li></ul>
+        <dl class="ds-facts ds-facts--line">
+          <div class="ds-facts__item"><dt class="ds-facts__label">Booking Reference</dt><dd class="ds-facts__value">274567</dd></div>
+          <div class="ds-facts__item"><dt class="ds-facts__label">Travelers</dt><dd class="ds-facts__value">2 Adults</dd></div>
+        </dl>
+        <p class="sp-small" style="color:var(--color-text-secondary)">A caption on the page colour, 12 px.</p>
+      </div>
+      <table class="sp-table">
+        <tr><th>On</th><th>Measured</th><th>Needs</th><th>Result</th></tr>
+        <tr><td>Paper #FFFFFF</td><td class="sp-num">10.01 : 1</td><td>4.5</td><td>Passes</td></tr>
+        <tr><td>Page #F9F6F4</td><td class="sp-num">9.30 : 1</td><td>4.5</td><td>Passes</td></tr>
+        <tr><td>Sand 80 #F0ECE9</td><td class="sp-num">8.52 : 1</td><td>4.5</td><td>Passes</td></tr>
+      </table>
+      <ul class="sp-list">
+        <li><b>For:</b> a colour already in the client's material: the full style sheet page sets its own explanatory paragraphs in it. Passes with room to spare.</li>
+        <li><b>Against:</b> it is not one of the sheet's named colours, and it is close to the main text colour, so labels stop reading as quieter than values.</li>
+        <li><b>Could be mistaken for:</b> a page with one text colour and no hierarchy.</li>
+        <li><b>What makes it itrvl's:</b> taken from their own page, though not from their palette.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================ Decision 2 ============================ -->
+<section class="sp-decision" aria-labelledby="d2">
+  <h2 class="sp-h2" id="d2">Decision 2. The edge of a text field</h2>
+  <p class="sp-why">The sheet gives "Sand 40 #D3C7BC" for input and chip borders. The edge is what shows where a field is, so it needs 3 to 1 against what is around it. Token: <code>--color-border-field</code>. It is also the thin edge of the Inactive label and the dashed "kept room" box, so both are a little stronger since the choice.</p>
+
+  <div class="sp-options">
+
+    <div class="sp-option" style="--color-border-field:#D3C7BC">
+      <div class="sp-option__head"><h3 class="sp-h3">A. Keep the sheet's Sand 40 #D3C7BC</h3><span class="sp-mark sp-mark--applied">The sheet's value. In place until 2026-11-27</span></div>
+      <div class="sp-stage sp-stage--paper sp-stage--column">
+        <div class="ds-field ds-field--medium"><label class="ds-field__label" for="a1">Name</label><input class="ds-field__control" id="a1" type="text" value="Claire Whitman Botswana"></div>
+        <div><span class="ds-label ds-label--inactive">Inactive</span></div>
+      </div>
+      <table class="sp-table">
+        <tr><th>Against</th><th>Measured</th><th>Needs</th><th>Result</th></tr>
+        <tr><td>Paper #FFFFFF</td><td class="sp-num">1.66 : 1</td><td>3</td><td>Fails</td></tr>
+        <tr><td>Page #F9F6F4</td><td class="sp-num">1.54 : 1</td><td>3</td><td>Fails</td></tr>
+      </table>
+      <ul class="sp-list">
+        <li><b>For:</b> exactly the client's value; the quiet look the sheet asks for.</li>
+        <li><b>Against:</b> a person with low vision may not find the field. The label above it is then the only cue.</li>
+        <li><b>Could be mistaken for:</b> the barely-there input of most light interfaces.</li>
+        <li><b>What makes it itrvl's:</b> a warm sand edge, not a grey one.</li>
+      </ul>
+    </div>
+
+    <div class="sp-option" style="--color-border-field:#928272">
+      <div class="sp-option__head"><h3 class="sp-h3">B. Use the sheet's Text muted #928272 as the edge</h3><span class="sp-mark sp-mark--chosen">Chosen by the owner, 2026-11-27</span></div>
+      <div class="sp-stage sp-stage--paper sp-stage--column">
+        <div class="ds-field ds-field--medium"><label class="ds-field__label" for="b1">Name</label><input class="ds-field__control" id="b1" type="text" value="Claire Whitman Botswana"></div>
+        <div><span class="ds-label ds-label--inactive">Inactive</span></div>
+      </div>
+      <table class="sp-table">
+        <tr><th>Against</th><th>Measured</th><th>Needs</th><th>Result</th></tr>
+        <tr><td>Paper #FFFFFF</td><td class="sp-num">3.71 : 1</td><td>3</td><td>Passes</td></tr>
+        <tr><td>Page #F9F6F4</td><td class="sp-num">3.45 : 1</td><td>3</td><td>Passes</td></tr>
+      </table>
+      <ul class="sp-list">
+        <li><b>For:</b> passes with a colour that is already in the short sheet. No new value.</li>
+        <li><b>Against:</b> the field is more present than the sheet intends, and a colour the sheet names for text is used for an edge.</li>
+        <li><b>Could be mistaken for:</b> a standard form field with a mid-grey outline.</li>
+        <li><b>What makes it itrvl's:</b> the edge is their sand-brown.</li>
+      </ul>
+    </div>
+
+    <div class="sp-option" style="--color-border-field:#B6A28F">
+      <div class="sp-option__head"><h3 class="sp-h3">C. The full sheet's Sand #B6A28F</h3></div>
+      <div class="sp-stage sp-stage--paper sp-stage--column">
+        <div class="ds-field ds-field--medium"><label class="ds-field__label" for="c1">Name</label><input class="ds-field__control" id="c1" type="text" value="Claire Whitman Botswana"></div>
+        <div><span class="ds-label ds-label--inactive">Inactive</span></div>
+      </div>
+      <table class="sp-table">
+        <tr><th>Against</th><th>Measured</th><th>Needs</th><th>Result</th></tr>
+        <tr><td>Paper #FFFFFF</td><td class="sp-num">2.46 : 1</td><td>3</td><td>Fails</td></tr>
+        <tr><td>Page #F9F6F4</td><td class="sp-num">2.28 : 1</td><td>3</td><td>Fails</td></tr>
+      </table>
+      <ul class="sp-list">
+        <li><b>For:</b> a named colour of the client's (the search bar's edge on hover in the builder); clearer than A.</li>
+        <li><b>Against:</b> still below 3 to 1, so it does not settle the problem. Full sheet only.</li>
+        <li><b>Could be mistaken for:</b> the same as A.</li>
+        <li><b>What makes it itrvl's:</b> their own sand, one step darker.</li>
+      </ul>
+    </div>
+
+  </div>
+  <p class="sp-small" style="margin-top:12px">In all three, a field that has focus gets a dark green edge and a dark green outline (13.34 : 1 on Paper), and a field with an error gets a Danger edge (4.87 : 1 on Paper) with the message in words.</p>
+</section>
+
+<!-- ============================ For the record ============================ -->
+<section class="sp-decision" aria-labelledby="rec">
+  <h2 class="sp-h2" id="rec">For the record: other figures that are low, and why nothing is asked</h2>
+  <table class="sp-table">
+    <tr><th>Pair</th><th>Measured</th><th>Why it is not a choice</th></tr>
+    <tr><td>Status dots: Available #4DAA62 on Paper, Page, Sand 80</td><td class="sp-num">2.90, 2.69, 2.47 : 1</td><td>Below 3 to 1, but the dot never stands alone: the sheet's rule is "a coloured dot plus the word", and the word passes.</td></tr>
+    <tr><td>Status dots: On request #D59918 on Paper, Page, Sand 80</td><td class="sp-num">2.50, 2.32, 2.13 : 1</td><td>The same.</td></tr>
+    <tr><td>Line rgba(0,0,0,.1) on Paper, Page, Sand 80</td><td class="sp-num">1.25 : 1</td><td>It draws panel edges and dividers, which carry no meaning on their own.</td></tr>
+    <tr><td>Danger #C34747 as text on Sand 80</td><td class="sp-num">4.15 : 1</td><td>Fails for text, so no component puts Danger text on Sand 80. On Paper it measures 4.87 and on Page 4.53, which pass.</td></tr>
+    <tr><td>Orange #FF6E00 as text on Paper</td><td class="sp-num">2.81 : 1</td><td>Fails for text. The sheet calls it a rare accent; no component uses it.</td></tr>
+    <tr><td>Sand 80 fill against Page, and Page tint against Paper (the hover)</td><td class="sp-num">1.09, 1.08 : 1</td><td>A fill or a tint this faint cannot be the only sign of a state. Focus always has the dark green outline, and the opportunity that is showing has the word "Showing" and a dark green edge.</td></tr>
+  </table>
+</section>
+
+</div>
+</body>
+</html>

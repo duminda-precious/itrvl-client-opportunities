@@ -1,0 +1,99 @@
+/* ItineraryCard: the lead itinerary, shown in full. White, 1px line,
+   16 radius, key facts on a sand line (sheet line 43). No shadow.
+   Tokens only. */
+
+.ds-itinerary-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-none);
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+.ds-itinerary-card__photo {
+  width: var(--size-photo);
+  aspect-ratio: var(--ratio-photo);
+  overflow: hidden;
+  border-radius: var(--radius-small);
+  background: var(--color-surface-fill);
+}
+
+.ds-itinerary-card__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ds-itinerary-card__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.ds-itinerary-card__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ds-itinerary-card__name {
+  margin: 0;
+  font-family: var(--font-family-title);
+  font-size: var(--font-size-name);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-name);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+.ds-itinerary-card__dates {
+  margin: 0;
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-value);
+}
+
+.ds-itinerary-card__stays {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+.ds-itinerary-card__actions {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.ds-itinerary-card__facts,
+.ds-itinerary-card__cost {
+  grid-column: 1 / -1;
+}
+
+.ds-itinerary-card__cost {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.ds-itinerary-card__cost-title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-value);
+}

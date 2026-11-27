@@ -1,0 +1,123 @@
+/* ItineraryRows and ItineraryRow: the other itineraries of an opportunity,
+   one short row each. Fixed columns so the rows line up (sheet line 44).
+   Tokens only. */
+
+.ds-itinerary-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(5, max-content);
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-itinerary-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  row-gap: var(--space-1);
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+.ds-itinerary-row__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ds-itinerary-row__name {
+  margin: 0;
+  font-family: var(--font-family-title);
+  font-size: var(--font-size-name);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-name);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+.ds-itinerary-row__value {
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-value);
+  white-space: nowrap;
+}
+
+.ds-itinerary-row__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.ds-itinerary-row__details {
+  grid-column: 1 / -1;
+}
+
+/* The "All facts" fold: a quiet text control with a drawn arrow. */
+.ds-itinerary-row__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-height: var(--target-min);
+  margin: 0;
+  padding: 0 var(--space-2) 0 0;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--color-action);
+  font-family: inherit;
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-value);
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.ds-itinerary-row__toggle:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.ds-itinerary-row__mark {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-right: var(--border-width-strong) solid currentColor;
+  border-bottom: var(--border-width-strong) solid currentColor;
+  transform: translateY(calc(-1 * var(--border-width-strong))) rotate(45deg);
+}
+
+.ds-itinerary-row__toggle[aria-expanded='true'] .ds-itinerary-row__mark {
+  transform: translateY(var(--border-width-strong)) rotate(-135deg);
+}
+
+.ds-itinerary-row__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-1) 0 var(--space-3);
+}
+
+.ds-itinerary-row__body[hidden] {
+  display: none;
+}
+
+.ds-itinerary-row__stays {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}

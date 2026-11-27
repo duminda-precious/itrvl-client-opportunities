@@ -1,0 +1,91 @@
+/* OpportunityList and OpportunityRow: the narrow list of a client's
+   opportunities. Tokens only. */
+
+.ds-opp-list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+  list-style: none;
+}
+
+.ds-opp-list__item + .ds-opp-list__item {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.ds-opp-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--target-min);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duration-standard) var(--easing-standard);
+}
+
+.ds-opp-row:hover {
+  background: var(--color-surface-hover);
+}
+
+.ds-opp-row:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+.ds-opp-row__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.ds-opp-row__name {
+  min-width: 0;
+  font-family: var(--font-family-title);
+  font-size: var(--font-size-name);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-name);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+.ds-opp-row__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+.ds-opp-row__value {
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-value);
+}
+
+.ds-opp-row__meta {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+/* OpportunityRow/Showing: the word "Showing" and a fill. Never the fill
+   alone: the word is what marks the row. (The dark green edge on the left
+   was removed on 2026-11-28, by the owner's decision.) */
+.ds-opp-row[aria-current='true'],
+.ds-opp-row[aria-current='true']:hover {
+  background: var(--color-surface-selected);
+}

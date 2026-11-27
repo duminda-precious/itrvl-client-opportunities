@@ -1,0 +1,107 @@
+/* Facts: a list of label and value pairs. Used inside the itinerary card,
+   the itinerary short row and the dialog. Tokens only. */
+
+.ds-facts {
+  margin: 0;
+  padding: 0;
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+.ds-facts__item {
+  min-width: 0;
+}
+
+.ds-facts__label {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-caption);
+}
+
+.ds-facts__value {
+  margin: 0;
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-value);
+}
+
+/* Facts/Inline: pairs side by side, label above value, wrapping. */
+.ds-facts--inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+}
+
+.ds-facts--inline .ds-facts__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Facts/Line: the key facts on a sand line (sheet line 43). */
+.ds-facts--line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  padding: var(--space-3);
+  border-radius: var(--radius-small);
+  background: var(--color-surface-fill);
+}
+
+.ds-facts--line .ds-facts__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* Facts/Rows: one pair per row, label left, value right. */
+.ds-facts--rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-facts--rows .ds-facts__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.ds-facts--rows .ds-facts__item:first-child {
+  border-top: 0;
+}
+
+/* Facts/Table: label column, then the value, with thin dividers. */
+.ds-facts--table {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: var(--space-4);
+}
+
+.ds-facts--table .ds-facts__item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  padding: var(--space-3) 0;
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.ds-facts--table .ds-facts__item:last-child {
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.ds-facts--table .ds-facts__value {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+}
+
+.ds-facts__strong {
+  font-weight: var(--font-weight-medium);
+}

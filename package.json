@@ -1,0 +1,13 @@
+{
+  "name": "uiux-project",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": [
+    "app"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w app",
+    "build": "npm run build -w app",
+    "lint": "npm run lint -w app"
+  }
+}

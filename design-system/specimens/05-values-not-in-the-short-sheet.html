@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specimen 05: values the short sheet does not give</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="specimen.css">
+<link rel="stylesheet" href="../components/Button/Button.css">
+<style>
+/* Samples for this page only. Raw values are allowed here. */
+.box { display: grid; place-items: center; width: 150px; height: 64px; border-radius: 12px; background: #FFFFFF; font-size: 12px; text-align: center; }
+.scrim { position: relative; width: 190px; height: 96px; overflow: hidden; border-radius: 12px; background: #F9F6F4; border: 1px solid rgba(0,0,0,.1); }
+.scrim::before { content: "Page behind"; position: absolute; top: 8px; left: 10px; font-size: 12px; }
+.scrim i { position: absolute; inset: 0; }
+.scrim b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 8px 12px; border-radius: 8px; background: #FFFFFF; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.bar { display: inline-block; height: 12px; background: #D0D6D7; vertical-align: middle; }
+.focus-a { outline: 2px solid #123438; outline-offset: 2px; }
+.focus-b { box-shadow: 0 0 0 4px rgba(18, 52, 56, 0.08); }
+.off-b { opacity: 0.45; cursor: not-allowed; }
+.off-c { background: transparent !important; box-shadow: inset 0 0 0 1px #928272 !important; color: #928272 !important; border-style: dashed; }
+</style>
+</head>
+<body>
+<div class="sp-wrap">
+
+<nav class="sp-nav" aria-label="Specimen pages">
+  <a href="index.html">All choices</a>
+  <a href="01-colour-contrast.html">01 Colour</a>
+  <a href="02-type.html">02 Type</a>
+  <a href="03-labels-status.html">03 Labels and status</a>
+  <a href="04-tabs-notice.html">04 Tabs and notice</a>
+  <a href="05-values-not-in-the-short-sheet.html" aria-current="page">05 Values the short sheet does not give</a>
+  <a href="06-source-differences.html">06 Where the sources differ</a>
+  <a href="../components/all-components.html">Base components</a>
+</nav>
+
+<h1 class="sp-h1">05 Values the short sheet does not give</h1>
+<p class="sp-lede">The short style sheet is short. To build the components, some values had to come from somewhere else: the full style sheet where it has one, the wireframe for a few sizes, and in four places no source at all. Each is in <code>tokens.css</code> and listed here. On 2026-11-27 the owner accepted them as they stand, so they no longer carry the <b>TEMPORARY</b> tag.</p>
+<p class="sp-banner"><b>Decided 2026-11-27.</b> The owner accepted every suggestion on these pages (<code>project/decisions.md</code>). In each choice the chosen option is marked. The other options are kept as a record of what was considered.</p>
+
+<section class="sp-decision" aria-labelledby="d10">
+  <h2 class="sp-h2" id="d10">Decision 10. Accept these as they stand, or name the rows to change</h2>
+  <p class="sp-why"><span class="sp-mark sp-mark--chosen">Chosen by the owner, 2026-11-27</span> Every row stays as it stands. The suggestion was to accept the rows marked "full sheet", the client's own values from the builder, and to look at the four rows marked "no source": the shade behind a dialog, the unavailable look, the heavier edge, and the 24 px step. The decision keeps those four as drawn too.</p>
+
+  <div class="sp-option">
+    <h3 class="sp-h3">Depth and focus</h3>
+    <table class="sp-table">
+      <tr><th>What</th><th>Value now</th><th>From</th><th>Sample</th><th>Other way</th></tr>
+      <tr>
+        <td>Shadow under a menu, a dialog and the notice<br><code>--shadow-raised</code></td>
+        <td>0 4px 16px, black at 20%</td>
+        <td>Full sheet, "Raised big: menus and popovers". Using it for the dialog and the notice too is not from a source.</td>
+        <td><div class="sp-stage"><div class="box" style="box-shadow:0 4px 16px rgba(0,0,0,.2)">Now</div></div></td>
+        <td><div class="sp-stage"><div class="box" style="box-shadow:0 2px 4px rgba(0,0,0,.2)">Full sheet's "Raised small"</div></div></td>
+      </tr>
+      <tr>
+        <td>The shade behind a dialog<br><code>--color-scrim</code></td>
+        <td>The text colour #070606 at 40%</td>
+        <td>No source.</td>
+        <td><div class="scrim"><i style="background:rgba(7,6,6,.4)"></i><b>Dialog, 40%</b></div></td>
+        <td><div class="sp-row"><div class="scrim"><i style="background:rgba(7,6,6,.25)"></i><b>25%</b></div><div class="scrim"><i style="background:rgba(7,6,6,.55)"></i><b>55%</b></div></div></td>
+      </tr>
+      <tr>
+        <td>Keyboard focus<br><code>--color-focus</code>, <code>--focus-width</code>, <code>--focus-offset</code></td>
+        <td>A 2 px dark green outline, 2 px out. 13.34 : 1 on Paper, 12.40 on Page, 11.36 on Sand 80.</td>
+        <td>Full sheet: its buttons, chips and search bar use exactly this.</td>
+        <td><div class="sp-stage sp-stage--paper"><span class="ds-button ds-button--outline focus-a"><span class="ds-button__label">Cancel</span></span></div></td>
+        <td><div class="sp-stage sp-stage--paper"><span class="ds-button ds-button--outline focus-b"><span class="ds-button__label">Cancel</span></span></div><p class="sp-small">The full sheet's other "focus ring", dark green at 8%: 1.16 : 1. Too faint to be the only sign of focus, so it is not used.</p></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="sp-option" style="margin-top:16px">
+    <h3 class="sp-h3">The unavailable look</h3>
+    <p class="sp-small">The wireframe has controls that cannot be used yet: New Opportunity while the list loads, Create while the name is empty, Delete on an opportunity that holds itineraries. No source draws them. Tokens: <code>--color-surface-disabled</code>, <code>--color-text-disabled</code>.</p>
+    <div class="sp-options">
+      <div>
+        <div class="sp-stage sp-stage--paper"><span class="ds-button ds-button--primary" aria-disabled="true"><span class="ds-button__label">Create</span></span><span class="ds-button ds-button--outline" aria-disabled="true"><span class="ds-button__label">New Opportunity</span></span></div>
+        <p class="sp-small" style="margin-top:8px"><span class="sp-mark sp-mark--chosen">Chosen by the owner, 2026-11-27</span> A sand fill with words in the sheet's muted #928272 (3.16 : 1; a control that cannot be used is exempt from the contrast rule). Every variant looks the same when unavailable. The reason is always written beside it in the text colour.</p>
+      </div>
+      <div>
+        <div class="sp-stage sp-stage--paper"><span class="ds-button ds-button--primary off-b"><span class="ds-button__label">Create</span></span><span class="ds-button ds-button--outline off-b"><span class="ds-button__label">New Opportunity</span></span></div>
+        <p class="sp-small" style="margin-top:8px">Other way: the button keeps its own look, faded. It still says which button it is, but a faded dark green button can read as "busy".</p>
+      </div>
+      <div>
+        <div class="sp-stage sp-stage--paper"><span class="ds-button ds-button--primary off-c"><span class="ds-button__label">Create</span></span><span class="ds-button ds-button--outline off-c"><span class="ds-button__label">New Opportunity</span></span></div>
+        <p class="sp-small" style="margin-top:8px">Other way: a thin muted outline, no fill. Nearest to the wireframe's drawing; the quietest, and close to the look of an ordinary outlined button.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sp-option" style="margin-top:16px">
+    <h3 class="sp-h3">Space, edges and sizes</h3>
+    <table class="sp-table">
+      <tr><th>Token</th><th>Value now</th><th>From</th><th>Used for</th></tr>
+      <tr><td><code>--space-5</code></td><td>20 px <span class="bar" style="width:20px"></span></td><td>Inside the short sheet's "16 to 28"; the step is the full sheet's ("between list-row columns").</td><td>Between the columns of an itinerary row; the side padding of a button.</td></tr>
+      <tr><td><code>--space-6</code></td><td>24 px <span class="bar" style="width:24px"></span></td><td>Inside the short sheet's "16 to 28". No source names the step.</td><td>The padding of the empty and failed blocks; gaps between facts.</td></tr>
+      <tr><td><code>--space-10</code></td><td>40 px <span class="bar" style="width:40px"></span></td><td>Full sheet: "Dialog padding".</td><td>The padding of a dialog.</td></tr>
+      <tr><td><code>--border-width-strong</code></td><td>2 px</td><td>No source.</td><td>The line under the current tab; the edge of the failed block and of the "not changed" message; the drawn arrows on folds and menus.</td></tr>
+      <tr><td>The corner of a menu</td><td>16 px (<code>--radius-large</code>)</td><td>Full sheet: "16px: panels, photo cards, menus, dialogs". The short sheet does not name menus.</td><td>The Menu.</td></tr>
+      <tr><td><code>--size-photo</code>, <code>--ratio-photo</code></td><td>88 px wide, 4 to 3</td><td>The photo box drawn in wireframe v2 (88 by 66). The full sheet's list thumbnail is 64 by 52.</td><td>The photo on the itinerary card.</td></tr>
+      <tr><td><code>--size-dialog</code></td><td>500 px</td><td>Wireframe v2.</td><td>The width of a dialog.</td></tr>
+      <tr><td><code>--size-menu-min</code></td><td>250 px</td><td>Wireframe v2.</td><td>The least width of a menu's list.</td></tr>
+      <tr><td><code>--size-notice-max</code></td><td>760 px</td><td>Wireframe v2.</td><td>The most a notice may widen.</td></tr>
+      <tr><td><code>--size-skeleton-row</code>, <code>--size-skeleton-panel</code></td><td>92 px, 420 px</td><td>Wireframe v2.</td><td>The heights of the loading blocks.</td></tr>
+    </table>
+  </div>
+
+  <div class="sp-option" style="margin-top:16px">
+    <h3 class="sp-h3">In the full sheet, and not built</h3>
+    <ul class="sp-list">
+      <li><b>A smaller button.</b> The full sheet has a 34 px button and a 32 px text button. The short sheet gives one height, 44 px, so the Button has one size. Rows with two actions are a little taller for it.</li>
+      <li><b>The primary button "lifts 1px on hover".</b> Movement is left to the motion phase. The components only fade colours.</li>
+      <li><b>A pressed look.</b> No source gives one. A pressed button looks like a hovered one.</li>
+      <li><b>Icons.</b> The sheet asks for outlined line icons (Material Outlined), with an icon before a button's label. No icon set is installed and none was added. The Button has a place for an icon; the small arrows on folds and menus are drawn with lines.</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

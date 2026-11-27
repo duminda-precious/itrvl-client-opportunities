@@ -1,0 +1,582 @@
+/* The client page with its opportunities (spec 001, wireframe v2).
+   Tokens only: no raw colour, size, spacing or duration.
+   The parts with no design-system component are made here, as the spec
+   says: the client header, the white panel, the page's own headings. */
+
+/* The page is a shell exactly the height of the window (owner, 2026-11-28).
+   It does not scroll itself: the header stays at the top, and under it the
+   side panel and the opened opportunity each fill the rest of the height
+   and scroll on their own. */
+.cp-page {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-width: var(--layout-page-width);
+  height: 100dvh;
+  margin: 0 auto;
+  padding: var(--space-6) var(--layout-page-gutter);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+/* ---- Client header ------------------------------------------------- */
+
+/* One row: the name and email on the left, Client Details on the right.
+   The thin line under it sets the header off from the columns. */
+.cp-client {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.cp-client__who {
+  min-width: 0;
+}
+
+.cp-client__name {
+  margin: 0;
+  font-family: var(--font-family-title);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-title);
+}
+
+.cp-client__email {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-secondary);
+}
+
+/* ---- The two columns ------------------------------------------------ */
+
+/* They take the height left under the header, down to the page's bottom
+   padding. One row, as tall as that space and no taller. */
+.cp-columns {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: var(--layout-list-column) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--space-7);
+  min-height: 0;
+}
+
+/* The right side scrolls on its own inside its space. */
+.cp-showing {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-sand-40) transparent;
+}
+
+.cp-heading {
+  margin: 0;
+  font-family: var(--font-family-title);
+  font-size: var(--font-size-name);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-name);
+}
+
+/* ---- Left: the list ------------------------------------------------- */
+
+/* The side panel: exactly the height of the columns' space. */
+.cp-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Everything in the panel. If the window is too short for the button, the
+   two group headings and Recent Activity, this scrolls as a whole instead
+   of letting them overlap. The padding, taken back by the margin, keeps the
+   focus marks from being cut off at the edge of the scrolling area. */
+.cp-list__inner {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  margin: calc(-1 * var(--space-1));
+  padding: var(--space-1);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-sand-40) transparent;
+}
+
+/* The two groups take the free space and scroll on their own when the list
+   is long. The button above and Recent Activity below stay in place. */
+.cp-list__groups {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: calc(var(--target-min) + var(--target-min) + var(--space-3) + var(--space-1) + var(--space-1));
+  margin: calc(-1 * var(--space-1));
+  padding: var(--space-1);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-sand-40) transparent;
+}
+
+/* New Opportunity, the full width of the column: the button is stretched by
+   its holder, so the Button itself is not restyled. */
+.cp-list__new {
+  display: grid;
+  flex: none;
+}
+
+/* Recent Activity is pinned to the foot of the panel. */
+.cp-list__inner > .cp-activity {
+  flex: none;
+}
+
+/* The side menu: one item per opportunity, sitting directly on the page.
+   A page-level part made from tokens (the design system's OpportunityRow
+   always draws dates, status word and Sell Price). */
+.cp-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-menu__item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--target-min);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-medium);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-value);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--duration-standard) var(--easing-standard);
+}
+
+/* The hover token is the page colour, which cannot be seen on the page
+   itself, so hover uses Paper here. */
+.cp-menu__item:hover {
+  background: var(--color-surface);
+}
+
+.cp-menu__item:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+/* The opportunity that is showing: the Sand 80 fill, and aria-current. */
+.cp-menu__item[aria-current='true'],
+.cp-menu__item[aria-current='true']:hover {
+  background: var(--color-surface-selected);
+}
+
+.cp-menu__title {
+  min-width: 0;
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+/* The status dot comes right after the title, in the run of the text, so
+   it follows the title's last line when the title wraps. */
+.cp-menu__dot {
+  display: inline-flex;
+  margin-inline-start: var(--space-2);
+  vertical-align: middle;
+}
+
+.cp-menu__meta {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+/* Words kept for a screen reader only. */
+.cp-hidden {
+  position: absolute;
+  width: var(--border-width);
+  height: var(--border-width);
+  margin: calc(-1 * var(--border-width));
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- The white panel ------------------------------------------------ */
+
+.cp-panel {
+  box-sizing: border-box;
+  padding: var(--space-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+.cp-panel[hidden] {
+  display: none;
+}
+
+/* ---- Recent Activity ------------------------------------------------ */
+
+/* A bordered container without a fill (owner, 2026-11-28): the panel's thin
+   line, radius and padding, on the page background, so it does not read as
+   something to press. */
+.cp-activity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  margin-top: var(--space-3);
+  padding: var(--space-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: transparent;
+}
+
+.cp-activity__events {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-activity__event {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.cp-activity__what {
+  margin: 0;
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-value);
+}
+
+.cp-activity__line {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+/* ---- Right: the opportunity that is showing ------------------------- */
+
+.cp-opp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.cp-opp__top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* The name line: the name with its Current or Past label on the left, the
+   four actions on the right. A long name wraps; the actions stay on one line. */
+.cp-opp__line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.cp-opp__head {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-width: 0;
+  /* As tall as the compact actions, so a one-line name is centred on them. */
+  min-height: calc(var(--space-7) + var(--space-1));
+}
+
+.cp-opp__name {
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-family-title);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-title);
+  overflow-wrap: anywhere;
+}
+
+/* "Assigned Agent" in the caption style, beside the agent's name on one line.
+   Plain text: the agent is fixed for now (owner, 2026-11-28). */
+.cp-agent {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.cp-agent__name {
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-value);
+}
+
+.cp-agent__caption {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  white-space: nowrap;
+}
+
+/* The four sit close (--space-1) so that at 1440 the name and its label
+   still fit beside them on one line. */
+.cp-opp__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* WORKAROUND, in app/ only (waiver O-54): the design system's Button has no
+   small size. These four (Build New Itinerary, Import Booking, Share Client
+   Portal and the opportunity's More) are made compact here: 32 tall
+   (--space-7 + --space-1) in place of --size-control, and --space-3 at the
+   sides in place of --space-5. The text size is unchanged. The click area is
+   below --target-min. The focus mark is the Button's own and is untouched. */
+.cp-opp__actions .ds-button,
+.ds-button.cp-button-compact {
+  min-height: calc(var(--space-7) + var(--space-1));
+  padding: 0 var(--space-3);
+}
+
+/* WORKAROUND, in app/ only. Every More is an icon-only button: three dots,
+   no word and no arrow (owner, 2026-11-28). The Menu component always draws
+   its arrow and has no icon-only button, so here the arrow is hidden and the
+   button is made round: 36 by 36 (--space-7 + --space-2) on the lead card and
+   the rows, 32 by 32 beside the compact buttons. Both are below --target-min.
+   The dots are passed in as the Menu's label; the button keeps its name for
+   a screen reader, its outline, its focus mark and its menu. */
+.cp-more.ds-menu > .ds-button {
+  width: calc(var(--space-7) + var(--space-2));
+  min-height: calc(var(--space-7) + var(--space-2));
+  padding: 0;
+}
+
+.cp-opp__actions .cp-more.ds-menu > .ds-button {
+  width: calc(var(--space-7) + var(--space-1));
+  min-height: calc(var(--space-7) + var(--space-1));
+  padding: 0;
+}
+
+.cp-more .ds-menu__mark {
+  display: none;
+}
+
+/* Three dots in a row, drawn in the button's own colour: one dot, and its
+   two neighbours as shadows a dot's width away on each side. */
+.cp-dots {
+  --cp-dot: calc(var(--border-width) + var(--border-width-strong));
+
+  display: block;
+  width: var(--cp-dot);
+  height: var(--cp-dot);
+  border-radius: var(--radius-full);
+  background: currentColor;
+  box-shadow:
+    calc(-2 * var(--cp-dot)) 0 0 currentColor,
+    calc(2 * var(--cp-dot)) 0 0 currentColor;
+}
+
+/* Rename: the name becomes a field where it stands. */
+.cp-rename {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.cp-rename__field {
+  flex: 1 1 var(--layout-list-column);
+  min-width: 0;
+}
+
+/* The changelog (owner, 2026-11-28): what happened to the versions, above
+   the versions. A page-level part made from tokens: a bordered box with the
+   short rows' outline, radius and padding. Folded, it shows the latest entry
+   only; open, every entry, oldest at the top, with one thin line down the
+   side joining them. */
+.cp-log {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-4) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+}
+
+.cp-log__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--target-min);
+}
+
+.cp-log__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-value);
+}
+
+/* The entries line up with the "Changelog" heading: no line down the side. */
+.cp-log__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-log__entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* The date and time, then the version the entry is about. */
+.cp-log__when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+.cp-log__tag {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+/* The version number before a version's name: "V5". */
+.cp-version {
+  margin-inline-end: var(--space-2);
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-value);
+  letter-spacing: var(--letter-spacing-body);
+  white-space: nowrap;
+}
+
+/* The lead, drawn as the full card in its place in the stack of versions.
+   It takes the whole width of the list it sits in. */
+.cp-lead__card {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+/* WORKAROUND, in app/ only. On the lead card the word Lead comes after the
+   name and follows the name's last line when it wraps. ItineraryCard has no
+   label slot after the name, so the card's title is set as running text and
+   the word is drawn after the name here. Its look repeats Label/Lead from the
+   same tokens; if Label/Lead changes in the design system, this must follow. */
+.cp-lead__card .ds-itinerary-card__title {
+  display: block;
+}
+
+.cp-lead__card .ds-itinerary-card__name {
+  display: inline;
+}
+
+.cp-lead__card .ds-itinerary-card__name::after {
+  content: var(--cp-lead-word);
+  display: inline-block;
+  box-sizing: border-box;
+  margin-inline-start: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-action-soft);
+  color: var(--color-action);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-value);
+  letter-spacing: var(--letter-spacing-body);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* WORKAROUND, in app/ only (the design system is not edited).
+   ItineraryRow keeps the name in the first of six columns, which leaves it
+   about 150px in this panel, so a long name wraps to three lines. Here the
+   name takes a line of its own and the dates, nights, status and Sell Price
+   line up under it; the actions sit on the right across both lines. */
+.cp-rows.ds-itinerary-rows {
+  grid-template-columns: repeat(4, max-content) minmax(0, 1fr) max-content;
+}
+
+.cp-rows .ds-itinerary-row__title {
+  grid-row: 1;
+  grid-column: 1 / 6;
+}
+
+.cp-rows .ds-itinerary-row__actions {
+  grid-row: 1 / span 2;
+  grid-column: 6;
+}
+
+/* WORKAROUND, in app/ only. On a short row the place label (Active, Inactive)
+   comes after the name. It is passed in the row's second label slot; here the
+   title is set as running text, so that when a long name wraps, the label
+   follows the last line of the name and not the right edge of the row. */
+.cp-rows .ds-itinerary-row__title {
+  display: block;
+}
+
+.cp-rows .ds-itinerary-row__name {
+  display: inline;
+}
+
+.cp-rows .ds-itinerary-row__title .ds-label {
+  margin-inline-start: var(--space-2);
+}
+
+/* ---- Words set heavier inside a sentence ---------------------------- */
+
+.cp-strong {
+  font-weight: var(--font-weight-medium);
+}
+
+/* ---- The foot -------------------------------------------------------- */
+
+.cp-foot {
+  margin: var(--space-7) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}

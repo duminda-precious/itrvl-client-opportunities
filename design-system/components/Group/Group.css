@@ -1,0 +1,82 @@
+/* Group: a heading with a count, over the things it counts. It can fold
+   and unfold. Tokens only. */
+
+.ds-group {
+  font-family: var(--font-family-body);
+}
+
+.ds-group__heading {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-value);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+.ds-group__title,
+.ds-group__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-height: var(--target-min);
+}
+
+.ds-group__toggle {
+  margin: 0;
+  padding: 0 var(--space-2) 0 0;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.ds-group__toggle:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* The count: a dark green badge beside the heading. */
+.ds-group__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--space-5);
+  padding: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-value);
+}
+
+/* The fold mark: a small drawn arrow. It points down when the group is
+   folded and up when it is open. The state is also in aria-expanded. */
+.ds-group__mark {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--space-2);
+  height: var(--space-2);
+  margin-inline-start: var(--space-1);
+  border-right: var(--border-width-strong) solid currentColor;
+  border-bottom: var(--border-width-strong) solid currentColor;
+  transform: translateY(calc(-1 * var(--border-width-strong))) rotate(45deg);
+}
+
+.ds-group__toggle[aria-expanded='true'] .ds-group__mark {
+  transform: translateY(var(--border-width-strong)) rotate(-135deg);
+}
+
+.ds-group__body {
+  padding-top: var(--space-2);
+}
+
+.ds-group__body[hidden] {
+  display: none;
+}

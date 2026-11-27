@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 14 choices, decided 2026-11-27</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="specimen.css">
+</head>
+<body>
+<div class="sp-wrap">
+
+<nav class="sp-nav" aria-label="Specimen pages">
+  <a href="index.html" aria-current="page">All choices</a>
+  <a href="01-colour-contrast.html">01 Colour</a>
+  <a href="02-type.html">02 Type</a>
+  <a href="03-labels-status.html">03 Labels and status</a>
+  <a href="04-tabs-notice.html">04 Tabs and notice</a>
+  <a href="05-values-not-in-the-short-sheet.html">05 Values the short sheet does not give</a>
+  <a href="06-source-differences.html">06 Where the sources differ</a>
+  <a href="../components/all-components.html">Base components</a>
+</nav>
+
+<h1 class="sp-h1">The 14 choices, decided 2026-11-27</h1>
+<p class="sp-lede">The tokens and base components for the opportunities prototype are built from the client's short style sheet. Wherever that sheet gives a value, the value is used as given and nothing is asked. This page lists what the sheet does not settle. Each row has a page with the options side by side and their trade-offs. On 2026-11-27 the owner accepted every suggestion; the decision is in <code>project/decisions.md</code>. The pages are kept as a record, with the chosen option marked.</p>
+<p class="sp-banner"><b>What changed.</b> Two colours in <code>tokens.css</code>: the muted text is now #76695C and the field edge is now #928272. The other 12 choices stay as they were drawn on the <a href="../components/all-components.html">base components page</a>. Choices 1 and 2 change a brand colour; whether they and choices 11 to 14 are put to Nick is still open.</p>
+
+<section class="sp-decision">
+  <div class="sp-option">
+    <table class="sp-table">
+      <tr><th>#</th><th>The choice</th><th>Before the decision</th><th>Chosen 2026-11-27</th><th>Page</th></tr>
+      <tr><td>1</td><td>The muted text colour fails contrast (3.71, 3.45 and 3.16 to 1; small text needs 4.5)</td><td>The sheet's #928272</td><td>The same sand-brown, darker: #76695C (5.32, 4.95, 4.53 to 1)</td><td><a href="01-colour-contrast.html#d1">01</a></td></tr>
+      <tr><td>2</td><td>The edge of a text field fails contrast (1.66 to 1; an edge needs 3)</td><td>The sheet's Sand 40 #D3C7BC</td><td>The sheet's Text muted #928272 as the edge (3.71 to 1)</td><td><a href="01-colour-contrast.html#d2">01</a></td></tr>
+      <tr><td>3</td><td>Which names are set in the serif</td><td>Every trip name, as the short sheet says</td><td>Kept as drawn</td><td><a href="02-type.html#d3">02</a></td></tr>
+      <tr><td>4</td><td>Headings the sheet does not name: a group with its count, a dialog's title</td><td>Sans 14 / 500 with a dark green count badge; serif 24 for a dialog title</td><td>Kept as drawn</td><td><a href="02-type.html#d4">02</a></td></tr>
+      <tr><td>5</td><td>How the word labels look (Lead, Active, Inactive, Current, Past, Showing, New copy)</td><td>The sheet's green-soft tag for Lead and Showing; sand pills for the rest</td><td>Kept as drawn</td><td><a href="03-labels-status.html#d5">03</a></td></tr>
+      <tr><td>6</td><td>How the opportunity that is showing is marked in the list</td><td>The word "Showing", a sand fill and a dark green edge</td><td>Kept as drawn</td><td><a href="03-labels-status.html#d6">03</a></td></tr>
+      <tr><td>7</td><td>Which booking status gets which dot</td><td>Quoted amber, Confirmed green, Cancelled sand</td><td>Kept as drawn. Asking Nick for the real list of statuses is still open</td><td><a href="03-labels-status.html#d7">03</a></td></tr>
+      <tr><td>8</td><td>The look of the tabs</td><td>Words with a dark green line under the current one</td><td>Kept as drawn</td><td><a href="04-tabs-notice.html#d8">04</a></td></tr>
+      <tr><td>9</td><td>The look of the notice with Undo</td><td>Paper with a line and a shadow</td><td>Kept as drawn</td><td><a href="04-tabs-notice.html#d9">04</a></td></tr>
+      <tr><td>10</td><td>Values the short sheet does not give: shadow, the shade behind a dialog, focus, the unavailable look, a few steps and sizes, line heights</td><td>The full sheet's value where it has one; the wireframe's for sizes; four with no source</td><td>All kept as they stand, the four with no source included</td><td><a href="05-values-not-in-the-short-sheet.html#d10">05</a></td></tr>
+      <tr><td>11</td><td>The case of button and tab labels</td><td>Title Case, as the short sheet says</td><td>Kept. Asking Nick is still open</td><td><a href="06-source-differences.html#d11">06</a></td></tr>
+      <tr><td>12</td><td>How a date is written</td><td>"12 Mar 2027", as the short sheet says</td><td>Kept. Asking Nick is still open</td><td><a href="06-source-differences.html#d12">06</a></td></tr>
+      <tr><td>13</td><td>How money is written</td><td>"$12,450", no cents, as the short sheet says</td><td>Kept. Asking Nick is still open</td><td><a href="06-source-differences.html#d13">06</a></td></tr>
+      <tr><td>14</td><td>The size of values and button labels</td><td>14 / 500, as the short sheet says</td><td>Kept. Asking Nick is still open</td><td><a href="06-source-differences.html#d14">06</a></td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="sp-decision">
+  <h2 class="sp-h2">Still TEMPORARY</h2>
+  <ul class="sp-list">
+    <li><b>Fonts.</b> Athelas and Atyp Display are licensed and no files were supplied, so Georgia and the computer's own interface font stand in, behind two tokens.</li>
+    <li><b>Motion.</b> The durations and the easing stay TEMPORARY until the motion phase. For now the components only fade colours.</li>
+  </ul>
+</section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+/* Skeleton: a plain block that holds the place of content while it loads.
+   It does not move; movement is decided in the motion phase. Tokens only. */
+
+.ds-skeleton {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--color-surface-fill);
+}
+
+/* Skeleton/Row: the place of one opportunity row. */
+.ds-skeleton--row {
+  height: var(--size-skeleton-row);
+  border-radius: var(--radius-medium);
+}
+
+/* Skeleton/Panel: the place of the opened opportunity. */
+.ds-skeleton--panel {
+  height: var(--size-skeleton-panel);
+  border-radius: var(--radius-large);
+}
+
+.ds-skeleton + .ds-skeleton {
+  margin-top: var(--space-2);
+}

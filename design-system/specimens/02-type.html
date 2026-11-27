@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specimen 02: type</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="specimen.css">
+<link rel="stylesheet" href="../components/Button/Button.css">
+<link rel="stylesheet" href="../components/Label/Label.css">
+<link rel="stylesheet" href="../components/Status/Status.css">
+<link rel="stylesheet" href="../components/OpportunityRow/OpportunityRow.css">
+<link rel="stylesheet" href="../components/Group/Group.css">
+<link rel="stylesheet" href="../components/ItineraryCard/ItineraryCard.css">
+<link rel="stylesheet" href="../components/ItineraryRow/ItineraryRow.css">
+<link rel="stylesheet" href="../components/Dialog/Dialog.css">
+<style>
+/* The options on this page. Raw values are allowed here: nothing below is in the system. */
+.opt-names-b .ds-opp-row__name,
+.opt-names-b .ds-itinerary-row__name { font-family: var(--font-family-body); font-size: 14px; font-weight: 500; line-height: 1.2; }
+.opt-names-c .ds-opp-row__name,
+.opt-names-c .ds-itinerary-row__name,
+.opt-names-c .ds-itinerary-card__name { font-family: var(--font-family-body); font-size: 17px; font-weight: 500; line-height: 1.2; }
+.opt-head-b .ds-group__heading { font-size: 17px; }
+.opt-head-b .ds-group__count { min-width: 0; padding: 0; background: none; color: inherit; font: inherit; }
+.opt-head-b .ds-group__count::before { content: "("; }
+.opt-head-b .ds-group__count::after { content: ")"; }
+.opt-head-b .ds-dialog__title { font-family: var(--font-family-body); font-size: 17px; font-weight: 500; }
+.opt-head-c .ds-group__heading { color: var(--color-text-secondary); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
+.opt-head-c .ds-group__count { min-width: 0; padding: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; }
+.opt-head-c .ds-group__count::before { content: "("; }
+.opt-head-c .ds-group__count::after { content: ")"; }
+.mini-dialog { padding: 20px; border-radius: var(--radius-large); background: var(--color-surface); box-shadow: var(--shadow-raised); }
+.mini-dialog .ds-dialog__title { padding-top: 0; }
+.role { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--color-border); }
+.role:first-of-type { border-top: 0; }
+</style>
+</head>
+<body>
+<div class="sp-wrap">
+
+<nav class="sp-nav" aria-label="Specimen pages">
+  <a href="index.html">All choices</a>
+  <a href="01-colour-contrast.html">01 Colour</a>
+  <a href="02-type.html" aria-current="page">02 Type</a>
+  <a href="03-labels-status.html">03 Labels and status</a>
+  <a href="04-tabs-notice.html">04 Tabs and notice</a>
+  <a href="05-values-not-in-the-short-sheet.html">05 Values the short sheet does not give</a>
+  <a href="06-source-differences.html">06 Where the sources differ</a>
+  <a href="../components/all-components.html">Base components</a>
+</nav>
+
+<h1 class="sp-h1">02 Type</h1>
+<p class="sp-lede">The six type roles of the short style sheet are in <code>tokens.css</code> as given. This page shows them, then the two things the sheet leaves open.</p>
+<p class="sp-banner"><b>Decided 2026-11-27.</b> The owner accepted every suggestion on these pages (<code>project/decisions.md</code>). In each choice the chosen option is marked. The other options are kept as a record of what was considered.</p>
+<p class="sp-banner"><b>Stand-in fonts.</b> Athelas and Atyp Display are licensed and no files were supplied, so everything here is set in the sheet's own fallbacks: Georgia for the serif, and the computer's own interface font (system-ui) for the sans. The two families sit behind two tokens and can be swapped in one place. Georgia is wider than Athelas and its numerals dip below the line, so names will look a little different with the real font. <b>SAMPLE:</b> names, dates and prices are sample content.</p>
+
+<section class="sp-decision" aria-labelledby="roles">
+  <h2 class="sp-h2" id="roles">The six roles, as the short sheet gives them</h2>
+  <div class="sp-option">
+    <div class="role"><div><b>Page title</b><br><span class="sp-small">serif 24 / 400</span></div><div style="font-family:var(--font-family-title);font-size:var(--font-size-title);line-height:var(--line-height-title);letter-spacing:var(--letter-spacing-body)">Claire Whitman</div></div>
+    <div class="role"><div><b>Name on card</b><br><span class="sp-small">serif 19 / 400</span></div><div style="font-family:var(--font-family-title);font-size:var(--font-size-name);line-height:var(--line-height-name);letter-spacing:var(--letter-spacing-body)">Botswana Adventure with Victoria Falls</div></div>
+    <div class="role"><div><b>Body</b><br><span class="sp-small">sans 14 / 400, +0.02em</span></div><div>Build New Itinerary or Import Booking adds the first one. It becomes the lead.</div></div>
+    <div class="role"><div><b>Value, button</b><br><span class="sp-small">sans 14 / 500</span></div><div style="font-size:var(--font-size-value);font-weight:var(--font-weight-medium);line-height:var(--line-height-value)">12 Mar to 22 Mar 2027</div></div>
+    <div class="role"><div><b>Caption</b><br><span class="sp-small">sans 12 / 400, muted</span></div><div style="font-size:var(--font-size-caption);line-height:var(--line-height-caption);color:var(--color-text-secondary)">Test agent Two, 4 itineraries</div></div>
+    <div class="role"><div><b>Small label</b><br><span class="sp-small">sans 10 / 500, uppercase, +0.14em, muted</span></div><div style="font-size:var(--font-size-label);font-weight:var(--font-weight-medium);line-height:var(--line-height-label);letter-spacing:var(--letter-spacing-label);text-transform:uppercase;color:var(--color-text-secondary)">Booking Reference</div></div>
+  </div>
+  <p class="sp-small" style="margin-top:8px">Caption and Small label are in the muted colour. Since 2026-11-27 that is #76695C (specimen 01, decision 1): 5.32 : 1 on Paper, where the sheet's #928272 measured 3.71 : 1. No component uses Small label yet.</p>
+</section>
+
+<!-- ============================ Decision 3 ============================ -->
+<section class="sp-decision" aria-labelledby="d3">
+  <h2 class="sp-h2" id="d3">Decision 3. Which names are set in the serif</h2>
+  <p class="sp-why">The sources differ. The short sheet: serif "only for page titles and names of places, trips and stays". The full sheet: serif "for the names of places and stays", and a stay's name in a list is sans 17 / 500. Today's client page sets itinerary names in sans 18 / 500. An opportunity and an itinerary are both trips, so by the short sheet both are serif.</p>
+
+  <div class="sp-options">
+
+    <div class="sp-option">
+      <div class="sp-option__head"><h3 class="sp-h3">A. Every trip name in the serif, 19 / 400</h3><span class="sp-mark sp-mark--chosen">Chosen by the owner, 2026-11-27</span></div>
+      <div class="sp-stage sp-stage--column">
+        <ul class="ds-opp-list">
+          <li class="ds-opp-list__item"><span class="ds-opp-row"><span class="ds-opp-row__top"><span class="ds-opp-row__name">Claire Whitman Botswana</span></span><span class="ds-opp-row__line">12 Mar to 22 Mar 2027</span><span class="ds-opp-row__meta">Test agent Two, 4 itineraries</span></span></li>
+          <li class="ds-opp-list__item"><span class="ds-opp-row"><span class="ds-opp-row__top"><span class="ds-opp-row__name">August 2027 Rwanda, South Africa, Seychelles</span></span><span class="ds-opp-row__line">10 Aug to 28 Aug 2027</span><span class="ds-opp-row__meta">Test agent One, 1 itinerary</span></span></li>
+        </ul>
+        <div class="ds-itinerary-card__title"><span class="ds-label ds-label--lead">Lead</span><span class="ds-itinerary-card__name">Botswana Adventure</span></div>
+        <div class="ds-itinerary-row__title"><span class="ds-label ds-label--active">Active</span><span class="ds-itinerary-row__name">Botswana Adventure, shorter stay</span></div>
+      </div>
+      <ul class="sp-list">
+        <li><b>For:</b> the short sheet to the letter. Every trip reads as a trip wherever it appears.</li>
+        <li><b>Against:</b> the list is 360 px wide, so a long name takes two lines; the lead card's name is no larger than the names under it.</li>
+        <li><b>Could be mistaken for:</b> the warm-background-and-serif look that generated pages fall back on.</li>
+        <li><b>What makes it itrvl's:</b> the serif is small, regular and kept to names of trips; headings, buttons and data stay sans.</li>
+      </ul>
+    </div>
+
+    <div class="sp-option opt-names-b">
+      <div class="sp-option__head"><h3 class="sp-h3">B. Serif where a name stands as a title; sans 14 / 500 in rows</h3></div>
+      <div class="sp-stage sp-stage--column">
+        <ul class="ds-opp-list">
+          <li class="ds-opp-list__item"><span class="ds-opp-row"><span class="ds-opp-row__top"><span class="ds-opp-row__name">Claire Whitman Botswana</span></span><span class="ds-opp-row__line">12 Mar to 22 Mar 2027</span><span class="ds-opp-row__meta">Test agent Two, 4 itineraries</span></span></li>
+          <li class="ds-opp-list__item"><span class="ds-opp-row"><span class="ds-opp-row__top"><span class="ds-opp-row__name">August 2027 Rwanda, South Africa, Seychelles</span></span><span class="ds-opp-row__line">10 Aug to 28 Aug 2027</span><span class="ds-opp-row__meta">Test agent One, 1 itinerary</span></span></li>
+        </ul>
+        <div class="ds-itinerary-card__title"><span class="ds-label ds-label--lead">Lead</span><span class="ds-itinerary-card__name">Botswana Adventure</span></div>
+        <div class="ds-itinerary-row__title"><span class="ds-label ds-label--active">Active</span><span class="ds-itinerary-row__name">Botswana Adventure, shorter stay</span></div>
+      </div>
+      <ul class="sp-list">
+        <li><b>For:</b> the lead card stands apart from the rows under it; the list is denser. It uses only sizes the short sheet has.</li>
+        <li><b>Against:</b> a trip's name changes face between the list and the card. In a row the name is the same size as its dates, so only its place marks it as the name.</li>
+        <li><b>Could be mistaken for:</b> a plain data table.</li>
+        <li><b>What makes it itrvl's:</b> the serif still marks the trip that is in hand.</li>
+      </ul>
+    </div>
+
+    <div class="sp-option opt-names-c">
+      <div class="sp-option__head"><h3 class="sp-h3">C. No trip name in the serif; sans 17 / 500</h3></div>
+      <div class="sp-stage sp-stage--column">
+        <ul class="ds-opp-list">
+          <li class="ds-opp-list__item"><span class="ds-opp-row"><span class="ds-opp-row__top"><span class="ds-opp-row__name">Claire Whitman Botswana</span></span><span class="ds-opp-row__line">12 Mar to 22 Mar 2027</span><span class="ds-opp-row__meta">Test agent Two, 4 itineraries</span></span></li>
+          <li class="ds-opp-list__item"><span class="ds-opp-row"><span class="ds-opp-row__top"><span class="ds-opp-row__name">August 2027 Rwanda, South Africa, Seychelles</span></span><span class="ds-opp-row__line">10 Aug to 28 Aug 2027</span><span class="ds-opp-row__meta">Test agent One, 1 itinerary</span></span></li>
+        </ul>
+        <div class="ds-itinerary-card__title"><span class="ds-label ds-label--lead">Lead</span><span class="ds-itinerary-card__name">Botswana Adventure</span></div>
+        <div class="ds-itinerary-row__title"><span class="ds-label ds-label--active">Active</span><span class="ds-itinerary-row__name">Botswana Adventure, shorter stay</span></div>
+      </div>
+      <ul class="sp-list">
+        <li><b>For:</b> the full sheet's rule and its list size; nearest to today's client page (sans 18 / 500).</li>
+        <li><b>Against:</b> goes against the short sheet, which this project follows. 17 px is a size the short sheet does not have. The serif is left with the client's name only.</li>
+        <li><b>Could be mistaken for:</b> any admin screen.</li>
+        <li><b>What makes it itrvl's:</b> the colours alone.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================ Decision 4 ============================ -->
+<section class="sp-decision" aria-labelledby="d4">
+  <h2 class="sp-h2" id="d4">Decision 4. Headings the sheet does not name</h2>
+  <p class="sp-why">The short sheet has a Page title and a Name on card, and nothing between them and body text. Version 2 needs a heading for a group with its count ("Current", "Past", "Other versions", "Inactive") and a title for a dialog. The full sheet gives one clue: "a count badge in dark green beside the heading". Today's page sets its section headings in sans 18.7 / 500.</p>
+
+  <div class="sp-options">
+
+    <div class="sp-option">
+      <div class="sp-option__head"><h3 class="sp-h3">A. Only the short sheet's roles, with the count badge</h3><span class="sp-mark sp-mark--chosen">Chosen by the owner, 2026-11-27</span></div>
+      <div class="sp-stage sp-stage--column">
+        <div class="ds-group"><h3 class="ds-group__heading"><span class="ds-group__title"><span>Current</span><span class="ds-group__count">2</span></span></h3></div>
+        <div class="ds-group"><h3 class="ds-group__heading"><span class="ds-group__toggle"><span>Past</span><span class="ds-group__count">2</span><span class="ds-group__mark" aria-hidden="true"></span></span></h3></div>
+        <div class="mini-dialog"><p class="ds-dialog__title">Make this the lead?</p></div>
+      </div>
+      <ul class="sp-list">
+        <li>Group heading: Value, sans 14 / 500, with the count in a dark green badge. Dialog title: Page title, serif 24 / 400.</li>
+        <li><b>For:</b> no size added to the sheet; the badge is the client's own pattern.</li>
+        <li><b>Against:</b> a group heading is no larger than the values under it; only its weight, its badge and the space around it set it apart. A dialog title is not a page title or a name, so the serif is stretched a little past the sheet's rule.</li>
+        <li><b>Could be mistaken for:</b> a notification count on a tab.</li>
+        <li><b>What makes it itrvl's:</b> the dark green count beside a heading is in the builder already.</li>
+      </ul>
+    </div>
+
+    <div class="sp-option opt-head-b">
+      <div class="sp-option__head"><h3 class="sp-h3">B. Add one sans heading size, 17 / 500</h3></div>
+      <div class="sp-stage sp-stage--column">
+        <div class="ds-group"><h3 class="ds-group__heading"><span class="ds-group__title"><span>Current</span><span class="ds-group__count">2</span></span></h3></div>
+        <div class="ds-group"><h3 class="ds-group__heading"><span class="ds-group__toggle"><span>Past</span><span class="ds-group__count">2</span><span class="ds-group__mark" aria-hidden="true"></span></span></h3></div>
+        <div class="mini-dialog"><p class="ds-dialog__title">Make this the lead?</p></div>
+      </div>
+      <ul class="sp-list">
+        <li>Group heading and dialog title: sans 17 / 500, a size from the full sheet. The count is plain, in brackets, as the wireframe writes it.</li>
+        <li><b>For:</b> headings read as headings by size; the serif stays strictly with names.</li>
+        <li><b>Against:</b> one more size than the short sheet has; near today's 18.7 px headings but not the same.</li>
+        <li><b>Could be mistaken for:</b> the default heading of a component kit.</li>
+        <li><b>What makes it itrvl's:</b> the size is the builder's own.</li>
+      </ul>
+    </div>
+
+    <div class="sp-option opt-head-c">
+      <div class="sp-option__head"><h3 class="sp-h3">C. The sheet's Small label for group headings</h3></div>
+      <div class="sp-stage sp-stage--column">
+        <div class="ds-group"><h3 class="ds-group__heading"><span class="ds-group__title"><span>Current</span><span class="ds-group__count">2</span></span></h3></div>
+        <div class="ds-group"><h3 class="ds-group__heading"><span class="ds-group__toggle"><span>Past</span><span class="ds-group__count">2</span><span class="ds-group__mark" aria-hidden="true"></span></span></h3></div>
+        <div class="mini-dialog"><p class="ds-dialog__title">Make this the lead?</p></div>
+      </div>
+      <ul class="sp-list">
+        <li>Group heading: Small label, sans 10 / 500, uppercase, +0.14em, muted. Dialog title as in A.</li>
+        <li><b>For:</b> a role the short sheet already has; the quietest of the three.</li>
+        <li><b>Against:</b> 10 px in the sheet's muted colour #928272 measured 3.45 : 1 on the page and failed (with the muted colour chosen since, #76695C, it measures 4.95 : 1). The headings that split Current from Past become the smallest words on the page.</li>
+        <li><b>Could be mistaken for:</b> the spaced-out capital label that generated pages put over everything.</li>
+        <li><b>What makes it itrvl's:</b> it is their own label style, used where they use it.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section class="sp-decision" aria-labelledby="lh">
+  <h2 class="sp-h2" id="lh">Line heights: taken from the full sheet, because the short sheet gives none</h2>
+  <p class="sp-why">These are part of decision 10 on specimen 05 (take the full sheet's values where the short sheet is silent), which the owner accepted on 2026-11-27. They are listed here because they are type.</p>
+  <table class="sp-table">
+    <tr><th>Token</th><th>Value now</th><th>Where it comes from</th></tr>
+    <tr><td><code>--line-height-title</code></td><td>1.2</td><td>Full sheet: Page title, Athelas 24 / 400 / 1.2</td></tr>
+    <tr><td><code>--line-height-name</code></td><td>1.15</td><td>Full sheet: Stay name on a photo, Athelas 19 / 400 / 1.15</td></tr>
+    <tr><td><code>--line-height-body</code></td><td>1.4</td><td>Full sheet: Body, 14 / 400 / 1.4</td></tr>
+    <tr><td><code>--line-height-value</code></td><td>1.2</td><td>Full sheet: its own value samples are set at 1.2</td></tr>
+    <tr><td><code>--line-height-caption</code></td><td>1.4</td><td>Full sheet: Caption, 12 / 400 / 1.4</td></tr>
+    <tr><td><code>--line-height-label</code></td><td>1.4</td><td>No source gives one. Set to match the caption.</td></tr>
+  </table>
+</section>
+
+</div>
+</body>
+</html>

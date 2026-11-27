@@ -1,0 +1,181 @@
+/* Design tokens for the itrvl "opportunities" prototype.
+
+   Where each value comes from
+   - "sheet NN" is a line of the short style sheet, the one this project follows:
+     project/sources/duminda-handoff/3 Style sheet for Claude.md
+   - "full sheet" is 4 Full style sheet.html. It is used only where the short
+     sheet gives nothing.
+   - "wireframe v2" is project/wireframes/v2/. Only sizes come from it, never a look.
+   - "Chosen 2026-11-27 (choice N)" is the owner's decision of that date in
+     project/decisions.md: all 14 choices on design-system/specimens/index.html
+     were accepted. N is the number of the choice on that page.
+
+   TEMPORARY means the owner has not chosen the value yet. Six values still
+   carry the tag: the two font families (stand-ins until the real fonts and
+   their licence arrive) and the four motion values (until the motion phase).
+
+   Screens and components use these names only, never a raw value. */
+
+:root {
+  /* ------------------------------------------------------------------
+     COLOUR: brand and neutral, named as the short sheet names them
+     ------------------------------------------------------------------ */
+  --color-page: #F9F6F4;          /* sheet 9: Page, background behind everything */
+  --color-paper: #FFFFFF;         /* sheet 10: Paper, panels, cards, menus, dialogs */
+  --color-sand-80: #F0ECE9;       /* sheet 11: Sand 80, light fills, status pills */
+  --color-sand-40: #D3C7BC;       /* sheet 12: Sand 40, input and chip borders. Since choice 2 it is no longer the edge of a field. It is the faint edge of the "kept room" box. */
+  --color-line: rgba(0, 0, 0, 0.1); /* sheet 13: Line, panel borders, dividers */
+  --color-green: #123438;         /* sheet 14: Dark green, primary button, selected, current step */
+  --color-green-hover: #1C454B;   /* sheet 15: Green hover */
+  --color-green-soft: #D0D6D7;    /* sheet 16: Green soft, soft buttons, tags */
+  --color-ink: #070606;           /* sheet 17: Text */
+  --color-ink-muted: #928272;     /* sheet 18: Text muted. Since choice 1 it is no longer the colour of labels and captions (see --color-text-secondary). It is the edge of a field and the words of an unavailable control. */
+  --color-available: #4DAA62;     /* sheet 19: Available */
+  --color-on-request: #D59918;    /* sheet 19: On request */
+  --color-danger: #C34747;        /* sheet 19: Danger */
+  --color-orange: #FF6E00;        /* sheet 20: Orange, rare accent only. No component uses it. */
+  --color-not-available: #C5B5A5; /* full sheet only ("Not available", darkSand.white20). Chosen 2026-11-27 (choice 7) */
+
+  /* ------------------------------------------------------------------
+     COLOUR: surfaces
+     ------------------------------------------------------------------ */
+  --color-surface-page: var(--color-page);       /* sheet 9 */
+  --color-surface: var(--color-paper);           /* sheet 10: panels, cards */
+  --color-surface-raised: var(--color-paper);    /* sheet 10: menus, dialogs; the notice */
+  --color-surface-fill: var(--color-sand-80);    /* sheet 11: light fills, status pills; sheet 43: key facts on a sand line */
+  --color-surface-hover: var(--color-page);      /* sheet 44: hover tints with the page colour */
+  --color-surface-selected: var(--color-sand-80); /* chosen 2026-11-27 (choice 6): the fill of the opportunity that is showing. The sheet names none. */
+  --color-surface-disabled: var(--color-sand-80); /* chosen 2026-11-27 (choice 10): the fill of an unavailable control. No source. */
+  --color-scrim: rgba(7, 6, 6, 0.4);             /* chosen 2026-11-27 (choice 10): the shade behind a dialog. No source. */
+
+  /* ------------------------------------------------------------------
+     COLOUR: semantic
+     ------------------------------------------------------------------ */
+  --color-text: var(--color-ink);                /* sheet 17 */
+  --color-text-secondary: #76695C;               /* chosen 2026-11-27 (choice 1). Not the sheet's value: the sheet's Text muted #928272 (line 18) measured 3.71:1 on Paper where small text needs 4.5:1. This is the same sand-brown, darker: 5.32:1 on Paper, 4.95:1 on Page, 4.53:1 on Sand 80. */
+  --color-text-disabled: var(--color-ink-muted); /* chosen 2026-11-27 (choice 10): the words of an unavailable control, the sheet's #928272. No source for the look. 3.16:1 on Sand 80, 3.71:1 on Paper; an unavailable control is exempt from the contrast rule. */
+  --color-border: var(--color-line);             /* sheet 13 and 36: panels, dividers, 1px line */
+  --color-border-field: var(--color-ink-muted);  /* chosen 2026-11-27 (choice 2). Not the sheet's use: the sheet's Sand 40 #D3C7BC (line 12) measured 1.66:1 on Paper where the edge of a field needs 3:1. This is the sheet's Text muted #928272 used as the edge: 3.71:1 on Paper, 3.45:1 on Page. */
+  --color-border-kept-room: var(--color-sand-40); /* owner, 2026-11-27 (ten points, point 2): the dashed "kept room" box has a faint edge of its own, the sheet's Sand 40 #D3C7BC, the look it had before choice 2. Decoration only: 1.66:1 on Paper, 1.54:1 on Page. */
+  --color-action: var(--color-green);            /* sheet 14 and 40 */
+  --color-action-hover: var(--color-green-hover); /* sheet 15 */
+  --color-action-soft: var(--color-green-soft);  /* sheet 16 and 41 */
+  --color-on-action: #FFFFFF;                    /* sheet 40: white text */
+  --color-selected: var(--color-green);          /* sheet 14: selected, current step */
+  --color-focus: var(--color-green);             /* chosen 2026-11-27 (choice 10): the full sheet's button outline. The short sheet gives no focus state. */
+  --color-error: var(--color-danger);            /* sheet 19 */
+  --color-success: var(--color-available);       /* sheet 19 */
+  --color-status-available: var(--color-available);       /* sheet 19 and 42 */
+  --color-status-on-request: var(--color-on-request);     /* sheet 19 and 42 */
+  --color-status-not-available: var(--color-not-available); /* full sheet only. Chosen 2026-11-27 (choice 7) */
+  --color-status-danger: var(--color-danger);             /* sheet 19 and 42 */
+
+  /* ------------------------------------------------------------------
+     TYPE: families
+     Athelas and Atyp Display are licensed and no files were supplied
+     (brief blank 6), so the sheet's own fallbacks stand in. Swap the two
+     lines below when the files and the licence arrive; nothing else changes.
+     ------------------------------------------------------------------ */
+  --font-family-title: Georgia, serif;          /* TEMPORARY stand-in. Sheet 23: Serif, Athelas (fallback Georgia) */
+  --font-family-body: system-ui, sans-serif;    /* TEMPORARY stand-in. Sheet 24: Sans, Atyp Display (fallback system-ui) */
+
+  /* TYPE: weights */
+  --font-weight-regular: 400;                   /* sheet 25 to 27, 29 */
+  --font-weight-medium: 500;                    /* sheet 28 and 30 */
+
+  /* TYPE: sizes. 1rem is 16px. */
+  --font-size-title: 1.5rem;                    /* sheet 25: Page title, serif 24 / 400 */
+  --font-size-name: 1.1875rem;                  /* sheet 26: Name on card, serif 19 / 400 */
+  --font-size-body: 0.875rem;                   /* sheet 27: Body, sans 14 / 400 */
+  --font-size-value: 0.875rem;                  /* sheet 28: Value, button, sans 14 / 500. The full sheet says 12.5 to 14; chosen 2026-11-27 (choice 14): the short sheet's 14. */
+  --font-size-caption: 0.75rem;                 /* sheet 29: Caption, sans 12 / 400, muted */
+  --font-size-label: 0.625rem;                  /* sheet 30: Small label, sans 10 / 500, uppercase */
+
+  /* TYPE: letter spacing */
+  --letter-spacing-body: 0.02em;                /* sheet 27: +0.02em */
+  --letter-spacing-label: 0.14em;               /* sheet 30: +0.14em */
+
+  /* TYPE: line heights. The short sheet gives none. Chosen 2026-11-27 (choice 10). */
+  --line-height-title: 1.2;                     /* full sheet, Page title */
+  --line-height-name: 1.15;                     /* full sheet, Stay name on a photo */
+  --line-height-body: 1.4;                      /* full sheet, Body */
+  --line-height-value: 1.2;                     /* full sheet's own samples */
+  --line-height-caption: 1.4;                   /* full sheet, Caption */
+  --line-height-label: 1.4;                     /* no source; set to match the caption */
+
+  /* ------------------------------------------------------------------
+     SPACING. Sheet 33: "4, 8, 12 inside components. 16 to 28 between them."
+     ------------------------------------------------------------------ */
+  --space-1: 0.25rem;                           /* 4: sheet 33 */
+  --space-2: 0.5rem;                            /* 8: sheet 33 */
+  --space-3: 0.75rem;                           /* 12: sheet 33 */
+  --space-4: 1rem;                              /* 16: sheet 33, the low end of "16 to 28" */
+  --space-5: 1.25rem;                           /* 20: inside the sheet's range; the step is the full sheet's. Chosen 2026-11-27 (choice 10) */
+  --space-6: 1.5rem;                            /* 24: inside the sheet's range; no source names the step. Chosen 2026-11-27 (choice 10) */
+  --space-7: 1.75rem;                           /* 28: sheet 33, the high end of "16 to 28" */
+  --space-10: 2.5rem;                           /* 40: full sheet only, dialog padding. Chosen 2026-11-27 (choice 10) */
+
+  /* ------------------------------------------------------------------
+     SHAPE
+     ------------------------------------------------------------------ */
+  --radius-small: 0.5rem;                       /* 8: sheet 34, inputs and small fills */
+  --radius-medium: 0.75rem;                     /* 12: sheet 34, rows and inner blocks */
+  --radius-large: 1rem;                         /* 16: sheet 34, panels, cards, dialogs */
+  --radius-full: 999rem;                        /* sheet 35: main buttons, chips, pills, search bars fully rounded */
+
+  --border-width: 1px;                          /* sheet 36: 1px line */
+  --border-width-strong: 2px;                   /* no source. The line under the current tab, the edge of a failed block, the drawn arrows. Chosen 2026-11-27 (choice 10) */
+  --focus-width: 2px;                           /* full sheet's button outline. Chosen 2026-11-27 (choice 10) */
+  --focus-offset: 2px;                          /* full sheet's button outline. Chosen 2026-11-27 (choice 10) */
+
+  /* ------------------------------------------------------------------
+     ELEVATION. Sheet 36: "no shadow" on panels; "Shadows only on menus,
+     popovers, dialogs." The short sheet gives no shadow value.
+     ------------------------------------------------------------------ */
+  --shadow-none: none;                          /* sheet 36 */
+  --shadow-raised: 0 4px 16px rgba(0, 0, 0, 0.2); /* full sheet, "Raised big", menus and popovers. Also used for the dialog and the notice. Chosen 2026-11-27 (choice 10) */
+
+  /* ------------------------------------------------------------------
+     LAYERS. Stacking order, not a brand value. The dialog uses the
+     browser's own top layer and needs no number.
+     ------------------------------------------------------------------ */
+  --layer-menu: 20;
+  --layer-notice: 30;
+
+  /* ------------------------------------------------------------------
+     SIZES of parts. The wireframe's sizes were chosen 2026-11-27 (choice 10).
+     ------------------------------------------------------------------ */
+  --target-min: 2.75rem;                        /* 44: the minimum touch target. Not a brand value. */
+  --size-control: 2.75rem;                      /* 44: sheet 40, primary button 44px tall */
+  --size-photo: 5.5rem;                         /* 88: the photo box in wireframe v2 */
+  --ratio-photo: 4 / 3;                         /* the photo box in wireframe v2 (88 by 66) */
+  --size-menu-min: 15.625rem;                   /* 250: wireframe v2 */
+  --size-dialog: 31.25rem;                      /* 500: wireframe v2 */
+  --size-notice-max: 47.5rem;                   /* 760: wireframe v2 */
+  --size-skeleton-row: 5.75rem;                 /* 92: wireframe v2 */
+  --size-skeleton-panel: 26.25rem;              /* 420: wireframe v2 */
+
+  /* ------------------------------------------------------------------
+     PAGE LAYOUT. The sizes of the client page in wireframe v2
+     (project/wireframes/v2/, the same in all 20 pages). The owner agreed
+     on 2026-11-27 (ten points, point 7) to add them as tokens before the
+     build. The values are the wireframe's, not a visual choice of the brand.
+     The gap between the list and the opened opportunity is 28, which is
+     --space-7; the gap between the lead card and the kept room is 16,
+     which is --space-4.
+     ------------------------------------------------------------------ */
+  --layout-page-width: 90rem;                   /* 1440: wireframe v2, ".page{width:1440px}"; brief blank 4. The full width, gutters included. */
+  --layout-page-gutter: 3.75rem;                /* 60: wireframe v2, the space left and right of the page (".page{padding:20px 60px 140px}") */
+  --layout-list-column: 22.5rem;                /* 360: wireframe v2, the narrow column that holds the opportunity list (".panes{grid-template-columns:360px minmax(0,1fr)}") */
+  --layout-kept-room-column: 14.375rem;         /* 230: wireframe v2, the column beside the lead card that holds the kept-room box (".leadrow{grid-template-columns:minmax(0,1fr) 230px}") */
+
+  /* ------------------------------------------------------------------
+     MOTION. Every value stays TEMPORARY until the motion phase.
+     Sheet 37: "150 to 320ms, exits faster than entrances. Reduced motion
+     means fades only." The components only fade colours for now.
+     ------------------------------------------------------------------ */
+  --duration-quick: 150ms;                      /* TEMPORARY: sheet 37, the low end; the full sheet uses it for exits and a button press */
+  --duration-standard: 220ms;                   /* TEMPORARY: inside the sheet's range; the step is the full sheet's (menus opening, colour changes) */
+  --duration-slow: 320ms;                       /* TEMPORARY: sheet 37, the high end; the full sheet uses it for dialogs */
+  --easing-standard: ease-out;                  /* TEMPORARY: no source gives an easing */
+}

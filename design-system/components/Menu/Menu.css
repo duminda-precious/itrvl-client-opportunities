@@ -1,0 +1,108 @@
+/* Menu: a button that opens a short list of actions (the "More" menu), or a
+   list to pick one from (the agent picker). The button itself uses the
+   Button styles. Tokens only. */
+
+.ds-menu {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-family-body);
+}
+
+/* The drawn arrow on the button. */
+.ds-menu__mark {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-right: var(--border-width-strong) solid currentColor;
+  border-bottom: var(--border-width-strong) solid currentColor;
+  transform: translateY(calc(-1 * var(--border-width-strong))) rotate(45deg);
+}
+
+.ds-menu__list {
+  position: absolute;
+  top: 100%;
+  z-index: var(--layer-menu);
+  box-sizing: border-box;
+  min-width: var(--size-menu-min);
+  margin: var(--space-1) 0 0;
+  padding: var(--space-2) 0;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-raised);
+  list-style: none;
+}
+
+.ds-menu__list[hidden] {
+  display: none;
+}
+
+.ds-menu--end .ds-menu__list {
+  inset-inline-end: 0;
+}
+
+.ds-menu--start .ds-menu__list {
+  inset-inline-start: 0;
+}
+
+.ds-menu__item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--target-min);
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  text-align: start;
+  text-decoration: none;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.ds-menu__item:hover,
+.ds-menu__item:focus-visible {
+  background: var(--color-surface-hover);
+}
+
+.ds-menu__item:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+.ds-menu__note {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+/* Menu/Item/Current: the one that is chosen now. Heavier words and a note,
+   not colour alone. */
+.ds-menu__item[aria-checked='true'] {
+  font-weight: var(--font-weight-medium);
+  cursor: default;
+}
+
+/* Menu/Item/Unavailable: it can be reached and read, with its reason, but
+   pressing it does nothing. */
+.ds-menu__item[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+.ds-menu__item[aria-disabled='true'] .ds-menu__label {
+  color: var(--color-text-disabled);
+}
+
+.ds-menu__item[aria-disabled='true'] .ds-menu__note {
+  color: var(--color-text);
+}

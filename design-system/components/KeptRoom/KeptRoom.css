@@ -1,0 +1,22 @@
+/* KeptRoom: a dashed box that keeps room for something that is not designed
+   yet. It is scaffolding, not part of the product's look. Tokens only. */
+
+.ds-kept-room {
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--space-3);
+  border: var(--border-width) dashed var(--color-border-kept-room);
+  border-radius: var(--radius-medium);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+.ds-kept-room__title {
+  display: block;
+  margin: 0 0 var(--space-1);
+  font-weight: var(--font-weight-medium);
+}

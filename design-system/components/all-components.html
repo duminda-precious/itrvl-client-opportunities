@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base components, all states</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../specimens/specimen.css">
+<link rel="stylesheet" href="Button/Button.css">
+<link rel="stylesheet" href="Label/Label.css">
+<link rel="stylesheet" href="Status/Status.css">
+<link rel="stylesheet" href="Facts/Facts.css">
+<link rel="stylesheet" href="Tabs/Tabs.css">
+<link rel="stylesheet" href="OpportunityRow/OpportunityRow.css">
+<link rel="stylesheet" href="Group/Group.css">
+<link rel="stylesheet" href="ItineraryCard/ItineraryCard.css">
+<link rel="stylesheet" href="ItineraryRow/ItineraryRow.css">
+<link rel="stylesheet" href="Menu/Menu.css">
+<link rel="stylesheet" href="Dialog/Dialog.css">
+<link rel="stylesheet" href="Field/Field.css">
+<link rel="stylesheet" href="Notice/Notice.css">
+<link rel="stylesheet" href="Skeleton/Skeleton.css">
+<link rel="stylesheet" href="EmptyState/EmptyState.css">
+<link rel="stylesheet" href="FailedState/FailedState.css">
+<link rel="stylesheet" href="KeptRoom/KeptRoom.css">
+</head>
+<body>
+<div class="sp-wrap">
+
+<nav class="sp-nav" aria-label="Design system pages">
+  <a href="../specimens/index.html">The 14 choices</a>
+  <a href="all-components.html" aria-current="page">Base components</a>
+</nav>
+
+<h1 class="sp-h1">Base components, all states</h1>
+<p class="sp-lede">Every component that wireframe version 2 needs, drawn with the real style files and the tokens in <code>tokens.css</code>. This page is plain markup written by hand to match what each component puts on the page; the components themselves were not run to make it. Hover and focus are live: move the pointer over a control, or press the Tab key.</p>
+<p class="sp-banner"><b>SAMPLE.</b> Every name, date, price and message on this page is sample content from the wireframe, not from a source. The wording is not final. The looks here are the ones the owner chose on 2026-11-27; the options that were considered are on the pages under "The 14 choices". The fonts are stand-ins, and movement is left to the motion phase.</p>
+
+<!-- ============================== Button ============================== -->
+<section class="sp-component" aria-labelledby="c-button">
+  <h2 class="sp-h2" id="c-button">Button</h2>
+  <p class="sp-why">One size, 44 px tall. Primary is for the one main action. Soft and Outline are the sheet's two secondary looks. Text is for small actions and links.</p>
+  <div class="sp-stage sp-stage--paper">
+    <div class="sp-state"><button class="ds-button ds-button--primary" type="button"><span class="ds-button__label">Create</span></button><span class="sp-small">Button/Primary</span></div>
+    <div class="sp-state"><button class="ds-button ds-button--soft" type="button"><span class="ds-button__label">Import Booking</span></button><span class="sp-small">Button/Soft</span></div>
+    <div class="sp-state"><button class="ds-button ds-button--outline" type="button"><span class="ds-button__label">Build New Itinerary</span></button><span class="sp-small">Button/Outline</span></div>
+    <div class="sp-state"><button class="ds-button ds-button--text" type="button"><span class="ds-button__label">Edit Itinerary</span></button><span class="sp-small">Button/Text</span></div>
+    <div class="sp-state"><a class="ds-button ds-button--text" href="#c-button"><span class="ds-button__label">Client Details</span></a><span class="sp-small">Button/Text as a link</span></div>
+  </div>
+  <div class="sp-stage sp-stage--paper" style="margin-top:12px">
+    <div class="sp-state"><button class="ds-button ds-button--primary" type="button" aria-disabled="true"><span class="ds-button__label">Create</span></button><span class="sp-small">Primary, unavailable</span></div>
+    <div class="sp-state"><button class="ds-button ds-button--soft" type="button" aria-disabled="true"><span class="ds-button__label">Import Booking</span></button><span class="sp-small">Soft, unavailable</span></div>
+    <div class="sp-state"><button class="ds-button ds-button--outline" type="button" aria-disabled="true"><span class="ds-button__label">New Opportunity</span></button><span class="sp-small">Outline, unavailable</span></div>
+    <div class="sp-state"><button class="ds-button ds-button--text" type="button" aria-disabled="true"><span class="ds-button__label">Edit Itinerary</span></button><span class="sp-small">Text, unavailable</span></div>
+  </div>
+  <div class="sp-stage" style="margin-top:12px">
+    <div class="sp-state"><button class="ds-button ds-button--primary" type="button"><span class="ds-button__label">Try Again</span></button><span class="sp-small">On the page colour</span></div>
+    <div class="sp-state"><button class="ds-button ds-button--soft" type="button"><span class="ds-button__label">Import Booking</span></button><span class="sp-small">On the page colour</span></div>
+    <div class="sp-state"><button class="ds-button ds-button--outline" type="button"><span class="ds-button__label">New Opportunity</span></button><span class="sp-small">On the page colour</span></div>
+    <div class="sp-state"><button class="ds-button ds-button--text" type="button"><span class="ds-button__label">Undo</span></button><span class="sp-small">On the page colour</span></div>
+  </div>
+</section>
+
+<!-- ============================== Tabs ============================== -->
+<section class="sp-component" aria-labelledby="c-tabs">
+  <h2 class="sp-h2" id="c-tabs">Tabs</h2>
+  <p class="sp-why">The sections of the client page. The current one has heavier words and a dark green line.</p>
+  <div class="sp-stage sp-stage--column">
+    <nav class="ds-tabs" aria-label="Client sections">
+      <ul class="ds-tabs__list">
+        <li><a class="ds-tabs__tab" href="#c-tabs" aria-current="page">Opportunities</a></li>
+        <li><a class="ds-tabs__tab" href="#c-tabs">Client Details</a></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<!-- ============================== Label and Status ============================== -->
+<section class="sp-component" aria-labelledby="c-label">
+  <h2 class="sp-h2" id="c-label">Label</h2>
+  <p class="sp-why">The word that says where something stands. The word is always there; the fill only helps the eye.</p>
+  <div class="sp-stage sp-stage--paper">
+    <div class="sp-state"><span class="ds-label ds-label--lead">Lead</span><span class="sp-small">Label/Lead</span></div>
+    <div class="sp-state"><span class="ds-label ds-label--active">Active</span><span class="sp-small">Label/Active</span></div>
+    <div class="sp-state"><span class="ds-label ds-label--inactive">Inactive</span><span class="sp-small">Label/Inactive</span></div>
+    <div class="sp-state"><span class="ds-label ds-label--current">Current</span><span class="sp-small">Label/Current</span></div>
+    <div class="sp-state"><span class="ds-label ds-label--past">Past</span><span class="sp-small">Label/Past</span></div>
+    <div class="sp-state"><span class="ds-label ds-label--showing">Showing</span><span class="sp-small">Label/Showing</span></div>
+    <div class="sp-state"><span class="ds-label ds-label--new-copy">New copy</span><span class="sp-small">Label/NewCopy</span></div>
+  </div>
+</section>
+
+<section class="sp-component" aria-labelledby="c-status">
+  <h2 class="sp-h2" id="c-status">Status</h2>
+  <p class="sp-why">The booking status: a coloured dot plus the word. Which status gets which dot was chosen on 2026-11-27 (specimen 03, decision 7); the real list of statuses is still to come from the client. <span class="sp-sample">SAMPLE</span></p>
+  <div class="sp-stage sp-stage--paper">
+    <div class="sp-state"><span class="ds-status ds-status--on-request"><span class="ds-status__dot" aria-hidden="true"></span>Quoted</span><span class="sp-small">Status, tone on-request</span></div>
+    <div class="sp-state"><span class="ds-status ds-status--available"><span class="ds-status__dot" aria-hidden="true"></span>Confirmed</span><span class="sp-small">Status, tone available</span></div>
+    <div class="sp-state"><span class="ds-status ds-status--not-available"><span class="ds-status__dot" aria-hidden="true"></span>Cancelled</span><span class="sp-small">Status, tone not-available</span></div>
+    <div class="sp-state"><span class="ds-status ds-status--danger"><span class="ds-status__dot" aria-hidden="true"></span>Cancelled</span><span class="sp-small">Status, tone danger</span></div>
+    <div class="sp-state"><span class="ds-status ds-status--on-request ds-status--pill"><span class="ds-status__dot" aria-hidden="true"></span>Quoted</span><span class="sp-small">Status/Pill</span></div>
+    <div class="sp-state"><span class="ds-status ds-status--available ds-status--pill"><span class="ds-status__dot" aria-hidden="true"></span>Confirmed</span><span class="sp-small">Status/Pill</span></div>
+  </div>
+</section>
+
+<!-- ============================== Group, list, rows ============================== -->
+<section class="sp-component" aria-labelledby="c-list">
+  <h2 class="sp-h2" id="c-list">Group, OpportunityList and OpportunityRow</h2>
+  <p class="sp-why">The narrow list on the left: a group heading with a count, then the rows. The Past group folds; here it is drawn open. <span class="sp-sample">SAMPLE</span></p>
+  <div class="sp-grid-2">
+    <div>
+      <section class="ds-group">
+        <h3 class="ds-group__heading"><span class="ds-group__title"><span>Current</span><span class="ds-group__count">3</span></span></h3>
+        <div class="ds-group__body">
+          <ul class="ds-opp-list">
+            <li class="ds-opp-list__item"><button class="ds-opp-row" type="button" data-state="current">
+              <span class="ds-opp-row__top"><span class="ds-opp-row__name">Claire Whitman Kenya</span></span>
+              <span class="ds-opp-row__meta">No itineraries yet</span>
+              <span class="ds-opp-row__meta">Test agent Two</span>
+            </button></li>
+            <li class="ds-opp-list__item"><button class="ds-opp-row" type="button" aria-current="true" data-state="current">
+              <span class="ds-opp-row__top"><span class="ds-opp-row__name">Claire Whitman Botswana</span><span class="ds-label ds-label--showing">Showing</span></span>
+              <span class="ds-opp-row__line">12 Mar to 22 Mar 2027</span>
+              <span class="ds-opp-row__line"><span class="ds-status ds-status--on-request"><span class="ds-status__dot" aria-hidden="true"></span>Quoted</span><span class="ds-opp-row__value">Sell Price $30,450</span></span>
+              <span class="ds-opp-row__meta">Test agent Two, 4 itineraries</span>
+            </button></li>
+            <li class="ds-opp-list__item"><button class="ds-opp-row" type="button" data-state="current">
+              <span class="ds-opp-row__top"><span class="ds-opp-row__name">August 2027 Rwanda, South Africa, Seychelles</span></span>
+              <span class="ds-opp-row__line">10 Aug to 28 Aug 2027</span>
+              <span class="ds-opp-row__line"><span class="ds-status ds-status--available"><span class="ds-status__dot" aria-hidden="true"></span>Confirmed</span><span class="ds-opp-row__value">Sell Price $74,900</span></span>
+              <span class="ds-opp-row__meta">Test agent One, 1 itinerary</span>
+            </button></li>
+          </ul>
+        </div>
+      </section>
+      <section class="ds-group" style="margin-top:20px">
+        <h3 class="ds-group__heading"><button class="ds-group__toggle" type="button" aria-expanded="true" aria-controls="g-past" data-fold><span>Past</span><span class="ds-group__count">2</span><span class="ds-group__mark" aria-hidden="true"></span></button></h3>
+        <div class="ds-group__body" id="g-past">
+          <ul class="ds-opp-list">
+            <li class="ds-opp-list__item"><button class="ds-opp-row" type="button" data-state="past">
+              <span class="ds-opp-row__top"><span class="ds-opp-row__name">Claire Whitman Cape Town</span></span>
+              <span class="ds-opp-row__line">1 Jun to 15 Jun 2025</span>
+              <span class="ds-opp-row__line"><span class="ds-status ds-status--available"><span class="ds-status__dot" aria-hidden="true"></span>Confirmed</span><span class="ds-opp-row__value">Sell Price $36,550</span></span>
+              <span class="ds-opp-row__meta">Test agent Two, 3 itineraries</span>
+            </button></li>
+            <li class="ds-opp-list__item"><button class="ds-opp-row" type="button" data-state="past">
+              <span class="ds-opp-row__top"><span class="ds-opp-row__name">March 2020 Botswana</span></span>
+              <span class="ds-opp-row__line">14 Mar to 15 Mar 2020</span>
+              <span class="ds-opp-row__line"><span class="ds-status ds-status--available"><span class="ds-status__dot" aria-hidden="true"></span>Confirmed</span><span class="ds-opp-row__value">Sell Price $14,150</span></span>
+              <span class="ds-opp-row__meta">Test agent Zero, 1 itinerary</span>
+            </button></li>
+          </ul>
+        </div>
+      </section>
+      <section class="ds-group" style="margin-top:20px">
+        <h3 class="ds-group__heading"><button class="ds-group__toggle" type="button" aria-expanded="false" aria-controls="g-folded" data-fold><span>Past</span><span class="ds-group__count">2</span><span class="ds-group__mark" aria-hidden="true"></span></button></h3>
+        <div class="ds-group__body" id="g-folded" hidden><p class="sp-small">The rows would be here.</p></div>
+      </section>
+      <p class="sp-small">Above: Group/Foldable, folded. Press it to unfold.</p>
+    </div>
+
+    <div>
+      <h3 class="sp-h3" style="margin-bottom:12px">Loading, empty and failed, in the list's place</h3>
+      <p class="sp-small" role="status" style="margin-bottom:8px">Loading opportunities <span class="sp-sample">SAMPLE</span></p>
+      <span class="ds-skeleton ds-skeleton--row" aria-hidden="true"></span>
+      <span class="ds-skeleton ds-skeleton--row" aria-hidden="true"></span>
+      <p class="sp-small" style="margin:8px 0 20px">Skeleton/Row, twice</p>
+
+      <div class="ds-empty ds-empty--slim">
+        <p class="ds-empty__title">No current opportunities.</p>
+        <div class="ds-empty__actions"><button class="ds-button ds-button--outline" type="button"><span class="ds-button__label">New Opportunity</span></button></div>
+      </div>
+      <p class="sp-small" style="margin:8px 0 20px">EmptyState/Slim <span class="sp-sample">SAMPLE</span></p>
+
+      <div class="ds-failed" role="group" aria-label="Failed state sample">
+        <p class="ds-failed__title">The opportunities could not be loaded.</p>
+        <p class="ds-failed__text">The client's name, email and the Client Details tab still work.</p>
+        <div class="ds-failed__actions"><button class="ds-button ds-button--primary" type="button"><span class="ds-button__label">Try Again</span></button></div>
+      </div>
+      <p class="sp-small" style="margin:8px 0 0">FailedState <span class="sp-sample">SAMPLE</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== Itinerary card and rows ============================== -->
+<section class="sp-component" aria-labelledby="c-itin">
+  <h2 class="sp-h2" id="c-itin">ItineraryCard, KeptRoom and ItineraryRow</h2>
+  <p class="sp-why">The opened opportunity: the lead as a full card with room kept beside it, then the other itineraries as short rows whose columns line up. <span class="sp-sample">SAMPLE</span></p>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) var(--layout-kept-room-column);gap:var(--space-4);align-items:start">
+    <article class="ds-itinerary-card" aria-label="Botswana Adventure">
+      <div class="ds-itinerary-card__photo" aria-hidden="true"></div>
+      <div class="ds-itinerary-card__main">
+        <div class="ds-itinerary-card__title"><span class="ds-label ds-label--lead">Lead</span><h3 class="ds-itinerary-card__name">Botswana Adventure</h3></div>
+        <p class="ds-itinerary-card__dates">12 Mar to 22 Mar 2027</p>
+        <p class="ds-itinerary-card__stays">Abu, Wilderness King's Pool, Wilderness Little Mombo</p>
+      </div>
+      <div class="ds-itinerary-card__actions">
+        <a class="ds-button ds-button--text" href="#c-itin"><span class="ds-button__label">Edit Itinerary</span></a>
+        <div class="ds-menu ds-menu--end"><button class="ds-button ds-button--outline" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="more edit itinerary options: Botswana Adventure"><span class="ds-button__label">More</span><span class="ds-menu__mark" aria-hidden="true"></span></button></div>
+      </div>
+      <dl class="ds-facts ds-facts--line ds-itinerary-card__facts">
+        <div class="ds-facts__item"><dt class="ds-facts__label">Status</dt><dd class="ds-facts__value"><span class="ds-status ds-status--on-request"><span class="ds-status__dot" aria-hidden="true"></span>Quoted</span></dd></div>
+        <div class="ds-facts__item"><dt class="ds-facts__label">Booking Reference</dt><dd class="ds-facts__value">274567</dd></div>
+        <div class="ds-facts__item"><dt class="ds-facts__label">Travelers</dt><dd class="ds-facts__value">2 Adults</dd></div>
+        <div class="ds-facts__item"><dt class="ds-facts__label">Nights</dt><dd class="ds-facts__value">10 Nights</dd></div>
+        <div class="ds-facts__item"><dt class="ds-facts__label">Booking Agent</dt><dd class="ds-facts__value">Test agent Two</dd></div>
+      </dl>
+      <div class="ds-itinerary-card__cost">
+        <h4 class="ds-itinerary-card__cost-title">Cost Summary</h4>
+        <dl class="ds-facts ds-facts--inline">
+          <div class="ds-facts__item"><dt class="ds-facts__label">Supplier Cost</dt><dd class="ds-facts__value">$24,300</dd></div>
+          <div class="ds-facts__item"><dt class="ds-facts__label">My Margin</dt><dd class="ds-facts__value">$6,150</dd></div>
+          <div class="ds-facts__item"><dt class="ds-facts__label">Sell Price</dt><dd class="ds-facts__value">$30,450</dd></div>
+          <div class="ds-facts__item"><dt class="ds-facts__label">Invoiced</dt><dd class="ds-facts__value">$0</dd></div>
+        </dl>
+      </div>
+    </article>
+    <aside class="ds-kept-room"><strong class="ds-kept-room__title">Room kept for what comes next.</strong>Change proposals next to the lead, and a summary of what changed between versions. Nothing is designed here yet.</aside>
+  </div>
+
+  <section class="ds-group" style="margin-top:20px">
+    <h4 class="ds-group__heading"><span class="ds-group__title"><span>Other versions</span><span class="ds-group__count">3</span></span></h4>
+    <div class="ds-group__body">
+      <ul class="ds-itinerary-rows" aria-label="Other versions">
+        <li class="ds-itinerary-row">
+          <span class="ds-itinerary-row__title"><span class="ds-label ds-label--active">Active</span><span class="ds-itinerary-row__name">Botswana Adventure with Victoria Falls</span></span>
+          <span class="ds-itinerary-row__value">12 Mar to 25 Mar 2027</span>
+          <span class="ds-itinerary-row__value">13 Nights</span>
+          <span class="ds-itinerary-row__value"><span class="ds-status ds-status--on-request"><span class="ds-status__dot" aria-hidden="true"></span>Quoted</span></span>
+          <span class="ds-itinerary-row__value">Sell Price $39,950</span>
+          <span class="ds-itinerary-row__actions"><a class="ds-button ds-button--text" href="#c-itin"><span class="ds-button__label">Edit Itinerary</span></a><div class="ds-menu ds-menu--end"><button class="ds-button ds-button--outline" type="button" aria-haspopup="menu" aria-expanded="false"><span class="ds-button__label">More</span><span class="ds-menu__mark" aria-hidden="true"></span></button></div></span>
+          <div class="ds-itinerary-row__details">
+            <button class="ds-itinerary-row__toggle" type="button" aria-expanded="true" aria-controls="r1" aria-label="Hide Details: Botswana Adventure with Victoria Falls" data-fold data-name="Botswana Adventure with Victoria Falls"><span data-fold-words>Hide Details</span><span class="ds-itinerary-row__mark" aria-hidden="true"></span></button>
+            <div class="ds-itinerary-row__body" id="r1">
+              <p class="ds-itinerary-row__stays">Matetsi Victoria Falls, Abu, Wilderness King's Pool, Wilderness Little Mombo</p>
+              <dl class="ds-facts ds-facts--inline">
+                <div class="ds-facts__item"><dt class="ds-facts__label">Booking Reference</dt><dd class="ds-facts__value">773978</dd></div>
+                <div class="ds-facts__item"><dt class="ds-facts__label">Travelers</dt><dd class="ds-facts__value">2 Adults</dd></div>
+                <div class="ds-facts__item"><dt class="ds-facts__label">Booking Agent</dt><dd class="ds-facts__value">Test agent Two</dd></div>
+                <div class="ds-facts__item"><dt class="ds-facts__label">Supplier Cost</dt><dd class="ds-facts__value">$31,900</dd></div>
+                <div class="ds-facts__item"><dt class="ds-facts__label">My Margin</dt><dd class="ds-facts__value">$8,050</dd></div>
+                <div class="ds-facts__item"><dt class="ds-facts__label">Invoiced</dt><dd class="ds-facts__value">$0</dd></div>
+              </dl>
+            </div>
+          </div>
+        </li>
+        <li class="ds-itinerary-row">
+          <span class="ds-itinerary-row__title"><span class="ds-label ds-label--active">Active</span><span class="ds-itinerary-row__name">Botswana Adventure, shorter stay</span></span>
+          <span class="ds-itinerary-row__value">14 Mar to 21 Mar 2027</span>
+          <span class="ds-itinerary-row__value">7 Nights</span>
+          <span class="ds-itinerary-row__value"><span class="ds-status ds-status--on-request"><span class="ds-status__dot" aria-hidden="true"></span>Quoted</span></span>
+          <span class="ds-itinerary-row__value">Sell Price $21,800</span>
+          <span class="ds-itinerary-row__actions"><a class="ds-button ds-button--text" href="#c-itin"><span class="ds-button__label">Edit Itinerary</span></a><div class="ds-menu ds-menu--end"><button class="ds-button ds-button--outline" type="button" aria-haspopup="menu" aria-expanded="false"><span class="ds-button__label">More</span><span class="ds-menu__mark" aria-hidden="true"></span></button></div></span>
+          <div class="ds-itinerary-row__details">
+            <button class="ds-itinerary-row__toggle" type="button" aria-expanded="false" aria-controls="r2" aria-label="Show Details: Botswana Adventure, shorter stay" data-fold data-name="Botswana Adventure, shorter stay"><span data-fold-words>Show Details</span><span class="ds-itinerary-row__mark" aria-hidden="true"></span></button>
+            <div class="ds-itinerary-row__body" id="r2" hidden>
+              <p class="ds-itinerary-row__stays">Abu, Wilderness Little Mombo</p>
+            </div>
+          </div>
+        </li>
+        <li class="ds-itinerary-row">
+          <span class="ds-itinerary-row__title"><span class="ds-label ds-label--active">Active</span><span class="ds-itinerary-row__name">Botswana Adventure (copy)</span><span class="ds-label ds-label--new-copy">New copy</span></span>
+          <span class="ds-itinerary-row__value">12 Mar to 22 Mar 2027</span>
+          <span class="ds-itinerary-row__value">10 Nights</span>
+          <span class="ds-itinerary-row__value"><span class="ds-status ds-status--on-request"><span class="ds-status__dot" aria-hidden="true"></span>Quoted</span></span>
+          <span class="ds-itinerary-row__value">Sell Price $30,450</span>
+          <span class="ds-itinerary-row__actions"><a class="ds-button ds-button--text" href="#c-itin"><span class="ds-button__label">Edit Itinerary</span></a><div class="ds-menu ds-menu--end"><button class="ds-button ds-button--outline" type="button" aria-haspopup="menu" aria-expanded="false"><span class="ds-button__label">More</span><span class="ds-menu__mark" aria-hidden="true"></span></button></div></span>
+          <div class="ds-itinerary-row__details">
+            <button class="ds-itinerary-row__toggle" type="button" aria-expanded="false" aria-controls="r3" aria-label="Show Details: Botswana Adventure (copy)" data-fold data-name="Botswana Adventure (copy)"><span data-fold-words>Show Details</span><span class="ds-itinerary-row__mark" aria-hidden="true"></span></button>
+            <div class="ds-itinerary-row__body" id="r3" hidden><p class="ds-itinerary-row__stays">Abu, Wilderness King's Pool, Wilderness Little Mombo</p></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ds-group" style="margin-top:12px">
+    <h4 class="ds-group__heading"><button class="ds-group__toggle" type="button" aria-expanded="true" aria-controls="g-inactive" data-fold><span>Inactive</span><span class="ds-group__count">1</span><span class="ds-group__mark" aria-hidden="true"></span></button></h4>
+    <div class="ds-group__body" id="g-inactive">
+      <ul class="ds-itinerary-rows" aria-label="Inactive">
+        <li class="ds-itinerary-row">
+          <span class="ds-itinerary-row__title"><span class="ds-label ds-label--inactive">Inactive</span><span class="ds-itinerary-row__name">Botswana Adventure, first draft</span></span>
+          <span class="ds-itinerary-row__value">12 Mar to 20 Mar 2027</span>
+          <span class="ds-itinerary-row__value">8 Nights</span>
+          <span class="ds-itinerary-row__value"><span class="ds-status ds-status--on-request"><span class="ds-status__dot" aria-hidden="true"></span>Quoted</span></span>
+          <span class="ds-itinerary-row__value">Sell Price $26,300</span>
+          <span class="ds-itinerary-row__actions"><a class="ds-button ds-button--text" href="#c-itin"><span class="ds-button__label">Edit Itinerary</span></a><div class="ds-menu ds-menu--end"><button class="ds-button ds-button--outline" type="button" aria-haspopup="menu" aria-expanded="false"><span class="ds-button__label">More</span><span class="ds-menu__mark" aria-hidden="true"></span></button></div></span>
+          <div class="ds-itinerary-row__details">
+            <button class="ds-itinerary-row__toggle" type="button" aria-expanded="false" aria-controls="r4" aria-label="Show Details: Botswana Adventure, first draft" data-fold data-name="Botswana Adventure, first draft"><span data-fold-words>Show Details</span><span class="ds-itinerary-row__mark" aria-hidden="true"></span></button>
+            <div class="ds-itinerary-row__body" id="r4" hidden><p class="ds-itinerary-row__stays">Abu, Wilderness King's Pool</p></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div style="margin-top:20px">
+    <div class="ds-empty">
+      <p class="ds-empty__title">No itineraries yet</p>
+      <p class="ds-empty__text">Build New Itinerary or Import Booking adds the first one. It becomes the lead.</p>
+      <div class="ds-empty__actions"><button class="ds-button ds-button--outline" type="button"><span class="ds-button__label">Build New Itinerary</span></button><button class="ds-button ds-button--outline" type="button"><span class="ds-button__label">Import Booking</span></button></div>
+    </div>
+    <p class="sp-small" style="margin:8px 0 20px">EmptyState <span class="sp-sample">SAMPLE</span></p>
+    <span class="ds-skeleton ds-skeleton--panel" aria-hidden="true"></span>
+    <p class="sp-small" style="margin:8px 0 0">Skeleton/Panel: the place of the opened opportunity while it loads</p>
+  </div>
+</section>
+
+<!-- ============================== Menu ============================== -->
+<section class="sp-component" aria-labelledby="c-menu">
+  <h2 class="sp-h2" id="c-menu">Menu</h2>
+  <p class="sp-why">Drawn open here. Left: the "More" menu of an opportunity, with Delete unavailable and its reason. Middle: the "More" menu of an itinerary. Right: the agent picker, a list to pick one from, with the one assigned now marked. <span class="sp-sample">SAMPLE</span></p>
+  <div class="sp-stage sp-stage--tall" style="gap:48px;min-height:380px">
+    <div class="ds-menu ds-menu--start">
+      <button class="ds-button ds-button--outline" type="button" aria-haspopup="menu" aria-expanded="true" aria-label="More for Claire Whitman Botswana"><span class="ds-button__label">More</span><span class="ds-menu__mark" aria-hidden="true"></span></button>
+      <ul class="ds-menu__list" role="menu">
+        <li role="none"><button class="ds-menu__item" role="menuitem" type="button" tabindex="-1"><span class="ds-menu__label">Rename</span></button></li>
+        <li role="none"><button class="ds-menu__item" role="menuitem" type="button" tabindex="-1" aria-disabled="true"><span class="ds-menu__label">Delete</span><span class="ds-menu__note">Not available: this opportunity holds itineraries. Only an empty opportunity can be deleted.</span></button></li>
+      </ul>
+    </div>
+    <div class="ds-menu ds-menu--start" style="margin-left:260px">
+      <button class="ds-button ds-button--outline" type="button" aria-haspopup="menu" aria-expanded="true"><span class="ds-button__label">More</span><span class="ds-menu__mark" aria-hidden="true"></span></button>
+      <ul class="ds-menu__list" role="menu">
+        <li role="none"><button class="ds-menu__item" role="menuitem" type="button" tabindex="-1"><span class="ds-menu__label">Make this the lead</span></button></li>
+        <li role="none"><button class="ds-menu__item" role="menuitem" type="button" tabindex="-1"><span class="ds-menu__label">Make inactive</span></button></li>
+        <li role="none"><button class="ds-menu__item" role="menuitem" type="button" tabindex="-1"><span class="ds-menu__label">Duplicate Itinerary</span></button></li>
+        <li role="none"><button class="ds-menu__item" role="menuitem" type="button" tabindex="-1"><span class="ds-menu__label">Copy to Builder</span></button></li>
+      </ul>
+    </div>
+    <div class="ds-menu ds-menu--start" style="margin-left:260px">
+      <button class="ds-button ds-button--text" type="button" aria-haspopup="menu" aria-expanded="true" aria-label="Assigned Agent: Test agent Two. Change"><span class="ds-button__label">Test agent Two</span><span class="ds-menu__mark" aria-hidden="true"></span></button>
+      <ul class="ds-menu__list" role="menu">
+        <li role="none"><button class="ds-menu__item" role="menuitemradio" aria-checked="false" type="button" tabindex="-1"><span class="ds-menu__label">Test agent Zero</span></button></li>
+        <li role="none"><button class="ds-menu__item" role="menuitemradio" aria-checked="false" type="button" tabindex="-1"><span class="ds-menu__label">Test agent One</span></button></li>
+        <li role="none"><button class="ds-menu__item" role="menuitemradio" aria-checked="true" type="button" tabindex="-1"><span class="ds-menu__label">Test agent Two</span><span class="ds-menu__note">(assigned now)</span></button></li>
+        <li role="none"><button class="ds-menu__item" role="menuitemradio" aria-checked="false" type="button" tabindex="-1"><span class="ds-menu__label">Test agent Three</span></button></li>
+        <li role="none"><button class="ds-menu__item" role="menuitemradio" aria-checked="false" type="button" tabindex="-1"><span class="ds-menu__label">Test agent Four</span></button></li>
+        <li role="none"><button class="ds-menu__item" role="menuitemradio" aria-checked="false" type="button" tabindex="-1"><span class="ds-menu__label">Test agent Five</span></button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== Field ============================== -->
+<section class="sp-component" aria-labelledby="c-field">
+  <h2 class="sp-h2" id="c-field">Field</h2>
+  <p class="sp-why">A labelled place to type or choose. The error is a danger edge and a message in words. <span class="sp-sample">SAMPLE</span></p>
+  <div class="sp-stage sp-stage--paper" style="align-items:flex-start;gap:24px">
+    <div class="ds-field ds-field--large" style="width:320px"><label class="ds-field__label" for="f1">Name</label><input class="ds-field__control" id="f1" type="text" value="Claire Whitman " autocomplete="off"><span class="sp-small">Field/Text/Large</span></div>
+    <div class="ds-field ds-field--large" style="width:320px"><label class="ds-field__label" for="f2">Name</label><input class="ds-field__control" id="f2" type="text" value="" autocomplete="off" aria-invalid="true" aria-describedby="f2m"><p class="ds-field__message" id="f2m">A name is needed.</p><span class="sp-small">Field/Text/Large, error</span></div>
+    <div class="ds-field ds-field--medium" style="width:240px"><label class="ds-field__label" for="f3">Name</label><input class="ds-field__control" id="f3" type="text" value="Claire Whitman Botswana" autocomplete="off"><span class="sp-small">Field/Text/Medium</span></div>
+    <div class="ds-field ds-field--medium" style="width:240px"><label class="ds-field__label" for="f4">Assigned Agent</label><select class="ds-field__control" id="f4"><option>Test agent Zero</option><option>Test agent One</option><option selected>Test agent Two</option><option>Test agent Three</option></select><span class="sp-small">Field/Select</span></div>
+    <div class="ds-field ds-field--medium" style="width:240px"><label class="ds-field__label" for="f5">Name</label><input class="ds-field__control" id="f5" type="text" value="Claire Whitman Botswana" disabled><span class="sp-small">Field/Text, disabled</span></div>
+    <div class="ds-field ds-field--medium"><span class="ds-field__label">Client</span><p class="ds-field__value">Claire Whitman</p><span class="sp-small">Field/ReadOnly</span></div>
+  </div>
+</section>
+
+<!-- ============================== Dialog ============================== -->
+<section class="sp-component" aria-labelledby="c-dialog">
+  <h2 class="sp-h2" id="c-dialog">Dialog</h2>
+  <p class="sp-why">Drawn in the flow of the page so all four can be compared. The button under them opens the first one as a real dialog, with the shade behind it. <span class="sp-sample">SAMPLE</span></p>
+  <div class="sp-options">
+    <div>
+      <dialog class="ds-dialog sp-static-dialog" open aria-labelledby="d1t">
+        <div class="ds-dialog__head"><h2 class="ds-dialog__title" id="d1t">Make this the lead?</h2><button class="ds-button ds-button--text" type="button"><span class="ds-button__label">Close</span></button></div>
+        <div class="ds-dialog__body">
+          <dl class="ds-facts ds-facts--table">
+            <div class="ds-facts__item"><dt class="ds-facts__label">New lead</dt><dd class="ds-facts__value"><span class="ds-facts__strong">Botswana Adventure with Victoria Falls</span><br>12 Mar to 25 Mar 2027, Sell Price $39,950</dd></div>
+            <div class="ds-facts__item"><dt class="ds-facts__label">Lead now</dt><dd class="ds-facts__value"><span class="ds-facts__strong">Botswana Adventure</span><br>It stays in this opportunity as Active.</dd></div>
+          </dl>
+          <p>The row for Claire Whitman Botswana will show the new lead's travel dates, status and Sell Price.</p>
+        </div>
+        <div class="ds-dialog__actions"><button class="ds-button ds-button--outline" type="button"><span class="ds-button__label">Cancel</span></button><button class="ds-button ds-button--primary" type="button"><span class="ds-button__label">Make Lead</span></button></div>
+      </dialog>
+      <p class="sp-small" style="margin-top:8px">Dialog/Confirm</p>
+    </div>
+    <div>
+      <dialog class="ds-dialog sp-static-dialog" open aria-labelledby="d2t">
+        <div class="ds-dialog__head"><h2 class="ds-dialog__title" id="d2t">Make this the lead?</h2><button class="ds-button ds-button--text" type="button"><span class="ds-button__label">Close</span></button></div>
+        <div class="ds-dialog__body">
+          <dl class="ds-facts ds-facts--table">
+            <div class="ds-facts__item"><dt class="ds-facts__label">New lead</dt><dd class="ds-facts__value"><span class="ds-facts__strong">Botswana Adventure with Victoria Falls</span><br>12 Mar to 25 Mar 2027, Sell Price $39,950</dd></div>
+            <div class="ds-facts__item"><dt class="ds-facts__label">Lead now</dt><dd class="ds-facts__value"><span class="ds-facts__strong">Botswana Adventure</span><br>It stays in this opportunity as Active.</dd></div>
+          </dl>
+        </div>
+        <p class="ds-dialog__error"><b>The lead was not changed.</b> Nothing on the page has changed.</p>
+        <div class="ds-dialog__actions"><button class="ds-button ds-button--outline" type="button"><span class="ds-button__label">Cancel</span></button><button class="ds-button ds-button--primary" type="button"><span class="ds-button__label">Try Again</span></button></div>
+      </dialog>
+      <p class="sp-small" style="margin-top:8px">Dialog/Failed</p>
+    </div>
+    <div>
+      <dialog class="ds-dialog sp-static-dialog" open aria-labelledby="d3t">
+        <div class="ds-dialog__head"><h2 class="ds-dialog__title" id="d3t">New Opportunity</h2><button class="ds-button ds-button--text" type="button"><span class="ds-button__label">Close</span></button></div>
+        <div class="ds-dialog__body">
+          <div class="ds-field ds-field--large"><label class="ds-field__label" for="d3n">Name</label><input class="ds-field__control" id="d3n" type="text" value="" autocomplete="off" aria-invalid="true" aria-describedby="d3m"><p class="ds-field__message" id="d3m">A name is needed.</p></div>
+          <div class="ds-field ds-field--medium"><label class="ds-field__label" for="d3a">Assigned Agent</label><select class="ds-field__control" id="d3a"><option>Test agent One</option><option selected>Test agent Two</option></select></div>
+          <div class="ds-field ds-field--medium"><span class="ds-field__label">Client</span><p class="ds-field__value">Claire Whitman</p></div>
+        </div>
+        <div class="ds-dialog__actions"><button class="ds-button ds-button--outline" type="button"><span class="ds-button__label">Cancel</span></button><button class="ds-button ds-button--primary" type="button" aria-disabled="true"><span class="ds-button__label">Create</span></button></div>
+      </dialog>
+      <p class="sp-small" style="margin-top:8px">Dialog/Create, with an empty name: the message shows and Create is unavailable</p>
+    </div>
+    <div>
+      <dialog class="ds-dialog sp-static-dialog" open aria-labelledby="d4t">
+        <div class="ds-dialog__head"><h2 class="ds-dialog__title" id="d4t">Choose a new lead</h2><button class="ds-button ds-button--text" type="button"><span class="ds-button__label">Close</span></button></div>
+        <div class="ds-dialog__body">
+          <p><b>Botswana Adventure</b> is the lead. When it is made inactive, another itinerary takes its place.</p>
+          <fieldset class="ds-choice-list">
+            <legend class="ds-choice-list__legend">New lead</legend>
+            <label class="ds-choice-list__option"><input class="ds-choice-list__input" type="radio" name="nl" checked><span class="ds-choice-list__text"><span class="ds-choice-list__title">Botswana Adventure with Victoria Falls</span><span class="ds-choice-list__detail">12 Mar to 25 Mar 2027, Sell Price $39,950</span></span></label>
+            <label class="ds-choice-list__option"><input class="ds-choice-list__input" type="radio" name="nl"><span class="ds-choice-list__text"><span class="ds-choice-list__title">Botswana Adventure, shorter stay</span><span class="ds-choice-list__detail">14 Mar to 21 Mar 2027, Sell Price $21,800</span></span></label>
+          </fieldset>
+        </div>
+        <div class="ds-dialog__actions"><button class="ds-button ds-button--outline" type="button"><span class="ds-button__label">Cancel</span></button><button class="ds-button ds-button--primary" type="button"><span class="ds-button__label">Make Inactive</span></button></div>
+      </dialog>
+      <p class="sp-small" style="margin-top:8px">Dialog/ChooseLead, with the ChoiceList</p>
+    </div>
+  </div>
+  <p style="margin-top:16px"><button class="ds-button ds-button--outline" type="button" id="open-real"><span class="ds-button__label">Open as a real dialog</span></button></p>
+  <dialog class="ds-dialog" id="real" aria-labelledby="d5t">
+    <div class="ds-dialog__head"><h2 class="ds-dialog__title" id="d5t">Make this the lead?</h2><button class="ds-button ds-button--text" type="button" data-close><span class="ds-button__label">Close</span></button></div>
+    <div class="ds-dialog__body"><p>The row for Claire Whitman Botswana will show the new lead's travel dates, status and Sell Price.</p></div>
+    <div class="ds-dialog__actions"><button class="ds-button ds-button--outline" type="button" data-close><span class="ds-button__label">Cancel</span></button><button class="ds-button ds-button--primary" type="button" data-close autofocus><span class="ds-button__label">Make Lead</span></button></div>
+  </dialog>
+</section>
+
+<!-- ============================== Notice ============================== -->
+<section class="sp-component" aria-labelledby="c-notice">
+  <h2 class="sp-h2" id="c-notice">Notice</h2>
+  <p class="sp-why">Says what was done and offers one way back. On a screen it is fixed to the bottom left of the window; here it is drawn in the flow of the page. <span class="sp-sample">SAMPLE</span></p>
+  <div class="sp-stage sp-stage--column" style="align-items:flex-start">
+    <div class="ds-notice ds-notice--inline"><span class="ds-notice__message"><b>Botswana Adventure with Victoria Falls</b> is now the lead of Claire Whitman Botswana.</span><button class="ds-button ds-button--text" type="button"><span class="ds-button__label">Undo</span></button></div>
+    <div class="ds-notice ds-notice--inline"><span class="ds-notice__message">A copy was added to Claire Whitman Botswana: <b>Botswana Adventure (copy)</b>.</span><a class="ds-button ds-button--text" href="#c-notice"><span class="ds-button__label">Open Copy</span></a></div>
+  </div>
+</section>
+
+</div>
+
+<script>
+// This page only. Folds open and close; the one real dialog opens and closes.
+document.querySelectorAll('[data-fold]').forEach(function (button) {
+  button.addEventListener('click', function () {
+    var open = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', open ? 'false' : 'true');
+    document.getElementById(button.getAttribute('aria-controls')).hidden = open;
+    // A short row's fold changes its words with its state, as ItineraryRow does.
+    var words = button.querySelector('[data-fold-words]');
+    if (words) {
+      words.textContent = open ? 'Show Details' : 'Hide Details';
+      button.setAttribute('aria-label', words.textContent + ': ' + button.getAttribute('data-name'));
+    }
+  });
+});
+var real = document.getElementById('real');
+document.getElementById('open-real').addEventListener('click', function () { real.showModal(); });
+real.querySelectorAll('[data-close]').forEach(function (button) {
+  button.addEventListener('click', function () { real.close(); });
+});
+</script>
+</body>
+</html>

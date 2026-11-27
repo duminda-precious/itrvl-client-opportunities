@@ -1,0 +1,39 @@
+/* FailedState: says that something could not be loaded, and offers one way
+   to try again. A heavier edge in the danger colour, and words that say
+   what happened: never the colour alone. Tokens only. */
+
+.ds-failed {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  padding: var(--space-6);
+  border: var(--border-width) solid var(--color-border);
+  border-inline-start: var(--border-width-strong) solid var(--color-error);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+.ds-failed__title {
+  margin: 0;
+  font-size: var(--font-size-value);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-value);
+}
+
+.ds-failed__text {
+  margin: 0;
+}
+
+.ds-failed__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
