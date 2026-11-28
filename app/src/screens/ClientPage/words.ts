@@ -72,9 +72,9 @@ export const words = {
 
   // The changelog: what happened to the versions, oldest at the top.
   changelog: 'Changelog',
-  /** The fold control of the changelog box: folded, then open. */
-  logShowAll: 'Show all',
-  logHide: 'Hide',
+  /** The names of the two controls that open the changelog panel and fold it away. */
+  showChangelog: (count: number) => `Show changelog (${count})`,
+  hideChangelog: 'Hide changelog',
   /** "Original created", "Option created from V1". */
   logCreated: ' created',
   logCreatedFrom: ' created from ',

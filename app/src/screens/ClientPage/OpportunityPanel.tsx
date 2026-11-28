@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import type { CSSProperties, FormEvent, KeyboardEvent } from 'react'
 import { Button } from '@ds/components/Button/Button.tsx'
 import { EmptyState } from '@ds/components/EmptyState/EmptyState.tsx'
@@ -11,7 +11,6 @@ import { Label } from '@ds/components/Label/Label.tsx'
 import { Menu } from '@ds/components/Menu/Menu.tsx'
 import type { MenuItem } from '@ds/components/Menu/Menu.tsx'
 import type { Itinerary, Opportunity, VersionKind } from '../../data/types.ts'
-import { changelogOf } from './changelog.ts'
 import { inactiveOf, leadOf, optionsOf, otherActiveOf, proposalsOf } from './changes.ts'
 import { formatDates, formatMoney, formatNights, formatSellPrice } from './format.ts'
 import { StatusWord } from './StatusWord.tsx'
@@ -44,8 +43,6 @@ export function OpportunityPanel({
   // The folds are held here, and the panel is never taken off the page, so
   // each is as it was left when the agent comes back.
   const [inactiveOpen, setInactiveOpen] = useState(false)
-  const [logOpen, setLogOpen] = useState(false)
-  const logListId = useId()
   // The name while it is being renamed. Null when it is not.
   const [draftName, setDraftName] = useState<string | null>(null)
 
@@ -57,14 +54,6 @@ export function OpportunityPanel({
   const others = otherActiveOf(opportunity)
   const inactive = inactiveOf(opportunity)
   const isEmpty = opportunity.itineraries.length === 0
-
-  // The changelog, the latest entry first (owner, 2026-11-28). Folded (the
-  // start), only the latest entry shows; open, every entry. An entry added
-  // during the visit is the latest, so the folded box shows it.
-  const log = changelogOf(opportunity).reverse()
-  const logCanOpen = log.length > 1
-  const logShowsAll = logCanOpen && logOpen
-  const shownLog = logShowsAll ? log : log.slice(0, 1)
 
   const kindWords: Record<VersionKind, string> = {
     original: words.kindOriginal,
@@ -302,44 +291,6 @@ export function OpportunityPanel({
           <span className="cp-agent__name">{opportunity.agent}</span>
         </div>
       </div>
-
-      {/* The changelog, above everything, in a box that folds.
-          WORKAROUND: the count badge and the fold control borrow the design
-          system's own class names (Group's count, ItineraryRow's "Show
-          Details" control) so they look the same and stay the same. */}
-      {log.length > 0 ? (
-        <div className="cp-log">
-          <div className="cp-log__head">
-            <h3 className="cp-log__heading">
-              <span>{words.changelog}</span>
-              <span className="ds-group__count">{log.length}</span>
-            </h3>
-            {logCanOpen ? (
-              <button
-                className="ds-itinerary-row__toggle"
-                type="button"
-                aria-expanded={logShowsAll}
-                aria-controls={logListId}
-                onClick={() => setLogOpen(!logOpen)}
-              >
-                {logShowsAll ? words.logHide : words.logShowAll}
-                <span className="ds-itinerary-row__mark" aria-hidden="true" />
-              </button>
-            ) : null}
-          </div>
-          <ol className="cp-log__list" id={logListId}>
-            {shownLog.map((entry) => (
-              <li className="cp-log__entry" key={entry.key}>
-                <span className="cp-log__when">
-                  <span>{entry.when}</span>
-                  <span className="cp-log__tag">{entry.tag}</span>
-                </span>
-                <span>{entry.text}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      ) : null}
 
       {/* A group with nothing in it is not shown. */}
       {proposals.length > 0 ? (

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Button } from '@ds/components/Button/Button.tsx'
 import { Group } from '@ds/components/Group/Group.tsx'
@@ -11,6 +11,7 @@ import {
   recentActivity,
 } from '../../data/sample.ts'
 import type { Itinerary, Opportunity } from '../../data/types.ts'
+import { changelogOf } from './changelog.ts'
 import { duplicate, leadOf, makeLead, makeLeadInactive, otherActiveOf, setPlace } from './changes.ts'
 import { LeadInactiveDialog, MakeLeadDialog, NewOpportunityDialog } from './Dialogs.tsx'
 import { formatItineraryCount, nowStamp } from './format.ts'
@@ -45,6 +46,25 @@ const firstData: PageData = {
 export function ClientPage() {
   const [data, setData] = useState<PageData>(firstData)
   const [pastOpen, setPastOpen] = useState(false)
+  // The changelog panel on the right: folded to a slim strip at the start.
+  // The state belongs to the page, so it stays as left when another opportunity is selected.
+  const [changelogOpen, setChangelogOpen] = useState(false)
+  const showChangelogRef = useRef<HTMLButtonElement>(null)
+  const hideChangelogRef = useRef<HTMLButtonElement>(null)
+  const changelogToggled = useRef(false)
+
+  // The control that was pressed leaves the page, so focus moves to the one that takes its place.
+  useEffect(() => {
+    if (!changelogToggled.current) return
+    changelogToggled.current = false
+    if (changelogOpen) hideChangelogRef.current?.focus()
+    else showChangelogRef.current?.focus()
+  }, [changelogOpen])
+
+  const toggleChangelog = (open: boolean) => {
+    changelogToggled.current = true
+    setChangelogOpen(open)
+  }
   const [notice, setNotice] = useState<NoticeState | null>(null)
   // The three dialogs. Each holds what it asks about, or null while closed.
   const [leadAsk, setLeadAsk] = useState<{ opportunityId: string; itineraryId: string } | null>(null)
@@ -233,6 +253,10 @@ export function ClientPage() {
 
   // ---- The page ------------------------------------------------------
 
+  // The changelog of the opportunity that is open in the middle, the latest entry first.
+  const showing = findOpportunity(data.showingId)
+  const changelog = showing ? changelogOf(showing).reverse() : []
+
   const current = data.opportunities.filter((opportunity) => opportunity.group === 'current')
   const past = data.opportunities.filter((opportunity) => opportunity.group === 'past')
 
@@ -280,7 +304,7 @@ export function ClientPage() {
         </Button>
       </header>
 
-      <div className="cp-columns">
+      <div className={changelogOpen ? 'cp-columns cp-columns--log-open' : 'cp-columns'}>
         {/* The side panel: the height of the window, in place while the page scrolls. */}
         <div className="cp-list">
           <div className="cp-list__inner">
@@ -344,8 +368,67 @@ export function ClientPage() {
             />
           ))}
 
-          {/* At the end of the right side's own scrolling content. */}
+          {/* At the end of the middle's own scrolling content. */}
           <p className="cp-foot">SAMPLE content: names, dates and prices are examples.</p>
+        </div>
+
+        {/* The changelog: a secondary panel on the right, the height of the side
+            panel, that folds away to a slim strip (the start). Every entry of the
+            opened opportunity, the latest at the top. The count badge borrows a
+            class of the design system (the count of Group). */}
+        <div className="cp-log">
+          {changelogOpen ? null : (
+            <button
+              ref={showChangelogRef}
+              className="cp-logstrip"
+              type="button"
+              aria-expanded="false"
+              aria-controls="cp-changelog-panel"
+              aria-label={words.showChangelog(changelog.length)}
+              onClick={() => toggleChangelog(true)}
+            >
+              <span className="cp-chevron cp-chevron--left" aria-hidden="true" />
+              <span className="cp-heading cp-logstrip__word">{words.changelog}</span>
+              {changelog.length > 0 ? <span className="ds-group__count">{changelog.length}</span> : null}
+            </button>
+          )}
+          <section
+            className="cp-changelog"
+            id="cp-changelog-panel"
+            aria-labelledby="cp-changelog-heading"
+            hidden={!changelogOpen}
+          >
+            <div className="cp-changelog__head">
+              <h2 className="cp-heading" id="cp-changelog-heading">
+                {words.changelog}
+              </h2>
+              {changelog.length > 0 ? <span className="ds-group__count">{changelog.length}</span> : null}
+              {/* WORKAROUND: the Button component cannot carry aria-expanded, so this
+                  borrows the class names of the Button for its look and focus mark. */}
+              <button
+                ref={hideChangelogRef}
+                className="ds-button ds-button--outline cp-icon-button cp-changelog__hide"
+                type="button"
+                aria-expanded="true"
+                aria-controls="cp-changelog-panel"
+                aria-label={words.hideChangelog}
+                onClick={() => toggleChangelog(false)}
+              >
+                <span className="cp-chevron cp-chevron--right" aria-hidden="true" />
+              </button>
+            </div>
+            <ol className="cp-changelog__list" key={data.showingId}>
+              {changelog.map((entry) => (
+                <li className="cp-changelog__entry" key={entry.key}>
+                  <span className="cp-changelog__when">
+                    <span>{entry.when}</span>
+                    <span className="cp-changelog__tag">{entry.tag}</span>
+                  </span>
+                  <span>{entry.text}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
         </div>
       </div>
 
