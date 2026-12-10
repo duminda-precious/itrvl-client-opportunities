@@ -37,6 +37,12 @@
    never shorter than its 9 : 5 shape; and the one figure in a folded Cost
    Summary's heading row is set exactly as the title beside it. No new
    token.
+   Sixth pass of that day (owner, "This should be one row. And date, number
+   of travelers, stays, and booking team should be a vertical stack of rows
+   below this."; ledger F-65; spec 004, section 8): the status and the
+   actions are inside the name's column, on one row with the name and its
+   tags (row 1), and the four lines are stacked under that row. They no
+   longer drop under the stays. No new token.
    Tokens only. */
 
 /* ---- The list that holds the cards ----------------------------------- */
@@ -81,6 +87,11 @@
   /* The room above and below what is inside the card. The slim proposal
      has less. */
   --ds-itinerary-card-padding-block: var(--space-3-5);
+  /* KEEPER'S PICK, not the owner's choice (2026-12-10, sixth pass): the
+     least width the name keeps in row 1 before the status and the actions
+     go under it. Three tiles, 156. See "Row 1" below for why, and for the
+     other ways. */
+  --ds-itinerary-card-name-min: calc(var(--size-tile) * 3);
 
   display: flex;
   align-items: stretch;
@@ -227,10 +238,15 @@
    until it is at its full width; the name's column has the rest. The third
    is the narrowest the thumbnail is drawn beside the name: half its width.
    So on a narrowing card the name's column comes down to its smallest first,
-   then the thumbnail gets narrower (see the next paragraph for its height),
-   and only when it is at half its width do the status and actions drop under. On a card too narrow
-   for the half thumbnail and the name side by side, the name goes under the
-   thumbnail, which is then at its full width again.
+   then the thumbnail gets narrower (see the next paragraph for its height).
+   On a card too narrow for the half thumbnail and the name's column side by
+   side, the column goes under the thumbnail, which is then at its full
+   width again.
+   Since 2026-12-10, sixth pass (ledger F-65) the status and the actions are
+   inside the name's column, so only two things share this line, the
+   thumbnail and that column, and the column is much wider than it was: on a
+   card 462 px wide or wider the thumbnail has its full width (measured). It
+   narrows only on a card from 461 down to 372 px.
 
    Since 2026-12-10, fifth pass (owner; ledger F-63): the picture grows to
    the height of the name's column beside it (the name, the dates, the
@@ -244,8 +260,11 @@
    column to follow and it is 9 : 5 again.
    KNOWN GAP, the owner's choice, not changed here: where a narrow card
    makes the thumbnail narrower it no longer keeps its shape, because it
-   stays as tall as the column: a tall strip, down to 90 wide. The ways out
-   are on the card's page, under "Known gaps". */
+   stays as tall as the column: a tall strip, down to 90 wide. Since the
+   sixth pass that is on a card from 461 down to 372 px only. Until then it
+   was also on a wider card, somewhere between 806 and 598 px by how wide
+   the status was. The ways out are on the card's page, under "Known
+   gaps". */
 .ds-itinerary-card__thumbnail {
   position: relative;
   flex: 9999 1 calc(var(--size-thumbnail) / 2);
@@ -311,8 +330,16 @@
   color: var(--color-icon);
 }
 
-/* The name and the two lines under it. It keeps at least four tiles of
-   width before the status and actions drop under it. */
+/* The name's column, beside the thumbnail: row 1, then the lines, stacked.
+   Since 2026-12-10, sixth pass (owner; ledger F-65; spec 004, section 8):
+   - row 1 (`__top`): the name and its tags at the left; the status, the eye,
+     Edit and More at the right;
+   - under it the dates, the travelers, the stays and the Booking Team, one
+     under the other. Each starts at the left edge the name starts at, and
+     the same room (4, as before) is between row 1 and the first line and
+     between each line and the next.
+   The column keeps at least four tiles of width (208, the figure it always
+   kept) beside the thumbnail before it goes under it. */
 .ds-itinerary-card__main {
   display: flex;
   flex: 1 1 calc(var(--size-tile) * 4);
@@ -321,10 +348,54 @@
   min-width: 0;
 }
 
+/* Row 1: the name with its tags, then the status and the actions (`__aside`).
+   One row. The status and the actions stand level with the first line of
+   the name, as the grip does: with a name on one line, all of them are
+   centred on one line.
+
+   KEEPER'S PICK, not the owner's choice (2026-12-10): what a card too
+   narrow for all of it on one row does. The name gives way first: it wraps,
+   as it always has, the tags after its last word. It wraps while it still
+   has three tiles of width (--ds-itinerary-card-name-min, 156: two lines
+   for most names). Only when it would have less do the status and the
+   actions go under the name, at the right, still inside row 1 and above the
+   dates: they are never under the stays. The room between the name and
+   them is what it was: 12 beside it, 8 under it.
+   Why three tiles and not the four (208) the name's column kept until now:
+   by the client page's own stylesheet its cards are 718 wide at their
+   narrowest (a window 1440 wide with the changelog open), less a scrollbar
+   when the list scrolls. With four tiles a card with "Confirmed" needs 708
+   to keep one row (measured), so row 1 would break at about that width.
+   With three it needs 656. The figures for every status are on the card's
+   page.
+   Other ways, each one change:
+   - four tiles, the older figure: `--ds-itinerary-card-name-min` on the
+     card, above;
+   - the group never goes under the name, and the name wraps as far as its
+     longest word: on `__title` below, `flex: 1 1 0` and `min-width:
+     min-content`;
+   - under the name, the status at the left and the actions at the right:
+     on `__aside` below, `flex: 1 1 auto` and `justify-content:
+     space-between`. */
+.ds-itinerary-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2) var(--space-3);
+  min-width: 0;
+}
+
 /* The name runs as text, so the tags follow its last word when it wraps. */
 .ds-itinerary-card__title {
   margin: 0;
   line-height: var(--line-height-body);
+}
+
+/* In row 1 the name takes all the room the status and the actions leave,
+   and keeps at least --ds-itinerary-card-name-min beside them. */
+.ds-itinerary-card__top > .ds-itinerary-card__title {
+  flex: 1 1 var(--ds-itinerary-card-name-min);
+  min-width: 0;
 }
 
 /* Polish, 2026-12-10. The first line of the name is always as tall as a tag
@@ -458,21 +529,36 @@
   vertical-align: middle;
 }
 
-/* The status and the actions, at the right of the top line.
+/* The status and the actions, at the right of row 1 (inside the name's
+   column since 2026-12-10, sixth pass; until then they were a third thing
+   on the top line, beside that column).
    Polish, 2026-12-10. They are centred on the name's row, as the grip is.
    The row is 24 and an action button 32, so the group is always 32 tall and
-   starts 4 above the row; until now it started level with the row's top, and
-   the status and the icons sat 4 lower than the name. Where a narrow card
-   drops the group under the name and the stays, it is 4 closer to them. */
+   starts 4 above the row; until then it started level with the row's top,
+   and the status and the icons sat 4 lower than the name.
+   Where the name's column is narrower than the group itself (213 to 333
+   wide, by its status; measured) the actions go under the status, both at
+   the right. */
 .ds-itinerary-card__aside {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-2);
+  min-width: 0;
   min-height: var(--size-control-small);
   margin-block-start: calc((var(--ds-itinerary-card-name-row) - var(--size-control-small)) / 2);
   margin-inline-start: auto;
+}
+
+/* With lines under row 1: the 4 that a button stands lower than the name's
+   row is taken back, as the 4 above it is, so row 1 is as tall as the name
+   and the dates start 4 under the name's row, where they always did. The
+   foot of a button is then level with the top of the dates line.
+   With nothing under row 1 (the slim proposal, the dragged bar) the 4 is
+   kept, so those are as tall as they were. */
+.ds-itinerary-card__top:not(:last-child) > .ds-itinerary-card__aside {
+  margin-block-end: calc((var(--ds-itinerary-card-name-row) - var(--size-control-small)) / 2);
 }
 
 /* 12 between the action buttons: owner, 2026-12-08 (spec 002, row 14b); it
@@ -630,7 +716,7 @@
 /* Since 2026-12-05 (second audit) what a slim proposal changes is drawn
    under the whole top line, not beside the status and actions, so the table
    has the full width of the card. The status and actions stay on the name's
-   row, at the right. The top line is as tall as the actions (32), so the
+   row, at the right (row 1, as on every card since 2026-12-10, sixth pass). The top line is as tall as the actions (32), so the
    table starts 4 under them: 12 under the name's row, which was 8. There is
    no line above it: nothing stands between it and the name. */
 .ds-itinerary-card--slim .ds-itinerary-card__body {

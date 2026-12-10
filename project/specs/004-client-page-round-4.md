@@ -54,6 +54,10 @@ Spacing, alignment and type on the card and header after the changes above, insi
 - 7c. The card's picture grows to the height of the text beside it, 180 px wide (design system).
 - 7d. The folded Cost Summary figure is set like its "Cost Summary" title (design system).
 
+### 8. Card head as one row (F-65)
+
+- 8a. Top row: name and tag left; status, eye, Edit, More right; one row, centred on the name. Under it, stacked rows: dates, travelers, places, Booking Team, evenly spaced. The status group never drops under the stays.
+
 ## Components used
 
 ItineraryCard (changed: booking chip, dates line, travelers line, Booking Team line, folding Cost Summary, unconfirmed stay mark; no facts box) · Tag (booking chip, provisional) · FoldToggle · Icon `edit`, `branch`, `warning` (added 2026-12-10) · token `--color-icon-warning` (added) · Button · Dialog · Field (select) · Status (unchanged).

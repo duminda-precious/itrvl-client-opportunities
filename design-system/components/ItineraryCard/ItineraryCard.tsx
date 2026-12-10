@@ -91,9 +91,9 @@ export type ItineraryCardProps = {
   stays?: string | Stay[]
   /** The Booking Team, on a line of its own under the stays line, set as the dates and travelers lines are: its label, then its names, then an optional action ("Edit"). With no names it draws `noneWords` ("None yet"), muted. Left out, or given with no names, no `noneWords` and no action, there is no Booking Team line. Since 2026-12-10 (spec 004, section 5; owner: "A, remove it"). */
   bookingTeam?: BookingTeam
-  /** The Status, at the right of the top line: a Status in its pill. */
+  /** The Status, at the right of the name's row (row 1): a Status in its pill. Since 2026-12-10, sixth pass (owner, ledger F-65), it is on one row with the name and the tags, above the dates, travelers, stays and Booking Team lines; it never goes under them. On a card too narrow for the name and the status and actions side by side, they go under the name, still inside row 1. */
   status?: ReactNode
-  /** The actions, after the status: a Button for Edit Itinerary and the More Menu. */
+  /** The actions, after the status, on the same row: the eye, a Button for Edit Itinerary and the More Menu. */
   actions?: ReactNode
   /** The handle: an ItineraryCardHandle. Drawn on Lead and Option only. Left out, a Lead or Option card still has its strip, in its own colour, empty: it is not a control and cannot be reached. So a lead always shows its dark green strip, and the words line up from card to card. */
   handle?: ReactNode
@@ -253,14 +253,26 @@ export function ItineraryCard({
               </div>
             ) : null}
             <div className="ds-itinerary-card__main">
-              <div className="ds-itinerary-card__title">
-                {label}
-                <Name className="ds-itinerary-card__name">{name}</Name>
-                {tags || inactiveTag ? (
-                  <span className="ds-itinerary-card__tags">
-                    {tags}
-                    {inactiveTag}
-                  </span>
+              {/* Row 1 (owner, 2026-12-10; ledger F-65): the name and its tags at the left, the
+                  status and the actions at the right, on one row. The four lines are stacked
+                  under it. So the status and the actions come before the dates in the page's
+                  order too, for the Tab key and for a screen reader. */}
+              <div className="ds-itinerary-card__top">
+                <div className="ds-itinerary-card__title">
+                  {label}
+                  <Name className="ds-itinerary-card__name">{name}</Name>
+                  {tags || inactiveTag ? (
+                    <span className="ds-itinerary-card__tags">
+                      {tags}
+                      {inactiveTag}
+                    </span>
+                  ) : null}
+                </div>
+                {status || actions ? (
+                  <div className="ds-itinerary-card__aside">
+                    {status}
+                    {actions ? <div className="ds-itinerary-card__actions">{actions}</div> : null}
+                  </div>
                 ) : null}
               </div>
               {dates ? (
@@ -326,12 +338,6 @@ export function ItineraryCard({
                 </div>
               ) : null}
             </div>
-            {status || actions ? (
-              <div className="ds-itinerary-card__aside">
-                {status}
-                {actions ? <div className="ds-itinerary-card__actions">{actions}</div> : null}
-              </div>
-            ) : null}
           </div>
           {hasFacts || hasCosts ? (
             <div className="ds-itinerary-card__lower">
