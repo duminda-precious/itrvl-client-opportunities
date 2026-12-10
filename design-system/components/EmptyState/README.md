@@ -2,65 +2,66 @@
 
 ### Description
 
-Says that there is nothing here yet and offers the way to start. Version 2 uses it three times: a client with no opportunities, an opportunity with no itineraries, and the Current group when every opportunity is past.
+What stands in a place that has nothing in it yet. In the look of the kit's empty section since 2026-12-03: paper inside a dashed Sand 40 edge, 14 corners, no shadow. The kit's rule: "One line that names what will appear, one line on how to add it, one action. Used only where the agent can act. Sections with nothing to act on hide."
 
-Files: `EmptyState.tsx`, `EmptyState.css`.
+Files: `EmptyState.tsx`, `EmptyState.css`. The action is a Button.
 
 ### Variants
 
-| Variant | Use when |
-|---|---|
-| `EmptyState/Block` | A whole area is empty: a title, a sentence or two, and the buttons that start something. |
-| `EmptyState/Slim` | One group inside a list is empty: one line, the words on the left and one button on the right. `slim`. |
+| Variant | Drawn | Use when |
+|---|---|---|
+| `EmptyState/Block` | Three lines stacked: the title at 15 / 500, the line of help in the muted colour, the action. 22 px padding. | A whole section is empty: an opportunity with no itineraries, a client with no opportunities. |
+| `EmptyState/Slim` | One line: the title at body size on the left, the action on the right. `slim`. | An empty group inside a list. |
 
 ### Props
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `title` | string | required | What is empty: "No opportunities yet". |
-| `children` | node | none | How to start. Not shown in EmptyState/Slim. |
-| `actions` | node | none | The Buttons. |
+| `title` | string | required | What will appear here: "No itineraries yet". |
+| `children` | node | none | One line on how to add the first one. Left out in Slim. |
+| `actions` | node | none | The one action: a Button. |
 | `slim` | boolean | `false` | EmptyState/Slim. |
-| `level` | `3 \| 4` | none | Makes the title a heading of that level. Left out, it is plain text. |
+| `level` | `3 \| 4` | none | The level of the title in the page outline. Left out, the title is plain text. |
+
+No prop changed on 2026-12-03; only the look.
 
 ### States
 
-One state. Its buttons have their own.
+One state. The action has the states of the Button it is.
 
 ### Accessibility
 
-- **Role:** plain content, read in place. Give `level` when the empty block stands where a headed section would be.
-- **Keyboard:** Tab reaches its buttons.
-- **Contrast, measured:** text on Sand 80 17.23 : 1. The block itself, Sand 80 against Page, is 1.09 : 1, so it is found by its words, not its edge.
+- **Role:** plain content. With `level`, the title is a heading and can be reached by heading.
+- **Keyboard:** Tab reaches the action.
+- **Touch target:** the action is a Button: at least 44 px of height answers a press.
+- **Contrast, measured:** the title, text on Paper 20.24 : 1; the line of help, #76695C on Paper 5.32 : 1; the action, dark green on Paper 13.34 : 1. The dashed edge, Sand 40, is 1.66 : 1 on Paper and 1.54 : 1 on Page: decoration, the block is read by its words.
 
 ### Do and don't
 
 | Do | Don't |
 |---|---|
-| Say what is missing and offer the action that fills it. | Leave an empty area with no words. |
-| Use the same button labels as elsewhere on the page. | Offer more than two actions. |
+| Name what will appear, say how to add it, offer one action. | Offer two or three buttons. |
+| Use it only where the person can act. | Show it where there is nothing to do: hide the section. |
+| Use the same word on the action as on the page's own button for it. | Say "Nothing here" with no way forward. |
 
 ### Code example
 
 ```tsx
 import { EmptyState } from '@ds/components/EmptyState/EmptyState.tsx'
-import { Button } from '@ds/components/Button/Button.tsx'
 
-// SAMPLE wording, from the wireframe.
+// Wording from spec 002.
 <EmptyState
-  title="No opportunities yet"
-  actions={<>
-    <Button variant="outline" href={builderUrl}>Build New Itinerary</Button>
-    <Button variant="outline" onClick={openNewOpportunity}>New Opportunity</Button>
-  </>}
+  level={3}
+  title="No itineraries yet"
+  actions={<Button variant="text" icon={<Icon name="add" />} onClick={build}>Build New Itinerary</Button>}
 >
-  Build New Itinerary starts a trip in the builder. New Opportunity sets one up here first, to build in later.
+  Build New Itinerary or Import Booking adds the first one. It becomes the lead.
 </EmptyState>
 ```
 
 ### Known gaps
 
-- **The look has no source.** The sheet says to hide a section that has no data and draws no empty state; the wireframe needs one. It is built from the sheet's "light fills" (Sand 80) and 12 radius. Say if it should be shown as a choice.
-- **On the page colour the block is faint** (1.09 : 1).
-- **Which button is the main one** in an empty block is for the spec.
-- **TEMPORARY values used:** `--font-family-body` (a stand-in font). The rest were chosen on 2026-11-27.
+- **The kit says "no component yet"** for the empty section: it is "built from the text button, line and type values". This component follows the kit's drawing.
+- **Which Button the action is** is the page's choice. The kit draws a text button with an icon.
+- **`actions` can hold more than one button.** The component does not stop it; the kit's rule is one.
+- **TEMPORARY values used:** `--font-family-body` (a stand-in font).

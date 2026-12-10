@@ -1,9 +1,10 @@
 import { useId, useState } from 'react'
 import type { ReactNode } from 'react'
+import { Icon } from '../Icon/Icon.tsx'
 import './Group.css'
 
 export type GroupProps = {
-  /** The heading: "Current", "Past", "Inactive". */
+  /** The heading: "Current Opportunities", "Past Opportunities", "Inactive". */
   title: string
   /** How many things the group holds. Left out, no count is shown. */
   count?: number
@@ -45,10 +46,11 @@ export function Group({
 
   const words = (
     <>
-      <span>{title}</span>
+      <span className="ds-group__label">{title}</span>
       {count !== undefined ? <span className="ds-group__count">{count}</span> : null}
     </>
   )
+  const rule = <span className="ds-group__rule" aria-hidden="true" />
 
   return (
     <section className={classes}>
@@ -62,10 +64,16 @@ export function Group({
             onClick={toggle}
           >
             {words}
-            <span className="ds-group__mark" aria-hidden="true" />
+            <span className="ds-group__mark" aria-hidden="true">
+              <Icon name="chevron-down" />
+            </span>
+            {rule}
           </button>
         ) : (
-          <span className="ds-group__title">{words}</span>
+          <span className="ds-group__title">
+            {words}
+            {rule}
+          </span>
         )}
       </Heading>
       <div className="ds-group__body" id={bodyId} hidden={!isOpen}>

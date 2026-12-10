@@ -1,5 +1,5 @@
-/* Facts: a list of label and value pairs. Used inside the itinerary card,
-   the itinerary short row and the dialog. Tokens only. */
+/* Facts: a list of name and value pairs. Used inside the itinerary card,
+   the dialog and the older short row. Tokens only. */
 
 .ds-facts {
   margin: 0;
@@ -28,11 +28,105 @@
   line-height: var(--line-height-value);
 }
 
-/* Facts/Inline: pairs side by side, label above value, wrapping. */
+/* A small action after a value: the Edit after the Booking Team's names.
+   The button is 32 tall; the pull keeps the line as tall as its words. */
+.ds-facts__action {
+  display: inline-flex;
+  margin-block: calc(-1 * var(--space-1-5));
+  margin-inline-start: var(--space-1);
+  vertical-align: middle;
+}
+
+/* Facts/Pairs: one fact per line, the name in one column and the value in
+   the next, as the lines of the kit's fact panel (14 / 1.4, 6 between).
+   The name column has one width everywhere (--size-facts-label), so values
+   start at the same place on every card. A longer name wraps. */
+.ds-facts--pairs,
+.ds-facts--panel {
+  display: grid;
+  grid-template-columns: var(--size-facts-label) minmax(0, 1fr);
+  gap: var(--space-1-5) var(--space-4);
+}
+
+.ds-facts--pairs .ds-facts__item,
+.ds-facts--panel .ds-facts__item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+}
+
+.ds-facts--pairs .ds-facts__label,
+.ds-facts--panel .ds-facts__label {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.ds-facts--pairs .ds-facts__value,
+.ds-facts--panel .ds-facts__value {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere; /* one column only: two columns undo it, below */
+}
+
+/* Facts/Panel: the pairs on the kit's page-coloured panel. */
+.ds-facts--panel {
+  box-sizing: border-box;
+  padding: var(--space-2-5) var(--space-3);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface-panel);
+}
+
+/* Two columns, filled downward: the first half of the facts in the first
+   column. In each line the name is on the left and the value on the right,
+   so figures line up on their right edge.
+   Since 2026-12-05 (second audit): a name never wraps and a value never
+   breaks. The columns are newspaper columns (CSS multi-column), so they
+   can fall to one column by themselves: each column is at least
+   --ds-facts-column-min wide, which the thing that holds the facts sets
+   (the itinerary card sets it from --size-card-cost). Where two columns of
+   that width do not fit, there is one. Left unset, there are always two,
+   as before. If a line is still too narrow for its name and its value, the
+   value moves whole under its name, to the right: it is never cut, broken
+   or pushed out of the box. */
+.ds-facts--columns-2 {
+  display: block;
+  columns: var(--ds-facts-column-min, auto) 2;
+  column-gap: var(--space-6);
+}
+
+.ds-facts--columns-2 .ds-facts__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--space-4);
+  break-inside: avoid;
+}
+
+/* The 6 between lines, as in Pairs. Room under a line, not a gap, because
+   a newspaper column has no gap between its lines. */
+.ds-facts--columns-2 .ds-facts__item:not(:last-child) {
+  padding-block-end: var(--space-1-5);
+}
+
+.ds-facts--columns-2 .ds-facts__label {
+  white-space: nowrap;
+}
+
+.ds-facts--columns-2 .ds-facts__value {
+  margin-inline-start: auto;
+  overflow-wrap: normal;
+  text-align: end;
+  white-space: nowrap;
+}
+
+/* Facts/Inline: pairs side by side, name above value, wrapping. */
 .ds-facts--inline {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3) var(--space-6);
+  gap: var(--space-2) var(--space-6);
 }
 
 .ds-facts--inline .ds-facts__item {
@@ -41,14 +135,14 @@
   gap: var(--space-1);
 }
 
-/* Facts/Line: the key facts on a sand line (sheet line 43). */
+/* Facts/Line: the same, on the kit's page-coloured panel. */
 .ds-facts--line {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3) var(--space-6);
-  padding: var(--space-3);
-  border-radius: var(--radius-small);
-  background: var(--color-surface-fill);
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-2-5) var(--space-3);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface-panel);
 }
 
 .ds-facts--line .ds-facts__item {
@@ -57,7 +151,7 @@
   gap: var(--space-1);
 }
 
-/* Facts/Rows: one pair per row, label left, value right. */
+/* Facts/Rows: one pair per row, name left, value right. */
 .ds-facts--rows {
   display: flex;
   flex-direction: column;
@@ -69,14 +163,14 @@
   justify-content: space-between;
   gap: var(--space-4);
   padding: var(--space-2) 0;
-  border-top: var(--border-width) solid var(--color-border);
+  border-top: var(--border-width) solid var(--color-border-inner);
 }
 
 .ds-facts--rows .ds-facts__item:first-child {
   border-top: 0;
 }
 
-/* Facts/Table: label column, then the value, with thin dividers. */
+/* Facts/Table: name column, then the value, with thin dividers. */
 .ds-facts--table {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
@@ -89,11 +183,11 @@
   grid-template-columns: subgrid;
   align-items: baseline;
   padding: var(--space-3) 0;
-  border-top: var(--border-width) solid var(--color-border);
+  border-top: var(--border-width) solid var(--color-border-inner);
 }
 
 .ds-facts--table .ds-facts__item:last-child {
-  border-bottom: var(--border-width) solid var(--color-border);
+  border-bottom: var(--border-width) solid var(--color-border-inner);
 }
 
 .ds-facts--table .ds-facts__value {

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specimen 07: choices waiting on the owner, round 2</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="specimen.css">
+<link rel="stylesheet" href="../components/Icon/Icon.css">
+<link rel="stylesheet" href="../components/Button/Button.css">
+<link rel="stylesheet" href="../components/Status/Status.css">
+<link rel="stylesheet" href="../components/Tag/Tag.css">
+<link rel="stylesheet" href="../components/Facts/Facts.css">
+<link rel="stylesheet" href="../components/Menu/Menu.css">
+<link rel="stylesheet" href="../components/ItineraryCard/ItineraryCard.css">
+<style>
+/* The options on this page. Raw values are allowed here: nothing below is in the system. */
+.opt-tag-b .ds-tag { background: #F0ECE9; box-shadow: none; }
+.opt-tag-c .ds-tag { background: #D0D6D7; box-shadow: none; }
+.opt-tag-d .ds-tag { background: rgba(255, 255, 255, 0.92); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); }
+
+.opt-tail-b { --color-tail: #928272; }
+.opt-tail-c .ds-itinerary-card-wrap--proposal::before { border-width: 0 0 1px 1px; border-color: rgba(0, 0, 0, 0.1); }
+
+.opt-out-b .ds-button--outline { box-shadow: inset 0 0 0 1px #928272; }
+.opt-out-c .ds-button--outline { box-shadow: inset 0 0 0 1px #123438; }
+
+.opt-off-b .ds-menu__item[aria-disabled='true'] .ds-menu__label { color: #C5B5A5; }
+
+.opt-hover-a .ds-itinerary-card { border-color: rgba(18, 52, 56, 0.3); }
+.opt-hover-b .ds-itinerary-card { border-color: rgba(18, 52, 56, 0.3); box-shadow: 0 4px 14px rgba(18, 52, 56, 0.07); }
+
+.opt-cost-b .ds-itinerary-card__cost-title { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* The frames around the samples. */
+.pg-page { width: 100%; padding: 16px; border-radius: 16px; background: #F9F6F4; }
+.pg-menu { position: relative; min-height: 150px; }
+.pg-menu .ds-menu__list { position: static; margin: 0; }
+.pg-name { font-family: var(--font-family-title); font-size: 18px; }
+.pg-mini .ds-itinerary-card__body { padding: 14px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-grip" viewBox="0 0 24 24"><circle fill="currentColor" stroke="none" cx="9" cy="6" r="1.5"/><circle fill="currentColor" stroke="none" cx="15" cy="6" r="1.5"/><circle fill="currentColor" stroke="none" cx="9" cy="12" r="1.5"/><circle fill="currentColor" stroke="none" cx="15" cy="12" r="1.5"/><circle fill="currentColor" stroke="none" cx="9" cy="18" r="1.5"/><circle fill="currentColor" stroke="none" cx="15" cy="18" r="1.5"/></symbol>
+  <symbol id="i-picture" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M4.5 16.5l4-4 4 4 3-3 4 4"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+  <symbol id="i-delete" viewBox="0 0 24 24"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+</svg>
+
+<div class="sp-wrap">
+
+<nav class="sp-nav" aria-label="Design system pages">
+  <a href="../components/all-components.html">Components</a>
+  <a href="07-round-2-open-choices.html" aria-current="page">Choices waiting on the owner (round 2)</a>
+  <a href="index.html">The 14 choices of 2026-11-27</a>
+</nav>
+
+<h1 class="sp-h1">07 Choices waiting on the owner, round 2</h1>
+<p class="sp-lede">On 2026-12-03 the design system took the look of the client's ROW components kit. In a few places the kit gives no value, or gives one that the project's own rules or the contrast figures argue with. Each is drawn here with its options. One option in each is built now so the page can be made; none is chosen. Until the owner chooses, the tokens behind them carry the tag <code>TEMPORARY</code>.</p>
+<p class="sp-banner"><b>SAMPLE.</b> The names, tags and prices are sample content from spec 002. Every contrast figure on this page was measured, not estimated. Text needs 4.5 to 1; an edge or an icon that is the only sign of something needs 3 to 1.</p>
+
+<!-- ============================ Choice 1 ============================ -->
+<section class="sp-decision" aria-labelledby="c1">
+  <h2 class="sp-h2" id="c1">Choice 1. A tag on a card</h2>
+  <p class="sp-why">The kit's tag is "a white pill" with a soft shadow, drawn on top of a photo. Spec 002 puts tags after a name on a white card. A white pill on white cannot be seen without something around it, and the project's rule is that nothing that sits on the page has a shadow.</p>
+  <div class="sp-options sp-options--wide">
+
+    <div class="sp-option">
+      <div class="sp-option__head"><h3 class="sp-h3">A. A thin sand edge</h3><span class="sp-mark sp-mark--applied">Built now, not chosen</span></div>
+      <div class="sp-stage sp-stage--paper"><span><span class="pg-name">Botswana Adventure, 4 travelers</span> &nbsp;<span class="ds-tag">Africa</span> <span class="ds-tag">Proposal</span></span></div>
+      <ul class="sp-list">
+        <li>White, dark green words (13.34 : 1), a 1 px Sand 40 edge (1.66 : 1 on white, decoration).</li>
+        <li><b>For:</b> keeps the kit's white pill; the edge is the one the kit's own chip has.</li>
+        <li><b>Against:</b> quiet; beside an outlined button it has the same edge.</li>
+        <li><b>Could be mistaken for:</b> the outlined chip every interface kit ships with.</li>
+        <li><b>What makes it itrvl's:</b> the kit's tag size and type (24 tall, 11.5 / 500, dark green) with the kit's chip edge.</li>
+      </ul>
+    </div>
+
+    <div class="sp-option opt-tag-b">
+      <div class="sp-option__head"><h3 class="sp-h3">B. A sand fill</h3></div>
+      <div class="sp-stage sp-stage--paper"><span><span class="pg-name">Botswana Adventure, 4 travelers</span> &nbsp;<span class="ds-tag">Africa</span> <span class="ds-tag">Proposal</span></span></div>
+      <ul class="sp-list">
+        <li>Sand 80 fill, dark green words (11.36 : 1), no edge.</li>
+        <li><b>For:</b> easy to see on white; no line at all.</li>
+        <li><b>Against:</b> the status pill on the same card is also Sand 80, so a tag and a status differ only by the dot.</li>
+        <li><b>Could be mistaken for:</b> the grey "badge" of a dashboard template.</li>
+        <li><b>What makes it itrvl's:</b> the warm sand, not a grey. But it stops being the kit's tag.</li>
+      </ul>
+    </div>
+
+    <div class="sp-option opt-tag-c">
+      <div class="sp-option__head"><h3 class="sp-h3">C. A green soft fill</h3></div>
+      <div class="sp-stage sp-stage--paper"><span><span class="pg-name">Botswana Adventure, 4 travelers</span> &nbsp;<span class="ds-tag">Africa</span> <span class="ds-tag">Proposal</span></span></div>
+      <ul class="sp-list">
+        <li>Green soft fill, dark green words (9.07 : 1), no edge.</li>
+        <li><b>For:</b> the strongest of the four; told from the status pill at a glance.</li>
+        <li><b>Against:</b> it is the fill of the soft button, "Edit Itinerary", on the same card, so a tag can look pressable.</li>
+        <li><b>Could be mistaken for:</b> a tinted "brand colour" pill.</li>
+        <li><b>What makes it itrvl's:</b> the kit's green soft. But the kit keeps that colour for buttons.</li>
+      </ul>
+    </div>
+
+    <div class="sp-option opt-tag-d">
+      <div class="sp-option__head"><h3 class="sp-h3">D. As the kit draws it, with its shadow</h3></div>
+      <div class="sp-stage sp-stage--paper"><span><span class="pg-name">Botswana Adventure, 4 travelers</span> &nbsp;<span class="ds-tag">Africa</span> <span class="ds-tag">Proposal</span></span></div>
+      <ul class="sp-list">
+        <li>White at 92%, dark green words, the kit's shadow (0 2 px 8 px, black 10%).</li>
+        <li><b>For:</b> exactly the kit's tag.</li>
+        <li><b>Against:</b> breaks the rule that nothing on the page has a shadow; the kit means it for photos.</li>
+        <li><b>Could be mistaken for:</b> a floating "pill" from a glassy template.</li>
+        <li><b>What makes it itrvl's:</b> it is the client's own drawing, used off its photo.</li>
+      </ul>
+    </div>
+
+  </div>
+  <p><b>Which I would pick: A.</b> It is the nearest to the kit that keeps the no-shadow rule, and it cannot be taken for a status or a button. A second question goes with it: should "Proposal" look different from a region tag? Spec 002 does not ask for it, so both look the same now.</p>
+</section>
+
+<!-- ============================ Choice 2 ============================ -->
+<section class="sp-decision" aria-labelledby="c2">
+  <h2 class="sp-h2" id="c2">Choice 2. The proposal's tail</h2>
+  <p class="sp-why">A proposal is drawn under its parent, set in, and joined to it by a tail. The kit draws nothing like it. The tail is never the only sign: the card is also set in and carries the "Proposal" tag.</p>
+  <div class="sp-options">
+
+    <div class="sp-option">
+      <div class="sp-option__head"><h3 class="sp-h3">A. A 2 px sand line with a round elbow</h3><span class="sp-mark sp-mark--applied">Built now, not chosen</span></div>
+      <div class="pg-page pg-mini">
+        <ul class="ds-itinerary-cards">
+          <li><div class="ds-itinerary-card-wrap ds-itinerary-card-wrap--lead"><article class="ds-itinerary-card ds-itinerary-card--lead"><div class="ds-itinerary-card__strip"><button class="ds-itinerary-card__handle" type="button" aria-label="Sample handle"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grip"/></svg></button></div><div class="ds-itinerary-card__body"><div class="ds-itinerary-card__title"><span class="ds-itinerary-card__name">Botswana Adventure</span></div></div></article></div></li>
+          <li><div class="ds-itinerary-card-wrap ds-itinerary-card-wrap--proposal"><article class="ds-itinerary-card ds-itinerary-card--proposal"><div class="ds-itinerary-card__body"><div class="ds-itinerary-card__title"><span class="ds-itinerary-card__name">Botswana Adventure, 4 travelers</span><span class="ds-itinerary-card__tags"><span class="ds-tag">Proposal</span></span></div><p class="ds-itinerary-card__changes">4 Adults (was 2 Adults)</p></div></article></div></li>
+        </ul>
+      </div>
+      <ul class="sp-list">
+        <li>Sand 40, 2 px: 1.54 : 1 against the page.</li>
+        <li><b>For:</b> calm; the same sand as the kit's other quiet edges.</li>
+        <li><b>Against:</b> faint. Someone with low vision may not see it and will rely on the indent and the tag.</li>
+        <li><b>Could be mistaken for:</b> the grey tree line of a file browser.</li>
+        <li><b>What makes it itrvl's:</b> warm sand and a soft 10 px elbow, the kit's corner for small parts.</li>
+      </ul>
+    </div>
+
+    <div class="sp-option opt-tail-b">
+      <div class="sp-option__head"><h3 class="sp-h3">B. The same line in the field-edge brown</h3></div>
+      <div class="pg-page pg-mini">
+        <ul class="ds-itinerary-cards">
+          <li><div class="ds-itinerary-card-wrap ds-itinerary-card-wrap--lead"><article class="ds-itinerary-card ds-itinerary-card--lead"><div class="ds-itinerary-card__strip"><button class="ds-itinerary-card__handle" type="button" aria-label="Sample handle"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grip"/></svg></button></div><div class="ds-itinerary-card__body"><div class="ds-itinerary-card__title"><span class="ds-itinerary-card__name">Botswana Adventure</span></div></div></article></div></li>
+          <li><div class="ds-itinerary-card-wrap ds-itinerary-card-wrap--proposal"><article class="ds-itinerary-card ds-itinerary-card--proposal"><div class="ds-itinerary-card__body"><div class="ds-itinerary-card__title"><span class="ds-itinerary-card__name">Botswana Adventure, 4 travelers</span><span class="ds-itinerary-card__tags"><span class="ds-tag">Proposal</span></span></div><p class="ds-itinerary-card__changes">4 Adults (was 2 Adults)</p></div></article></div></li>
+        </ul>
+      </div>
+      <ul class="sp-list">
+        <li>#928272, 2 px: 3.45 : 1 against the page, which passes 3.</li>
+        <li><b>For:</b> anyone can see which card the proposal belongs to.</li>
+        <li><b>Against:</b> the darkest line on the page after the text; it draws the eye to the gap between cards.</li>
+        <li><b>Could be mistaken for:</b> a connector from a flowchart tool.</li>
+        <li><b>What makes it itrvl's:</b> the kit's muted brown, already the edge of a field here.</li>
+      </ul>
+    </div>
+
+    <div class="sp-option opt-tail-c">
+      <div class="sp-option__head"><h3 class="sp-h3">C. A 1 px line, the same as the card's edge</h3></div>
+      <div class="pg-page pg-mini">
+        <ul class="ds-itinerary-cards">
+          <li><div class="ds-itinerary-card-wrap ds-itinerary-card-wrap--lead"><article class="ds-itinerary-card ds-itinerary-card--lead"><div class="ds-itinerary-card__strip"><button class="ds-itinerary-card__handle" type="button" aria-label="Sample handle"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grip"/></svg></button></div><div class="ds-itinerary-card__body"><div class="ds-itinerary-card__title"><span class="ds-itinerary-card__name">Botswana Adventure</span></div></div></article></div></li>
+          <li><div class="ds-itinerary-card-wrap ds-itinerary-card-wrap--proposal"><article class="ds-itinerary-card ds-itinerary-card--proposal"><div class="ds-itinerary-card__body"><div class="ds-itinerary-card__title"><span class="ds-itinerary-card__name">Botswana Adventure, 4 travelers</span><span class="ds-itinerary-card__tags"><span class="ds-tag">Proposal</span></span></div><p class="ds-itinerary-card__changes">4 Adults (was 2 Adults)</p></div></article></div></li>
+        </ul>
+      </div>
+      <ul class="sp-list">
+        <li>The kit's Line, 1 px: 1.25 : 1.</li>
+        <li><b>For:</b> the two cards read as one drawing; nothing new is added to the page.</li>
+        <li><b>Against:</b> the faintest of the three; on many screens it will not show.</li>
+        <li><b>Could be mistaken for:</b> a hairline divider.</li>
+        <li><b>What makes it itrvl's:</b> the kit's rule that things on the page are drawn with one 1 px line.</li>
+      </ul>
+    </div>
+
+  </div>
+  <p><b>Which I would pick: A,</b> because the indent and the tag already say "this belongs to the card above" and the tail only has to agree with them. If the tail should be seen by everyone, B.</p>
+  <p class="sp-small">Two more values go with the tail and have no kit source: the proposal is set in 40 px, and the tail leaves its parent 16 px from the left. They are in the table at the foot of the page.</p>
+</section>
+
+<!-- ============================ Choice 3 ============================ -->
+<section class="sp-decision" aria-labelledby="c3">
+  <h2 class="sp-h2" id="c3">Choice 3. The edge of the outlined button</h2>
+  <p class="sp-why">The kit draws the outlined button with a Sand 40 edge. Measured, that edge is 1.66 : 1 on white and 1.54 : 1 on the page. An edge that is the only sign of a control needs 3. Here the button also has its dark green words (13.34 : 1), so many reviews would let it pass; a strict one would not.</p>
+  <div class="sp-options">
+    <div class="sp-option">
+      <div class="sp-option__head"><h3 class="sp-h3">A. The kit's Sand 40</h3><span class="sp-mark sp-mark--applied">Built now, not chosen</span></div>
+      <div class="sp-stage sp-stage--paper"><button class="ds-button ds-button--outline" type="button"><span class="ds-button__label">Import Booking</span></button></div>
+      <ul class="sp-list">
+        <li>1.66 : 1 on white, 1.54 : 1 on the page.</li>
+        <li><b>For:</b> the client's own value; the quiet look the kit wants beside the one main button.</li>
+        <li><b>Against:</b> below 3 : 1. The shape of the button is hard to see for some people.</li>
+        <li><b>Could be mistaken for:</b> a "ghost" button from any kit. <b>What makes it itrvl's:</b> the sand, and the full round shape at 34 px.</li>
+      </ul>
+    </div>
+    <div class="sp-option opt-out-b">
+      <div class="sp-option__head"><h3 class="sp-h3">B. The field-edge brown</h3></div>
+      <div class="sp-stage sp-stage--paper"><button class="ds-button ds-button--outline" type="button"><span class="ds-button__label">Import Booking</span></button></div>
+      <ul class="sp-list">
+        <li>#928272: 3.71 : 1 on white, 3.45 : 1 on the page.</li>
+        <li><b>For:</b> passes, and stays in the sand family. A field already has this edge.</li>
+        <li><b>Against:</b> not the kit's value; a button and a field then share an edge.</li>
+        <li><b>Could be mistaken for:</b> a form field. <b>What makes it itrvl's:</b> the kit's own muted brown.</li>
+      </ul>
+    </div>
+    <div class="sp-option opt-out-c">
+      <div class="sp-option__head"><h3 class="sp-h3">C. Dark green</h3></div>
+      <div class="sp-stage sp-stage--paper"><button class="ds-button ds-button--outline" type="button"><span class="ds-button__label">Import Booking</span></button></div>
+      <ul class="sp-list">
+        <li>#123438: 13.34 : 1 on white.</li>
+        <li><b>For:</b> cannot be missed; it is how the button looked before round 2.</li>
+        <li><b>Against:</b> competes with the main button; the kit keeps dark green for "the main action and the current state".</li>
+        <li><b>Could be mistaken for:</b> the standard "secondary" button of a web kit. <b>What makes it itrvl's:</b> only the green.</li>
+      </ul>
+    </div>
+  </div>
+  <p><b>Which I would pick: A,</b> and tell the client that their outlined edge measures 1.66 : 1, so that the change, if any, is made in their kit and not only here. If this prototype must pass a strict accessibility check by itself, B.</p>
+</section>
+
+<!-- ============================ Choice 4 ============================ -->
+<section class="sp-decision" aria-labelledby="c4">
+  <h2 class="sp-h2" id="c4">Choice 4. A menu item that cannot be chosen</h2>
+  <p class="sp-why">The kit's sample menu draws a disabled word in Sand 20. On 2026-11-27 the owner chose #928272 for the words of a control that cannot be used. In this product such an item stays in the menu with its reason under it, so it has to be readable.</p>
+  <div class="sp-options">
+    <div class="sp-option">
+      <div class="sp-option__head"><h3 class="sp-h3">A. #928272, as chosen on 2026-11-27</h3><span class="sp-mark sp-mark--applied">Built now, not chosen again</span></div>
+      <div class="pg-menu"><ul class="ds-menu__list" role="presentation">
+        <li><span class="ds-menu__item"><span class="ds-menu__icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edit"/></svg></span><span class="ds-menu__words"><span class="ds-menu__label">Rename</span></span></span></li>
+        <li class="ds-menu__divider"></li>
+        <li><span class="ds-menu__item ds-menu__item--destructive" aria-disabled="true"><span class="ds-menu__icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-delete"/></svg></span><span class="ds-menu__words"><span class="ds-menu__label">Delete</span><span class="ds-menu__note">Not available: this opportunity holds itineraries.</span></span></span></li>
+      </ul></div>
+      <ul class="sp-list">
+        <li>3.71 : 1 on white. An unavailable control is exempt from the 4.5 rule; the reason under it is in the text colour (20.24 : 1).</li>
+        <li><b>For:</b> the word can still be read, so the reason makes sense.</li>
+        <li><b>Against:</b> not the kit's value.</li>
+      </ul>
+    </div>
+    <div class="sp-option opt-off-b">
+      <div class="sp-option__head"><h3 class="sp-h3">B. The kit's Sand 20</h3></div>
+      <div class="pg-menu"><ul class="ds-menu__list" role="presentation">
+        <li><span class="ds-menu__item"><span class="ds-menu__icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-edit"/></svg></span><span class="ds-menu__words"><span class="ds-menu__label">Rename</span></span></span></li>
+        <li class="ds-menu__divider"></li>
+        <li><span class="ds-menu__item ds-menu__item--destructive" aria-disabled="true"><span class="ds-menu__icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-delete"/></svg></span><span class="ds-menu__words"><span class="ds-menu__label">Delete</span><span class="ds-menu__note">Not available: this opportunity holds itineraries.</span></span></span></li>
+      </ul></div>
+      <ul class="sp-list">
+        <li>#C5B5A5: 1.99 : 1 on white.</li>
+        <li><b>For:</b> the kit's value; plainly "off".</li>
+        <li><b>Against:</b> the word nearly vanishes, and the reason under it then hangs from nothing.</li>
+      </ul>
+    </div>
+  </div>
+  <p><b>Which I would pick: A.</b> Both options are plain greyed-out text, the look every interface falls back on; what is this product's own is that the item stays and says why.</p>
+</section>
+
+<!-- ============================ Choice 5 ============================ -->
+<section class="sp-decision" aria-labelledby="c5">
+  <h2 class="sp-h2" id="c5">Choice 5. A card under the pointer</h2>
+  <p class="sp-why">The kit says "things that sit on the page use a 1px line, not a shadow", and also gives its cards a faint shadow on hover with the green edge. The brief for this work keeps shadows for things that float. Both are drawn held, as if the pointer were on them.</p>
+  <div class="sp-options">
+    <div class="sp-option opt-hover-a">
+      <div class="sp-option__head"><h3 class="sp-h3">A. The green edge only</h3><span class="sp-mark sp-mark--applied">Built now, not chosen</span></div>
+      <div class="pg-page pg-mini"><article class="ds-itinerary-card"><div class="ds-itinerary-card__body"><div class="ds-itinerary-card__head"><div class="ds-itinerary-card__tile" aria-hidden="true"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24"><use href="#i-picture"/></svg></div><div class="ds-itinerary-card__main"><div class="ds-itinerary-card__title"><span class="ds-itinerary-card__name">Botswana Adventure</span></div><p class="ds-itinerary-card__line"><span>Mar 12 – Mar 22, 2027</span></p></div></div></div></article></div>
+      <ul class="sp-list">
+        <li>The edge turns dark green at 30% (1.82 : 1 on white).</li>
+        <li><b>For:</b> keeps the rule whole: a shadow always means "this floats", as a dragged card does.</li>
+        <li><b>Against:</b> a small change; not quite the kit's hover.</li>
+      </ul>
+    </div>
+    <div class="sp-option opt-hover-b">
+      <div class="sp-option__head"><h3 class="sp-h3">B. The kit's edge and faint shadow</h3></div>
+      <div class="pg-page pg-mini"><article class="ds-itinerary-card"><div class="ds-itinerary-card__body"><div class="ds-itinerary-card__head"><div class="ds-itinerary-card__tile" aria-hidden="true"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24"><use href="#i-picture"/></svg></div><div class="ds-itinerary-card__main"><div class="ds-itinerary-card__title"><span class="ds-itinerary-card__name">Botswana Adventure</span></div><p class="ds-itinerary-card__line"><span>Mar 12 – Mar 22, 2027</span></p></div></div></div></article></div>
+      <ul class="sp-list">
+        <li>The same edge, and a shadow of 0 4 px 14 px in dark green at 7%.</li>
+        <li><b>For:</b> exactly the kit's card.</li>
+        <li><b>Against:</b> a card that only sits there gets a shadow, so the shadow of a dragged card means less.</li>
+      </ul>
+    </div>
+  </div>
+  <p><b>Which I would pick: A.</b> The lifting card is the common "hover card" of web templates; the edge alone is quieter and keeps the drag readable. The kit's shadow is held in <code>--shadow-card-hover</code> if the owner prefers B.</p>
+</section>
+
+<!-- ============================ Choice 6 ============================ -->
+<section class="sp-decision" aria-labelledby="c6">
+  <h2 class="sp-h2" id="c6">Choice 6. The "Cost Summary" heading on a card</h2>
+  <p class="sp-why">The kit has two small label styles. Its type table says "small labels are uppercase and letter-spaced". Neither is tied to a heading like this one, which the kit does not draw.</p>
+  <div class="sp-options">
+    <div class="sp-option">
+      <div class="sp-option__head"><h3 class="sp-h3">A. The kit's label, 12 / 500</h3><span class="sp-mark sp-mark--applied">Built now, not chosen</span></div>
+      <div class="sp-stage sp-stage--paper"><div class="ds-itinerary-card__block" style="width:100%"><h4 class="ds-itinerary-card__cost-title">Cost Summary</h4><dl class="ds-facts ds-facts--pairs ds-facts--columns-2" style="--ds-facts-rows:2"><div class="ds-facts__item"><dt class="ds-facts__label">Supplier Cost</dt><dd class="ds-facts__value">$24,300.00</dd></div><div class="ds-facts__item"><dt class="ds-facts__label">My Margin</dt><dd class="ds-facts__value">$6,150.00</dd></div><div class="ds-facts__item"><dt class="ds-facts__label">Sell Price</dt><dd class="ds-facts__value">$30,450.00</dd></div><div class="ds-facts__item"><dt class="ds-facts__label">Invoiced</dt><dd class="ds-facts__value">$7,612.50</dd></div></dl></div></div>
+      <ul class="sp-list">
+        <li>Sans 12 / 500, +0.04em, in the muted colour (4.95 : 1 on the panel).</li>
+        <li><b>For:</b> easy to read; the same voice as the buttons and statuses.</li>
+        <li><b>Against:</b> close in size to the fact names under it.</li>
+      </ul>
+    </div>
+    <div class="sp-option opt-cost-b">
+      <div class="sp-option__head"><h3 class="sp-h3">B. The kit's small capitals, 10 / 500</h3></div>
+      <div class="sp-stage sp-stage--paper"><div class="ds-itinerary-card__block" style="width:100%"><h4 class="ds-itinerary-card__cost-title">Cost Summary</h4><dl class="ds-facts ds-facts--pairs ds-facts--columns-2" style="--ds-facts-rows:2"><div class="ds-facts__item"><dt class="ds-facts__label">Supplier Cost</dt><dd class="ds-facts__value">$24,300.00</dd></div><div class="ds-facts__item"><dt class="ds-facts__label">My Margin</dt><dd class="ds-facts__value">$6,150.00</dd></div><div class="ds-facts__item"><dt class="ds-facts__label">Sell Price</dt><dd class="ds-facts__value">$30,450.00</dd></div><div class="ds-facts__item"><dt class="ds-facts__label">Invoiced</dt><dd class="ds-facts__value">$7,612.50</dd></div></dl></div></div>
+      <ul class="sp-list">
+        <li>Sans 10 / 500, capitals, +0.14em, in the muted colour (4.95 : 1 on the panel).</li>
+        <li><b>For:</b> clearly a heading and not a fifth fact; the kit's own small-label voice.</li>
+        <li><b>Against:</b> 10 px is small for a word people look for.</li>
+      </ul>
+    </div>
+  </div>
+  <p><b>Which I would pick: B,</b> because it sets the heading apart from the names beneath it without making it bigger, and it is the kit's own style for a small label. Small capitals over a figure block is also a look many dashboards share; what keeps it itrvl's is the kit's exact size and spacing and the warm muted brown.</p>
+</section>
+
+<!-- ============================ The rest ============================ -->
+<section class="sp-decision" aria-labelledby="c7">
+  <h2 class="sp-h2" id="c7">Values with no kit source, built with a stand-in</h2>
+  <p class="sp-why">No options are drawn for these. Each is a single value the kit does not give; the nearest kit value stands in. They can be seen on the components page. A yes, or another value, settles each.</p>
+  <table class="sp-table">
+    <thead><tr><th>What</th><th>Built with</th><th>Why that value</th><th>Token</th></tr></thead>
+    <tbody>
+      <tr><td>The ring round a red status dot</td><td>The Danger red at 18%</td><td>The kit draws rings for green and amber at 18%, and none for red.</td><td><code>--color-status-red-ring</code></td></tr>
+      <tr><td>The width of a card's handle strip</td><td class="sp-num">32 px</td><td>The kit's small control size. It answers a press over 44 px.</td><td><code>--size-handle</code></td></tr>
+      <tr><td>An option's handle strip under the pointer</td><td>Sand 40</td><td>The next sand down from the strip's Sand 80. The kit gives no hover for a sand fill.</td><td><code>--color-surface-handle-option-hover</code></td></tr>
+      <tr><td>How far a proposal is set in</td><td class="sp-num">40 px</td><td>Wider than the handle strip, so the proposal starts to the right of its parent's handle.</td><td><code>--size-proposal-indent</code></td></tr>
+      <tr><td>The line that shows where a dragged card will land</td><td>Dark green, 2 px, with its words in a small dark green pill</td><td>Dark green is the kit's colour for "the current state".</td><td><code>--color-landing</code></td></tr>
+      <tr><td>A card left in place while it is dragged</td><td class="sp-num">50% see-through</td><td>No source. Half is enough to read as "lifted out" while the words stay readable (3.81 : 1 for the text).</td><td><code>--opacity-dragged</code></td></tr>
+    </tbody>
+  </table>
+  <p class="sp-small" style="margin-top:12px">Also still <code>TEMPORARY</code>, and not a choice for now: the two stand-in fonts (until the licensed files arrive) and every motion time and the easing (until the motion phase).</p>
+</section>
+
+</div>
+</body>
+</html>

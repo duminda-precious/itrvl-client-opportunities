@@ -1,17 +1,875 @@
-/* ItineraryCard: the lead itinerary, shown in full. White, 1px line,
-   16 radius, key facts on a sand line (sheet line 43). No shadow.
+/* ItineraryCard: one itinerary in full, in the look of the kit's stay card.
+   White, 1px line, 14 corners, 14 padding. No shadow: it sits on the page.
+   One card for four variants: Lead, Option, Proposal, Inactive.
+   Inactive is on the page colour, with white panels inside. Until 2026-12-08
+   a Proposal was too; since then (owner; spec 002, row 13a) it has an
+   option's colours: white, with panels in the page colour.
+   Since 2026-12-05: any variant can be faded where it stands (the `inactive`
+   prop), a proposal has a slim form, and the Inactive variant is kept but
+   no longer used by the page. Second pass of that day: a proposal is set in
+   by the width of the handle strip only, its tail is redrawn for that, the
+   actions on a faded card stay at full strength, and the table of what a
+   proposal changes (ChangeList, in ChangeList.tsx) is styled at the foot.
+   Since 2026-12-08 (owner; spec 002, rows 10a to 11d): a card given a
+   picture draws it as a wide thumbnail before the name, and what a proposal
+   changes is drawn at the foot of the card, under the facts and costs.
+   Third pass of that day (rows 13b, 13c): the title of that table is a
+   FoldToggle and the rows start folded away.
+   Since 2026-12-10 (owner, "Yes, go ahead"; spec 004, rows 1b, 1d, 1f, 3b
+   and 4): a Travelers line under the dates; a Cost Summary that folds, with
+   one figure in its heading row; an icon before a ChangeList's title; a
+   place for a chip on the picture's top right corner (PROVISIONAL, open
+   item O-99); and a polish pass, each change marked "Polish, 2026-12-10".
+   No new token.
+   Second pass of that day (owner, "A, remove it"; spec 004, section 5): a
+   Booking Team line under the stays line. The page passes no facts now, so
+   no facts box is drawn and the Cost Summary stands alone. No new token.
+   Third pass of that day (owner, "Yes, go ahead" and "B, darker amber";
+   spec 004, section 6): a stay that is not confirmed has its name in the
+   muted text colour and a small amber warning icon after it, in place of
+   the Flag. One new token, the owner's: --color-icon-warning.
+   Fourth pass of that day (owner, "Make the icon orange, like in the top
+   plan details."; ledger F-60): the icon before a ChangeList's title is in
+   the kit's orange, --color-orange, on a live card and on a faded one. No
+   new token; no other icon changed.
    Tokens only. */
 
+/* ---- The list that holds the cards ----------------------------------- */
+
+.ds-itinerary-cards {
+  /* The gap between two cards. The landing line reads it. */
+  --ds-itinerary-cards-gap: var(--space-2-5);
+  /* The small gap between a proposal and the card above it, so it reads as
+     attached. The tail reads it. 6 since 2026-12-05 (was 4): the tail is
+     seen leaving its parent before it bends. Still under the list's 10. */
+  --ds-itinerary-cards-gap-attached: var(--space-1-5);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-itinerary-cards-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-itinerary-cards > li {
+  min-width: 0;
+}
+
+/* ---- The card's outer box --------------------------------------------- */
+
+.ds-itinerary-card-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+/* ---- The card ---------------------------------------------------------- */
+
 .ds-itinerary-card {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--space-4);
+  /* What the card is filled with, and what its two panels are filled with.
+     The older Inactive variant swaps the two. */
+  --ds-itinerary-card-fill: var(--color-surface);
+  --ds-itinerary-card-panel: var(--color-surface-panel);
+  /* The height of the row the name is on: a tag is as tall as that row.
+     The grip is centred on it. */
+  --ds-itinerary-card-name-row: var(--size-tag);
+  /* The room above and below what is inside the card. The slim proposal
+     has less. */
+  --ds-itinerary-card-padding-block: var(--space-3-5);
+
+  display: flex;
+  align-items: stretch;
   box-sizing: border-box;
-  padding: var(--space-4);
+  min-width: 0;
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-large);
-  background: var(--color-surface);
+  border-radius: var(--radius-card);
+  background: var(--ds-itinerary-card-fill);
   box-shadow: var(--shadow-none);
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  transition: border-color var(--duration-standard) var(--easing-standard);
+}
+
+/* Kit: on hover or focus the edge turns green at 30%. */
+.ds-itinerary-card:hover,
+.ds-itinerary-card:focus-within {
+  border-color: var(--color-border-hover);
+}
+
+/* ---- The handle strip, on the left, the full height of the card ------- */
+
+.ds-itinerary-card__strip {
+  display: flex;
+  flex: none;
+}
+
+/* The strip with no grip. It is not a control and cannot be reached. On the
+   older Inactive variant it is the page colour and only keeps the room. */
+.ds-itinerary-card__strip--empty {
+  width: var(--size-handle);
+  border-start-start-radius: calc(var(--radius-card) - var(--border-width));
+  border-end-start-radius: calc(var(--radius-card) - var(--border-width));
+  background: var(--color-surface-page);
+}
+
+/* Lead and Option with no handle: the strip keeps its own colour, so a lead
+   always shows its dark green strip and the words line up from card to card. */
+.ds-itinerary-card--lead .ds-itinerary-card__strip--empty {
+  background: var(--color-surface-handle-lead);
+}
+
+.ds-itinerary-card--option .ds-itinerary-card__strip--empty {
+  background: var(--color-surface-handle-option);
+}
+
+.ds-itinerary-card__handle {
+  position: relative;
+  display: flex;
+  /* The grip sits at the top, on the centre line of the name's row: the
+     card's padding, then half of what the row is taller than the grip. */
+  align-items: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--size-handle);
+  margin: 0;
+  padding: 0;
+  padding-block-start: calc(var(--space-3-5) + (var(--ds-itinerary-card-name-row) - var(--size-icon)) / 2);
+  border: 0;
+  /* The strip follows the card's corners on its own side. */
+  border-start-start-radius: calc(var(--radius-card) - var(--border-width));
+  border-end-start-radius: calc(var(--radius-card) - var(--border-width));
+  background: var(--color-surface-handle-option);
+  color: var(--color-text-secondary);
+  cursor: grab;
+  /* A drag on a touch screen moves the card, not the page. */
+  touch-action: none;
+  transition:
+    background-color var(--duration-standard) var(--easing-standard),
+    color var(--duration-standard) var(--easing-standard);
+}
+
+/* The area that answers a press reaches out to --target-min, into the
+   space beside the card. */
+.ds-itinerary-card__handle::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline: min(0px, calc(var(--size-handle) - var(--target-min))) 0;
+}
+
+.ds-itinerary-card__handle:hover {
+  background: var(--color-surface-handle-option-hover);
+  color: var(--color-text);
+}
+
+.ds-itinerary-card__handle:active {
+  cursor: grabbing;
+}
+
+.ds-itinerary-card__handle:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+/* ItineraryCard/Lead: the strip is solid dark green and the grip is white. */
+.ds-itinerary-card--lead .ds-itinerary-card__handle {
+  background: var(--color-surface-handle-lead);
+  color: var(--color-on-handle-lead);
+}
+
+.ds-itinerary-card--lead .ds-itinerary-card__handle:hover {
+  background: var(--color-surface-handle-lead-hover);
+  color: var(--color-on-handle-lead);
+}
+
+/* A dark green ring would not show on dark green. On the lead's strip the
+   ring is white, and it sits a step inside the strip so the green shows all
+   round it. */
+.ds-itinerary-card--lead .ds-itinerary-card__handle:focus-visible {
+  outline-color: var(--color-on-handle-lead);
+  outline-offset: calc(-1 * (var(--focus-width) + var(--focus-offset)));
+}
+
+/* ---- The body ---------------------------------------------------------- */
+
+.ds-itinerary-card__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-2-5);
+  min-width: 0;
+  padding: var(--ds-itinerary-card-padding-block) var(--space-3-5);
+}
+
+.ds-itinerary-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2) var(--space-3);
+}
+
+/* The thumbnail: the itinerary's picture, at the left of the top part, before
+   the name. Owner, 2026-12-08. Wide, 9 : 5, and 180 across where the card has
+   room (--size-thumbnail, --ratio-thumbnail), so 100 tall: it spans the name
+   and the lines under it. It sits at the top of the top part, level with the
+   name, so the grip and a proposal's tail stay level with the name too.
+
+   The three numbers that start "flex": the first is a share, not a size. Of
+   any room left on the top line the thumbnail takes all but a ten-thousandth
+   until it is at its full width; the name's column has the rest. The third
+   is the narrowest the thumbnail is drawn beside the name: half its width.
+   So on a narrowing card the name's column comes down to its smallest first,
+   then the thumbnail gets smaller, keeping its shape, and only when it is at
+   half its width do the status and actions drop under. On a card too narrow
+   for the half thumbnail and the name side by side, the name goes under the
+   thumbnail, which is then at its full width again. */
+.ds-itinerary-card__thumbnail {
+  position: relative;
+  flex: 9999 1 calc(var(--size-thumbnail) / 2);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: var(--size-thumbnail);
+  aspect-ratio: var(--ratio-thumbnail);
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+}
+
+/* The picture's own box, filling the thumbnail. Since 2026-12-10 it is apart
+   from the thumbnail so that a faded card can fade the picture and leave the
+   chip on it at full strength. It looks as the thumbnail did. */
+.ds-itinerary-card__picture {
+  position: absolute;
+  inset: 0;
+  /* Seen only until the picture has loaded, or if it does not load. */
+  background: var(--color-surface-fill);
+}
+
+/* PROVISIONAL (spec 004, row 1b; open item O-99). The chip on the top right
+   corner of the picture: the page passes a Tag/Outline holding the Booking
+   Reference. Its look waits for the client's screenshot of the builder's
+   card; only its place is settled here. It sits 6 in from the top and from
+   the right, the room the kit keeps between lines inside a card, and is
+   never wider than the picture less that room on both sides; the thumbnail
+   clips what is left of a longer one. On a thumbnail made smaller by a
+   narrow card it keeps its own size.
+   It is not faded by opacity on a faded card: see "Faded" below. */
+.ds-itinerary-card__photo-chip {
+  position: absolute;
+  inset-block-start: var(--space-1-5);
+  inset-inline-end: var(--space-1-5);
+  display: flex;
+  max-width: calc(100% - 2 * var(--space-1-5));
+}
+
+/* The picture fills the thumbnail and is cropped to it, never stretched. */
+.ds-itinerary-card__thumbnail img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The older picture tile: 52 and square, as the kit's thumbnail, with a
+   picture icon in it. Drawn only when the page asks for it (`tile`) and
+   gives no picture. New work passes a picture and gets the thumbnail above. */
+.ds-itinerary-card__tile {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-tile);
+  height: var(--size-tile);
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background: var(--color-surface-fill);
+  color: var(--color-icon);
+}
+
+/* The name and the two lines under it. It keeps at least four tiles of
+   width before the status and actions drop under it. */
+.ds-itinerary-card__main {
+  display: flex;
+  flex: 1 1 calc(var(--size-tile) * 4);
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+/* The name runs as text, so the tags follow its last word when it wraps. */
+.ds-itinerary-card__title {
+  margin: 0;
+  line-height: var(--line-height-body);
+}
+
+/* Polish, 2026-12-10. The first line of the name is always as tall as a tag
+   (--ds-itinerary-card-name-row), whether or not a tag is on it: something
+   with no width and a tag's height stands at its start. Until now a name
+   with no tag had a row about 3 shorter than a name with one, so its dates
+   started higher than its neighbour's and the grip sat low of its name. A
+   second line of a long name is not changed. */
+.ds-itinerary-card__title::before {
+  content: '';
+  display: inline-block;
+  height: var(--ds-itinerary-card-name-row);
+  vertical-align: middle;
+}
+
+.ds-itinerary-card__name {
+  display: inline;
+  margin: 0;
+  font-family: var(--font-family-title);
+  font-size: var(--font-size-name);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-name);
+  letter-spacing: var(--letter-spacing-body);
+  vertical-align: middle;
+}
+
+.ds-itinerary-card__tags {
+  display: inline;
+}
+
+.ds-itinerary-card__tags > * {
+  margin-inline-start: var(--space-1-5);
+}
+
+.ds-itinerary-card__tags > *:first-child {
+  margin-inline-start: var(--space-2);
+}
+
+/* The dates line, the travelers line (since 2026-12-10), the stays line and
+   the Booking Team line (since 2026-12-10, second pass): an icon, then the
+   words. */
+.ds-itinerary-card__line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1-5);
+  margin: 0;
+}
+
+.ds-itinerary-card__line > .ds-icon {
+  /* Centres the icon on the first line of the words. */
+  margin-block-start: calc((1em * var(--line-height-body) - var(--size-icon-small)) / 2);
+  color: var(--color-icon);
+}
+
+.ds-itinerary-card__stays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0-5) var(--space-1-5);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-itinerary-card__stay {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+/* A stay that is not confirmed (`notConfirmed` on a stay; since 2026-12-10,
+   third pass; spec 004, section 6). Its name is in the muted text colour:
+   lighter by colour, never see-through, so it still measures 5.32 : 1 on the
+   card. After it, 6 on (the room a Flag had), the small warning icon in the
+   amber the owner chose for it (--color-icon-warning, 3.32 : 1 on the card;
+   a mark needs 3). The words a screen reader hears are in the markup and
+   are not seen. The comma after the stay follows the icon and keeps the
+   text colour.
+   On a faded card every name is already in the muted colour, so there the
+   icon alone marks the stay; it keeps its amber, as a status dot keeps its
+   tone (3.22 : 1 on the faded fill). */
+.ds-itinerary-card__stay--not-confirmed .ds-itinerary-card__stay-name {
+  color: var(--color-text-secondary);
+}
+
+.ds-itinerary-card__stay-mark {
+  color: var(--color-icon-warning);
+}
+
+/* A comma between two stays. It is punctuation, drawn here so the page
+   passes names only. */
+.ds-itinerary-card__stay:not(:last-child)::after {
+  content: ',';
+  margin-inline-start: calc(-1 * var(--space-1-5));
+}
+
+/* The Booking Team line (`bookingTeam`; since 2026-12-10, second pass; spec
+   004, section 5). Built as the lines above it: the icon, 6, then the words
+   at the line's own type. The words run as text, so a long team wraps like a
+   sentence: the label ("Booking Team"), 6, the names, then the action.
+   Keeper's picks inside existing tokens, not the owner's choice: the label
+   in the muted text colour, as the name of a fact and of the Cost Summary's
+   figure; 6 after it, the room between the icon and the words. */
+.ds-itinerary-card__team {
+  min-width: 0;
+}
+
+.ds-itinerary-card__team-label {
+  margin-inline-end: var(--space-1-5);
+  color: var(--color-text-secondary);
+}
+
+/* No one on the team yet: the page's words ("None yet") in the names' place,
+   in the muted text colour, so they do not read as a name. */
+.ds-itinerary-card__team-none {
+  color: var(--color-text-secondary);
+}
+
+/* The action after the names: the page's Button/Text ("Edit"), 4 after the
+   last word, as the action after a fact's value is (Facts). The button is 32
+   tall (--size-control-small) and the line 19.6. It is pulled in by half its
+   own height above and below, so it adds nothing to the height of the line
+   and sits centred on the words: a line with the button is exactly as tall
+   as a line without. (Facts pulls its action by 6; measured here on
+   2026-12-10, that left this line 1.8 taller than its neighbours.) */
+.ds-itinerary-card__team-action {
+  display: inline-flex;
+  margin-block: calc(var(--size-control-small) / -2);
+  margin-inline-start: var(--space-1);
+  vertical-align: middle;
+}
+
+/* The status and the actions, at the right of the top line.
+   Polish, 2026-12-10. They are centred on the name's row, as the grip is.
+   The row is 24 and an action button 32, so the group is always 32 tall and
+   starts 4 above the row; until now it started level with the row's top, and
+   the status and the icons sat 4 lower than the name. Where a narrow card
+   drops the group under the name and the stays, it is 4 closer to them. */
+.ds-itinerary-card__aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  min-height: var(--size-control-small);
+  margin-block-start: calc((var(--ds-itinerary-card-name-row) - var(--size-control-small)) / 2);
+  margin-inline-start: auto;
+}
+
+/* 12 between the action buttons: owner, 2026-12-08 (spec 002, row 14b); it
+   was 4. A round button is drawn 32 and answers a press over 44, so 6 beyond
+   each side: at 12 two press areas meet and do not overlap. */
+.ds-itinerary-card__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Under a line: the facts on the left, the Cost Summary on the right, each
+   on its own panel. The Cost Summary keeps one width (--size-card-cost) and
+   the facts take the rest, so on a wide card a cost is never far from its
+   name. When the facts would have less than --size-card-facts-min, the two
+   stack, and each takes the full width.
+   With no facts (the client page since 2026-12-10, second pass) there is no
+   facts panel and no room kept for one: the Cost Summary is the only thing
+   on the line and takes its full width. With no costs either, none of this
+   is drawn: no line, no room. */
+.ds-itinerary-card__lower {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2-5);
+  padding-block-start: var(--space-2-5);
+  border-block-start: var(--border-width) solid var(--color-border-inner);
+}
+
+.ds-itinerary-card__block {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--space-2-5) var(--space-3);
+  border-radius: var(--radius-tile);
+  background: var(--ds-itinerary-card-panel);
+}
+
+/* The two numbers that start "flex" are shares, not sizes: of any room left
+   over, the facts take all but a ten-thousandth, so the Cost Summary stays
+   at its width while the two are side by side, and still fills the line
+   when it stands alone. */
+.ds-itinerary-card__facts {
+  flex: 9999 1 var(--size-card-facts-min);
+}
+
+/* The Cost Summary's two columns are each at least half of its width less
+   its padding and the gap between them. So it shows two columns whenever it
+   is at least --size-card-cost wide, and falls to one column only when it is
+   narrower: on a card too narrow for the block alone. Since 2026-12-05. */
+.ds-itinerary-card__cost {
+  --ds-facts-column-min: calc((var(--size-card-cost) - 2 * var(--space-3) - var(--space-6)) / 2);
+
+  flex: 1 1 var(--size-card-cost);
+}
+
+.ds-itinerary-card__cost-title {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-caption);
+  letter-spacing: var(--letter-spacing-control);
+}
+
+/* The Cost Summary that folds (`costFolds`; since 2026-12-10, spec 004, row
+   1f). Its heading holds a FoldToggle, which takes the heading's type and
+   colour and fills the row: the title at the left, the one figure after it,
+   the arrow at the right end. Folded (how it starts) the box that holds the
+   cost lines is `hidden`, so it takes no room and leaves no gap under the
+   heading row.
+   Folded, the panel is only as tall as its heading row and its padding; it
+   does not stretch to the height of the facts beside it, which would leave
+   an empty panel under the row. */
+.ds-itinerary-card__cost--folded {
+  align-self: flex-start;
+}
+
+/* The heading row inside the FoldToggle. It is always one line of body text
+   tall, with the figure or without, so the title does not move when the
+   summary is opened and the figure leaves the row. On a panel too narrow
+   for both, the figure goes under the title, at the right. */
+.ds-itinerary-card__cost-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-4);
+  min-height: calc(var(--font-size-body) * var(--line-height-body));
+}
+
+/* The one figure: set as a cost line is, so the amount reads the same folded
+   as it does among the lines when open. Its name takes the heading's muted
+   colour; its amount is in the text colour, heavier. It never wraps. */
+.ds-itinerary-card__cost-figure {
+  margin-inline-start: auto;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ds-itinerary-card__cost-figure-value {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+/* What a proposal changes: a ChangeList (the table of changes, at the foot
+   of this file) or, as before, one line of words. Since 2026-12-08 it is the
+   last thing on the card, on any variant: under the facts and the Cost
+   Summary, under a line of its own, with the same room above it as those two
+   have under their line. Until then it was directly under the name.
+   With a ChangeList folded (how it starts) only its title row is under the
+   line: 10 above the row, and the card's own 14 under it. */
+.ds-itinerary-card__changes {
+  min-width: 0;
+  margin: 0;
+  padding-block-start: var(--space-2-5);
+  border-block-start: var(--border-width) solid var(--color-border-inner);
+  color: var(--color-text);
+}
+
+.ds-itinerary-card__changes b,
+.ds-itinerary-card__changes strong {
+  font-weight: var(--font-weight-medium);
+}
+
+/* ---- ItineraryCard/Inactive: on the page colour ------------------------- */
+
+/* Until 2026-12-08 a Proposal was listed here too. It now has no colour
+   rule of its own: it is filled as an Option is (spec 002, row 13a). */
+.ds-itinerary-card--inactive {
+  --ds-itinerary-card-fill: var(--color-surface-page);
+  --ds-itinerary-card-panel: var(--color-surface);
+}
+
+/* ItineraryCard/Inactive is quieter: its name is in the muted text colour.
+   No longer used by the page since 2026-12-05; see "Faded" below. */
+.ds-itinerary-card--inactive .ds-itinerary-card__name {
+  color: var(--color-text-secondary);
+}
+
+/* ---- ItineraryCard/Proposal, slim --------------------------------------- */
+
+/* A proposal with no picture, dates, travelers, stays, Booking Team, facts or
+   costs: the name with its
+   tags, what it changes under it, and the status and actions on the right.
+   There is nothing under the top line, so there is no dividing line and no
+   panel. Less room above and below; the room at the sides is every card's,
+   so the names of a slim and a full proposal start at the same place. */
+.ds-itinerary-card--slim {
+  --ds-itinerary-card-padding-block: var(--space-2-5);
+}
+
+/* Since 2026-12-05 (second audit) what a slim proposal changes is drawn
+   under the whole top line, not beside the status and actions, so the table
+   has the full width of the card. The status and actions stay on the name's
+   row, at the right. The top line is as tall as the actions (32), so the
+   table starts 4 under them: 12 under the name's row, which was 8. There is
+   no line above it: nothing stands between it and the name. */
+.ds-itinerary-card--slim .ds-itinerary-card__body {
+  gap: var(--space-1);
+}
+
+.ds-itinerary-card--slim .ds-itinerary-card__changes {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+/* ---- Faded: an itinerary made inactive, on any variant ------------------ */
+
+/* The card stays where it is and keeps its layout and its handle. Since the
+   second audit of 2026-12-05 it fades by colour, not by being see-through
+   (decision of that day): no word on it is drawn with opacity, so every word
+   keeps a contrast that can be measured. What it does:
+   - its fill is its own fill mixed with the page colour, solid; its edge is
+     fainter;
+   - every word is in the muted text colour, #76695C, and no value is heavier
+     than regular;
+   - the strip and the grip and the tags take their quiet colours;
+   - the status dot keeps its own tone (red, green, amber) and loses only its
+     soft ring (spec 002, UX round 1 of 2026-12-08, row 5);
+   - the actions (the eye, Edit Itinerary and More) are untouched, at full
+     strength, and so is an open menu.
+   Nothing here stops a press: every control on a faded card can still be
+   used. The page can add the word "Inactive" after the name
+   (`inactiveLabel`). */
+.ds-itinerary-card--faded {
+  border-color: color-mix(in srgb, var(--color-border) calc(var(--opacity-inactive) * 100%), transparent);
+  background: color-mix(in srgb, var(--ds-itinerary-card-fill) calc(var(--opacity-inactive) * 100%), var(--color-surface-page));
+  color: var(--color-text-secondary);
+}
+
+/* Every word in the muted text colour. Each of these sets its own colour,
+   so each is named. */
+.ds-itinerary-card--faded .ds-itinerary-card__name,
+.ds-itinerary-card--faded .ds-itinerary-card__changes,
+.ds-itinerary-card--faded .ds-change-list,
+.ds-itinerary-card--faded .ds-facts,
+.ds-itinerary-card--faded .ds-status,
+.ds-itinerary-card--faded .ds-flag,
+.ds-itinerary-card--faded .ds-tag {
+  color: var(--color-text-secondary);
+}
+
+/* The figure in a folding Cost Summary's heading row: its amount takes the
+   colour of the row, as its name does. */
+.ds-itinerary-card--faded .ds-itinerary-card__cost-figure-value {
+  color: inherit;
+}
+
+/* No value is heavier than the words around it. */
+.ds-itinerary-card--faded .ds-itinerary-card__cost-figure-value,
+.ds-itinerary-card--faded .ds-facts .ds-facts__value,
+.ds-itinerary-card--faded .ds-facts .ds-facts__strong,
+.ds-itinerary-card--faded .ds-change-list .ds-change-list__to,
+.ds-itinerary-card--faded .ds-change-list .ds-change-list__difference,
+.ds-itinerary-card--faded .ds-itinerary-card__changes b,
+.ds-itinerary-card--faded .ds-itinerary-card__changes strong {
+  font-weight: var(--font-weight-regular);
+}
+
+/* Tag/Solid ("Lead") takes the quiet look of Tag/Outline: the white pill
+   with its thin edge, the word in the muted colour. */
+.ds-itinerary-card--faded .ds-tag.ds-tag--solid {
+  background: var(--color-tag-fill);
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-tag-edge);
+}
+
+/* The status dot keeps the colour of its own tone, so a cancelled card still
+   reads as cancelled when it is faded (spec 002, UX round 1 of 2026-12-08,
+   row 5; until then it turned to the neutral sand). It still has no ring: the
+   row names the dot's colour only. The word still says which status it is. */
+.ds-itinerary-card--faded .ds-status .ds-status__dot {
+  box-shadow: none;
+}
+
+/* The strip and the grip, quiet. Lead: from dark green to Green soft, the
+   kit's soft green. Option: from Sand 40 to Sand 80. The grip on both is the
+   muted text colour. */
+.ds-itinerary-card--faded.ds-itinerary-card--lead .ds-itinerary-card__strip--empty,
+.ds-itinerary-card--faded.ds-itinerary-card--lead .ds-itinerary-card__handle {
+  background: var(--color-action-soft);
+  color: var(--color-text-secondary);
+}
+
+.ds-itinerary-card--faded.ds-itinerary-card--option .ds-itinerary-card__strip--empty,
+.ds-itinerary-card--faded.ds-itinerary-card--option .ds-itinerary-card__handle {
+  background: var(--color-surface-fill);
+  color: var(--color-text-secondary);
+}
+
+/* On hover the strip goes one step darker and the grip to the text colour,
+   as on an Option. Lead: the kit's hover of Green soft. */
+.ds-itinerary-card--faded.ds-itinerary-card--lead .ds-itinerary-card__handle:hover {
+  background: var(--color-action-soft-hover);
+  color: var(--color-text);
+}
+
+.ds-itinerary-card--faded.ds-itinerary-card--option .ds-itinerary-card__handle:hover {
+  background: var(--color-surface-handle-option-hover);
+  color: var(--color-text);
+}
+
+/* The lead's white ring would not show on Green soft: on a faded lead the
+   ring is dark green at the strip's inside edge, as on an Option. */
+.ds-itinerary-card--faded.ds-itinerary-card--lead .ds-itinerary-card__handle:focus-visible {
+  outline-color: var(--color-focus);
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+/* A picture is not a word: it fades by opacity, and so does the older tile.
+   Only the picture: nothing else on the card is see-through. Since
+   2026-12-10 the opacity is on the picture's own box, not on the whole
+   thumbnail, so the chip on the picture (`photoChip`) is not see-through:
+   it is a Tag, and fades by colour with every other Tag on the card (its
+   word in the muted text colour, 5.32:1 on its white pill). */
+.ds-itinerary-card--faded .ds-itinerary-card__picture,
+.ds-itinerary-card--faded .ds-itinerary-card__tile {
+  opacity: var(--opacity-inactive);
+}
+
+/* A faded proposal: its tail is faded with it. */
+.ds-itinerary-card-wrap--faded.ds-itinerary-card-wrap--proposal::before,
+.ds-itinerary-card-wrap--faded.ds-itinerary-card-wrap--tail-continues::after {
+  opacity: var(--opacity-inactive);
+}
+
+/* ---- ItineraryCard/Proposal: set in, and joined to its parent --------- */
+
+/* Since 2026-12-05 the card is set in by the width of its parent's handle
+   strip and no more (--size-proposal-indent). Its left edge is then the
+   inner edge of that strip, and after the same line and the same padding its
+   words start where its parent's words start. */
+.ds-itinerary-card-wrap--proposal {
+  /* How far above this card its parent ends. */
+  --ds-itinerary-card-rise: var(--ds-itinerary-cards-gap-attached, var(--space-1-5));
+  /* Where the tail's line starts, from the left: its middle is the middle of
+     the parent's handle strip, which begins inside the parent's own line. */
+  --ds-itinerary-card-tail-start: calc(var(--border-width) + (var(--size-handle) - var(--border-width-strong)) / 2);
+  /* How far under this card's top edge the tail comes in: on the centre line
+     of the name's row. The card's line, its padding, half the row. */
+  --ds-itinerary-card-tail-drop: calc(var(--border-width) + var(--space-3-5) + var(--size-tag) / 2);
+
+  padding-inline-start: var(--size-proposal-indent);
+}
+
+/* The slim proposal has less room above its name (see "slim" above; the two
+   must name the same step), so the tail comes in higher. */
+.ds-itinerary-card-wrap--slim {
+  --ds-itinerary-card-tail-drop: calc(var(--border-width) + var(--space-2-5) + var(--size-tag) / 2);
+}
+
+/* In the list a proposal sits the small gap under the card above it, not the
+   list's own gap. The gap after it, to the next card, stays the list's. */
+.ds-itinerary-cards .ds-itinerary-card-wrap--proposal {
+  margin-block-start: calc(var(--ds-itinerary-cards-gap-attached) - var(--ds-itinerary-cards-gap));
+}
+
+/* The tail: straight down from under the middle of the parent's handle
+   strip, round one corner, and right into this card's left edge, level with
+   its name. It is drawn in the room the card is set in by. */
+.ds-itinerary-card-wrap--proposal::before {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(-1 * var(--ds-itinerary-card-rise));
+  inset-inline-start: var(--ds-itinerary-card-tail-start);
+  box-sizing: border-box;
+  width: calc(var(--size-proposal-indent) - var(--ds-itinerary-card-tail-start));
+  height: calc(var(--ds-itinerary-card-rise) + var(--ds-itinerary-card-tail-drop) + var(--border-width-strong) / 2);
+  border-block-end: var(--border-width-strong) solid var(--color-tail);
+  border-inline-start: var(--border-width-strong) solid var(--color-tail);
+  border-end-start-radius: var(--radius-tile);
+  pointer-events: none;
+}
+
+/* Another proposal of the same parent follows: the tail runs on down, from
+   where this card's corner begins to the foot of this card. */
+.ds-itinerary-card-wrap--tail-continues::after {
+  content: '';
+  position: absolute;
+  inset-block: calc(var(--ds-itinerary-card-tail-drop) + var(--border-width-strong) / 2 - var(--radius-tile)) 0;
+  inset-inline-start: var(--ds-itinerary-card-tail-start);
+  border-inline-start: var(--border-width-strong) solid var(--color-tail);
+  pointer-events: none;
+}
+
+/* ---- While dragging ---------------------------------------------------- */
+
+/* The card that is being dragged, dimmed where it was. */
+.ds-itinerary-card-wrap[data-state='dragging'] {
+  opacity: var(--opacity-dragged);
+}
+
+/* The copy that follows the pointer. It floats, so it has a shadow. */
+.ds-itinerary-card-wrap[data-state='lifted'] .ds-itinerary-card {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-raised);
+  cursor: grabbing;
+}
+
+/* The landing-place line. It sits in the gap above or below the card and
+   takes no room, so nothing moves when it appears. */
+.ds-itinerary-card__landing {
+  position: absolute;
+  inset-inline: 0;
+  z-index: var(--layer-raised);
+  height: var(--border-width-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-landing);
+  pointer-events: none;
+}
+
+.ds-itinerary-card__landing--before {
+  inset-block-start: calc((var(--ds-itinerary-cards-gap, var(--space-2-5)) + var(--border-width-strong)) / -2);
+}
+
+.ds-itinerary-card__landing--after {
+  inset-block-end: calc((var(--ds-itinerary-cards-gap, var(--space-2-5)) + var(--border-width-strong)) / -2);
+}
+
+.ds-itinerary-card__landing-label {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--space-3-5);
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--size-tag);
+  padding: 0 var(--space-2-5);
+  border-radius: var(--radius-full);
+  background: var(--color-landing);
+  color: var(--color-on-action);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-control);
+  letter-spacing: var(--letter-spacing-control);
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+/* ---- ItineraryCard/ChangeList: what a proposal changes, as a table ------ */
+
+/* A title, then one row per thing that changed: its name, the old value, an
+   arrow, the new value, and directly after it the difference where there is
+   one. No fill of its own and no lines between rows: it sits on the card's
+   own fill, at its foot. Since 2026-12-05 (second audit): no value wraps,
+   and a row that does not fit on one line stacks, its name above and
+   "old → new difference" under it. */
+.ds-change-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  min-width: 0;
   color: var(--color-text);
   font-family: var(--font-family-body);
   font-size: var(--font-size-body);
@@ -19,81 +877,121 @@
   letter-spacing: var(--letter-spacing-body);
 }
 
-.ds-itinerary-card__photo {
-  width: var(--size-photo);
-  aspect-ratio: var(--ratio-photo);
-  overflow: hidden;
-  border-radius: var(--radius-small);
-  background: var(--color-surface-fill);
+/* The kit's label, 12 / 500, in the text colour. Since 2026-12-08 it holds a
+   FoldToggle, which takes this type and colour and fills the row; its arrow
+   is at the right end. Folded, the box that holds the rows is `hidden`, so
+   it takes no room and leaves no gap under the title. */
+.ds-change-list__title {
+  margin: 0;
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-caption);
+  letter-spacing: var(--letter-spacing-control);
 }
 
-.ds-itinerary-card__photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+/* The title with an icon before it (`icon`; since 2026-12-10, spec 004,
+   section 3b): the icon, 6, then the words, as on the dates line. The icon
+   is the small one, centred on the first line of the words. It is a mark,
+   not a word, and keeps its colour on hover and on a faded card: no faded
+   rule names it.
+   Since the fourth pass of 2026-12-10 (owner, ledger F-60) it is in the
+   kit's orange, the colour of the top bar's Client Details block; until
+   then it was in the icon colour. Orange measures 2.81 : 1 on the white
+   card and 2.72 : 1 on a faded one, under the 3 : 1 a mark needs: an
+   exception the owner accepted, because the words beside it say the same
+   and a screen reader does not meet it. */
+.ds-change-list__title-words {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1-5);
 }
 
-.ds-itinerary-card__main {
+.ds-change-list__title-words > .ds-icon {
+  margin-block-start: calc((1em * var(--line-height-caption) - var(--size-icon-small)) / 2);
+  color: var(--color-orange);
+}
+
+.ds-change-list__rows {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A row: the name, as wide as the name column of Facts, then 16 of room,
+   so every old value starts as far in as values do there. Then the change,
+   which is one piece: if it does not fit beside the name, the whole of it
+   goes under the name. Since 2026-12-05 the rows are no longer one table
+   of columns, so the arrows of two rows do not line up. */
+.ds-change-list__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-4);
   min-width: 0;
 }
 
-.ds-itinerary-card__title {
+.ds-change-list__label {
+  flex: none;
+  width: var(--size-facts-label);
+}
+
+/* The change: old value, arrow, new value, difference, 8 apart. Only on a
+   card too narrow for the whole change does it break, and then only between
+   its parts. */
+.ds-change-list__change {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
+  align-items: baseline;
+  column-gap: var(--space-2);
+  min-width: 0;
 }
 
-.ds-itinerary-card__name {
-  margin: 0;
-  font-family: var(--font-family-title);
-  font-size: var(--font-size-name);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-name);
-  letter-spacing: var(--letter-spacing-body);
-}
-
-.ds-itinerary-card__dates {
-  margin: 0;
-  font-size: var(--font-size-value);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-value);
-}
-
-.ds-itinerary-card__stays {
-  margin: 0;
+.ds-change-list__label,
+.ds-change-list__from {
   color: var(--color-text-secondary);
-  font-size: var(--font-size-caption);
-  line-height: var(--line-height-caption);
 }
 
-.ds-itinerary-card__actions {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-2);
+.ds-change-list__from,
+.ds-change-list__to,
+.ds-change-list__difference {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.ds-itinerary-card__facts,
-.ds-itinerary-card__cost {
-  grid-column: 1 / -1;
+/* The arrow is a mark, not a word: the icon colour, and not read out. */
+.ds-change-list__arrow {
+  color: var(--color-icon);
 }
 
-.ds-itinerary-card__cost {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding-top: var(--space-4);
-  border-top: var(--border-width) solid var(--color-border);
-}
-
-.ds-itinerary-card__cost-title {
-  margin: 0;
-  color: var(--color-text);
-  font-size: var(--font-size-value);
+.ds-change-list__to {
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-value);
+}
+
+.ds-change-list__difference {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Words for a screen reader only: "was", "now" and the punctuation between
+   the parts of a row; on the card, the words before the chip on the picture
+   and the punctuation before the figure in the Cost Summary's heading row
+   and after the Booking Team's label, and the words after a stay that is
+   not confirmed. They take no room and are not seen. */
+.ds-itinerary-card__unseen,
+.ds-change-list__unseen {
+  position: absolute;
+  width: var(--border-width);
+  height: var(--border-width);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-itinerary-card,
+  .ds-itinerary-card__handle {
+    transition: none;
+  }
 }

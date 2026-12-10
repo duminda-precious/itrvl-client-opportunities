@@ -1,0 +1,32 @@
+/* Panel: an outlined box with a serif heading and a body, for one section
+   of a page. The look of the client page's Recent Activity box: a 1px line,
+   the kit's outer corner, no fill, no shadow (it sits on the page).
+   Tokens only. */
+
+.ds-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--space-3-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-outer);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+}
+
+/* The heading of a side panel, as on the client page. */
+.ds-panel__title {
+  margin: 0;
+  font-family: var(--font-family-title);
+  font-size: var(--font-size-name);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-name);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+.ds-panel__body {
+  min-width: 0;
+}

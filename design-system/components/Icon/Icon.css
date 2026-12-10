@@ -1,0 +1,25 @@
+/* Icon: a line drawing in the colour of the words around it (kit: "svg.ic").
+   Tokens only. */
+
+.ds-icon {
+  display: block;
+  flex: none;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ds-icon--small {
+  width: var(--size-icon-small);
+  height: var(--size-icon-small);
+}
+
+/* A dot is filled, not outlined: the grip and the three dots. */
+.ds-icon__dot {
+  fill: currentColor;
+  stroke: none;
+}

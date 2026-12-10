@@ -1,0 +1,42 @@
+/* SaveBar: says there are changes not yet saved, with Cancel and Save. It
+   stays at the foot of the area that scrolls while the content moves under
+   it. It floats over the content, so it has the surface of the system's
+   other floating message, the Notice: Paper, a 1px line, the kit's outer
+   corner and the raised shadow. Tokens only. */
+
+.ds-save-bar {
+  position: sticky;
+  bottom: var(--space-4);
+  z-index: var(--layer-raised);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-outer);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-raised);
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+.ds-save-bar__message {
+  min-width: 0;
+  margin: 0;
+}
+
+/* The two buttons, kept together at the end, the main one last. */
+.ds-save-bar__actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}

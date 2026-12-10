@@ -1,6 +1,8 @@
 /* Menu: a button that opens a short list of actions (the "More" menu), or a
-   list to pick one from (the agent picker). The button itself uses the
-   Button styles. Tokens only. */
+   list to pick one from. In the kit's look: white, 16 corners, the raised
+   shadow because it floats; items with 8 corners that tint with the page
+   colour; a destructive item last, under a divider, in red.
+   The button itself uses the Button styles. Tokens only. */
 
 .ds-menu {
   position: relative;
@@ -8,27 +10,23 @@
   font-family: var(--font-family-body);
 }
 
-/* The drawn arrow on the button. */
+/* The small arrow on a button that has words. */
 .ds-menu__mark {
+  display: inline-flex;
   flex: none;
-  box-sizing: border-box;
-  width: var(--space-2);
-  height: var(--space-2);
-  border-right: var(--border-width-strong) solid currentColor;
-  border-bottom: var(--border-width-strong) solid currentColor;
-  transform: translateY(calc(-1 * var(--border-width-strong))) rotate(45deg);
 }
 
 .ds-menu__list {
   position: absolute;
   top: 100%;
   z-index: var(--layer-menu);
+  display: flex;
+  flex-direction: column;
   box-sizing: border-box;
-  min-width: var(--size-menu-min);
+  width: var(--size-menu-min);
   margin: var(--space-1) 0 0;
-  padding: var(--space-2) 0;
-  overflow: hidden;
-  border-radius: var(--radius-large);
+  padding: var(--space-1-5);
+  border-radius: var(--radius-outer);
   background: var(--color-surface-raised);
   box-shadow: var(--shadow-raised);
   list-style: none;
@@ -46,23 +44,26 @@
   inset-inline-start: 0;
 }
 
+/* An item answers a press over --target-min of height. Its tint is drawn a
+   little shorter (the ::before), so the list keeps the kit's close rhythm. */
 .ds-menu__item {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--space-1);
+  align-items: center;
+  gap: var(--space-2-5);
   box-sizing: border-box;
   width: 100%;
   min-height: var(--target-min);
   margin: 0;
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2-5);
   border: 0;
   background: transparent;
   color: var(--color-text);
   font-family: inherit;
-  font-size: var(--font-size-body);
+  font-size: var(--font-size-value);
   font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-body);
+  line-height: var(--line-height-value);
   letter-spacing: var(--letter-spacing-body);
   text-align: start;
   text-decoration: none;
@@ -70,20 +71,61 @@
   cursor: pointer;
 }
 
-.ds-menu__item:hover,
-.ds-menu__item:focus-visible {
+.ds-menu__item::before {
+  content: '';
+  position: absolute;
+  inset: var(--space-1) 0;
+  z-index: -1;
+  border-radius: var(--radius-mid);
+  background: transparent;
+  transition: background-color var(--duration-quick) var(--easing-standard);
+}
+
+.ds-menu__item:hover::before,
+.ds-menu__item:focus-visible::before {
   background: var(--color-surface-hover);
 }
 
 .ds-menu__item:focus-visible {
+  outline: none;
+}
+
+.ds-menu__item:focus-visible::before {
   outline: var(--focus-width) solid var(--color-focus);
   outline-offset: calc(-1 * var(--focus-width));
+}
+
+.ds-menu__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--color-icon);
+}
+
+.ds-menu__words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
 }
 
 .ds-menu__note {
   color: var(--color-text-secondary);
   font-size: var(--font-size-caption);
   line-height: var(--line-height-caption);
+}
+
+/* The divider above the destructive items. */
+.ds-menu__divider {
+  height: var(--border-width);
+  margin: var(--space-1) var(--space-1-5);
+  background: var(--color-border-inner);
+}
+
+/* Menu/Item/Destructive: red words and a red icon. It is also last and
+   under the divider, so the colour is never the only sign. */
+.ds-menu__item--destructive,
+.ds-menu__item--destructive .ds-menu__icon {
+  color: var(--color-text-danger);
 }
 
 /* Menu/Item/Current: the one that is chosen now. Heavier words and a note,
@@ -99,10 +141,17 @@
   cursor: not-allowed;
 }
 
-.ds-menu__item[aria-disabled='true'] .ds-menu__label {
+.ds-menu__item[aria-disabled='true'] .ds-menu__label,
+.ds-menu__item[aria-disabled='true'] .ds-menu__icon {
   color: var(--color-text-disabled);
 }
 
 .ds-menu__item[aria-disabled='true'] .ds-menu__note {
   color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-menu__item::before {
+    transition: none;
+  }
 }

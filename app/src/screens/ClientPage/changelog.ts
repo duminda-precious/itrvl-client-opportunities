@@ -1,90 +1,114 @@
-// The changelog: each thing that happened to an opportunity's versions,
+// The changelog: each thing that happened to an opportunity's itineraries,
 // written out as one entry, in the order it happened (oldest first).
+// Itineraries are named by their names: no version numbers (decision 2026-12-03).
 
-import type { Itinerary, LogEvent, Opportunity, VersionKind } from '../../data/types.ts'
-import { logOf } from './changes.ts'
-import { formatDateTime, formatDates, formatMoney } from './format.ts'
+import type { ChangeListRow } from '@ds/components/ItineraryCard/ChangeList.tsx'
+import type { Itinerary, LogEvent, Opportunity } from '../../data/types.ts'
+import { isProposal, logOf } from './changes.ts'
+import { formatDateTime, formatDates, formatMoney, formatNights, formatSellPrice } from './format.ts'
 import { words } from './words.ts'
 
 export type LogEntry = {
   key: string
-  /** "3 Oct 2026, 10:12 AM" */
+  /** "Oct 3, 2026, 10:12 AM" */
   when: string
-  /** The version the entry is about: "V2". */
-  tag: string
-  /** What happened, in plain words. */
-  text: string
+  /** The name of the itinerary the entry is about. */
+  name: string
+  /** For an entry that starts with the itinerary's name: what follows it,
+      " was made the lead". Left out when an itinerary was created. */
+  after?: string
+  /** For an itinerary that was created: the line under its name, "Option
+      created from Botswana Adventure, first draft: 7 Nights (was 8 Nights)". */
+  detail?: string
 }
 
-function versionTag(itinerary: Itinerary): string {
-  return `${words.versionLetter}${itinerary.version}`
+/** The sign and amount of a change in Sell Price: "+$7,080.00", "−$1,200.00". */
+function priceDifference(before: number, now: number): string {
+  const difference = now - before
+  return `${difference > 0 ? '+' : '−'}${formatMoney(Math.abs(difference))}`
 }
 
-function kindWord(kind: VersionKind): string {
-  if (kind === 'original') return words.kindOriginal
-  if (kind === 'proposal') return words.kindProposal
-  return words.kindOption
+/** What a proposal changes from its parent, one row for each thing that
+    changed and only those, in the order spec 002 names them: Travelers,
+    Nights, Dates, Stays (a row per stay added or removed), Sell Price with
+    the difference. For the proposal card's ChangeList. */
+export function changeRows(parent: Itinerary, proposal: Itinerary): ChangeListRow[] {
+  const rows: ChangeListRow[] = []
+  if (parent.travelers !== proposal.travelers) {
+    rows.push({ label: words.travelers, from: parent.travelers, to: proposal.travelers })
+  }
+  if (parent.nights !== proposal.nights) {
+    rows.push({ label: words.nights, from: formatNights(parent.nights), to: formatNights(proposal.nights) })
+  }
+  const datesBefore = formatDates(parent.start, parent.end)
+  const datesNow = formatDates(proposal.start, proposal.end)
+  if (datesBefore !== datesNow) rows.push({ label: words.changeDates, from: datesBefore, to: datesNow })
+  proposal.stays
+    .filter((stay) => !parent.stays.includes(stay))
+    .forEach((stay) => rows.push({ label: words.changeStays, to: words.changeAdded(stay) }))
+  parent.stays
+    .filter((stay) => !proposal.stays.includes(stay))
+    .forEach((stay) => rows.push({ label: words.changeStays, to: words.changeRemoved(stay) }))
+  if (parent.sellPrice !== proposal.sellPrice) {
+    rows.push({
+      label: words.sellPrice,
+      from: formatMoney(parent.sellPrice),
+      to: formatMoney(proposal.sellPrice),
+      difference: priceDifference(parent.sellPrice, proposal.sellPrice),
+    })
+  }
+  return rows
 }
 
-/** "7 nights", "1 night" */
-function nights(count: number): string {
-  return `${count} ${count === 1 ? words.logNight : words.logNights}`
-}
-
-function places(itinerary: Itinerary): string[] {
-  return (itinerary.stays ?? '').split(', ').filter((place) => place !== '')
-}
-
-/** What differs between a version and the one it was made from, the fields
-    that changed only: dates, nights, travelers, places, Sell Price. */
-function differences(before: Itinerary, now: Itinerary): string[] {
+/** What differs between an itinerary and the one it was made from, the fields
+    that changed only: dates, nights, travelers, stays added and removed, Sell
+    Price and the difference. Used by the changelog. */
+export function differences(before: Itinerary, now: Itinerary): string[] {
   const parts: string[] = []
 
   const datesBefore = formatDates(before.start, before.end)
   const datesNow = formatDates(now.start, now.end)
   if (datesBefore !== datesNow) parts.push(`${datesNow} (${words.logWas} ${datesBefore})`)
 
-  if (before.nights !== now.nights) parts.push(`${nights(now.nights)} (${words.logWas} ${before.nights})`)
+  if (before.nights !== now.nights) {
+    parts.push(`${formatNights(now.nights)} (${words.logWas} ${formatNights(before.nights)})`)
+  }
 
   if (before.travelers !== now.travelers) parts.push(`${now.travelers} (${words.logWas} ${before.travelers})`)
 
-  const placesBefore = places(before)
-  const placesNow = places(now)
-  const added = placesNow.filter((place) => !placesBefore.includes(place))
-  const removed = placesBefore.filter((place) => !placesNow.includes(place))
+  const added = now.stays.filter((stay) => !before.stays.includes(stay))
+  const removed = before.stays.filter((stay) => !now.stays.includes(stay))
   if (added.length > 0) parts.push(`${words.logAdded} ${added.join(words.logAnd)}`)
   if (removed.length > 0) parts.push(`${words.logRemoved} ${removed.join(words.logAnd)}`)
 
   if (before.sellPrice !== now.sellPrice) {
-    const difference = now.sellPrice - before.sellPrice
-    const sign = difference > 0 ? '+' : '−'
-    parts.push(`${words.logSellPrice} ${formatMoney(now.sellPrice)} (${sign}${formatMoney(Math.abs(difference))})`)
+    parts.push(`${formatSellPrice(now.sellPrice)} (${priceDifference(before.sellPrice, now.sellPrice)})`)
   }
 
   return parts
 }
 
-function textOf(event: LogEvent, itinerary: Itinerary, opportunity: Opportunity): string {
-  const tag = versionTag(itinerary)
-  if (event.what === 'lead') return `${tag}${words.logMadeLead}`
-  if (event.what === 'inactive') return `${tag}${words.logMadeInactive}`
-  if (event.what === 'active') return `${tag}${words.logMadeActive}`
-
-  // A version was created.
-  const kind = kindWord(itinerary.kind)
+/** The line under the name of an itinerary that was created. */
+function createdDetail(event: LogEvent, itinerary: Itinerary, opportunity: Opportunity): string {
   const from = opportunity.itineraries.find((other) => other.id === event.fromId)
   if (!from) {
-    // The first version: its own dates, nights and Sell Price.
+    // The first itinerary: its own dates, nights and Sell Price.
     const facts = [
       formatDates(itinerary.start, itinerary.end),
-      nights(itinerary.nights),
-      `${words.logSellPrice} ${formatMoney(itinerary.sellPrice)}`,
+      formatNights(itinerary.nights),
+      formatSellPrice(itinerary.sellPrice),
     ]
-    return `${kind}${words.logCreated}: ${facts.join(', ')}`
+    return `${words.logCreated}: ${facts.join(', ')}`
   }
+  const start = `${isProposal(itinerary) ? words.logProposalFrom : words.logOptionFrom}${from.name}`
   const parts = differences(from, itinerary)
-  const start = `${kind}${words.logCreatedFrom}${versionTag(from)}`
   return parts.length > 0 ? `${start}: ${parts.join(', ')}` : start
+}
+
+const AFTER: Record<Exclude<LogEvent['what'], 'created'>, string> = {
+  lead: words.logMadeLead,
+  inactive: words.logMadeInactive,
+  active: words.logMadeActive,
 }
 
 export function changelogOf(opportunity: Opportunity): LogEntry[] {
@@ -92,12 +116,12 @@ export function changelogOf(opportunity: Opportunity): LogEntry[] {
   logOf(opportunity).forEach((event, index) => {
     const itinerary = opportunity.itineraries.find((one) => one.id === event.itineraryId)
     if (!itinerary) return
-    entries.push({
-      key: `${index}-${event.what}-${event.itineraryId}`,
-      when: formatDateTime(event.at),
-      tag: versionTag(itinerary),
-      text: textOf(event, itinerary, opportunity),
-    })
+    const entry = { key: `${index}-${event.what}-${event.itineraryId}`, when: formatDateTime(event.at), name: itinerary.name }
+    entries.push(
+      event.what === 'created'
+        ? { ...entry, detail: createdDetail(event, itinerary, opportunity) }
+        : { ...entry, after: AFTER[event.what] },
+    )
   })
   return entries
 }

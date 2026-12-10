@@ -1,0 +1,23 @@
+/* The stand-in fonts, loaded the way the client's ROW components kit loads
+   them: from Google Fonts, in the same weights.
+
+   - Hanken Grotesk (400, 500, 600) stands in for Atyp Display.
+   - Crimson Pro (400, 500) stands in for Athelas.
+
+   Atyp Display and Athelas are licensed and no files were supplied (owner's
+   decision of 2026-12-03 takes the kit's stand-ins). The two family tokens in
+   tokens.css name the real font first, so a computer that has it installed
+   shows it. When the licensed files arrive, replace the line below with their
+   @font-face rules; nothing else changes.
+
+   The app loads this file once, before tokens.css:
+     import '@ds/fonts.css'
+   This must stay the first rule of the file: a browser ignores an @import
+   that comes after any other rule.
+
+   The fonts come over the network. With no connection the tokens fall back
+   to Georgia and the computer's own interface font.
+
+   Icons are drawn by the Icon component and need no font. */
+
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Crimson+Pro:wght@400;500&display=swap');

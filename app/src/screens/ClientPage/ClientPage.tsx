@@ -1,33 +1,32 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Button } from '@ds/components/Button/Button.tsx'
+import { EmptyState } from '@ds/components/EmptyState/EmptyState.tsx'
+import { FoldToggle } from '@ds/components/FoldToggle/FoldToggle.tsx'
 import { Group } from '@ds/components/Group/Group.tsx'
+import { Icon } from '@ds/components/Icon/Icon.tsx'
 import { Notice } from '@ds/components/Notice/Notice.tsx'
-import {
-  agents,
-  client,
-  currentAgent,
-  opportunities as sampleOpportunities,
-  recentActivity,
-} from '../../data/sample.ts'
-import type { Itinerary, Opportunity } from '../../data/types.ts'
+import { currentClient as sample } from '../../data/current.ts'
+import { sampleAgents } from '../../data/sample.ts'
+import type { Client, Itinerary, Opportunity } from '../../data/types.ts'
 import { changelogOf } from './changelog.ts'
-import { duplicate, leadOf, makeLead, makeLeadInactive, otherActiveOf, setPlace } from './changes.ts'
-import { LeadInactiveDialog, MakeLeadDialog, NewOpportunityDialog } from './Dialogs.tsx'
+import { activeCountOf, duplicate, inactiveCountOf, isInactive, leadOf, moveTo, setInactive } from './changes.ts'
+import { ChangeAgentDialog, NewOpportunityDialog } from './Dialogs.tsx'
+import { cardControlIds, eyeId, focusFirst, menuItemId, NEW_OPPORTUNITY_ID } from './focus.ts'
 import { formatItineraryCount, nowStamp } from './format.ts'
+import type { ItineraryAction } from './ItineraryList.tsx'
 import { OpportunityPanel } from './OpportunityPanel.tsx'
-import type { ItineraryAction } from './OpportunityPanel.tsx'
 import { StatusDot } from './StatusWord.tsx'
 import { leaveWords, words } from './words.ts'
 import type { LeaveTarget } from './words.ts'
 import './ClientPage.css'
 
-// Everything the agent can change, held in the browser's memory.
-// A reload starts over from the sample content.
+// Everything the agent can change for one client, held in the browser's
+// memory. A reload starts over from the sample content.
 type PageData = {
   opportunities: Opportunity[]
-  /** The opportunity on the right. */
-  showingId: string
+  /** The opportunity in the middle. None while the client has no opportunities. */
+  showingId: string | null
 }
 
 type NoticeState = {
@@ -35,76 +34,193 @@ type NoticeState = {
   message: ReactNode
   actionLabel?: string
   onAction?: () => void
+  /** Where focus goes when the notice is closed: the controls of the thing
+      it is about, the first one that is on the page. Left out, focus goes
+      back to the control that was pressed, if it is still there. */
+  focusIds?: string[]
+  /** The control that held focus when the notice appeared. */
+  returnTo: Element | null
 }
 
-const firstData: PageData = {
-  opportunities: sampleOpportunities,
-  // On arrival the first current opportunity is showing.
-  showingId: (sampleOpportunities.find((opportunity) => opportunity.group === 'current') ?? sampleOpportunities[0]).id,
+/** On arrival the first current opportunity is showing. */
+function firstShowing(opportunities: Opportunity[]): string | null {
+  return (opportunities.find((opportunity) => opportunity.group === 'current') ?? opportunities[0])?.id ?? null
 }
 
-export function ClientPage() {
-  const [data, setData] = useState<PageData>(firstData)
+const HIDE_CHANGELOG_ID = 'cp-changelog-hide'
+const CHANGELOG_PANEL_ID = 'cp-changelog-panel'
+/** What counts as a control when a press lands on the page (row 16a). */
+const COVERABLE_CONTROLS = 'a[href], button, input, select, textarea, [tabindex]'
+
+/** The line under an opportunity's title in the side menu (UX round 1,
+    2026-12-08, row 2b). The active lead and options are counted first:
+    "3 itineraries". When some are inactive they follow: "3 itineraries ·
+    1 inactive". When none is active only they are named: "1 inactive".
+    Proposals are not counted, and a cancelled itinerary is not an inactive one. */
+function countLine(opportunity: Opportunity): string {
+  if (opportunity.itineraries.length === 0) return words.noItineraries
+  const active = activeCountOf(opportunity)
+  const inactive = inactiveCountOf(opportunity)
+  if (inactive === 0) return formatItineraryCount(active)
+  if (active === 0) return words.inactiveCount(inactive)
+  return `${formatItineraryCount(active)}${words.countJoin}${words.inactiveCount(inactive)}`
+}
+
+/** How long a notice stays, from the token --duration-notice-stay (in ms). */
+function noticeStay(): number {
+  return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--duration-notice-stay'))
+}
+
+export type ClientPageProps = {
+  /** The client's name, email and Assigned Agent. The name and the email
+      follow what was last saved on the Client Details subpage (spec 003, row 6);
+      the Assigned Agent follows what was last saved in the Change Assigned
+      Agent window (spec 004, row 2b). */
+  client: Client
+  /** The Client Details subpage is showing and this page is hidden (spec 003).
+      It stays on the page so it comes back as it was left. */
+  away: boolean
+  /** The edit icon after the client's name was pressed: the Client Details
+      subpage opens (spec 003, row 1; spec 004, row 2a). */
+  onOpenDetails: () => void
+  /** Another Assigned Agent was saved for the client (spec 004, row 2b). */
+  onAssignAgent: (agent: string) => void
+}
+
+export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: ClientPageProps) {
+  const [data, setData] = useState<PageData>(() => ({
+    opportunities: sample.opportunities,
+    showingId: firstShowing(sample.opportunities),
+  }))
+
   const [pastOpen, setPastOpen] = useState(false)
+  // Recent Activity in the side menu folds from its heading. Folded at the
+  // start, on every load (spec 002, row 9c as amended 2026-12-08).
+  const [activityOpen, setActivityOpen] = useState(false)
   // The changelog panel on the right: folded to a slim strip at the start.
   // The state belongs to the page, so it stays as left when another opportunity is selected.
   const [changelogOpen, setChangelogOpen] = useState(false)
   const showChangelogRef = useRef<HTMLButtonElement>(null)
-  const hideChangelogRef = useRef<HTMLButtonElement>(null)
   const changelogToggled = useRef(false)
 
   // The control that was pressed leaves the page, so focus moves to the one that takes its place.
   useEffect(() => {
     if (!changelogToggled.current) return
     changelogToggled.current = false
-    if (changelogOpen) hideChangelogRef.current?.focus()
+    if (changelogOpen) document.getElementById(HIDE_CHANGELOG_ID)?.focus()
     else showChangelogRef.current?.focus()
+  }, [changelogOpen])
+
+  // In a window where the open changelog lies over the cards (narrower than
+  // 1440 px; the stylesheet decides, and is asked here), it folds by itself
+  // when keyboard focus moves to, or a press lands on, a control that it
+  // covers: focus is never hidden under it (spec 002, row 16a). Focus stays
+  // on that control. Where the changelog has a column of its own, and for
+  // every control it does not cover, nothing changes.
+  useEffect(() => {
+    if (!changelogOpen) return
+    const foldWhenCovering = (event: Event) => {
+      const panel = document.getElementById(CHANGELOG_PANEL_ID)
+      const target = event.target
+      if (!panel || !(target instanceof Element) || panel.contains(target)) return
+      if (getComputedStyle(panel).position !== 'absolute') return
+      // The panel lies over the cards, the full height of their column: a
+      // control among the cards is covered when it reaches under the panel's
+      // width, also while it is scrolled out of sight.
+      const control = target.closest(COVERABLE_CONTROLS)
+      if (!control?.closest('[data-cp-scroll]')) return
+      const box = control.getBoundingClientRect()
+      const over = panel.getBoundingClientRect()
+      if (box.right > over.left && box.left < over.right) setChangelogOpen(false)
+    }
+    document.addEventListener('focusin', foldWhenCovering)
+    document.addEventListener('pointerdown', foldWhenCovering)
+    return () => {
+      document.removeEventListener('focusin', foldWhenCovering)
+      document.removeEventListener('pointerdown', foldWhenCovering)
+    }
   }, [changelogOpen])
 
   const toggleChangelog = (open: boolean) => {
     changelogToggled.current = true
     setChangelogOpen(open)
   }
+
   const [notice, setNotice] = useState<NoticeState | null>(null)
-  // The three dialogs. Each holds what it asks about, or null while closed.
-  const [leadAsk, setLeadAsk] = useState<{ opportunityId: string; itineraryId: string } | null>(null)
-  const [inactiveAsk, setInactiveAsk] = useState<{
-    opportunityId: string
-    leadId: string
-    newLeadId: string
-  } | null>(null)
-  const [newForm, setNewForm] = useState<{ name: string; agent: string } | null>(null)
+  // The notice whose leaving is held back: the pointer is on it, or focus is
+  // in it. Kept by the notice's key, so a hold never passes to the next one.
+  const [pointerOn, setPointerOn] = useState<number | null>(null)
+  const [focusIn, setFocusIn] = useState<number | null>(null)
+  const [newName, setNewName] = useState<string | null>(null)
+  // The agent picked in the Change Assigned Agent window. Null while it is
+  // closed (spec 004, row 2b).
+  const [agentPick, setAgentPick] = useState<string | null>(null)
   const counter = useRef(0)
+
+  // Where focus goes once the page has been drawn again, when a change takes
+  // away the control that held it. Run after the next render, then cleared.
+  const focusNext = useRef<(() => void) | null>(null)
+  useEffect(() => {
+    const run = focusNext.current
+    if (!run) return
+    focusNext.current = null
+    run()
+  })
 
   const nextNumber = () => {
     counter.current += 1
     return counter.current
   }
 
-  const findOpportunity = (id: string) => data.opportunities.find((opportunity) => opportunity.id === id)
+  const findOpportunity = (id: string | null) => data.opportunities.find((opportunity) => opportunity.id === id)
 
   // ---- Notices -------------------------------------------------------
 
-  const say = (message: ReactNode, actionLabel?: string, onAction?: () => void) => {
-    setNotice({ key: nextNumber(), message, actionLabel, onAction })
+  const say = (message: ReactNode, actionLabel?: string, onAction?: () => void, focusIds?: string[]) => {
+    setNotice({ key: nextNumber(), message, actionLabel, onAction, focusIds, returnTo: document.activeElement })
   }
 
-  /** A press that leaves the client page: the prototype stops there and says where it would go. */
+  // A notice leaves by itself after --duration-notice-stay, unless the
+  // pointer is on it or focus is in it; then the wait starts again when they leave.
+  const noticeHeld = notice !== null && (pointerOn === notice.key || focusIn === notice.key)
+  useEffect(() => {
+    if (!notice || noticeHeld) return
+    const stay = noticeStay()
+    if (!Number.isFinite(stay)) return
+    const timer = window.setTimeout(() => setNotice(null), stay)
+    return () => window.clearTimeout(timer)
+  }, [notice, noticeHeld])
+
+  /** The close button: the notice goes, and focus goes back to what it is
+      about, or to the control that was pressed. */
+  const closeNotice = () => {
+    if (!notice) return
+    const { focusIds, returnTo } = notice
+    setNotice(null)
+    focusNext.current = () => {
+      if (focusIds) focusFirst(focusIds)
+      else if (returnTo instanceof HTMLElement && returnTo.isConnected) returnTo.focus()
+    }
+  }
+
+  /** A placeholder was pressed: the prototype stops there and says where it would lead. */
   const leave = (target: LeaveTarget) => say(leaveWords[target])
 
-  /** Undo: the page goes back to how it was before the change. */
-  const restore = (before: PageData) => {
+  /** Undo: the page goes back to how it was before the change, and focus
+      goes to the control of the thing that changed back. */
+  const restore = (before: PageData, focusIds: string[]) => {
     setData(before)
     setNotice(null)
     const showing = before.opportunities.find((opportunity) => opportunity.id === before.showingId)
     if (showing?.group === 'past') setPastOpen(true)
+    focusNext.current = () => focusFirst(focusIds)
   }
 
   /** Makes a change and says so, with Undo. */
-  const applyWithUndo = (after: PageData, message: ReactNode) => {
+  const applyWithUndo = (after: PageData, message: ReactNode, focusIds: string[]) => {
     const before = data
     setData(after)
-    say(message, words.undo, () => restore(before))
+    say(message, words.undo, () => restore(before, focusIds), focusIds)
   }
 
   const withOpportunity = (id: string, change: (opportunity: Opportunity) => Opportunity): PageData => ({
@@ -112,56 +228,74 @@ export function ClientPage() {
     opportunities: data.opportunities.map((opportunity) => (opportunity.id === id ? change(opportunity) : opportunity)),
   })
 
-  // ---- The list ------------------------------------------------------
+  // ---- The side menu ---------------------------------------------------
 
   const show = (id: string) => setData({ ...data, showingId: id })
 
   // ---- Itinerary actions --------------------------------------------
 
+  /** A card was moved, by dragging its handle, by the arrow keys or by "Make
+      this the lead". Whatever stands at the top is the lead: when the move
+      changes the lead it is said, with Undo. A move among the options only
+      changes their order, and nothing is said. */
+  const onItineraryMove = (opportunity: Opportunity, itinerary: Itinerary, toIndex: number) => {
+    const at = nowStamp()
+    const after = withOpportunity(opportunity.id, (o) => moveTo(o, itinerary.id, toIndex, at))
+    const moved = after.opportunities.find((o) => o.id === opportunity.id)
+    const newLead = moved ? leadOf(moved) : undefined
+    if (newLead && newLead.id !== opportunity.leadId) {
+      applyWithUndo(
+        after,
+        <>
+          <strong>{newLead.name}</strong>
+          {words.nowLead}
+        </>,
+        cardControlIds(newLead.id),
+      )
+      return
+    }
+    // An Undo left on screen would take the page back to before this move as well.
+    setNotice(null)
+    setData(after)
+  }
+
   const onItineraryAction = (opportunity: Opportunity, itinerary: Itinerary, action: ItineraryAction) => {
     switch (action) {
-      case 'make-lead':
-        setNotice(null)
-        setLeadAsk({ opportunityId: opportunity.id, itineraryId: itinerary.id })
-        break
-      case 'make-inactive': {
-        if (itinerary.id !== opportunity.leadId) {
-          applyWithUndo(
-            withOpportunity(opportunity.id, (o) => setPlace(o, itinerary.id, 'inactive', nowStamp())),
-            <>
-              <strong>{itinerary.name}</strong>
-              {words.nowInactive}
-            </>,
-          )
-          break
-        }
-        // The lead: ask which itinerary becomes the lead.
-        const choices = otherActiveOf(opportunity)
-        if (choices.length === 0) break
-        setNotice(null)
-        setInactiveAsk({ opportunityId: opportunity.id, leadId: itinerary.id, newLeadId: choices[0].id })
-        break
-      }
-      case 'make-active':
+      case 'toggle-inactive': {
+        // The eye: the card fades or comes back where it stands. A proposal
+        // has its own eye; only the card whose eye was pressed changes.
+        const inactive = !isInactive(itinerary)
         applyWithUndo(
-          withOpportunity(opportunity.id, (o) => setPlace(o, itinerary.id, 'active', nowStamp())),
+          withOpportunity(opportunity.id, (o) => setInactive(o, itinerary.id, inactive, nowStamp())),
           <>
             <strong>{itinerary.name}</strong>
-            {words.nowActive}
+            {inactive ? words.nowInactive : words.nowActive}
           </>,
+          [eyeId(itinerary.id)],
         )
         break
+      }
       case 'duplicate': {
         const copyId = `copy-${nextNumber()}`
         setData(withOpportunity(opportunity.id, (o) => duplicate(o, itinerary.id, copyId, nowStamp())))
+        // Focus goes to the new copy, where the arrow keys on its handle can move it.
+        focusNext.current = () => focusFirst(cardControlIds(copyId))
         say(
           <>
-            <strong>{itinerary.name} (copy)</strong>
+            <strong>
+              {itinerary.name}
+              {words.copySuffix}
+            </strong>
             {words.wasAddedTo}
             {opportunity.name}.
           </>,
           words.openCopy,
-          () => leave('open-copy'),
+          // The notice is replaced by the placeholder's, so focus goes to the copy.
+          () => {
+            say(leaveWords['open-copy'], undefined, undefined, cardControlIds(copyId))
+            focusNext.current = () => focusFirst(cardControlIds(copyId))
+          },
+          cardControlIds(copyId),
         )
         break
       }
@@ -170,63 +304,26 @@ export function ClientPage() {
     }
   }
 
-  // Make this the lead
-  const leadOpportunity = leadAsk ? findOpportunity(leadAsk.opportunityId) : undefined
-  const leadItinerary = leadOpportunity?.itineraries.find((itinerary) => itinerary.id === leadAsk?.itineraryId)
-
-  const confirmLead = () => {
-    if (!leadOpportunity || !leadItinerary) return
-    setLeadAsk(null)
-    applyWithUndo(
-      withOpportunity(leadOpportunity.id, (o) => makeLead(o, leadItinerary.id, nowStamp())),
-      <>
-        <strong>{leadItinerary.name}</strong>
-        {words.nowLead}
-      </>,
-    )
-  }
-
-  // The lead made inactive
-  const inactiveOpportunity = inactiveAsk ? findOpportunity(inactiveAsk.opportunityId) : undefined
-  const inactiveLead = inactiveOpportunity ? leadOf(inactiveOpportunity) : undefined
-  const inactiveChoices = inactiveOpportunity ? otherActiveOf(inactiveOpportunity) : []
-
-  const confirmLeadInactive = () => {
-    if (!inactiveAsk || !inactiveOpportunity || !inactiveLead) return
-    const newLead = inactiveChoices.find((itinerary) => itinerary.id === inactiveAsk.newLeadId)
-    if (!newLead) return
-    setInactiveAsk(null)
-    applyWithUndo(
-      withOpportunity(inactiveOpportunity.id, (o) => makeLeadInactive(o, inactiveLead.id, newLead.id, nowStamp())),
-      <>
-        <strong>{inactiveLead.name}</strong>
-        {words.nowInactive} <strong>{newLead.name}</strong>
-        {words.nowLead}
-      </>,
-    )
-  }
-
   // ---- Opportunity actions ------------------------------------------
 
   const openNewOpportunity = () => {
     setNotice(null)
     // Pre-filled with the client's name, ready for the trip to be typed after it.
-    setNewForm({ name: `${client.name} `, agent: currentAgent })
+    setNewName(`${client.name} `)
   }
 
   const createOpportunity = () => {
-    if (!newForm || newForm.name.trim() === '') return
+    if (newName === null || newName.trim() === '') return
     const created: Opportunity = {
       id: `new-${nextNumber()}`,
-      name: newForm.name.trim(),
-      agent: newForm.agent,
+      name: newName.trim(),
       group: 'current',
       leadId: null,
       itineraries: [],
     }
     // A new, empty opportunity is first in Current, and showing.
     setData({ opportunities: [created, ...data.opportunities], showingId: created.id })
-    setNewForm(null)
+    setNewName(null)
     setNotice(null)
   }
 
@@ -239,19 +336,45 @@ export function ClientPage() {
     // Only an empty opportunity can be deleted.
     if (opportunity.itineraries.length > 0) return
     const left = data.opportunities.filter((o) => o.id !== opportunity.id)
+    // The next one to show. When the last opportunity is deleted there is
+    // none, and the page shows the client with no opportunities.
     const next = left.find((o) => o.group === 'current') ?? left[0]
-    if (!next) return
-    if (next.group === 'past') setPastOpen(true)
+    if (next?.group === 'past') setPastOpen(true)
+    const showingId = data.showingId === opportunity.id ? (next?.id ?? null) : data.showingId
+    // The opportunity and its menu are gone: focus goes to the side menu item
+    // now showing, or New Opportunity when there is none.
+    const nowShowing = showingId ? [menuItemId(showingId)] : [NEW_OPPORTUNITY_ID]
     applyWithUndo(
-      { opportunities: left, showingId: data.showingId === opportunity.id ? next.id : data.showingId },
+      { opportunities: left, showingId },
       <>
         <strong>{opportunity.name}</strong>
         {words.wasDeleted}
       </>,
+      // After Undo, the opportunity's own item; after the close button, the one now showing.
+      [menuItemId(opportunity.id), ...nowShowing],
     )
+    focusNext.current = () => focusFirst(nowShowing)
+  }
+
+  // ---- The client's Assigned Agent (spec 004, row 2b) ----------------
+
+  const openChangeAgent = () => {
+    setNotice(null)
+    // The window opens on the agent the client has now.
+    setAgentPick(client.assignedAgent)
+  }
+
+  /** Save: the header shows the agent that was picked. Nothing is saved
+      while the pick is still the agent the client has: Save is off then. */
+  const saveAgent = () => {
+    if (agentPick === null || agentPick === client.assignedAgent) return
+    onAssignAgent(agentPick)
+    setAgentPick(null)
   }
 
   // ---- The page ------------------------------------------------------
+
+  const hasOpportunities = data.opportunities.length > 0
 
   // The changelog of the opportunity that is open in the middle, the latest entry first.
   const showing = findOpportunity(data.showingId)
@@ -260,215 +383,318 @@ export function ClientPage() {
   const current = data.opportunities.filter((opportunity) => opportunity.group === 'current')
   const past = data.opportunities.filter((opportunity) => opportunity.group === 'past')
 
-  // WORKAROUND: a menu item made here from tokens. The design system's
-  // OpportunityRow always draws dates, status word and Sell Price, which the
-  // side menu does not show (owner, 2026-11-28).
+  // One opportunity in the side menu. Made here from tokens (spec 002). The
+  // item and its menu button are two buttons side by side in the list item,
+  // never one inside the other. The menu button is seen only while the item
+  // is hovered or holds keyboard focus, and is always reached with Tab.
   const menuItem = (opportunity: Opportunity) => {
     const lead = leadOf(opportunity)
+    const isShowing = opportunity.id === data.showingId
+    // The last word of the title and the status dot are kept together, so
+    // the dot never goes to a line on its own.
+    const cut = opportunity.name.lastIndexOf(' ') + 1
     return (
-      <li key={opportunity.id}>
+      <li key={opportunity.id} className="cp-menu__row" data-current={isShowing ? '' : undefined}>
         <button
+          id={menuItemId(opportunity.id)}
           className="cp-menu__item"
           type="button"
-          aria-current={opportunity.id === data.showingId ? 'true' : undefined}
+          aria-current={isShowing ? 'true' : undefined}
           onClick={() => show(opportunity.id)}
         >
           {/* The lead's status as a dot, right after the title. An empty opportunity has none. */}
           <span className="cp-menu__title">
-            {opportunity.name}
-            {lead ? (
-              <span className="cp-menu__dot">
-                <StatusDot status={lead.status} />
-              </span>
-            ) : null}
+            {opportunity.name.slice(0, cut)}
+            <span className="cp-menu__last">
+              {opportunity.name.slice(cut)}
+              {lead ? (
+                <span className="cp-menu__dot">
+                  <StatusDot itinerary={lead} />
+                </span>
+              ) : null}
+            </span>
           </span>
-          <span className="cp-menu__meta">
-            {opportunity.agent}
-            {words.menuJoin}
-            {lead ? formatItineraryCount(opportunity.itineraries.length) : words.noItineraries}
-          </span>
+          {/* The active lead and options, then those made inactive; proposals are not counted. */}
+          <span className="cp-menu__meta">{countLine(opportunity)}</span>
         </button>
+        {/* A placeholder: the menu behind it is not designed (decision 2026-12-03). */}
+        <span className="cp-menu__more">
+          <Button
+            variant="icon"
+            aria-label={words.moreActionsFor(opportunity.name)}
+            onClick={() => leave('opportunity-menu')}
+          >
+            <Icon name="more" />
+          </Button>
+        </span>
       </li>
     )
   }
 
+  // An opportunity with nothing in its changelog has no changelog on the
+  // page, folded or open (UX round 1, 2026-12-08, row 3).
+  const hasChangelog = hasOpportunities && changelog.length > 0
+
+  const columns = ['cp-columns', hasChangelog ? null : 'cp-columns--no-log', hasChangelog && changelogOpen ? 'cp-columns--log-open' : null]
+    .filter(Boolean)
+    .join(' ')
+
   return (
-    <main className="cp-page">
-      <header className="cp-client">
-        <div className="cp-client__who">
-          <h1 className="cp-client__name">{client.name}</h1>
-          <p className="cp-client__email">{client.email}</p>
-        </div>
-        <Button variant="outline" onClick={() => leave('client-details')}>
-          Client Details
-        </Button>
-      </header>
-
-      <div className={changelogOpen ? 'cp-columns cp-columns--log-open' : 'cp-columns'}>
-        {/* The side panel: the height of the window, in place while the page scrolls. */}
-        <div className="cp-list">
-          <div className="cp-list__inner">
-            {/* The page's one primary button, the full width of the column. */}
-            <div className="cp-list__new">
-              <Button variant="primary" onClick={openNewOpportunity}>
-                New Opportunity
-              </Button>
+    <>
+      {/* The top bar is drawn by the app, above this page and the Client
+          Details subpage alike (spec 003, row 2). */}
+      <main className="cp-page">
+        <header className="cp-client">
+          <div className="cp-client__who">
+            {/* The name, and right after it the edit icon that opens the Client
+                Details subpage (spec 004, row 2a). The header has no other way
+                in; the top bar's orange block still opens it. */}
+            <div className="cp-client__title">
+              <h1 className="cp-client__name">{client.name}</h1>
+              <span className="cp-client__edit">
+                <Button variant="icon" aria-label={words.editClientDetails} onClick={onOpenDetails}>
+                  <Icon name="edit" />
+                </Button>
+              </span>
             </div>
-
-            {/* The middle: takes the free space and scrolls on its own when it is long. */}
-            <div className="cp-list__groups">
-              <Group title={words.currentOpportunities} count={current.length} level={2}>
-                <ul className="cp-menu">{current.map(menuItem)}</ul>
-              </Group>
-
-              <Group
-                title={words.pastOpportunities}
-                count={past.length}
-                level={2}
-                foldable
-                open={pastOpen}
-                onOpenChange={setPastOpen}
-              >
-                <ul className="cp-menu">{past.map(menuItem)}</ul>
-              </Group>
+            {/* One line: the email, and beside it the client's one Assigned
+                Agent with its own edit icon, which opens the Change Assigned
+                Agent window (row 2b). */}
+            <div className="cp-client__line">
+              <p className="cp-client__email">{client.email}</p>
+              <div className="cp-client__agent">
+                <p className="cp-client__pair">
+                  <span className="cp-client__caption">{words.assignedAgent}</span>
+                  <span className="cp-client__value">{client.assignedAgent}</span>
+                </p>
+                <span className="cp-client__edit">
+                  <Button variant="icon" aria-label={words.changeAssignedAgent} onClick={openChangeAgent}>
+                    <Icon name="edit" />
+                  </Button>
+                </span>
+              </div>
             </div>
-
-            {/* Pinned to the foot of the panel. */}
-            <section className="cp-activity" aria-labelledby="cp-activity-heading">
-              <h2 className="cp-heading" id="cp-activity-heading">
-                Recent Activity
-              </h2>
-              <ul className="cp-activity__events">
-                {recentActivity.map((event) => (
-                  <li className="cp-activity__event" key={event.when}>
-                    <span className="cp-activity__what">{event.what}</span>
-                    <span className="cp-activity__line">
-                      {event.when}
-                      {words.activityJoin}
-                      {event.detail}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </section>
           </div>
-        </div>
+        </header>
 
-        <div className="cp-showing">
-          {data.opportunities.map((opportunity) => (
-            <OpportunityPanel
-              key={opportunity.id}
-              opportunity={opportunity}
-              hidden={opportunity.id !== data.showingId}
-              onRenameStart={() => setNotice(null)}
-              onRename={(name) => rename(opportunity, name)}
-              onDelete={() => deleteOpportunity(opportunity)}
-              onItineraryAction={(itinerary, action) => onItineraryAction(opportunity, itinerary, action)}
-              onLeave={leave}
-            />
-          ))}
+        <div className={columns}>
+          {/* The side menu: the height of the window, in place while the middle scrolls. */}
+          <div className="cp-list">
+            <div className="cp-list__inner">
+              {/* The page's one primary button, the full width of the column. */}
+              <div className="cp-list__new">
+                <Button variant="primary" id={NEW_OPPORTUNITY_ID} icon={<Icon name="add" />} onClick={openNewOpportunity}>
+                  {words.newOpportunity}
+                </Button>
+              </div>
 
-          {/* At the end of the middle's own scrolling content. */}
-          <p className="cp-foot">SAMPLE content: names, dates and prices are examples.</p>
-        </div>
+              {/* Takes the free space and scrolls on its own when it is long.
+                  A group with nothing in it has no heading. */}
+              <div className="cp-list__groups">
+                {current.length > 0 ? (
+                  <Group title={words.currentOpportunities} count={current.length} level={2}>
+                    <ul className="cp-menu">{current.map(menuItem)}</ul>
+                  </Group>
+                ) : null}
 
-        {/* The changelog: a secondary panel on the right, the height of the side
-            panel, that folds away to a slim strip (the start). Every entry of the
-            opened opportunity, the latest at the top. The count badge borrows a
-            class of the design system (the count of Group). */}
-        <div className="cp-log">
-          {changelogOpen ? null : (
-            <button
-              ref={showChangelogRef}
-              className="cp-logstrip"
-              type="button"
-              aria-expanded="false"
-              aria-controls="cp-changelog-panel"
-              aria-label={words.showChangelog(changelog.length)}
-              onClick={() => toggleChangelog(true)}
-            >
-              <span className="cp-chevron cp-chevron--left" aria-hidden="true" />
-              <span className="cp-heading cp-logstrip__word">{words.changelog}</span>
-              {changelog.length > 0 ? <span className="ds-group__count">{changelog.length}</span> : null}
-            </button>
-          )}
-          <section
-            className="cp-changelog"
-            id="cp-changelog-panel"
-            aria-labelledby="cp-changelog-heading"
-            hidden={!changelogOpen}
-          >
-            <div className="cp-changelog__head">
-              <h2 className="cp-heading" id="cp-changelog-heading">
-                {words.changelog}
-              </h2>
-              {changelog.length > 0 ? <span className="ds-group__count">{changelog.length}</span> : null}
-              {/* WORKAROUND: the Button component cannot carry aria-expanded, so this
-                  borrows the class names of the Button for its look and focus mark. */}
-              <button
-                ref={hideChangelogRef}
-                className="ds-button ds-button--outline cp-icon-button cp-changelog__hide"
-                type="button"
-                aria-expanded="true"
-                aria-controls="cp-changelog-panel"
-                aria-label={words.hideChangelog}
-                onClick={() => toggleChangelog(false)}
-              >
-                <span className="cp-chevron cp-chevron--right" aria-hidden="true" />
-              </button>
+                {past.length > 0 ? (
+                  <Group
+                    title={words.pastOpportunities}
+                    count={past.length}
+                    level={2}
+                    foldable
+                    open={pastOpen}
+                    onOpenChange={setPastOpen}
+                  >
+                    <ul className="cp-menu">{past.map(menuItem)}</ul>
+                  </Group>
+                ) : null}
+              </div>
+
+              {/* Pinned to the foot of the side menu. */}
+              <section className="cp-activity" aria-labelledby="cp-activity-heading">
+                <h2 className="cp-heading" id="cp-activity-heading">
+                  <FoldToggle open={activityOpen} onOpenChange={setActivityOpen} controls="cp-activity-events">
+                    {words.recentActivity}
+                  </FoldToggle>
+                </h2>
+                {/* A plain holder carries `hidden`: the list is a flex column
+                    and would not hide by itself. Folded, the box holds only
+                    the heading row. */}
+                <div id="cp-activity-events" hidden={!activityOpen}>
+                  <ul className="cp-activity__events">
+                    {sample.recentActivity.map((event) => (
+                      <li className="cp-activity__event" key={event.when}>
+                        <span className="cp-activity__what">{event.what}</span>
+                        <span className="cp-activity__line">
+                          {event.when}
+                          {words.activityJoin}
+                          {event.detail}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
             </div>
-            <ol className="cp-changelog__list" key={data.showingId}>
-              {changelog.map((entry) => (
-                <li className="cp-changelog__entry" key={entry.key}>
-                  <span className="cp-changelog__when">
-                    <span>{entry.when}</span>
-                    <span className="cp-changelog__tag">{entry.tag}</span>
+          </div>
+
+          {/* The middle. Its frame holds still and holds the notice at its
+              foot; inside it, the content scrolls on its own. A dragged card
+              makes it scroll by itself near its top and bottom edges. */}
+          <div className="cp-middle">
+            <div className="cp-showing" data-cp-scroll>
+              {hasOpportunities ? (
+                data.opportunities.map((opportunity) => (
+                  <OpportunityPanel
+                    key={opportunity.id}
+                    opportunity={opportunity}
+                    hidden={opportunity.id !== data.showingId}
+                    onRenameStart={() => setNotice(null)}
+                    onRename={(name) => rename(opportunity, name)}
+                    onDelete={() => deleteOpportunity(opportunity)}
+                    onItineraryAction={(itinerary, action) => onItineraryAction(opportunity, itinerary, action)}
+                    onItineraryMove={(itinerary, toIndex) => onItineraryMove(opportunity, itinerary, toIndex)}
+                    onLeave={leave}
+                  />
+                ))
+              ) : (
+                <EmptyState
+                  title={words.noOpportunities}
+                  actions={
+                    <Button variant="text" icon={<Icon name="add" />} onClick={openNewOpportunity}>
+                      {words.newOpportunity}
+                    </Button>
+                  }
+                >
+                  {words.firstOpportunity}
+                </EmptyState>
+              )}
+
+              {/* The foot, at the end of the middle's own scrolling content. */}
+              <footer className="cp-foot">
+                <p className="cp-foot__line">{words.sampleLine}</p>
+              </footer>
+            </div>
+
+            {/* The notice, at the foot of the middle column. Focus is not moved
+                to it. The box around it only listens for the pointer and focus,
+                so the notice does not leave while it is being read or used. */}
+            {notice ? (
+              <div
+                className="cp-notice"
+                onPointerEnter={() => setPointerOn(notice.key)}
+                onPointerLeave={() => setPointerOn(null)}
+                onFocus={() => setFocusIn(notice.key)}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocusIn(null)
+                }}
+              >
+                <Notice
+                  key={notice.key}
+                  placement="column"
+                  actionLabel={notice.actionLabel}
+                  onAction={notice.onAction}
+                  onClose={closeNotice}
+                  closeLabel={words.close}
+                >
+                  {notice.message}
+                </Notice>
+              </div>
+            ) : null}
+          </div>
+
+          {/* The changelog: a side panel on the right that folds away to a slim
+              strip with its count (the start). Every entry of the opened
+              opportunity, the latest at the top. A client with no opportunities,
+              or an opportunity with no entries, has nothing to show, so there
+              is no strip and no panel. */}
+          {hasChangelog ? (
+            <div className="cp-log">
+              {changelogOpen ? null : (
+                <button
+                  ref={showChangelogRef}
+                  className="cp-logstrip"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls={CHANGELOG_PANEL_ID}
+                  aria-label={words.showChangelog(changelog.length)}
+                  title={words.showChangelog(changelog.length)}
+                  onClick={() => toggleChangelog(true)}
+                >
+                  <span className="cp-logstrip__mark">
+                    <Icon name="chevron-left" />
                   </span>
-                  <span>{entry.text}</span>
-                </li>
-              ))}
-            </ol>
-          </section>
+                  <span className="cp-heading cp-logstrip__word">{words.changelog}</span>
+                  {changelog.length > 0 ? <span className="cp-count">{changelog.length}</span> : null}
+                </button>
+              )}
+              <section
+                className="cp-changelog"
+                id={CHANGELOG_PANEL_ID}
+                aria-labelledby="cp-changelog-heading"
+                hidden={!changelogOpen}
+              >
+                <div className="cp-changelog__head">
+                  <h2 className="cp-heading" id="cp-changelog-heading">
+                    {words.changelog}
+                  </h2>
+                  {changelog.length > 0 ? <span className="cp-count">{changelog.length}</span> : null}
+                  <span className="cp-changelog__hide">
+                    <Button
+                      variant="icon"
+                      id={HIDE_CHANGELOG_ID}
+                      aria-label={words.hideChangelog}
+                      aria-expanded={true}
+                      aria-controls={CHANGELOG_PANEL_ID}
+                      onClick={() => toggleChangelog(false)}
+                    >
+                      <Icon name="chevron-right" />
+                    </Button>
+                  </span>
+                </div>
+                <ol className="cp-changelog__list" key={data.showingId}>
+                  {changelog.map((entry) => (
+                    <li className="cp-changelog__entry" key={entry.key}>
+                      <span className="cp-changelog__when">{entry.when}</span>
+                      {entry.detail !== undefined ? (
+                        <>
+                          <span className="cp-changelog__name">{entry.name}</span>
+                          <span>{entry.detail}</span>
+                        </>
+                      ) : (
+                        <span>
+                          <span className="cp-changelog__name">{entry.name}</span>
+                          {entry.after}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            </div>
+          ) : null}
         </div>
-      </div>
 
-      <MakeLeadDialog
-        ask={
-          leadOpportunity && leadItinerary
-            ? { opportunity: leadOpportunity, itinerary: leadItinerary, leadNow: leadOf(leadOpportunity) }
-            : null
-        }
-        onCancel={() => setLeadAsk(null)}
-        onConfirm={confirmLead}
-      />
-
-      <LeadInactiveDialog
-        ask={
-          inactiveAsk && inactiveLead
-            ? { lead: inactiveLead, choices: inactiveChoices, newLeadId: inactiveAsk.newLeadId }
-            : null
-        }
-        onChoose={(newLeadId) => {
-          if (inactiveAsk) setInactiveAsk({ ...inactiveAsk, newLeadId })
-        }}
-        onCancel={() => setInactiveAsk(null)}
-        onConfirm={confirmLeadInactive}
-      />
-
-      <NewOpportunityDialog
-        form={newForm}
-        agents={agents}
-        clientName={client.name}
-        onChange={setNewForm}
-        onCancel={() => setNewForm(null)}
-        onCreate={createOpportunity}
-      />
-
-      {notice ? (
-        <Notice key={notice.key} actionLabel={notice.actionLabel} onAction={notice.onAction}>
-          {notice.message}
-        </Notice>
-      ) : null}
-    </main>
+        {/* While the subpage is showing, the window is closed: an open window
+            on a hidden page would still hold the whole page still. It opens
+            again, as it was left, on return. */}
+        <NewOpportunityDialog
+          name={away ? null : newName}
+          clientName={client.name}
+          onChange={setNewName}
+          onCancel={() => setNewName(null)}
+          onCreate={createOpportunity}
+        />
+        <ChangeAgentDialog
+          picked={away ? null : agentPick}
+          current={client.assignedAgent}
+          agents={sampleAgents}
+          onChange={setAgentPick}
+          onCancel={() => setAgentPick(null)}
+          onSave={saveAgent}
+        />
+      </main>
+    </>
   )
 }

@@ -1,26 +1,43 @@
 import { Status } from '@ds/components/Status/Status.tsx'
-import type { StatusTone } from '@ds/components/Status/Status.tsx'
-import type { BookingStatus } from '../../data/types.ts'
+import type { StatusToneName } from '@ds/components/Status/Status.tsx'
+import type { BookingStatus, Itinerary } from '../../data/types.ts'
+import { words } from './words.ts'
 
-// Which booking status gets which dot: chosen 2026-11-27 (Status README).
-const TONES: Record<BookingStatus, StatusTone> = {
-  Quoted: 'on-request',
-  Confirmed: 'available',
-  Cancelled: 'not-available',
-  // A change proposal the client has not paid for: the amber dot (lead's brief, 2026-11-28).
-  'Awaiting payment': 'on-request',
+// Which booking status gets which dot (spec 002, "Statuses").
+const TONES: Record<BookingStatus, StatusToneName> = {
+  Quoted: 'neutral',
+  Confirmed: 'green',
+  Cancelled: 'red',
 }
 
-export function StatusWord({ status }: { status: BookingStatus }) {
-  return <Status tone={TONES[status]}>{status}</Status>
+/** The status an itinerary shows. An itinerary with stays that failed to book
+    shows the count in amber, worked out from the data: "1 of 4 stays not
+    confirmed". Every other itinerary shows the status it was given. */
+function shownStatus(itinerary: Itinerary): { tone: StatusToneName; word: string } {
+  const notConfirmed = (itinerary.staysNotConfirmed ?? []).filter((stay) => itinerary.stays.includes(stay))
+  if (notConfirmed.length > 0) {
+    return { tone: 'amber', word: words.staysNotConfirmed(notConfirmed.length, itinerary.stays.length) }
+  }
+  return { tone: TONES[itinerary.status], word: itinerary.status }
 }
 
-/** The dot alone, for the side menu (owner, 2026-11-28). The word is not on
-    screen; it is kept for a screen reader, so the dot is never the only sign. */
-export function StatusDot({ status }: { status: BookingStatus }) {
+/** The status on a card: the dot and the word, in the sand pill. */
+export function StatusWord({ itinerary }: { itinerary: Itinerary }) {
+  const { tone, word } = shownStatus(itinerary)
   return (
-    <Status tone={TONES[status]}>
-      <span className="cp-hidden">{status}</span>
+    <Status tone={tone} pill>
+      {word}
+    </Status>
+  )
+}
+
+/** The dot alone, for the side menu. The word is not on screen; it is kept
+    for a screen reader, so the dot is never the only sign. */
+export function StatusDot({ itinerary }: { itinerary: Itinerary }) {
+  const { tone, word } = shownStatus(itinerary)
+  return (
+    <Status tone={tone}>
+      <span className="cp-hidden">{word}</span>
     </Status>
   )
 }

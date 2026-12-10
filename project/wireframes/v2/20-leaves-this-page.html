@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>v2: Where the journey leaves this page (wireframe)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-width:1440px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#111;background:#fff}
+a{color:#111}
+h1,h2,h3,h4,p,dl,dd{margin:0}
+h1{font-size:24px;line-height:1.25}h2{font-size:20px;line-height:1.3}h3{font-size:16px}h4{font-size:14px}
+:focus-visible{outline:3px solid #111;outline-offset:2px}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.muted{color:#555}.small{font-size:12px}
+.sample{display:inline-block;font-size:10px;font-weight:400;letter-spacing:.06em;border:1px dashed #777;color:#555;background:#fff;padding:0 4px;margin-left:6px;vertical-align:middle}
+.wf{background:#eee;border-bottom:2px dashed #777;padding:8px 60px;font-size:12px;line-height:1.5;color:#333}
+.wfline{margin-top:8px;border-top:1px dashed #999;padding-top:4px}
+.top{display:flex;align-items:center;gap:12px;height:56px;padding:0 60px;background:#444;color:#fff;font-size:13px}
+.top span{border:1px solid #bbb;padding:4px 10px}.top .sp{flex:1;border:0}.top small{color:#ccc}
+.page{width:1440px;padding:20px 60px 140px}
+.chead{margin-bottom:12px}.chead h1{margin:2px 0}
+.tabs{display:flex;border-bottom:1px solid #111;margin:16px 0 20px}
+.tabs a,.tabs span{padding:8px 16px;border:1px solid #111;border-bottom:0;margin-right:4px;text-decoration:none}
+.tabs .on{background:#111;color:#fff;font-weight:600}
+.cols{display:grid;grid-template-columns:992px 300px;gap:28px;align-items:start}
+.box{border:1px solid #111;padding:16px}.side h3{margin-bottom:8px}
+.btn{display:inline-block;border:1px solid #111;background:#fff;color:#111;padding:6px 12px;font:inherit;line-height:1.45;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.main{border-width:2px;font-weight:600;padding:5px 11px}
+.btn.off{color:#777;border-color:#999;border-style:dashed;cursor:not-allowed}
+.word{display:inline-block;border:1px solid #111;padding:0 6px;font-size:12px;font-weight:600;white-space:nowrap;vertical-align:middle}
+.word.lead{background:#111;color:#fff}.word.inactive{border-style:dashed;border-color:#555;color:#555}.word.new{border-style:double;border-width:3px}
+.lhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cap{margin-bottom:12px}
+.grp{margin-bottom:20px}.grp>h3{margin-bottom:8px}
+details.fold>summary{cursor:pointer;list-style:none;padding:8px 0}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary>h3,details.fold>summary>h4{display:inline}
+details.fold>summary::after{content:"Show";text-decoration:underline;margin-left:12px;font-size:12px}
+details.fold[open]>summary::after{content:"Hide"}
+details.fold.inline>summary{padding:4px 0 0;font-size:12px}
+details.menu{position:relative;display:inline-block;vertical-align:middle}
+details.menu>summary{list-style:none;display:inline-block;border:1px solid #111;padding:6px 12px;cursor:pointer;background:#fff;white-space:nowrap}
+details.menu>summary::-webkit-details-marker{display:none}
+details.menu>summary::after{content:" \25BE"}
+details.menu>ul{position:absolute;right:0;top:100%;z-index:20;margin:2px 0 0;padding:4px 0;list-style:none;background:#fff;border:1px solid #111;min-width:250px;box-shadow:4px 4px 0 #bbb;text-align:left;white-space:normal}
+details.menu.left>ul{left:0;right:auto}
+details.menu li a,details.menu li>span{display:block;padding:6px 12px;text-decoration:none}
+details.menu li a:hover{background:#eee}
+details.menu li.na>span{color:#666}
+details.menu li.na>small{display:block;padding:0 12px 6px;color:#444}
+.wfpop{display:block;margin:4px 8px;padding:4px 8px;border:1px dashed #777;background:#eee;font-size:12px;font-weight:400;color:#333;max-width:340px;white-space:normal;text-align:left}
+.obar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.room{border:1px dashed #777;background:#f6f6f6;color:#444;font-size:12px;padding:10px 12px;margin:8px 0 16px}
+.sub{margin:16px 0 8px}.sub0{margin:0 0 4px}
+.empty{border:1px dashed #111;padding:24px}.empty p+p{margin-top:8px}
+.empty.slim{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}
+.skel{height:46px;background:#e4e4e4;border:1px solid #ccc;margin-bottom:8px}.skel.tall{height:92px}.skel.panelskel{height:420px}
+.card{display:grid;grid-template-columns:88px minmax(0,1fr) 200px 112px;gap:16px;border:1px solid #111;padding:12px;margin-bottom:8px;background:#fff}
+.card .ph{height:66px;background:#e4e4e4;border:1px solid #bbb;display:flex;align-items:center;justify-content:center;font-size:12px;color:#555}
+.ctitle{margin-bottom:2px}
+dl.facts{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:6px}
+dl.facts div{display:flex;gap:6px}dl.facts dt{color:#555}dl.facts dt::after{content:":"}dl.facts dd{font-weight:600}
+.cost dl.facts{display:block}.cost dl.facts div{justify-content:space-between}
+.cact{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.card.stack{grid-template-columns:88px minmax(0,1fr) 112px}
+.card.stack .cost{grid-column:1/-1;grid-row:2;display:flex;gap:20px;align-items:baseline;border-top:1px solid #bbb;padding-top:8px}
+.card.stack .cost dl.facts{display:flex;margin-top:0}
+.ohead,.osum{display:grid;grid-template-columns:minmax(0,1fr) 168px 84px 80px 126px 92px 44px;gap:12px;align-items:center;padding:10px 16px}
+.ohead{font-size:12px;color:#555;border:1px solid #111;padding-top:4px;padding-bottom:4px}
+.orow{display:block;border:1px solid #111;border-top:0}
+.orow>summary{list-style:none;cursor:pointer}
+.orow>summary::-webkit-details-marker{display:none}
+.orow .tog::after{content:"Open";text-decoration:underline;font-size:12px}
+.orow[open]>summary .tog::after{content:"Close"}
+.orow[open]>summary,.orow.open>.osum{background:#eee;border-bottom:1px solid #111}
+.osum.renaming{display:block}
+.span3{grid-column:span 3}
+.obody{padding:16px}
+.panes{display:grid;grid-template-columns:360px minmax(0,1fr);gap:28px;align-items:start}
+.left h3{margin:12px 0 8px}.left .side{margin-top:24px}.left .side h3{margin-top:0}
+.olist{list-style:none;margin:0 0 4px;padding:0}
+.oitem{display:block;border:1px solid #111;border-top-width:0;padding:10px 12px;text-decoration:none}
+.olist li:first-child .oitem{border-top-width:1px}
+.oitem>span,.oitem>b{display:block}
+.oitem .showing{display:none;float:right;font-size:12px;font-weight:600;border:1px solid #111;padding:0 6px;background:#fff}
+.oitem.on{border-left-width:6px;padding-left:7px;background:#eee}
+.oitem.on .showing{display:block}
+.panel{border:1px solid #111;padding:20px}
+.phead{display:flex;align-items:center;gap:12px;margin-bottom:12px}.phead.top0{margin-top:8px}
+.leadrow{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:16px;align-items:start}.leadrow .room{margin:0}
+.vrow{border:1px solid #111;padding:10px 12px;margin-bottom:8px}
+.vtop{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.vtop .grow{flex:1;min-width:220px}
+table{border-collapse:collapse;width:100%;border:1px solid #111}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #111;vertical-align:top}
+th{font-size:12px;color:#555;font-weight:400}
+.num{text-align:right}
+tr.main td{border-bottom:0;padding-bottom:4px}tr.more td{padding-top:0}
+td.act{white-space:nowrap;text-align:right}td.act>a{margin-right:8px}
+.back{margin-bottom:8px}
+.rn{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rn input{font:inherit;font-size:18px;font-weight:600;padding:6px 8px;border:2px solid #111;width:460px}
+.fmsg{font-size:12px;font-weight:600;margin-top:4px;flex-basis:100%}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}
+.dialog{position:fixed;z-index:50;top:150px;left:50%;transform:translateX(-50%);width:500px;max-width:calc(100vw - 16px);background:#fff;border:2px solid #111;padding:20px}
+.dialog h2{margin:0 60px 12px 0}
+.dialog .x{position:absolute;top:18px;right:20px;font-size:12px}
+.dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.dialog p+p{margin-top:8px}
+.dfacts div{display:grid;grid-template-columns:90px 1fr;gap:8px;padding:8px 0;border-top:1px solid #bbb}
+.dfacts dt{color:#555}.dfacts{margin-bottom:8px;border-bottom:1px solid #bbb}
+.field{margin-top:12px}.field label,.field .lbl{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
+.field input,.field select{width:100%;font:inherit;padding:8px;border:1px solid #111;background:#fff;color:#111}
+.field.big input{font-size:18px;padding:10px;border-width:2px}
+.choices{border:1px solid #111;margin:12px 0 0;padding:8px 12px}
+.choices legend{font-size:12px;font-weight:600;padding:0 4px}
+.choices label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.err{border:1px solid #111;border-left-width:6px;padding:8px 10px;margin-top:12px}
+.notice{position:fixed;left:60px;bottom:24px;z-index:30;background:#111;color:#fff;padding:12px 16px;display:flex;gap:16px;align-items:center;max-width:760px}
+.notice a{color:#fff;font-weight:600;white-space:nowrap}
+.notice .sample{color:#ccc;border-color:#aaa;background:transparent;margin-left:0}
+.lede{margin:8px 0 16px;max-width:820px}
+.exit{border:1px solid #999;padding:12px 16px;margin:12px 0;max-width:820px}
+.exit h2{font-size:16px;margin-bottom:4px}
+.exit:target{border:3px solid #111}
+.exit:target h2::after{content:" (the one you pressed)";font-weight:400;font-size:12px}
+</style>
+</head>
+<body>
+<aside class="wf" aria-label="Wireframe note">
+<p><b>v2 · 20-leaves-this-page</b> · Wireframe note, not part of the design. Version 2: the list stays on the left and the picked opportunity shows beside it. A control that is not wired on this page says so when pressed.</p>
+<p><b>Shows:</b> Map 02, steps 2.7, 2.11, 2.13 and 2.14; Map 06, step 6.5; Map 01, step 1.8.</p>
+<p><b>Picks the owner can overrule:</b> Share Client Portal and Import Booking are kept as today (UN-08, UN-09); the first itinerary to arrive is the lead by itself (UN-10).</p>
+<p><b>SAMPLE:</b> the clients, opportunities, itineraries, dates, prices and every message are sample content. So are the labels the flow maps and this wireframe had to add, such as New Opportunity, Rename, Delete, More, Make inactive, Make active, Make Lead, Create, Save, Try Again, Undo, Other versions, New copy, Show and Hide. Agent names and today's labels (Build New Itinerary, Import Booking, Share Client Portal, Edit Itinerary, Cost Summary) come from the client's current page.</p>
+<p><b>Go to:</b> <a href="01-client-opportunities.html">The opportunity, open</a> · <a href="01-client-opportunities.html">Start of this version</a></p>
+</aside>
+<div id="app">
+<header class="top" aria-label="Top bar, as today, not wired"><span>Navigation Menu</span><span>Home</span><small>Top bar as today, not wired</small><span class="sp"></span><span>Masquerade</span><span>search</span><span>Client: Claire Whitman</span></header>
+<main class="page">
+<h1>The journey leaves the client page here</h1>
+<p class="lede">This page is a stand-in, not a design. The wireframe stops at the click. Each block says where the button goes and what comes back.</p>
+<section class="exit" id="edit-itinerary"><h2>Edit Itinerary</h2><p>Opens Edit Itinerary, an existing page outside this project (Map 02, step 2.7). Its Client Details link brings the designer back to the client page.</p></section>
+<section class="exit" id="build-new-itinerary"><h2>Build New Itinerary</h2><p>Goes to the builder (Map 02, step 2.11). Pressed inside an opportunity, the client and the opportunity are already known, so the builder does not ask for them. When the quote is generated, the new itinerary belongs to that opportunity; the first itinerary in an opportunity becomes the lead by itself (pick UN-10). If the designer leaves the builder without finishing, nothing is created. Pressed for a client with no opportunities, the builder makes the first opportunity when the quote is generated (pick UN-06).</p></section>
+<section class="exit" id="import-booking"><h2>Import Booking</h2><p>No source shows what Import Booking opens today (Map 02, step 2.13). It is kept as it is (pick UN-09), and the imported booking lands in the opportunity it was pressed in.</p></section>
+<section class="exit" id="share-client-portal"><h2>Share Client Portal</h2><p>No source shows what this action does today (Map 02, step 2.14). It does the same as today, placed in each opportunity (pick UN-08). Clients never see opportunities.</p></section>
+<section class="exit" id="copy-to-builder"><h2>Copy to Builder</h2><p>Goes to the builder with everything preloaded (Map 06, step 6.5). Once the quote is generated, the copy is in the same opportunity as the itinerary it was made from, and shows as on the page where a copy arrives.</p></section>
+<section class="exit" id="client-details"><h2>Client Details</h2><p>The Client Details tab is unchanged and is not redrawn (Map 01, step 1.8).</p></section>
+<p><a class="btn main" href="01-client-opportunities.html" data-back>Back</a></p>
+</main>
+</div>
+
+
+<script>
+(function () {
+  // A control that is not wired on this page says where the same control is wired.
+  document.addEventListener("click", function (e) {
+    var u = e.target.closest ? e.target.closest("[data-unwired]") : null;
+    if (u) {
+      e.preventDefault();
+      var old = document.querySelector(".wfpop");
+      if (old) old.remove();
+      var n = document.createElement("span");
+      n.className = "wfpop";
+      n.setAttribute("role", "status");
+      n.textContent = "Wireframe note: this is not wired on this page. " + u.getAttribute("data-unwired") + " ";
+      var go = u.getAttribute("data-go");
+      if (go) { var a = document.createElement("a"); a.href = go; a.textContent = "Go there"; n.appendChild(a); }
+      u.insertAdjacentElement("afterend", n);
+      return;
+    }
+    var b = e.target.closest ? e.target.closest("[data-back]") : null;
+    if (b && history.length > 1) { e.preventDefault(); history.back(); return; }
+    document.querySelectorAll("details.menu[open]").forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
+  });
+  // Esc closes an open menu, or leaves a dialog or an edit by its Cancel.
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var open = document.querySelector("details.menu[open]");
+    if (open) { open.open = false; return; }
+    var c = document.querySelector("[data-esc]");
+    if (c) location.href = c.getAttribute("href");
+  });
+  // Version 2: pressing an opportunity in the list shows it beside the list.
+  document.querySelectorAll("[data-sel]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var id = a.getAttribute("data-sel");
+      document.querySelectorAll(".panel").forEach(function (p) { p.hidden = p.id !== "p-" + id; });
+      document.querySelectorAll("[data-sel]").forEach(function (x) {
+        var on = x === a;
+        x.classList.toggle("on", on);
+        if (on) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current");
+      });
+    });
+  });
+  // A name field: no empty names. Used by the New Opportunity dialog and by Rename.
+  function nameForm(formId, inputId, msgId, selectAll) {
+    var form = document.getElementById(formId);
+    if (!form) return;
+    var f = document.getElementById(inputId), m = document.getElementById(msgId), btn = form.querySelector("button[type=submit]");
+    function check(show) {
+      var ok = f.value.trim() !== "";
+      btn.classList.toggle("off", !ok);
+      btn.setAttribute("aria-disabled", ok ? "false" : "true");
+      if (ok) { m.hidden = true; f.removeAttribute("aria-invalid"); }
+      else if (show) { m.hidden = false; f.setAttribute("aria-invalid", "true"); }
+      return ok;
+    }
+    f.addEventListener("input", function () { check(false); });
+    form.addEventListener("submit", function (e) { e.preventDefault(); if (check(true)) location.href = form.getAttribute("data-go"); else f.focus(); });
+    f.focus();
+    if (selectAll) f.select(); else f.setSelectionRange(f.value.length, f.value.length);
+  }
+  nameForm("newf", "opp-name", "name-msg", false);
+  nameForm("rnf", "rn", "rn-msg", true);
+  var first = document.querySelector("[data-focus]");
+  if (first) first.focus();
+})();
+</script>
+</body>
+</html>

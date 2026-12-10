@@ -1,5 +1,6 @@
 /* Dialog: a small window over the page, for one question or one short form.
-   Paper, 16 radius, a shadow because it floats. Tokens only. */
+   In the kit's look: Paper, 16 corners, 40 padding, the raised shadow because
+   it floats. Tokens only. */
 
 .ds-dialog {
   box-sizing: border-box;
@@ -8,7 +9,7 @@
   margin: auto;
   padding: var(--space-10);
   border: 0;
-  border-radius: var(--radius-large);
+  border-radius: var(--radius-outer);
   background: var(--color-surface-raised);
   box-shadow: var(--shadow-raised);
   color: var(--color-text);
@@ -36,7 +37,8 @@
 
 .ds-dialog__title {
   margin: 0;
-  padding-top: var(--space-2);
+  /* Lines the title up with the 32 px close button beside it. */
+  padding-top: var(--space-0-5);
   font-family: var(--font-family-title);
   font-size: var(--font-size-title);
   font-weight: var(--font-weight-regular);
@@ -94,12 +96,12 @@
   box-sizing: border-box;
   min-height: var(--target-min);
   padding: var(--space-3);
-  border-top: var(--border-width) solid var(--color-border);
+  border-top: var(--border-width) solid var(--color-border-inner);
   cursor: pointer;
 }
 
 .ds-choice-list__option:last-child {
-  border-bottom: var(--border-width) solid var(--color-border);
+  border-bottom: var(--border-width) solid var(--color-border-inner);
 }
 
 .ds-choice-list__option:hover {

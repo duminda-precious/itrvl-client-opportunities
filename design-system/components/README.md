@@ -1,18 +1,20 @@
 # Components
 
-One folder per component, named from big to small: `Button/`, `Field/`, `ListRow/`.
+One folder per component, named from big to small: `Button/`, `Field/`, `ItineraryCard/`.
 
 Each folder holds:
 
 - the component itself;
 - its styles, using tokens only;
-- a `README.md` documenting it: when to use it, its variants and sizes, its states, its accessibility (role, keyboard, focus, touch target), do and don't, and its known gaps.
+- a `README.md` documenting it: when to use it, its variants and sizes, its props, its states, its accessibility (role, keyboard, focus, touch target, measured contrast), do and don't, and its known gaps. A component added after phase 5 also says why it was added: the problem, what almost fit, and the proposal.
 
 ## What every component has
 
 - **States,** as they apply: default, pressed or hover, focus, disabled, loading, error, empty.
-- **A visible focus state,** and a touch target of at least `--target-min`.
+- **A visible focus state,** and an area of at least `--target-min` (44 px) that answers a press, even where the control is drawn 32 or 34 px tall.
 - **No raw values.** Colour, size, spacing and duration come from `tokens.css`.
+- **No shadow on anything that sits on the page.** Shadows are for things that float: a menu, a dialog, a notice, a card while it is dragged.
+- **Words are passed in,** never written inside a component, so wording can change without touching the system.
 
 ## Adding one
 
@@ -20,26 +22,57 @@ A component is added because a spec needs it and the owner has agreed, never in 
 
 ## What exists
 
-Built in phase 5 for wireframe version 2. `all-components.html` in this folder shows every one with its states; open it by double-click.
+`all-components.html` in this folder shows every one with its states; open it by double-click.
+
+Since 2026-12-03 the look is the client's ROW components kit (`project/sources/2026-12-01-round-2/3 ROW Components Kit.html`), by the owner's decision of that day.
+
+### Used by spec 002 (the client page, round 2)
+
+The last column says what changed on 2026-12-03, then on 2026-12-04, after the first audit of the round 2 page, and then on 2026-12-05, for the owner's decisions of that day.
+
+| Folder | What it is | Named variants | On 2026-12-03 |
+|---|---|---|---|
+| `Icon/` | A line icon in the colour of its text | `Icon/Medium`, `Icon/Small`; 24 names | new. 2026-12-04: `close` added. 2026-12-05: `view-off` added. 2026-12-08: `menu`, `masks` and `people` added, for the TopBar. 2026-12-10: `branch` added, for a proposal's changes heading, and `warning`, for a stay that is not confirmed |
+| `Button/` | A button, or a link that leaves the page | `Button/Primary`, `/Soft`, `/Outline`, `/Text`, `/Icon`; unavailable | changed: the kit's sizes and shapes; `Button/Icon` added. 2026-12-04: Button/Text answers a press over at least 44 px of width. 2026-12-05: `aria-pressed` added, for a toggle. 2026-12-08: `title` added (a Button/Icon shows its name as the browser's hover tip); an unavailable Button/Icon is drawn lighter, Sand 20 |
+| `Status/` | A booking status: a dot plus the word | `Status/Plain`, `Status/Pill`; tones neutral, amber, green, red | changed: the kit's dot with a soft ring |
+| `Flag/` | A few words that say something needs doing | `Flag/Amber`, `Flag/Red` | new. 2026-12-10: no longer used on a stay (ItineraryCard marks the stay itself); kept, unchanged |
+| `Tag/` | A word that names a kind, after a name | `Tag/Outline` (the default), `Tag/Solid`, `Tag/Label` | new. 2026-12-04: Solid and Label added |
+| `Label/` | A word that says where something stands | `Label/Current`, `/Past`; kept: `/Lead`, `/Active`, `/Inactive`, `/Showing`, `/NewCopy` | restyled |
+| `SectionHeading/` | A heading for a part of a page | `SectionHeading/Main`, `SectionHeading/Sub` | new |
+| `Group/` | A heading with a count that can fold and unfold | `Group/Fixed`, `Group/Foldable` | changed: the kit's sub heading look |
+| `FoldToggle/` | A button inside a heading that folds the part under it, in that heading's own type and colour | one | 2026-12-08: new, for the Recent Activity box (spec 002, rows 9a to 9e) |
+| `TopBar/` | The client's present-day top bar, drawn as a placeholder: menu button and logo at the left; "Masquerade", search, the client button and the orange "Client Details" block at the right | one | 2026-12-08: new, for the top of the client page (spec 002, rows 12a to 12e; ledger F-35). Its look is read off the owner's capture of today's bar, not the kit |
+| `SegmentedControl/` | A few choices in one white pill | one | new |
+| `ItineraryCard/` | One itinerary in full, with its handle and its list | `ItineraryCard/Lead`, `/Option`, `/Proposal` (a full itinerary card; the slim form is kept), `/ChangeList` (the table of what a proposal changes, at the foot of the card), `/Inactive` (kept, no longer used by the page); with a thumbnail; faded; dragged, lifted, landing place | changed: one card for all four. 2026-12-04: the strips, the grip's place, the Proposal and Inactive looks, and where the two blocks stack; see its page. 2026-12-05: `inactive` fades any card where it stands; `tile` (the picture tile is no longer drawn unless asked for); a Lead or Option with no handle keeps its strip; the slim Proposal; `dates` and `facts` optional. 2026-12-05, second pass: the `ChangeList` part added; a proposal set in 32, not 70, with its tail redrawn and 6 above it, not 4; the actions on a faded card stay at full strength. 2026-12-05, third pass: `inactiveLabel` added; a faded card fades by colour; the Cost Summary 464 wide and never wraps; the ChangeList keeps each value on one line and takes the full width of the slim proposal. 2026-12-08: a faded card's status dot keeps its own tone. 2026-12-08, second pass (owner, ledger F-32 and F-33): `photo` draws a wide thumbnail before the name, 180 × 100 where the card has room, on every variant; a proposal is a full itinerary card; `changes` is drawn at the foot of the card, under the facts and costs. 2026-12-08, third pass (owner, ledger F-36): a proposal has an option's colours; the ChangeList's title is a FoldToggle and its rows start folded. 2026-12-10 (owner; spec 004): a Travelers line, a Cost Summary that folds, a chip on the picture (PROVISIONAL), a Booking Team line (`bookingTeam`), no facts box when no facts are passed, and a stay that is not confirmed marked by a lighter name and an amber warning icon (`notConfirmed`), in place of the Flag |
+| `Facts/` | A list of names and values | `Facts/Pairs`, `/Panel` (each in one or two columns), `/Table`; kept: `/Inline`, `/Line`, `/Rows` | changed: Pairs and Panel added. 2026-12-04: one fixed width for the name column. 2026-12-05: in two columns a name and a value never wrap, and the columns can fall to one |
+| `EmptyState/` | Nothing here yet, and how to start | `EmptyState/Block`, `EmptyState/Slim` | changed: the kit's dashed empty section |
+| `Menu/` | A button that opens a short list | `Menu/Actions`, `Menu/Pick`; button icon, outline or text; `Menu/Item/Default`, `/Destructive`, `/Unavailable`, `/Current` | changed: the kit's look; destructive items last under a divider. 2026-12-08: the icon button shows its name as the browser's hover tip |
+| `Dialog/` | A small window over the page, with its `ChoiceList` part | `Dialog/Confirm`, `/Failed`, `/Create`, `/ChooseLead` | restyled through the tokens. 2026-12-08: the close control is a round icon button with the cross, not the word "Close" |
+| `Field/` | A labelled place to type or choose | `Field/Text/Medium`, `Field/Text/Large`, `Field/Select`, `Field/ReadOnly`; error, disabled | restyled through the tokens |
+| `Notice/` | A message that something was done, with Undo | `Notice/Window` (was Notice/Fixed), `Notice/Column`, `Notice/Inline`; with or without a close button | restyled through the tokens. 2026-12-04: the close button and Notice/Column added |
+
+### Added for spec 003 (the Client Details subpage), 2026-12-08
+
+For the owner's decision of that day (ledger F-37). Nothing that spec 002 uses changed its look or its props.
+
+| Folder | What it is | Named variants | On 2026-12-08 |
+|---|---|---|---|
+| `Field/` | Three more form pieces, in the field's look | `Field/TextArea`, `Field/Date`, `Field/CheckboxGroup`; error, disabled | new: `TextAreaField`, `DateField`, `CheckboxGroup`. `TextField` takes two optional props, `type` (`text`, `email`, `tel`) and `inputMode` |
+| `Panel/` | An outlined box with a serif heading and a body: one section of a page, in the look of the Recent Activity box | one | new |
+| `SaveBar/` | A bar at the foot of the scrolling area: a message, Cancel and Save, shown while there are unsaved changes | one | new |
+| `Button/` | The back control "Back to Opportunities" | `Button/Text` with the `chevron-left` icon | nothing added: the use is written on Button's page |
+
+### Kept from before round 2, files untouched
+
+They read the same tokens, so they show the kit's fonts and values. Their pages still describe them as built in phase 5.
 
 | Folder | What it is | Named variants |
 |---|---|---|
-| `Button/` | A button, or a link that leaves the page | `Button/Primary`, `Button/Soft`, `Button/Outline`, `Button/Text`; unavailable |
 | `Tabs/` | The sections of the client page | `Tabs/Tab/Default`, `Tabs/Tab/Current` |
 | `OpportunityRow/` | One opportunity in the narrow list, and the list that holds the rows | `OpportunityRow/Default`, `/Showing`, `/Past`, `/Empty` |
-| `Group/` | A heading with a count that can fold and unfold | `Group/Fixed`, `Group/Foldable` |
-| `ItineraryCard/` | The lead itinerary, in full | `ItineraryCard/Lead` |
-| `ItineraryRow/` | Another itinerary as a short row with an "All facts" fold, and the list that lines the rows up | `ItineraryRow/Active`, `/Inactive`, `/NewCopy` |
-| `Label/` | A word that says where something stands | `Label/Lead`, `/Active`, `/Inactive`, `/Current`, `/Past`, `/Showing`, `/NewCopy` |
-| `Status/` | A booking status: a dot plus the word | `Status/Plain`, `Status/Pill`; four tones |
-| `Menu/` | The "More" menu and the agent picker | `Menu/Actions`, `Menu/Pick`; `Menu/Item/Default`, `/Unavailable`, `/Current` |
-| `Dialog/` | A small window over the page, with its `ChoiceList` part | `Dialog/Confirm`, `/Failed`, `/Create`, `/ChooseLead` |
-| `Field/` | A labelled place to type or choose | `Field/Text/Medium`, `Field/Text/Large`, `Field/Select`, `Field/ReadOnly`; error, disabled |
-| `Notice/` | A message that something was done, with Undo | `Notice/Fixed`, `Notice/Inline` |
-| `Skeleton/` | A loading block | `Skeleton/Row`, `Skeleton/Panel` |
-| `EmptyState/` | Nothing here yet, and how to start | `EmptyState/Block`, `EmptyState/Slim` |
-| `FailedState/` | Could not load, with Try Again | one |
+| `ItineraryRow/` | An itinerary as a short row with a fold, and the list that lines the rows up | `ItineraryRow/Active`, `/Inactive`, `/NewCopy` |
 | `KeptRoom/` | A dashed box that keeps room for what is not designed yet | one |
-| `Facts/` | A list of names and values; a part of the card, the row and the dialog | `Facts/Line`, `/Inline`, `/Rows`, `/Table` |
+| `Skeleton/` | A loading block | `Skeleton/Row`, `Skeleton/Panel` |
+| `FailedState/` | Could not load, with Try Again | one |
 
-Class names in the style files start with `ds-`. The words on every control are passed in, never written inside a component, so wording can change without touching the system.
+Class names in the style files start with `ds-`.

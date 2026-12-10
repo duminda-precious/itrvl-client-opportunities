@@ -1,5 +1,8 @@
 /* Notice: a short message that something was done, with one way back
-   (Undo). It floats at the bottom left of the window, so it has a shadow.
+   (Undo), and a close button when the page asks for one. It floats, so it
+   has the kit's raised shadow and the 16 corners of the kit's floating
+   things. Notice/Window is fixed to the bottom left of the window;
+   Notice/Column sits at the foot of the column that holds it, centred.
    Tokens only. */
 
 .ds-notice {
@@ -9,12 +12,12 @@
   z-index: var(--layer-notice);
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
   box-sizing: border-box;
   max-width: min(var(--size-notice-max), calc(100% - var(--space-7) - var(--space-7)));
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-medium);
+  border-radius: var(--radius-outer);
   background: var(--color-surface-raised);
   box-shadow: var(--shadow-raised);
   color: var(--color-text);
@@ -22,6 +25,18 @@
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
   letter-spacing: var(--letter-spacing-body);
+}
+
+/* Notice/Column: at the foot of the column that holds it, centred. The
+   page makes that column the notice's frame (position: relative on a box
+   that does not scroll with the list). It is never wider than the column
+   less the same margins. */
+.ds-notice--column {
+  position: absolute;
+  inset-inline: var(--space-7);
+  width: fit-content;
+  max-width: min(var(--size-notice-max), calc(100% - var(--space-7) - var(--space-7)));
+  margin-inline: auto;
 }
 
 /* Notice/Inline: in the flow of the page, for a specimen or a document. */
@@ -33,6 +48,16 @@
 
 .ds-notice__message {
   min-width: 0;
+}
+
+/* The action and the close button, kept together at the end. The space
+   between them is wider than the close button's press area reaches, so a
+   press on one button never lands on the other. */
+.ds-notice__controls {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .ds-notice__message strong,

@@ -1,0 +1,164 @@
+/* The Client Details subpage (spec 003).
+
+   Tokens only: no raw colour, size, spacing or duration, and no media query.
+   The fields, the section boxes, the unsaved bar, the notice and the question
+   are design-system components and carry their own look. This file only lays
+   them out: the page that scrolls, the stack of sections, and the columns the
+   fields stand in.
+
+   The one part drawn here is the client's header (name, email, Assigned
+   Agent). The design system has no component for it; the client page makes
+   it from tokens in its own file, and spec 003 asks for it "as on the client
+   page", so the same token values are written again here.
+
+   No rule in this file restyles a design-system class (ds-). */
+
+/* The page under the top bar: exactly the height of the window less the
+   bar, as the client page is, so the bar stays in place. The whole subpage
+   scrolls inside it as one page, header and all. It fills the window's
+   width, as the client page does. The padding at the foot is the same
+   distance the unsaved bar keeps from the foot while it sticks, so the bar
+   does not move when the end of the form is reached. */
+.cd-page {
+  /* The narrowest a one-line field is drawn before a column is given up. No
+     token names it; it is the kept-room column, 230, which the client page
+     also builds its side menu from. */
+  --cd-field-min: var(--layout-kept-room-column);
+  /* Between two columns of fields: the kit's room between cards and panels. */
+  --cd-column-gap: var(--space-4);
+  /* The narrowest a field of several lines is drawn. Worked out so that two
+     of them fit side by side exactly when three one-line fields do: the two
+     kinds of row change their columns at the same window width. */
+  --cd-long-min: calc((3 * var(--cd-field-min) + var(--cd-column-gap)) / 2);
+
+  box-sizing: border-box;
+  height: calc(100dvh - var(--size-top-bar));
+  margin: 0;
+  padding: var(--space-4) var(--space-6);
+  overflow-y: auto;
+  letter-spacing: var(--letter-spacing-body);
+}
+
+/* ---- The way back and the client's header ------------------------------ */
+
+.cd-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+/* The back control is a text button with its own side padding. Pulled left
+   by that padding, its arrow starts on the same edge as the client's name
+   and the section boxes under it. */
+.cd-back {
+  display: flex;
+  margin-inline-start: calc(-1 * var(--space-2));
+}
+
+/* As the client page's header: the name, and under it one line with the
+   email and the Assigned Agent. No line is drawn under it here: the first
+   section's own outline follows. */
+.cd-client {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.cd-client__name {
+  margin: 0;
+  font-family: var(--font-family-title);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-title);
+}
+
+.cd-client__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-5);
+}
+
+.cd-client__email {
+  margin: 0;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.cd-client__agent {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1-5);
+  margin: 0;
+}
+
+.cd-client__caption {
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.cd-client__value {
+  font-weight: var(--font-weight-medium);
+}
+
+/* ---- The form ----------------------------------------------------------- */
+
+/* The box that holds every section, one under the other, and the unsaved bar
+   as its last child. It does not clip its content: the bar sticks to the
+   foot of the page that scrolls. */
+.cd-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+/* A section with both kinds of row: the one-line fields, then the fields of
+   several lines, the same distance apart as two rows of fields. */
+.cd-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+/* One-line fields: three columns where the section is wide enough for three
+   fields of --cd-field-min, two where it is not, one when narrow. Never more
+   than three: the second value in max() is wider than a quarter of the row
+   and no wider than a third, so a fourth column cannot fit however wide the
+   window is. Every column is then the same share of the row. The fields come
+   in the order of the spec, row by row. */
+.cd-fields {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, max(var(--cd-field-min), calc((100% - 2 * var(--cd-column-gap)) / 3.5))), 1fr)
+  );
+  gap: var(--space-3) var(--cd-column-gap);
+  align-items: start;
+}
+
+/* Fields of several lines: two columns where the one-line fields have
+   three, one otherwise. Never more than two, by the same reasoning. A field
+   alone in its row keeps the width of one column. */
+.cd-fields--long {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, max(var(--cd-long-min), calc((100% - var(--cd-column-gap)) / 2.5))), 1fr)
+  );
+}
+
+/* Communication Preferences: a row of its own, across every column. */
+.cd-fields__row {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* ---- The notice ---------------------------------------------------------- */
+
+/* The box round the notice only listens for the pointer and focus. It draws
+   nothing; the notice places itself at the bottom left of the window. */
+.cd-notice {
+  display: contents;
+}

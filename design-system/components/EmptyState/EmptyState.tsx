@@ -2,11 +2,11 @@ import type { ReactNode } from 'react'
 import './EmptyState.css'
 
 export type EmptyStateProps = {
-  /** What is empty, in a few words: "No opportunities yet". */
+  /** What will appear here, in a few words: "No itineraries yet". */
   title: string
-  /** One or two sentences on how to start. Left out in EmptyState/Slim. */
+  /** One line on how to add the first one. Left out in EmptyState/Slim. */
   children?: ReactNode
-  /** The Buttons that start something. */
+  /** The one action: a Button that starts it. */
   actions?: ReactNode
   /** EmptyState/Slim: one line, for an empty group inside a list. */
   slim?: boolean

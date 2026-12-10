@@ -1,0 +1,193 @@
+/* TopBar: the client's present-day top bar, drawn as a placeholder (owner,
+   2026-12-08; spec 002, rows 12a to 12e). A dark green bar across the full
+   width, --size-top-bar tall: the menu button and the logo at the left; at
+   the right "Masquerade", the round search button, the client button, and an
+   orange block the full height of the bar.
+   Its look is read off the owner's capture of today's bar, not the kit.
+   Tokens only. */
+
+.ds-top-bar {
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--size-top-bar);
+  padding-inline-start: var(--space-3);
+  background: var(--color-green);
+  color: var(--color-on-action);
+  font-family: var(--font-family-body);
+}
+
+.ds-top-bar__start,
+.ds-top-bar__end {
+  display: flex;
+  align-items: center;
+}
+
+.ds-top-bar__start {
+  flex: none;
+  gap: var(--space-5);
+}
+
+/* The right-hand group is pushed to the right end, before the orange block. */
+.ds-top-bar__end {
+  flex: 0 1 auto;
+  gap: var(--space-3);
+  min-width: 0;
+  margin-inline-start: auto;
+  padding-inline: var(--space-4) var(--space-3);
+}
+
+/* The logo: whatever the page passes. A picture is drawn as tall as the bar
+   less --space-3 above and below (40 in a bar of 64), at its own width. */
+.ds-top-bar__logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.ds-top-bar__logo img,
+.ds-top-bar__logo svg {
+  display: block;
+  width: auto;
+  height: calc(var(--size-top-bar) - 2 * var(--space-3));
+}
+
+/* A control on the bar: "Masquerade" and the client button as they come;
+   the menu and search buttons with their own lines below. */
+.ds-top-bar__control {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  min-height: var(--size-control-small);
+  margin: 0;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-mid);
+  background: var(--color-top-bar-control);
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--font-size-control);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-control);
+  letter-spacing: var(--letter-spacing-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration-standard) var(--easing-standard);
+}
+
+/* The area that answers a press: at least --target-min tall. */
+.ds-top-bar__control::after {
+  content: '';
+  position: absolute;
+  inset: min(0px, calc((var(--size-control-small) - var(--target-min)) / 2)) 0;
+}
+
+.ds-top-bar__control:hover,
+.ds-top-bar__control:active {
+  background: var(--color-top-bar-control-hover);
+}
+
+/* On the dark bar the focus ring is white, not the system's dark green. */
+.ds-top-bar__control:focus-visible {
+  outline: var(--focus-width) solid var(--color-on-action);
+  outline-offset: var(--focus-offset);
+}
+
+/* The menu and search buttons: round, an icon and no words. Each one's name
+   is its aria-label, which TopBar.tsx also gives it as its hover tip. */
+.ds-top-bar__control--menu,
+.ds-top-bar__control--search {
+  width: var(--size-control-small);
+  padding: 0;
+  border-radius: var(--radius-full);
+}
+
+.ds-top-bar__control--menu::after,
+.ds-top-bar__control--search::after {
+  inset: min(0px, calc((var(--size-control-small) - var(--target-min)) / 2));
+}
+
+/* The menu button has no fill until the pointer is on it. */
+.ds-top-bar__control--menu {
+  background: transparent;
+}
+
+.ds-top-bar__control--menu:hover,
+.ds-top-bar__control--menu:active {
+  background: var(--color-top-bar-control);
+}
+
+/* The search button: a light fill and a dark icon. Green soft stands in for
+   the capture's plain light grey; see the README. */
+.ds-top-bar__control--search {
+  background: var(--color-action-soft);
+  color: var(--color-text);
+}
+
+.ds-top-bar__control--search:hover,
+.ds-top-bar__control--search:active {
+  background: var(--color-action-soft-hover);
+}
+
+/* The client button gives way first when the window is narrow: its words are
+   cut short with three dots. */
+.ds-top-bar__control--client {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.ds-top-bar__words {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+/* The orange block at the right end, the full height of the bar: the people
+   icon above small underlined capitals. The capitals are drawn here; the
+   words are passed in ordinary case. */
+.ds-top-bar__details {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1-5);
+  box-sizing: border-box;
+  min-width: var(--target-min);
+  margin: 0;
+  padding: 0 var(--space-3);
+  border: 0;
+  background: var(--color-orange);
+  color: var(--color-on-action);
+  font-family: inherit;
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-control);
+  letter-spacing: var(--letter-spacing-control);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ds-top-bar__details-words {
+  text-decoration: underline;
+  text-transform: uppercase;
+}
+
+/* The block touches the top, the bottom and the right edge of the window, so
+   its focus ring is drawn inside it, in dark green: white on the orange is
+   too faint for a ring. */
+.ds-top-bar__details:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: calc(-1 * (var(--focus-width) + var(--focus-offset)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-top-bar__control {
+    transition: none;
+  }
+}

@@ -2,96 +2,621 @@
 
 ### Description
 
-One itinerary shown in full: photo, place label, name, travel dates, stays, the key facts on a sand line, the cost lines, and its actions. In version 2 it is used for the lead itinerary of the opened opportunity. The other itineraries use ItineraryRow.
+One itinerary in full, as a card. Since 2026-12-03 it is the one card for every itinerary in an opened opportunity: the lead, an option, a proposal, and an inactive one. Every card shows everything: nothing is behind a "Show Details". In the look of the kit's stay card: white, a 1 px line, 14 corners, 14 padding, no shadow. A proposal and an inactive card are on the page colour, not white.
 
-It follows sheet line 43: "Cards and side panels: white, 1px line, 16 radius, key facts on a sand line", and line 36: no shadow.
+Changed on 2026-12-05 for the owner's decisions of that day (the eye that makes an itinerary inactive; the simpler page): any card can be **faded** where it stands, a proposal has a **slim** form, the picture tile is drawn only when asked for, and a Lead or Option card always has its strip. The list is under "Changed on 2026-12-05" below. The `Inactive` variant is kept in the code but the page no longer uses it.
 
-Files: `ItineraryCard.tsx`, `ItineraryCard.css`. It uses Facts.
+Changed again on 2026-12-05, for what the owner said on seeing the proposal card ("The changes need to be more clear ... a generic layout to show the changes more prominently inside the card"; "reduce the gap on the left side and move the edge of the child card more towards the left"): what a proposal changes is a small table, **`ChangeList`**, a new part of this card; a proposal is set in by the width of its parent's handle strip only, so its words start where its parent's do; and on a faded card the actions stay at full strength. The list is under "Changed on 2026-12-05, second pass" below.
+
+Changed a third time on 2026-12-05, after the second audit of the client page (decision of that day: "money and its name never wrap mid-amount… the changes table keeps each value on one line, puts the difference right after the new price… an inactive card fades by colour, not see-through, so every word still passes 4.5:1, and carries the small word 'Inactive' after its name"). The list is under "Changed on 2026-12-05, third pass" below.
+
+Changed on 2026-12-04 after the first audit of the round 2 page (decision of that day); the list is under "Changed on 2026-12-04" below.
+
+Changed on 2026-12-08 (spec 002, "UX round 1 of 2026-12-08", row 5; decision of that day: "a cancelled card keeps its red status dot when faded"): on a faded card the status dot keeps the colour of its own tone. The line is under "Changed on 2026-12-08" below.
+
+Changed on 2026-12-08, second pass, for two decisions of the owner that day (ledger F-32 and F-33; spec 002, "Thumbnails and the full proposal card", rows 10a to 11d): "every itinerary needs an image thumbnail, just like the existing UIs", and "the proposal is also considered as an independent itinerary, but connected to the lead itinerary". A card that is given a picture draws it as a wide **thumbnail** before the name, on every variant; and a proposal is a **full itinerary card**, with what it changes at the **foot**, under its facts and costs. These reverse two points of 2026-12-05 (no picture; the slim proposal). The list is under "Changed on 2026-12-08, second pass" below.
+
+Changed on 2026-12-08, third pass, for the owner's decision of that day (ledger F-36; spec 002, "Proposal colours and folding changes", rows 13a to 13c): "Should be the same color as a normal itinerary. No need to swap colors. The changes part can be collapsible, like an accordion ... the default state is collapsed." **A proposal has an option's colours** (a white card, its two panels in the page colour), plain and faded; the rule that swapped them was removed, not overridden. Its outline, its indent, its tail, the missing handle and its "Proposal" tag are as they were. **The title of a ChangeList is a `FoldToggle`** (the whole title row is a button, a small arrow at its right end) that shows and hides the rows; **it starts folded**, every time, and each one folds by itself. No prop was added, removed or renamed and the page needs no change: `ChangeList` holds the state. No new token. Wherever this page still says a proposal is "on the page colour" with white panels, that describes it before this pass; the older Inactive variant is still drawn that way. Figures and gaps for this pass are under "Accessibility" and "Known gaps".
+
+Changed on 2026-12-08, fourth pass, for the owner's decision of that day (spec 002, row 14b): **the action buttons (the eye, the pencil, the three dots) are 12 px apart** (`--space-3`); they were 4 (`--space-1`). A round button is drawn 32 px and answers a press over 44, 6 px beyond each side, so at 4 px two neighbours' press areas overlapped by 8 and a press on the right edge of the eye opened Edit; at 12 they meet and do not overlap (by calculation from the token values, not looked at on screen). No prop, no markup and no token changed. The group is 8 px wider for each gap, so 16 px wider with three buttons: every card width on this page for where the thumbnail gets smaller and where the status and actions drop was measured with the 4 px gap and is older; none was measured again.
+
+Changed on 2026-12-10, for the owner's decision of that day ("Yes, go ahead", open item O-105; spec 004, rows 1b, 1d, 1f, section 3b and section 4). Five things, all by adding optional props, so a page that passes none of them sees only the polish: a **Travelers line** under the dates (`travelers`); a **Cost Summary that folds** (`costFolds`), with one figure in its heading row (`costFigure`); an **icon before a ChangeList's title** (`icon`); a **place for a chip on the top right corner of the picture** (`photoChip`, `photoChipLabel`), which is **PROVISIONAL** until the client's screenshot arrives (open item O-99); and a **polish pass** of two alignment changes. No token was added or changed. The list is under "Changed on 2026-12-10" below, the figures under "Accessibility", and what was picked without the owner under "Known gaps".
+
+Changed on 2026-12-10, second pass, for the owner's decision of that day ("A, remove it"; ledger F-58; spec 004, section 5): "The itinerary card loses its facts box and its Assigned Agent… Booking Team moves to a new line under the places, with the dates and travelers lines." One optional prop was added, **`bookingTeam`**: a **Booking Team line** under the stays line, set as the dates and travelers lines are. Nothing was removed or renamed and no token was added or changed. `facts` still works for a page that passes it; a card that is passed none **draws no facts box at all**, with no room kept for it, and its Cost Summary stands alone at the full width. That part needed no new code: it is how the card has treated an empty `facts` since 2026-12-05; it is now written down, shown on the components page and measured. The list is under "Changed on 2026-12-10, second pass" below, the figures under "Accessibility", and what was picked without the owner under "Known gaps".
+
+Changed on 2026-12-10, fourth pass, for the owner's decision of that day (ledger F-60): "Make the icon orange, like in the top plan details." **The icon before a ChangeList's title (the `branch` icon on a proposal's "Changes from …" heading) is drawn in the kit's orange**, `--color-orange` #FF6E00, the colour of the top bar's Client Details block, on a live card and on a faded one. It was in the icon colour, #928272. Only that icon changed colour; no token, no prop and no markup was added or changed. **Orange measures 2.81 : 1 on the white card, under the 3 : 1 a mark needs: an exception the owner accepted** (decision of 2026-12-10), because the icon is decoration beside words that say the same. The list is under "Changed on 2026-12-10, fourth pass" below, the figures under "Accessibility".
+
+Changed on 2026-12-10, third pass, for two decisions of the owner that day (ledger F-59; spec 004, section 6): "An unconfirmed stay on the itinerary card loses its 'Not confirmed' chip: its name is drawn in a lighter colour (not see-through) with a yellow warning-triangle icon after it; screen readers still hear 'not confirmed'", and for the icon's colour, "B, darker amber". **A stay can be marked as not confirmed** by one new optional field on a stay, `notConfirmed`. The card draws the lighter name and the icon itself; the page passes no Flag. One new token, the owner's: `--color-icon-warning` (#B78415, not a kit value). One new icon, `warning`. Nothing was removed or renamed: a stay's older `flag` is still drawn when passed. The list is under "Changed on 2026-12-10, third pass" below.
+
+Files: `ItineraryCard.tsx` (`ItineraryCard`, `ItineraryCardHandle`, `ItineraryCards`), `ChangeList.tsx` (`ChangeList`), `ItineraryCard.css` (the styles of both). It uses Icon, Facts and, since 2026-12-10, FoldToggle; ChangeList uses FoldToggle and, since 2026-12-10, Icon. The page passes in Tag, Status, Button, Menu and, on a proposal, a ChangeList. (Until 2026-12-10 it also passed a Flag after a stay that is not confirmed.)
+
+What a card holds, from the top:
+
+1. **The handle strip,** on the left, the full height of the card. Lead and Option only, and always: with a `handle` it is a button with a grip, which sits at the top, level with the name; with none it is the same strip in the same colour, empty, and not a control.
+2. **The thumbnail,** when the page gives a `photo` (since 2026-12-10 it can carry a chip on its top right corner, `photoChip`; see "The chip on the picture" below): the itinerary's picture, at the left of the top part, before the name. Wide, 9 : 5, and 180 × 100 px where the card has room (`--size-thumbnail`, `--ratio-thumbnail`; owner, 2026-12-08), with 10 corners (`--radius-tile`). It sits at the top, level with the name, and spans the name and the lines under it. The picture fills it and is cropped, never stretched. On a narrower card it gets smaller and keeps its shape; see "The thumbnail on a narrowing card" below. With no `photo` nothing is drawn and the name starts at the card's content edge. (The older square tile, 52 px with a picture icon, is still drawn when the page sets `tile` and gives no picture.)
+3. **The name,** in the serif at 18 / 400, and after it the **tags**.
+4. **The dates line,** with a calendar icon, when `dates` is given. Since spec 004 the page writes the nights on the same line.
+5. **The travelers line,** with the people icon, when `travelers` is given (since 2026-12-10). Set as the dates line is.
+6. **The stays line,** with a place icon. A stay that is not confirmed (`notConfirmed`, since 2026-12-10) has its name in the muted text colour and the small amber warning icon after it; see "A stay that is not confirmed" below. (Until then a stay carried a Flag; `flag` is still drawn when passed.)
+7. **The Booking Team line,** with the people icon, when `bookingTeam` is given (since 2026-12-10, second pass). The label "Booking Team" in the muted text colour, then the names; with no names, the page's words for that ("None yet"), muted; then an optional action ("Edit"). See "The Booking Team line" below.
+8. **The status and the actions,** at the right of the top line, centred on the name's row since 2026-12-10.
+9. **Under a line,** when there are facts or costs: the facts on the left and the Cost Summary on the right, each on its own panel. **With no facts there is no facts panel and no room for one:** the Cost Summary is alone under the line and takes the full width (the client page since 2026-12-10, second pass). The Cost Summary is 464 px wide and the facts take the rest. On a card narrower than 804 px the two stack. A Cost Summary narrower than 464 px (a card under about 526 px) falls to one column. No cost name or amount ever wraps. With `costFolds` (since 2026-12-10) the Cost Summary's heading row is a button that folds it, and it starts folded; see "The Cost Summary that folds" below.
+10. **What a proposal changes** from its parent (`changes`), at the foot of the card since 2026-12-08: under the facts and the Cost Summary, under a 1 px line of its own (Sand 80, the same line as the one above the facts) with 10 px between the line and the table. It holds a `ChangeList`, the table described below; the place still takes one line of words. It is drawn in the same place on any variant that is given it.
+
+On the slim proposal (a proposal given no picture, dates, travelers, stays, Booking Team, facts or costs) there is nothing between the top line and what it changes (10), so that is drawn directly under the top line, with no line above it, as before.
+
+**A stay that is not confirmed** (`notConfirmed` on a stay; since 2026-12-10, third pass; spec 004, section 6). The page gives the stay the words a screen reader should hear, for example `{ name: 'Benesse House Naoshima', notConfirmed: 'not confirmed' }`. The card then draws:
+
+- **its name in the muted text colour,** `--color-text-secondary` #76695C, where the other names are in the text colour #070606. Lighter by colour, never see-through, so it can be measured: 5.32 : 1 on the card;
+- **the small `warning` icon** (15 px) 6 px after the name, the room a Flag had, in `--color-icon-warning` #B78415: 3.32 : 1 on the card, where a mark needs 3. The amber is the owner's choice of 2026-12-10 and is not the kit's: the kit's amber #D59918 measures 2.50 : 1;
+- **the comma** after the stay follows the icon, in the text colour;
+- **no words that are seen.** The words are in the markup for a screen reader, after the name: "Benesse House Naoshima, not confirmed". The card's Status still says in words how many stays are not confirmed; that is the page's doing.
+
+**On a faded card** every name is already in the muted colour, so the name no longer stands apart and the icon alone marks the stay. The icon keeps its amber there, as a status dot keeps its tone: 3.22 : 1 on the faded fill. That it keeps its amber is the keeper's pick, not the owner's; see "Known gaps".
+
+**The Booking Team line** (`bookingTeam`; since 2026-12-10, second pass; spec 004, section 5). The fourth line under the name, after the dates, the travelers and the stays, and built as they are: a small icon in the icon colour, 6 px, then the words at 14 / 400. The words run as one sentence, so a long team wraps like text:
+
+- **the label,** from the page ("Booking Team"), in the muted text colour #76695C, then 6 px;
+- **the names,** already written out by the page ("Test agent Three, Test agent Two, Test ops One"), in the text colour, at weight 400 as the words of the other lines (in the facts box they were at 500);
+- **with no names, the page's words for that** (`noneWords`: "None yet"), in the names' place and in the muted text colour, so they do not read as a name;
+- **an action,** when the page passes one (`action`: a Button/Text, "Edit"), 4 px after the last word. The button is drawn 32 px tall and adds nothing to the height of the line.
+
+The line is drawn when there is something to put after the label: names, `noneWords` or an action. A label alone is not drawn. Every line of the card is 19.6 px tall, this one with a button or without (measured). With it the name's column is 118.4 px tall beside the 100 px picture (it was 94.8 with three lines), so the top part of a card is 18.4 px taller than the picture.
+
+**Keeper's picks, not the owner's choice.** (1) **The icon is `people`.** The lead's brief said "the `people` icon or none, say which". With it the line is built as the three above it and its words start where theirs do. Against it: `people` is the Travelers line's icon too, two lines up, so one icon stands for two things on the same card, and only the words "Booking Team" tell them apart. With none, the words of this line start 21 px to the left of the words above, where the other lines have their icons. To see it with none, set `BOOKING_TEAM_ICON` to `null` at the top of `ItineraryCard.tsx`; nothing else changes. (2) **The label is muted,** as the name of a fact and the name of the Cost Summary's figure are. (3) **6 px after the label,** the room between an icon and its words.
+
+**The Cost Summary that folds** (`costFolds`; since 2026-12-10, spec 004 row 1f). The panel is the same panel. Its heading ("Cost Summary", in the kit's label style, 12 / 500, muted) holds a `FoldToggle`, the same piece a ChangeList's title holds: the whole heading row is a button, with a small arrow at its right end that points down when folded and up when open. It starts folded every time the card is drawn, and each card keeps its own state; there is no prop for the state and the page holds nothing. Folded, the four cost lines are not drawn and the panel is as tall as its heading row and its padding (about 40 px); it does not stretch to the height of the facts beside it. Open, the lines are under the row, 6 px below it, as they always were, and the two panels are the same height again.
+
+While it is folded the row can carry **one figure** at its right, before the arrow (`costFigure`): a name and an amount, for example "Sell Price $57,840.00" or "Invoiced $12,690.00". The page picks which (spec 004: Sell Price until there is an invoiced amount, then Invoiced) and passes none when there is no figure to show. It is set as one of the cost lines is: 14 px, its name in the heading's muted colour at weight 400, its amount in the text colour at weight 500, with tabular figures, never wrapping. On a panel too narrow for the title and the figure side by side, the figure goes under the title, at the right. **LEAD'S JUDGMENT, not the owner's choice:** the figure is drawn while folded only; when the summary is open the same line is among the four under it. To keep the figure in the row when open too, set `COST_FIGURE_WHEN_OPEN` to `true` at the top of `ItineraryCard.tsx`; nothing else changes. The heading row is one line of body text tall (19.6 px) with the figure or without, so the title does not move when the figure comes and goes (measured, 2026-12-10).
+
+**The chip on the picture** (`photoChip`; since 2026-12-10, spec 004 row 1b). **PROVISIONAL: open item O-99.** A place on the top right corner of the thumbnail, 6 px in from its top and its right (`--space-1-5`). The page passes what goes there: for now the existing `Tag/Outline` holding the Booking Reference, unchanged. Only the place is settled; the chip's final look waits for the client's screenshot of the builder's card. It is drawn only on a card that has a `photo`. It is never wider than the picture less 6 px on each side, and the thumbnail clips anything longer. On a thumbnail that a narrow card has made smaller it keeps its own size and its 6 px. **On a faded card it is not see-through:** only the picture is at 60%; the chip is a Tag and fades as every Tag on a faded card does, by colour (its pill stays white, its word turns to the muted text colour). This replaces the page's stand-in, which passed a Tag inside `photo` and placed it with the page's own CSS; that stand-in still draws exactly as it did until the builder takes it out (it is inside the picture's box, so it still fades with the picture).
+
+**The thumbnail on a narrowing card** (measured on the components page, 2026-12-08). The thumbnail, the name's column and the status and actions share the top line. As the card narrows:
+
+1. The name's column gives way first, down to its smallest, 208 px (as it did before there was a picture).
+2. Then the thumbnail gets smaller, keeping 9 : 5, down to half its width: 90 × 50 px. The status and actions stay on the top line all the while.
+3. Only then do the status and actions drop under the name and the stays, at the right. The thumbnail is back at 180 × 100.
+4. On a card under 372 px the name, dates and stays go under the thumbnail.
+
+Where steps 2 and 3 begin depends on how wide the status is. Measured: a Lead with "Confirmed" has the full thumbnail from a card 791 px wide and drops its status and actions under 701; an Option with "Provisional hold", 823 and 733; a Proposal with its eye and "Quoted", 739 and 649 of its own width (its parent 32 wider). **These widths are older:** they were measured with the action buttons 4 px apart. Since the fourth pass of 2026-12-08 the buttons are 12 px apart, so the group is up to 16 px wider and each of these begins on a wider card. Not measured again.
 
 ### Variants
 
-| Variant | Use when |
-|---|---|
-| `ItineraryCard/Lead` | The lead itinerary: pass a Label/Lead as `label`. |
+| Variant | Drawn | Use when |
+|---|---|---|
+| `ItineraryCard/Lead` | White card. The handle strip is solid dark green (#123438) with a white grip. With no `handle` the strip is still there, dark green, with no grip. The page adds a Tag/Solid "Lead" after the name. | The lead itinerary of the opportunity. |
+| `ItineraryCard/Option` | White card. The handle strip is Sand 40 with a muted grip. With no `handle` the strip is still there, Sand 40, with no grip. | An itinerary that is not the lead. The default. |
+| `ItineraryCard/Proposal`, slim | As the Proposal below, but it draws only the name with its tags, what it changes under it (a ChangeList), and the status and actions on the right. 10 px of room above and below (a full card has 14); no dividing line and no panels. The card takes this form by itself when it is given no `photo`, no `dates`, no `stays`, no `facts` and no `costs`. | **Kept, not for new work.** The client page used it from 2026-12-05 to 2026-12-08, when a proposal did not repeat its parent's dates, stays, team or costs. |
+| `ItineraryCard/Proposal` | **A full itinerary card since 2026-12-08:** it draws everything an Option draws when given it (the thumbnail, dates, stays, status, actions with an eye of its own, facts, costs, the faded look and `inactiveLabel`), each with its own values, and what it changes at the foot. No handle. Since 2026-12-08, third pass, it has an Option's colours: white inside its 1 px line, its two panels in the page colour (until then the two were swapped). Set in 32 px from the left, the width of its parent's handle strip (`--size-proposal-indent`, which now follows `--size-handle`): its left edge is the inner edge of that strip, and its words start exactly where its parent's words start, on the slim form and the full one. It sits 6 px under the card above, not the list's 10, and is joined to it by a "tail": a 2 px line in #928272 that comes straight down from under the middle of its parent's handle strip, rounds one corner (10 px) and runs right into the proposal's left edge, level with the middle of its name. The gap after it is the list's 10. | A proposal, directly under its parent. It moves with its parent. |
+| `ItineraryCard/ChangeList` | A part, passed as a proposal's `changes` and drawn at the foot of the card. A title in the kit's label style (12 / 500) in the text colour; since 2026-12-08, third pass, the title row is a FoldToggle with its arrow at the right end, and the rows start folded away. Since 2026-12-10 the title can have an icon before it (`icon`): the small icon (15 px), 6 px before the words, in the kit's orange (`--color-orange`) since the fourth pass of 2026-12-10 (it was in the icon colour); a proposal passes `branch`. Under it, when open, one row per thing that changed: the name of what changed, in the muted text colour, 136 px wide (the name column of Facts) and 16 after it, so every old value starts at the same place; then the change, as one piece: the old value in the muted text colour, an arrow in the icon colour, the new value in the text colour at weight 500, and directly after it, 8 px on, the difference at weight 600. Every value is on one line. A row with no old value shows its name and its new value. When a row does not fit on one line, it stacks: its name, and under it the whole change. Since 2026-12-05 the rows are not one table of columns, so the arrows of two rows do not line up. 6 px between the title and the rows, 4 px between rows. No fill of its own, no lines between rows. | What a proposal changes from its parent. |
+| `ItineraryCard/Inactive` | **No longer used by the page since 2026-12-05;** kept so nothing that names it breaks. No handle, but an empty strip of the handle's width on the left, in the page colour, so the words line up with the active cards above. The card is the page colour, its two panels are white, and its name is in the muted text colour. | Before 2026-12-05: an itinerary made inactive, inside the Inactive group. Now: pass `inactive` to the card in its own variant; see "Faded" below. |
 
-There is one layout. The label is passed in, so the card does not decide what the itinerary is.
+Faded, set by the page on any variant:
+
+| Look | Drawn | Set with |
+|---|---|---|
+| Faded | Since the second audit of 2026-12-05 it fades **by colour**, not opacity. The card stays where it is, with its layout, its strip and its handle. Its fill is its own fill mixed 60% with the page colour, solid (`--opacity-inactive`); its edge is fainter. **Every word** is in the muted text colour #76695C, and values are at weight 400, not 500 or 600 (the name, dates, stays, facts, costs, the ChangeList, the status word, the tags, a Flag's words). The warning icon after a stay that is not confirmed keeps its amber (2026-12-10). Quiet colours: the Lead's strip goes from dark green to Green soft (#D0D6D7), an Option's from Sand 40 to Sand 80; the grip on both is #76695C; a Tag/Solid "Lead" turns into the white pill with a thin edge. **The status dot keeps the colour of its own tone** since 2026-12-08 (red for Cancelled, green, amber; a neutral one is sand as on any card), so a cancelled card still reads as cancelled; it has no ring, as before. The thumbnail (and the older tile) and a proposal's tail fade by opacity, to 60% (`--opacity-inactive`): a picture and a line, not words. The picture is the only thing on the card that is see-through; the card's faded fill shows through it. **The actions are not faded:** the eye, Edit Itinerary and More are as strong as on any card, and so is a fact's action (Edit after the Booking Team) and the action on the Booking Team line. Every control can still be pressed. | `inactive` |
+| "Inactive" tag | With `inactive`, the card draws `inactiveLabel` as a Tag/Outline after the page's own tags: "Japan for Christmas [Lead] [Inactive]". Ignored on a card that is not inactive. | `inactiveLabel` |
+
+Looks while dragging, set by the page:
+
+| Look | Drawn | Set with |
+|---|---|---|
+| Dragged | The card left in its place, dimmed to 50%. | `state="dragging"` |
+| Lifted | The copy that follows the pointer: a green edge at 30% and the raised shadow, because it floats. | `state="lifted"` |
+| Landing place | A 2 px dark green line in the gap above or below a card. It can carry a few words in a small dark green pill. It takes no room, so nothing moves when it appears. | `landing="before"` or `"after"`, `landingLabel` |
 
 ### Props
 
+`ItineraryCard`
+
 | Property | Type | Default | Description |
 |---|---|---|---|
+| `variant` | `'lead' \| 'option' \| 'proposal' \| 'inactive'` | `'option'` | Which card. |
+| `level` | `3 \| 4` | required | The level of the name in the page outline. The cost heading is one level down. |
 | `name` | string | required | The itinerary's name. |
-| `label` | node | none | A Label, shown before the name. |
-| `dates` | string | required | The travel dates, already written out. |
-| `stays` | string | none | The names of the stays. Left out when there are none. |
-| `photo` | node | none | An `img`. Left out, a Sand 80 block holds its place. |
-| `facts` | `Fact[]` | required | The key facts for the sand line. |
+| `tags` | node | none | The Tags after the name: a Tag/Solid "Lead", a Tag/Label for the region, a Tag/Outline "Proposal". |
+| `photo` | node | none | The picture: an `img` with an empty `alt`, for example `<img src={url} alt="" />`. Given, the card draws the thumbnail before the name, on every variant. The card sizes, rounds and crops it; the page adds no CSS. Left out, there is no thumbnail. Until 2026-12-08 it was drawn in the 52 px tile. |
+| `tile` | boolean | `false` | Older: draws the 52 px square tile with the picture icon. Ignored when `photo` is given. New work passes `photo`. |
+| `photoChip` | node | none | **PROVISIONAL (O-99).** The chip on the top right corner of the picture: a `Tag/Outline` holding the Booking Reference. Drawn only with a `photo`. Not faded by opacity on a faded card. New on 2026-12-10. |
+| `photoChipLabel` | string | none | With `photoChip`: the words a screen reader hears before the chip, for example "Booking Reference". Not seen. New on 2026-12-10. |
+| `dates` | string | none | The travel dates, already written out. Left out, there is no dates line. Optional since 2026-12-05. Since spec 004 the page adds the nights to the same string. |
+| `travelers` | string | none | The travelers, already written out, for example "2 Adults, 2 Children". Drawn on a line of its own under the dates, with the people icon. Left out, there is no travelers line. New on 2026-12-10. |
+| `stays` | `string \| { name: string; notConfirmed?: string; flag?: node }[]` | none | The stays. In a list, a stay given `notConfirmed` is drawn as not confirmed: its name muted, then the small amber warning icon; the string is what a screen reader hears after the name ("not confirmed") and is not seen. New on 2026-12-10, third pass. `flag` is older: a Flag after the name, still drawn when passed, not for new work. The card puts the commas between stays. A string is shown as one line. |
+| `bookingTeam` | `BookingTeam`: `{ label: string; names?: string; noneWords?: string; action?: node }` | none | The Booking Team line, under the stays line. `label`: the words before the names ("Booking Team"). `names`: the names, already written out. `noneWords`: with no names, the words drawn in their place, muted ("None yet"); ignored when there are names. `action`: a Button/Text drawn last ("Edit"). Left out, or given with no names, no `noneWords` and no action, there is no line. New on 2026-12-10, second pass. |
+| `status` | node | none | A Status in its pill. |
+| `actions` | node | none | The Edit Itinerary button and the More menu. |
+| `handle` | node | none | An `ItineraryCardHandle`. Shown on Lead and Option only; left out, a Lead or Option card still has its strip, empty. |
+| `inactive` | boolean | `false` | The itinerary was made inactive: the card is faded where it stands, by colour, and its picture to 60%. Works on every variant, a proposal included. New on 2026-12-05. |
+| `inactiveLabel` | string | none | With `inactive`: the word drawn after the name as a Tag/Outline, for example "Inactive". The page passes the word. Ignored without `inactive`. New on 2026-12-05, third pass. |
+| `changes` | node | none | What a proposal changes: a `ChangeList`, or one line of words. Since 2026-12-08 it is drawn at the foot of the card, under the facts and costs and under a line, on any variant (it was directly under the name). On the slim proposal it is directly under the top line, as before. |
+| `facts` | `Fact[]` | none | The facts, on a panel at the left under the line. A fact can carry an `action`. **Left out or empty, no facts box is drawn and no room is kept for it:** the Cost Summary is alone and takes the full width. Since the decision of 2026-12-10 ("A, remove it") the client page passes none: the Booking Team has its own line (`bookingTeam`) and the Assigned Agent is not on the card. Optional since 2026-12-05. |
 | `costTitle` | string | none | "Cost Summary". |
-| `costs` | `Fact[]` | none | The cost lines. Left out or empty, the cost block is not shown. |
-| `actions` | node | none | A Button/Text and the "More" Menu. |
-| `level` | `3 \| 4` | required | The level of the name in the page outline. |
+| `costs` | `Fact[]` | none | The cost lines, in two columns. Left out or empty, there is no cost block. |
+| `costFolds` | boolean | `false` | The Cost Summary folds: its heading row is a FoldToggle and the cost lines start folded away. Each card keeps its own state. It needs `costTitle`: with none there is no row to press, and the summary is drawn open as before. New on 2026-12-10. |
+| `costFigure` | `CostFigure`: `{ label: string; value: node }` | none | With `costFolds`: the one figure in the heading row, for example `{ label: 'Sell Price', value: '$57,840.00' }`. Drawn while folded only (lead's judgment; see above). Left out, the row holds the title and the arrow. Ignored without `costFolds`. New on 2026-12-10. |
+| `state` | `'dragging' \| 'lifted'` | none | The looks while dragging. |
+| `landing` | `'before' \| 'after'` | none | Draws the landing-place line. |
+| `landingLabel` | string | none | The words on the landing-place line. |
+| `tailContinues` | boolean | `false` | On a proposal: another proposal of the same parent follows, so the tail runs on down. |
+| `ref` | ref to the outer `div` | none | For the page to measure while dragging. |
+| `label` | node | none | Older: something before the name. New work uses `tags`. |
+| `className` | string | none | Goes on the outer box. |
+
+`ItineraryCardHandle`: `label` (required: its name for a screen reader, what it moves and how), `ref`, and any button handler (`onPointerDown`, `onKeyDown` and so on). The page does the moving.
+
+`ItineraryCards`: `label` (the list's name), `children` (one `li` per card), `ref`, `className`. It sets the gap between cards, which the tail and the landing line are measured from.
+
+`ChangeList`, from `@ds/components/ItineraryCard/ChangeList.tsx`
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `title` | string | required | The line above the rows, for example "Changes from Japan for Christmas". |
+| `icon` | `IconName` | none | An icon before the title, by its name in the Icon set: `branch` on a proposal. The card draws it small, in the kit's orange (`--color-orange`; owner, 2026-12-10, ledger F-60; until then the icon colour). A screen reader does not meet it. Left out, the title is as it was. New on 2026-12-10. |
+| `rows` | `ChangeListRow[]`: `{ label: string; from?: string; to: string; difference?: string }[]` | required | One row per thing that changed, and only those. `label`: what changed. `from`: the old value; left out for a stay added or removed. `to`: the new value, or with no `from` the whole of the change ("added Benesse House Naoshima"). `difference`: how far apart the two are ("+$14,200.00"). With no rows, nothing is drawn, the title included. |
+| `wasWord` | string | required | The word a screen reader hears before an old value ("was"). Not seen. |
+| `nowWord` | string | required | The word a screen reader hears before a new value ("now"). Not seen. |
+| `className` | string | none | Goes on the outer box. |
+
+Since 2026-12-08, third pass, it has two states, folded and open, and keeps them itself: there is no prop for it, and it starts folded each time it is drawn. It also exports the type `ChangeListRow`.
+
+Changed on 2026-12-10, fourth pass (owner: "Make the icon orange, like in the top plan details."; ledger F-60). One colour changed, in one rule of `ItineraryCard.css` (`.ds-change-list__title-words > .ds-icon`): the icon before a ChangeList's title went from `--color-icon` (#928272) to `--color-orange` (#FF6E00). No prop, no markup and no token was added, removed or changed. Checked without running anything: `npx tsc -b` and `oxlint`, from `app/`. What uses this rule: one screen, the client page (`app/src/screens/ClientPage/ItineraryList.tsx`, one place: the proposal card's ChangeList, which passes `icon="branch"`), and the samples on the components page. What else uses `--color-orange`: TopBar's Client Details block, as a fill; it is not changed.
+
+- **What the client page will see:** the branch icon on every proposal's "Changes from …" heading turns orange, on a live card and on a faded one, with nothing for the builder to do. Its size, its place and the 6 px after it are as they were.
+- **The colour belongs to the place, not to the drawing.** Any icon passed as a ChangeList's `icon` is drawn orange; only `branch` is passed today. The `branch` icon drawn anywhere else is in the colour of the words around it, as every icon is.
+- **Faded:** no rule was added. No faded rule names this icon, so it keeps the orange, as the warning icon keeps its amber and a status dot its tone.
+- **Hover:** unchanged. The title row's hover changes the words and the arrow, not this icon.
+- **No other icon changed:** the calendar, the place pin, the people icon and the arrow between two values are still in the icon colour; the warning icon is still amber.
+
+Changed on 2026-12-10, third pass (owner: "Yes, go ahead" and "B, darker amber"; ledger F-59; spec 004, section 6). One optional field was added to the type `Stay`: `notConfirmed`. Nothing was removed or renamed. One token was added, `--color-icon-warning`; no existing token was changed. One icon was added, `warning`. The app compiles unchanged (`npx tsc -b`, and `oxlint` on the two folders, both clean). What uses this file: one screen, the client page (`app/src/screens/ClientPage/ItineraryList.tsx`), which passes a `flag` on a stay that is not confirmed today.
+
+- **`notConfirmed` on a stay:** described under "A stay that is not confirmed" above. New markup on every stay in a list: the name's `span` has a class of its own (`ds-itinerary-card__stay-name`); it looks as it did. On a stay that is not confirmed, the `li` has one more class, and after the name come the unseen words and the icon.
+- **`flag` on a stay:** unchanged, and still drawn after the name (and after the icon, if a page passed both). Kept so that the client page, which passes it today, is not broken.
+- **Faded:** no rule was added. The name is muted with every other; the icon keeps its amber.
+
+**What the client page will see before the builder changes it:** nothing. It still passes its Flag, and the card still draws it.
+
+**What the builder passes to finish spec 004, section 6:** `{ name, notConfirmed: 'not confirmed' }` in place of `{ name, flag: <Flag tone="amber">Not confirmed</Flag> }`. The page then no longer uses Flag. No page CSS is needed.
+
+Changed on 2026-12-10, second pass (owner: "A, remove it"; ledger F-58; spec 004, section 5). One prop was added, optional: `bookingTeam`. The card also exports the type `BookingTeam`. Nothing was removed or renamed, no token was added or changed, and the app compiles unchanged (`npx tsc -b` and `oxlint`, both clean; run from `app/`). What uses this file: one screen, the client page (`app/src/screens/ClientPage/ItineraryList.tsx`, three places: a lead or option card, a proposal card, and the bar that follows the pointer while dragging; `changelog.ts` takes only a type from `ChangeList.tsx`).
+
+- **`bookingTeam`:** described under "The Booking Team line" above. New markup when it is given: one more `div.ds-itinerary-card__line` after the stays line. Without it the markup is exactly as it was.
+- **No facts, no facts box:** nothing was changed in the code for this. A card passed no `facts` (or an empty list) has drawn no facts panel since 2026-12-05; the Cost Summary then fills the line. Measured on the components page at a card 1150 px wide: the line and its room start 10 px under the top part; the Cost Summary is the only thing under it, 1088 px wide (the full width inside the card), 39.6 px tall folded and 96.8 open, in its two columns. There is no empty box and no gap where the facts were.
+- **Slim proposal:** a proposal that is given `bookingTeam` is no longer slim.
+- **Faded:** nothing was added. The names take the card's muted colour with every other word; the label and "None yet" are already in it; the action is untouched.
+
+**What the client page will see before the builder changes it:** nothing. It passes no `bookingTeam`, and still passes its two facts, so it still draws the facts box.
+
+**What the builder passes to finish spec 004, section 5** (the card does the rest; no page CSS is needed, and the page's own `cp-none` rule can go):
+
+- no `facts` at all;
+- `bookingTeam={{ label: 'Booking Team', names: team.join(', ') }}` when there are names;
+- `bookingTeam={{ label: 'Booking Team', noneWords: 'None yet', action: <Button variant="text" aria-label="Edit booking team for …">Edit</Button> }}` when there are none.
+
+Changed on 2026-12-10 (owner: "Yes, go ahead"; spec 004). Six props were added, all optional: on the card `travelers`, `costFolds`, `costFigure`, `photoChip`, `photoChipLabel`; on `ChangeList`, `icon`. The card also exports the type `CostFigure`. Nothing was removed or renamed, no token was added or changed, and the app compiles unchanged (`npx tsc -b` and `oxlint`, both clean). What uses these two files: one screen, the client page (`app/src/screens/ClientPage/ItineraryList.tsx`, three places: a lead or option card, a proposal card, and the bar that follows the pointer while dragging; `changelog.ts` takes only the type `ChangeListRow`).
+
+- **`travelers`:** a new line between the dates and the stays, built as those two are: the people icon (small, in the icon colour), 6 px, the words at 14 / 400 in the text colour. With one line of stays the name's column is 94.8 px tall beside the 100 px picture (measured).
+- **`costFolds`, `costFigure`:** described under "The Cost Summary that folds" above. The card now holds a little state of its own (open or folded), as a ChangeList does. New markup when `costFolds` is set: the heading holds the FoldToggle, and the cost lines sit in a plain box that `hidden` hides. Without `costFolds` the markup is exactly as it was. Measured: folded, the panel is 39.6 px tall beside facts of 65.2 (two facts); open, both are 96.8. A card with two facts and a folded summary is 216 px tall; with the four facts and the open summary of before it was 269.
+- **`icon` on ChangeList:** with it, the title's words are wrapped with the icon in one box inside the FoldToggle; without it the markup is exactly as it was.
+- **`photoChip`, `photoChipLabel`:** described under "The chip on the picture" above. New markup on every card with a `photo`: the picture now sits in a box of its own (`div.ds-itinerary-card__picture`) inside the thumbnail, so the picture can fade and the chip not. The thumbnail looks exactly as it did: the Sand 80 seen before a picture loads moved to that box with the picture.
+- **Faded:** the opacity is on the picture's box, not on the whole thumbnail. The figure's amount turns muted and to weight 400 with every other value.
+- **Slim proposal:** a proposal that is given `travelers` is no longer slim.
+
+**The polish pass (spec 004, section 4), inside existing tokens. Every change:**
+
+1. **The first line of a name is always as tall as a tag (24 px),** whether or not a tag is on it. Until now a name with no tag had a row about 3 px shorter (this page's own earlier figure; not measured again before the change), so on a card with no tag the dates line started about 3 px higher than on its neighbours and the grip sat about 1.5 px low of the name. On the client page the options carry no tag since 2026-12-05, so every option card is affected: its dates, travelers and stays lines start about 3 px lower. A second line of a long name is not changed. Measured after: the name's row is 24 px on cards with a tag and without.
+2. **The status and the actions are centred on the name's row,** as the grip is. The group is now always 32 px tall (the height of an action button) and starts 4 px above the row; until now it started level with the row's top, so the status and the icons sat 4 px lower than the name. Measured after, from the card's top edge: the centre of the name's row, of the status, of the first action and of the grip are all at 27 px. The round buttons now begin 4 px above the picture's top; they have no fill at rest, and on hover their Sand 80 circle shows there. Where a narrow card drops the group under the name and the stays, it is 4 px closer to them (4 px between, was 8).
+
+Nothing else was changed: not the gaps between the lines (4), not the room above and below the panels (10), not the card's padding (14), not the type of any existing part.
+
+**What the client page will see before the builder changes it:** the two polish changes, on every card; and nothing else. Its stand-in chip (a Tag inside `photo`) is drawn where it was and still fades with the picture.
+
+**What the builder passes to finish spec 004** (the card does the rest; no page CSS is needed for any of it):
+
+- `travelers={itinerary.travelers}`, and Travelers out of `facts`.
+- `costFolds`, and `costFigure={{ label, value }}` with the name and the amount the spec picks, or no `costFigure` when there is no figure.
+- `photo={<img src={url} alt="" />}` alone, `photoChip={<Tag variant="outline">{reference}</Tag>}` and `photoChipLabel` with the words "Booking Reference". The page's `cp-card-ref` wrapper and its CSS can then go.
+- `icon="branch"` on the proposal's `ChangeList`.
+
+Changed on 2026-12-08, second pass (the thumbnail and the full proposal). No prop was added, removed or renamed, and the app compiles unchanged (`npx tsc -b`, run from `app/`). Two new tokens, both the owner's: `--size-thumbnail` (180) and `--ratio-thumbnail` (9 / 5). What the same props draw changed:
+
+- **`photo`:** from the 52 px square tile to the wide thumbnail, 180 × 100 where the card has room. New markup: `div.ds-itinerary-card__thumbnail` holding the page's `img`. It works on every variant and both forms of a card with facts or without.
+- **`tile`:** now only the older tile with its icon; ignored when a `photo` is given. Before, `photo` alone drew the tile.
+- **`changes`:** from directly under the name to the foot of the card, under the facts and costs, under a line. In the markup it is now the last thing in the card, so a screen reader meets it last. The 4 px that a ChangeList had above it when it sat under the name are gone; under its line it has the 10 px the facts have under theirs.
+- **Slim:** a proposal that is given a `photo` is no longer slim, whatever else it is given: it has the full card's room (14) and its changes under a line.
+- **Faded:** the thumbnail fades to 60%, as the tile did.
+- **Everything else a proposal draws was already there:** dates, stays, status, actions, facts, costs, `inactive` and `inactiveLabel` all worked on the `proposal` variant before this pass and were not changed. Its indent, its tail and its lack of a handle are as they were.
+- **What the client page will see before the builder changes it:** nothing. It passes no `photo`, and its proposals pass no dates, stays, facts or costs, so they stay slim, with their ChangeList where it was. Seen on the components page (the slim sample measures the same); the client page itself was not looked at.
+- **What the client page will see once it passes `photo`:** every name, dates line and stays line starts 192 px further right (the thumbnail's 180 and the 12 gap); each card's top part is at least 100 px tall (it was about 71), so a card is about 29 px taller. On a narrower card the thumbnail and the top line behave as in "The thumbnail on a narrowing card" above; what that means at the page's own widths is under "Known gaps".
+
+Changed on 2026-12-08. No prop was added, removed or renamed, and the app compiles unchanged (`npx tsc -b` and `npm run lint`, run from `app/`). One thing a faded card draws changed:
+
+- **The status dot keeps its own tone.** Until now a faded card turned every status dot to the neutral sand with no ring. It now leaves the dot's colour alone: red for Cancelled, green, amber, and sand for a neutral status as on any card. The ring is still taken off: the change list names the dot's colour only, and whether the ring should come back is a question for the owner (known gaps). Nothing else about the fade changed. On the client page this shows on every faded card whose status is not neutral: the cancelled itinerary in Claire Whitman Cape Town (red), and any Confirmed or not-confirmed card the eye makes inactive (green, amber).
+
+Changed on 2026-12-05, third pass (second audit). One prop was added (`inactiveLabel`); nothing was removed or renamed, and the app compiles unchanged (`npx tsc -b`):
+
+- **Cost Summary:** `--size-card-cost` from 420 to 464, measured (see tokens.css). Names and amounts never wrap; the block falls to one column when narrower than 464 (Facts, `--ds-facts-column-min`, which the card sets). The facts and the Cost Summary now stack on a card under 804 px (was 760). Measured on the client page: at 1280 × 800 and 1440 × 900 with the changelog open they stack (cards 612 and 772 wide); at 1280 and 1440 folded and at 1920 either way they stand side by side, the Cost Summary at 464. No name or amount wraps at any of the six.
+- **ChangeList:** from one grid of five columns to rows that wrap (a new inner `span.ds-change-list__change`). No value wraps; the difference follows the new value; a row too narrow stacks. Japan's Dates row is one line at all six page sizes; tried by narrowing the list, it stacks cleanly from a card about 560 wide down to 300, with no value broken.
+- **Slim proposal:** the ChangeList moved from beside the status and actions to under the whole top line (in the markup it is now after the top line, not inside it). The table is the card's width less its padding (818 px at 1280, was 545). It starts 12 px under the name's row (was 8), because the actions, 32 tall, now sit above it.
+- **Faded:** by colour, not opacity, as in the table above. The rules that brought a focused part back to full strength are gone: nothing with focus is faded now. The rule that gave a lifted faded card a solid fill is gone: the fill is always solid.
+
+Changed on 2026-12-05, second pass. One thing was added (`ChangeList`); no prop of the card was added, removed or renamed, and the app compiles unchanged:
+
+- **New part: `ChangeList`**, with its styles in `ItineraryCard.css` (class names start `ds-change-list`).
+- **The `changes` place:** from a `p` to a `div`, so it can hold the table. A line of words passed to it is drawn as before.
+- **Proposal, how far it is set in:** `--size-proposal-indent` from 70 to 32, the width of the handle strip. The token's value changed; only this card reads it. Every proposal on the page moves 38 px to the left and is 38 px wider.
+- **Proposal, the gap above it:** from 4 to 6 (`--space-1-5`), so the tail is seen leaving its parent before it bends. Picked by the keeper as the lead's brief asked ("pick the step"); 4 and 8 are the steps on either side.
+- **The tail:** it still starts under the middle of the handle strip. Its level part is now 16 px long (it was 54), it rounds the same 10 px corner, and it comes in level with the middle of the proposal's name (24 px under the top of a slim proposal, 28 on the full form), not 40 px down.
+- **Faded:** the actions (the eye, Edit Itinerary, More) are no longer faded. Everything else is, as before.
+- **New class on the outer box of a slim proposal:** `ds-itinerary-card-wrap--slim`, so the tail knows where the name is.
+
+Changed on 2026-12-05, all by adding; no prop was removed or renamed, and the app compiles unchanged:
+
+- New props: `inactive` (boolean) and `tile` (boolean). `dates` and `facts` went from required to optional.
+- Faded: `inactive` on any variant. New token `--opacity-inactive` (0.6, TEMPORARY).
+- The picture tile: from always drawn to drawn only with `tile` or a `photo`. A page that passes neither loses the tile, and the name moves 64 px to the left (the tile's 52 and the 12 gap).
+- Lead and Option with no `handle`: from no strip at all to the strip in its own colour, empty. The card's content moves 32 px to the right, to where it is on a card with a handle.
+- Proposal: the slim form, taken when there are no dates, stays, facts or costs.
+- `Inactive` variant: unchanged, and no longer used by the page.
+
+Changed on 2026-12-04: no prop was added, removed or renamed. What changed is what the same props draw:
+
+- Lead: the strip from Green soft to solid dark green, the grip from dark green to white; the focus ring on that strip is white.
+- Option: the strip from Sand 80 to Sand 40, its hover from Sand 40 to Sand 20.
+- The grip: from the middle of the card's height to the top, on the centre line of the name's row.
+- Proposal: the gap above it from 10 to 4; set in 70, not 40; the tail from Sand 40 to #928272; the card from white to the page colour, its panels from the page colour to white; the "changes" line moved from under the top line to directly under the name.
+- Inactive: an empty strip on the left; the card on the page colour with white panels; the name in the muted text colour.
+- The facts and the Cost Summary: side by side down to a card about 760 wide (was about 1,048); the Cost Summary 420 wide wherever they are side by side.
+- New names the card reads: `--color-on-handle-lead`, `--size-card-cost`, `--size-card-facts-min`, and, through Facts, `--size-facts-label`.
+
+Changed on 2026-12-03, all by adding: `variant`, `tags`, `photo`, `status`, `handle`, `changes`, `state`, `landing`, `landingLabel`, `tailContinues`, `ref`; `stays` now also takes a list. Nothing was removed, so the app compiles unchanged. Two things a screen will notice: the outermost element is now a `div` around the `article` (a `className` lands on the `div`), and the status is no longer one of the facts but has its own place.
 
 ### States
 
 | State | Visual | Behavior |
 |---|---|---|
-| Default | White, 1 px line, 16 radius. | The card itself is not a control; its actions are. |
-| No photo | A Sand 80 block in the photo's place. | |
-| A fact or the stays missing | That fact or line is left out. | |
-| Loading | Use Skeleton/Panel in place of the opened opportunity. | |
-| Empty (no itinerary in the opportunity) | Use EmptyState in the card's place. | |
+| Default | Lead and Option: white, 1 px line, no shadow. Proposal (full or slim), since 2026-12-08, third pass: the same as an Option. Inactive: the page colour, 1 px line, no shadow. | |
+| Hover, or focus inside | The edge turns green at 30%. No shadow. | |
+| Handle hover | Option: the strip turns Sand 20 and the grip to the text colour. Lead: the strip turns to the kit's Green hover (#1C454B); the grip stays white. | The pointer shows a grabbing hand. |
+| Handle focus | Option: a 2 px dark green outline at the inside edge of the strip. Lead: a 2 px white outline, 2 px inside the strip's edge so the green shows all round it. | Keyboard focus only. |
+| No handle (Lead, Option) | The strip in its own colour, with no grip. | Not a control: it cannot be pressed or reached, and a screen reader does not meet it. |
+| Faded (`inactive`) | By colour: every word muted, values at 400, quiet strip, grip and tags. The status dot keeps its tone's colour, with no ring (2026-12-08). The actions at full strength. | Every control still answers a press. Nothing is taken out of the tab order. |
+| Faded, with `inactiveLabel` | A Tag/Outline after the name's tags, its word muted. | |
+| Faded, handle hover | Lead: the strip turns the kit's hover of Green soft (#A0AEAF), the grip the text colour. Option: Sand 20, the grip the text colour. | |
+| Faded, handle focus | Lead and Option alike: a 2 px dark green ring at the strip's inside edge (the white ring of an active Lead would not show on Green soft). | Keyboard focus only. |
+| Faded, hover or focus on an action | As on a card that is not faded: the action was never faded. | |
+| Faded, menu open | The More action and its open menu are at full strength, as they are when it is closed. | |
+| Faded and dragged | The card left in its place is dimmed to 50%, on top of its quiet colours. | Set by the page, as for any card. |
+| Slim proposal | Name, tags, what it changes (a ChangeList), status, actions. | Takes the form by itself when given no picture, dates, stays, facts or costs; there is no prop for it. Kept, not for new work. |
+| With a picture (`photo`) | The thumbnail before the name, 180 × 100, 10 corners, the picture cropped to fill it. | Not a control: it cannot be pressed or reached. |
+| With a picture, narrower card | The thumbnail gets smaller, down to 90 × 50, still 9 : 5; then the status and actions drop under; under 372 px the name goes under the thumbnail. | Follows the card's own width and how wide its status and actions are. |
+| With a picture, faded | The picture at 60%. A chip on it (`photoChip`) is not see-through: its pill stays white and its word is muted. | |
+| With a chip (`photoChip`), PROVISIONAL | The page's Tag/Outline on the top right corner of the picture, 6 px in. | Not a control: it cannot be pressed or reached. Not drawn on a card with no `photo`. |
+| With `travelers` | A line under the dates: the people icon, then the words. | Not a control. |
+| A stay that is not confirmed (`notConfirmed`) | Its name in the muted text colour; 6 px on, the small warning icon in amber; then the comma. | Not a control: it cannot be pressed or reached, and nothing shows on hover. A screen reader hears the page's words after the name. |
+| A stay that is not confirmed, faded card | The name muted as every name is; the icon in its amber. | The icon is the only thing that marks the stay to the eye. |
+| A stay that is not confirmed, narrow card | The stays wrap between stays as before. On a line too narrow for the name and the icon, the icon goes under the name. | |
+| A stay with the older `flag` | The Flag after the name, as before 2026-12-10. | Not for new work. |
+| With `bookingTeam`, names | A line under the stays: the people icon, the label muted, 6 px, the names in the text colour. | Not a control. Wraps as a sentence when it does not fit. |
+| With `bookingTeam`, names and an action | The same, and the page's Button/Text 4 px after the last word. The line stays 19.6 px tall. | The button is the page's: its hover (a Sand 80 fill), its 2 px dark green focus ring and its press are Button's own. |
+| With `bookingTeam`, no one on it | The label, then the page's `noneWords` ("None yet") in the muted text colour, then the action if there is one. | |
+| With `bookingTeam`, a label and nothing else | No line. | A label alone is not drawn. |
+| With `bookingTeam`, faded card | Label, names and "None yet" all in the muted colour; only the 6 px sets the label apart. The action at full strength. | The action still answers a press. |
+| No facts | No facts panel and no room for one. The Cost Summary is alone under the line, the full width of the card. Folded it is one row, 39.6 px tall; open, 96.8, in two columns. | Nothing stacks at any width: there is nothing beside it. |
+| No facts and no costs | Nothing under the top part: no line, no room. | |
+| Cost Summary, folded (`costFolds`) | The panel holds only its heading row: "Cost Summary", the one figure if the page gave one, and the arrow pointing down. The panel is about 40 px tall, at the top of the row it shares with the facts. | How it starts, every time. The cost lines are `hidden`: not seen, not read out, not reachable. Pressing the heading row opens it. |
+| Cost Summary, open | The four lines under the heading row, in their two columns. The arrow points up. The figure is not in the row (lead's judgment). | Pressing the heading row folds it. The state is the card's own and is lost when the card is taken off the page. |
+| Cost Summary, heading row hover | The title, the figure's name and the arrow turn to the text colour (FoldToggle's own hover). The amount is already in it. | The pointer shows a hand. |
+| Cost Summary, heading row focus | A 2 px dark green ring, 2 px out from the row; it stays inside the panel's padding. | Keyboard focus only. |
+| Cost Summary, no figure | The row holds the title and the arrow. | |
+| Cost Summary, folded, narrow panel | The figure goes under the title, at the right; the row is two lines tall. | Seen at a card 360 px wide. |
+| Cost Summary, folded, faded card | Title, figure and arrow in the muted colour; the amount at weight 400. | Still opens and folds. |
+| `costFolds` with no `costTitle` | Drawn open, with no heading, as before. | There is nothing to press, so it does not fold. |
+| ChangeList, with `icon` | The small icon before the title's words, in the kit's orange (`--color-orange`, #FF6E00) since the fourth pass of 2026-12-10. It keeps that colour on hover and on a faded card. | Part of the title row's button; not a control of its own. |
+| Picture not loaded yet, or failed | The thumbnail's shape in Sand 80, empty. | The browser's own; nothing is retried. |
+| With `changes`, folded | At the foot, under the facts and costs, under a 1 px line: only the ChangeList's title row, its arrow pointing down. 10 px above the row, the card's own 14 under it. | How every ChangeList starts. The rows are `hidden`: not seen, not read out, not reachable. Pressing the title row opens it. |
+| With `changes`, open | The rows under the title, 6 px below it. The arrow points up. | Pressing the title row folds it. The state is the ChangeList's own and is lost when the card is taken off the page. A line of words passed as `changes` does not fold. |
+| ChangeList, a row with no old value | The name, then the new value across the columns after it. No arrow. | |
+| ChangeList, no rows | Nothing is drawn. | |
+| ChangeList, narrow | A row that does not fit on one line stacks: its name, then the whole change under it. On a card too narrow even for that, the change breaks between its parts (after the arrow, before the difference), never inside a value. | |
+| Inactive variant (older) | The empty strip is not a control: it cannot be pressed or reached. | |
+| Dragged, lifted, landing place | See above. | Set by the page. |
+| No stays | The stays line is left out. | |
+| No picture | Nothing is drawn before the name. The default. | |
+| Older tile (`tile`, no `photo`) | The 52 px square with the picture icon. | |
+| No costs | The facts take the full width. | |
+| Narrow (a card under 804 px), with facts | The Cost Summary drops under the facts and each takes the full width. | Follows the card's own width, not the window's. |
+| Very narrow (a card under about 526 px) | The Cost Summary falls to one column. | |
+| Loading | Use Skeleton in its place. | |
 
 ### Accessibility
 
-- **Role:** an `article` named by the itinerary's name. The name is a real heading.
-- **Keyboard:** Tab reaches the actions only.
-- **Screen reader:** the label is read before the name ("Lead, Botswana Adventure"). Give the "More" menu an `aria-label` that includes the itinerary's name.
-- **Contrast, measured:** text on Paper 20.24 : 1 and on the sand line 17.23 : 1. Fact names and the stays line are in the muted colour #76695C: 5.32 : 1 on Paper, 4.53 : 1 on the sand line, which pass 4.5 (chosen 2026-11-27, specimen 01, decision 1; the sheet's #928272 measured 3.71 and 3.16).
+- **Role:** an `article` named by the itinerary's name, so a screen reader can jump from card to card. The name is a real heading. `ItineraryCards` is a list, so the count of cards is read.
+- **Keyboard:** Tab reaches the handle, then the action on the Booking Team line when there is one (since 2026-12-10, second pass: it is in the name's column, which comes before the status and actions in the card), then the actions in the order the page passes them, then any action on a fact, then the Cost Summary's heading row. A faded card is the same: nothing leaves the tab order. A strip with no handle is not reached. The handle is a button; the page gives it the arrow keys that move the card, and the handle's `label` must say so ("Move Botswana Adventure. Drag it, or use the up and down arrow keys.").
+- **The picture is decoration.** The itinerary's name is beside it, so the page gives the `img` an empty `alt` and a screen reader passes over it. The card does not hide the thumbnail itself: a picture given real `alt` words would be read, before the name. Nothing about an itinerary is told by its picture alone.
+- **Reading order:** the chip on the picture when there is one (since 2026-12-10; the picture comes first in the card), the name and tags, the dates, the travelers, the stays, the Booking Team, the status, the actions, the facts, the costs, and last what a proposal changes. Until 2026-12-08 the changes came straight after the name.
+- **The Cost Summary's fold (2026-12-10):** the heading is a real heading, one level under the name, and inside it the row is a real `button` (FoldToggle) with `aria-expanded` and `aria-controls`; the id it names is made per card (`useId`). Tab reaches it after the facts; Enter or Space opens and folds. Folded, the cost lines are `hidden`. The button's name is the title and, while folded, the figure: "Cost Summary: Invoiced $12,690.00" (the colon is in the markup and is not seen); open, it is "Cost Summary". So the figure is part of the heading's words while folded. It answers a press over 44 px of height: the row is 19.6 px, so about 12 px above and below it, which is the panel's own 10 px of padding and 2 px beyond; nothing else that can be pressed is there, side by side or stacked (by calculation). Open, it reaches about 12 px over the first cost lines, which are not controls.
+- **The travelers line (2026-12-10):** the people icon is hidden from a screen reader, as the calendar and the pin are; the line is read as its words alone ("2 Adults, 2 Children"). The word "Travelers" is not read, as "Dates" is not.
+- **A stay that is not confirmed (2026-12-10, third pass):** the warning icon is hidden from a screen reader; the words the page passes (`notConfirmed`) are in the markup after the name and are not seen, so the stay is read as "Benesse House Naoshima, not confirmed". **Not colour alone:** the stay is marked by the icon's shape, a triangle with an exclamation mark, as well as by the name's lighter colour and the icon's amber; the card's Status says the count in words. What the eye does not get is the word: nothing seen says "not confirmed", by the owner's decision ("No words needed: the status chip at the top says how many"). There is no hover tip.
+- **Contrast of a stay that is not confirmed, by calculation from the token values.** Text needs 4.5 : 1; a mark needs 3 : 1.
+  - **On the white card:** the lighter name, #76695C, 5.32 : 1; the names beside it, #070606, 20.24 : 1; the lighter name against a normal one, 3.80 : 1 (how far apart the two read; not a figure any rule asks for). The warning icon, #B78415, 3.32 : 1.
+  - **On a faded card** (fill #FDFBFB): every name, this one included, #76695C, 5.16 : 1; the warning icon 3.22 : 1.
+  - **For comparison, not used:** the kit's amber #D59918 as the icon would be 2.50 : 1 on the card and 2.43 : 1 faded; the kit's Text muted #928272 as the name would be 3.71 : 1 and 3.60 : 1. Both fail, which is why neither is used.
+- **The Booking Team line (2026-12-10, second pass):** the people icon is hidden from a screen reader. The line is read as "Booking Team: Test agent Three, Test agent Two"; with no one, "Booking Team: None yet". The colon is in the markup and is not seen. Unlike the dates and the travelers, this line says its own name, because nothing else would tell its names from the travelers. The action is the page's button and must carry its own full name ("Edit booking team for Japan for Christmas"): "Edit" alone, on a card that has another Edit, says nothing. The label is told from the names by coming first and, to the eye, by its muted colour and the 6 px after it; on a faded card by the 6 px alone.
+- **The Booking Team's action, touch target, measured (2026-12-10):** the button is drawn 32 px tall (41 px wide for "Edit") and answers a press over 44 × 44. On a card that keeps its status and actions on the top line (the samples 700 px wide and wider; at 612 px, the one with "Quoted") its press area ends about 5 px above the press area of the Cost Summary's heading row, and nothing else that can be pressed is near it. **Where the status and actions have dropped under the lines it is too close to them:** see "Known gaps".
+- **Contrast of the Booking Team line, by calculation from the token values.** Text needs 4.5 : 1; a mark needs 3 : 1.
+  - **On the white card:** the names, #070606, 20.24 : 1; the label and "None yet", #76695C, 5.32 : 1; the people icon, #928272, 3.71 : 1; the words of the action, dark green #123438, 13.34 : 1, and 11.36 : 1 on the button's Sand 80 hover fill; its dark green focus ring against the card 13.34 : 1.
+  - **On a faded card** (fill #FDFBFB): the label, the names and "None yet", all #76695C, 5.16 : 1; the people icon 3.60 : 1; the action's words 12.94 : 1.
+- **The chip on the picture (2026-12-10):** it holds only the reference. `photoChipLabel` puts the words "Booking Reference" before it for a screen reader; they are not seen. Without it a screen reader hears a bare number before the itinerary's name. The chip is not a control.
+- **The icon before a ChangeList's title (2026-12-10):** hidden from a screen reader. It adds nothing a word does not say: the title already reads "Changes from [parent]".
+- **The orange of that icon is under the contrast a mark needs: an accepted exception (owner, 2026-12-10; ledger F-60).** `--color-orange` #FF6E00, by calculation from the token values: **2.81 : 1 on the white card** and **2.72 : 1 on a faded card** (fill #FDFBFB), where a mark needs 3 : 1. The owner accepted the figure on the white card with the colour: the icon is decoration, and the words beside it ("Changes from [parent]", 20.24 : 1; 5.16 : 1 on a faded card) carry the meaning, as does the "Proposal" tag. Someone who cannot make the icon out loses nothing. The icon must never be the only sign of anything. On the page colour (the Inactive variant, which no page uses) it would be 2.61 : 1. Until this pass it was #928272: 3.71 : 1 on the white card, 3.60 : 1 on a faded one.
+- **Touch targets after the polish of 2026-12-10, by calculation:** the round action buttons are drawn 32 px and answer over 44; moved 4 px up, their press areas begin 5 px under the card's top edge, still inside the card.
+- **Contrast of what is new on 2026-12-10, by calculation from the token values.** Text needs 4.5 : 1; a mark or a part needs 3 : 1.
+  - **The folding Cost Summary, on its panel (the page colour #F9F6F4):** the figure's amount, #070606, 18.81 : 1; the title and the figure's name, #76695C, 4.95 : 1 (it is the figure the heading already had); the arrow, #76695C, 4.95 : 1; on hover all three #070606, 18.81 : 1; the dark green focus ring 12.40 : 1.
+  - **The travelers line:** its words on the white card 20.24 : 1; the people icon, #928272, 3.71 : 1.
+  - **The chip (Tag/Outline, unchanged):** its word, dark green on its white pill, 13.34 : 1. Its edge, Sand 40 against the pill, 1.66 : 1, decoration. The pill against the picture cannot be given: it depends on the picture.
+  - **The branch mark,** #928272 on the white card: 3.71 : 1. (Until the fourth pass of that day. It is now orange, 2.81 : 1: the accepted exception above.)
+  - **On a faded card** (fill #FDFBFB, panels #F9F6F4): the travelers words, #76695C, 5.16 : 1; the people icon, #928272, 3.60 : 1 (the branch mark was the same until the fourth pass of that day; it is now orange, 2.72 : 1: the accepted exception above); the title, the figure (name and amount) and the arrow on the panel 4.95 : 1; the chip's word, #76695C on its white pill, 5.32 : 1; the focus ring on the panel 12.40 : 1.
+- **Screen reader:** the grip, the calendar, the place pin, the people icon, the warning icon and the picture icon are hidden. The landing-place line is hidden too: the page must say where the card will land, or has landed, in words (a live message).
+- **ChangeList, the fold (2026-12-08, third pass):** the title row is a real `button` (FoldToggle) with `aria-expanded` and `aria-controls`; the id it names is made per ChangeList (`useId`), so two cards never share one. Tab reaches it; Enter or Space opens and folds. Folded, the rows are `hidden`. It answers a press over 44 px of height: about 14 px above and below the 17 px row, which stays inside the card when folded and reaches about 8 px over the first row (not a control) when open. The title is a `p`, as it was, not a heading.
+- **Contrast of a proposal since 2026-12-08, third pass, by calculation from the token values.** They are an Option's figures. On the white card: the text colour #070606 (the name, the ChangeList's title and its arrow, new values) 20.24 : 1; the muted #76695C (names, old values) 5.32 : 1; the icon colour #928272 (the arrow between two values) 3.71 : 1; the dark green focus ring around the title row 13.34 : 1. On its panels, the page colour: text 18.81 : 1, fact names 4.95 : 1. Faded, on #FDFBFB: every word #76695C 5.16 : 1, the focus ring 12.94 : 1. The line above the title, Sand 80 on white, 1.17 : 1, and the panels against the card 1.08 : 1, as decoration. The figures further down "on a proposal's page colour" and "on a faded proposal" are from before this pass.
+- **ChangeList:** a list named by its title, so a screen reader says the title and the count of changes. Nothing in it takes focus but its title row. The arrow is hidden from a screen reader. Each row is read as one sentence: "Sell Price: was $50,760.00, now $57,840.00, +$7,080.00"; a row with no old value as "Stays: added Benesse House Naoshima". The words "was" and "now" come from the page (`wasWord`, `nowWord`); they and the colon and commas are in the markup and are not seen. An old and a new value are told apart by their place and by those words, not by colour or weight alone.
+- **Not colour alone:** the lead is told by where it is (first) and by the "Lead" tag the page puts after its name, not only by its green strip. A proposal is told by its "Proposal" tag and its place, not only by the indent or its fill. A status is always a word.
+- **Faded is not the only sign of inactive.** With `inactiveLabel` the card shows and reads the word after the name. Without it the card does not say "inactive" to a screen reader, and a fade cannot be heard. Either way, the page must say it on the control that switches it: the eye's name ("Make Botswana Adventure active"), or `aria-pressed` on a button with a name that does not change. Use one of the two, not both: a name that changes and a pressed state together read as "Make … active, pressed".
+- **Touch target:** the handle is drawn 32 px wide and the full height of the card; it answers a press over 44 px of width, the extra reaching out to the left of the card. Edit Itinerary and the More button are drawn 32 px and answer over 44 px of height.
+- **Contrast of what is new on 2026-12-08, second pass, by calculation from the token values** (nothing new is text). The line above what a proposal changes, Sand 80: 1.09 : 1 on a proposal's page colour, 1.17 : 1 on a white card, 1.14 : 1 on a faded white card. It is the same line, at the same figures, as the one above the facts; it is decoration, and the table's title under it (18.81 : 1) says what the block is. The empty thumbnail's Sand 80 against the card: 1.17 : 1 on white, 1.09 : 1 on a proposal; faded, 1.08 and 1.05. The words of the ChangeList at the foot are on the same fills as before, so their figures below stand. A real picture's contrast against the card cannot be given: it depends on the picture.
+- **Contrast of a ChangeList, measured (2026-12-05),** on a proposal's page colour: the title and the new value, and the difference, 18.81 : 1. The name of what changed and the old value, #76695C, 4.95 : 1 (needs 4.5). The arrow, #928272, 3.45 : 1 (a mark, needs 3). On a white card they would be 20.24, 5.32 and 3.71.
+- **Contrast of the actions on a faded card, measured (2026-12-05, second pass).** They are at full strength; what is behind them is the faded card. The eye and the three dots, #928272: 3.61 : 1 on a faded white card, 3.45 : 1 on a faded proposal, 3.16 : 1 on their own hover fill (a part needs 3; faded they were 2.01). The words "Edit Itinerary", dark green on Green soft: 9.07 : 1, and 5.82 : 1 on hover (faded they were 3.12). The focus ring, dark green: 12.96 : 1 against a faded white card, 12.40 : 1 against a faded proposal. As decoration: the fill of Edit Itinerary against the faded card 1.43 : 1.
+- **Contrast of a faded card, measured on screen (2026-12-05, third pass), by colour.** Read from the rendered page and the components page; no opacity on any word. The faded white card's fill is #FDFBFB (white mixed 60% with the page colour); a faded proposal's is the page colour #F9F6F4.
+  - **Every word, #76695C:** on a faded Lead or Option card (the name, the region label, the dates, the stays) 5.17 : 1; on its facts and Cost Summary panel (fact names, values, the Cost Summary heading) 4.95 : 1; on a faded proposal (the name, the ChangeList's title, names, old values, new values and differences) 4.95 : 1; in a tag's white pill ("Lead", "Proposal", "Inactive") 5.32 : 1; the status word in its Sand 80 pill 4.53 : 1, the lowest. All pass 4.5. A Flag's words on the amber fill 4.83 : 1, by calculation (no flag on a faded card was on screen).
+  - **Parts (need 3):** the grip on the Lead's Green soft strip 3.62 : 1, on an Option's Sand 80 strip 4.53 : 1; on hover the text colour on #A0AEAF 8.83 : 1. The dark green focus ring on Green soft 9.07 : 1, on its hover 5.82 : 1, against the faded card 12.96 : 1. The dates and stays icons, #928272 on the faded card, 3.61 : 1. The ChangeList's arrow 3.45 : 1. The eye and the three dots 3.61 : 1 (white card), 3.45 : 1 (proposal), as before.
+  - **Below 3, as decoration:** the Lead's quiet strip against the card 1.43 : 1, an Option's 1.14 : 1; the tag pills against the card 1.03 : 1 (proposal 1.08); the neutral status dot in its pill 1.70 : 1. The dot is never the only sign: the word is there. The tail is still faded by opacity, 1.97 : 1, as before.
+  - **The status dot in its own tone (2026-12-08), by calculation, against its Sand 80 pill:** red 4.15 : 1, green 2.47 : 1, amber 2.13 : 1, neutral 1.70 : 1. These are the figures of the same dots on a card that is not faded: the pill is not faded. The pill against the faded white card is 1.14 : 1. Green, amber and neutral are below 3; the dot is never the only sign, the word beside it says the status (4.53 : 1).
+  - The fact's "Edit" action stays dark green, 12.40 : 1.
+- **A strip with no handle, measured:** the same fills as with a handle. Lead 13.34 : 1 against the card, 12.40 : 1 against the page. Option 1.66 : 1 and 1.54 : 1, decoration as before.
+- **Contrast, measured (2026-12-04):**
+  - Lead and Option, on Paper: name and values 20.24 : 1; on the page-coloured panel 18.81 : 1. Fact names and the Cost Summary heading, #76695C on the panel 4.95 : 1. The dates and stays icons, #928272 on Paper 3.71 : 1.
+  - Proposal and Inactive, on the page colour: text 18.81 : 1; on the white panel 20.24 : 1. Fact names, #76695C on the white panel 5.32 : 1. The Inactive name, #76695C on Page 4.95 : 1 (it is 18 px at weight 400, so it needs 4.5). The dates and stays icons, #928272 on Page 3.45 : 1.
+  - The Lead strip, dark green: 13.34 : 1 against the card, 12.40 : 1 against the page, 8.05 : 1 against an Option's strip. Its white grip 13.34 : 1; on hover 10.49 : 1. Its white focus ring 13.34 : 1, on hover 10.49 : 1.
+  - The Option grip, #76695C on Sand 40 3.21 : 1 (a grip is not text and needs 3); on hover, the text colour on Sand 20 10.14 : 1. Its dark green focus ring on Sand 40 8.05 : 1, on Sand 20 6.69 : 1.
+  - The tail, #928272 on Page 3.45 : 1 (a line needs 3).
+  - The picture icon, #928272 on Sand 80 3.16 : 1. White on the landing pill 13.34 : 1.
+- **Below the minimum, as decoration:** the Option strip against the card 1.66 : 1 and against the page 1.54 : 1 (it was 1.17 and 1.09); the hover of a strip against the strip at rest, 1.27 : 1 for the Lead and 1.20 : 1 for an Option, where the pointer also turns to a grabbing hand; the card's 1 px line against the page colour 1.26 : 1, which is all that marks the edge of a Proposal or an Inactive card; the hover edge (green at 30%) 1.82 : 1 on Paper, 1.80 : 1 on Page; a panel against its card 1.08 : 1 either way round; the picture tile and the status pill (Sand 80) against the page colour 1.09 : 1. None of these is the only sign of anything, as the line above says.
 
 ### Do and don't
 
 | Do | Don't |
 |---|---|
-| Pass only the facts that have a value. | Show an empty fact, a dash or a placeholder. |
-| Give the photo a useful `alt`, or an empty one if it adds nothing. | Put a shadow on the card. |
-| Keep the main action a Button/Text and the rest in the Menu. | Add a second card for another itinerary in version 2: use ItineraryRow. |
+| Put every card of one opportunity in `ItineraryCards`, one `li` each. | Give a proposal a handle: the card will not draw it. |
+| Pass `inactive` to an itinerary that was made inactive. Keep its variant, its handle and its place. Since 2026-12-08 a proposal has an eye of its own (spec 002, row 11c): pass it `inactive` for itself, not for its parent. | Use `variant="inactive"` in new work, or move a faded card somewhere else. |
+| Pass the Booking Reference as `photoChip`, a Tag/Outline, with `photoChipLabel="Booking Reference"`. PROVISIONAL until O-99 is answered. | Put the chip inside `photo`, or place it with the page's CSS: on a faded card it would go see-through with the picture. Or count on the chip on a card with no picture: it is not drawn there. |
+| Pass the travelers as `travelers`. | Leave Travelers among the facts as well: it would be on the card twice. |
+| Pass the Booking Team as `bookingTeam`, with its label and its names written out; with no one on it, pass `noneWords` and no `names`. Pass no `facts` (the client page, since 2026-12-10). | Leave Booking Team among the facts as well. Or write "None yet" into `names`: it would be drawn as a name, in the text colour. Or mute it with the page's CSS: the card does that. |
+| Give the Booking Team's action its full name for a screen reader ("Edit booking team for Japan for Christmas"). | Pass anything taller than a Button/Text as the action: it is pulled in for a button 32 px tall and would sit over the lines above and below. |
+| Set `costFolds` on every card of a list, and pass the one figure as `costFigure={{ label, value }}`. | Write the name and the amount into one string, or pass a figure that is not one of the four cost lines: folded and open must agree. Or hold the fold's state in the page: the card keeps it. |
+| Pass a proposal's ChangeList `icon="branch"`. | Leave the icon as the only sign of a proposal: the "Proposal" tag and the title's words say it. |
+| Pass every card its picture as `photo={<img src={url} alt="" />}`. | Size, round, crop or fade the picture in the page's CSS: the card does all four. Or give one card of a list a picture and another none: their names would start 192 px apart. |
+| Pass a proposal everything an option gets, each with the proposal's own value, and its `changes`. | Copy the parent's values into a proposal, or leave the Sell Price in its costs different from the new Sell Price in its ChangeList. |
+| Give the control that switches a card on and off a name that says which way it goes. | Leave the fade as the only sign that an itinerary is inactive. |
+| Pass a proposal's changes as a `ChangeList`: one row per thing that changed, and only those. Leave `from` off a stay that was added or removed. | Write "was" or an arrow into a value, or pass a row for something that did not change. |
+| Put the Sell Price's difference in `difference`, with its sign. | Rely on the heavier weight to say it is a difference: write the sign. |
+| Pass only the lists that have something in them. | Pass an empty `facts` list and expect a panel: the block is left out. Or count on the slim form in new work. |
+| Put a Tag/Solid "Lead" in the lead's `tags`. | Leave the dark green strip as the only sign of the lead. |
+| Put a proposal straight after its parent, and set `tailContinues` on all but the last proposal of that parent. | Show a proposal without its parent above it: the tail would join it to the wrong card. |
+| Pass only facts that have a value. | Show an empty fact, or put the status among the facts. |
+| Mark a stay that is not confirmed with `notConfirmed`, and give it the words a screen reader should hear ("not confirmed"). Say the count in the card's Status too ("1 of 4 stays not confirmed"). | Pass a Flag on a stay in new work, or both a Flag and `notConfirmed`. Or colour the name or draw the icon in the page: the card does both. Or leave the icon as the only place the count can be learned. |
+| Say in words where a dragged card lands. | Rely on the landing line or the dimmed card alone. |
 
 ### Code example
 
 ```tsx
-import { ItineraryCard } from '@ds/components/ItineraryCard/ItineraryCard.tsx'
-import { Label } from '@ds/components/Label/Label.tsx'
-import { Status } from '@ds/components/Status/Status.tsx'
+import { ItineraryCard, ItineraryCardHandle, ItineraryCards } from '@ds/components/ItineraryCard/ItineraryCard.tsx'
+import { ChangeList } from '@ds/components/ItineraryCard/ChangeList.tsx'
 
-// SAMPLE content, from the wireframe.
-<ItineraryCard
-  level={3}
-  label={<Label kind="lead">Lead</Label>}
-  name="Botswana Adventure"
-  dates="12 Mar to 22 Mar 2027"
-  stays="Abu, Wilderness King's Pool, Wilderness Little Mombo"
-  facts={[
-    { label: 'Status', value: <Status tone="on-request">Quoted</Status> },
-    { label: 'Booking Reference', value: '274567' },
-    { label: 'Travelers', value: '2 Adults' },
-    { label: 'Nights', value: '10 Nights' },
-    { label: 'Booking Agent', value: 'Test agent Two' },
-  ]}
-  costTitle="Cost Summary"
-  costs={[
-    { label: 'Supplier Cost', value: '$24,300' },
-    { label: 'My Margin', value: '$6,150' },
-    { label: 'Sell Price', value: '$30,450' },
-    { label: 'Invoiced', value: '$0' },
-  ]}
-  actions={<>{/* Button variant="text": Edit Itinerary; Menu: More */}</>}
-/>
+// SAMPLE content, from spec 002.
+<ItineraryCards label="Itineraries">
+  <li>
+    <ItineraryCard
+      variant="lead"
+      level={4}
+      name="Botswana Adventure"
+      tags={<><Tag variant="solid">Lead</Tag><Tag variant="label">Africa</Tag></>}
+      photo={<img src={pictureUrl} alt="" />}
+      // Since 2026-12-10 (spec 004). PROVISIONAL, open item O-99: the chip's look.
+      photoChip={<Tag variant="outline">274567</Tag>}
+      photoChipLabel="Booking Reference"
+      dates="Mar 12 – Mar 22, 2027 · 10 nights"
+      travelers="2 Adults"
+      // Since 2026-12-10, second pass (spec 004, section 5): the Booking Team on its own line, and no `facts`.
+      bookingTeam={{ label: 'Booking Team', names: 'Test agent Two, Test agent One' }}
+      // With no one on the team:
+      // bookingTeam={{ label: 'Booking Team', noneWords: 'None yet', action: <Button variant="text" aria-label="Edit booking team for Botswana Adventure">Edit</Button> }}
+      costFolds
+      costFigure={{ label: 'Invoiced', value: '$7,612.50' }}
+      // A stay that is not confirmed (since 2026-12-10, third pass): { name: 'Abu', notConfirmed: 'not confirmed' }.
+      // The card draws the lighter name and the amber warning icon; the string is for a screen reader.
+      stays={[{ name: 'Abu' }, { name: "Wilderness King's Pool" }, { name: 'Wilderness Little Mombo' }]}
+      status={<Status tone="green" pill>Confirmed</Status>}
+      handle={<ItineraryCardHandle label="Move Botswana Adventure. Drag it, or use the up and down arrow keys." onPointerDown={startDrag} onKeyDown={moveByKey} />}
+      actions={<><Button variant="soft" icon={<Icon name="edit" />} href={editUrl}>Edit Itinerary</Button><Menu ... /></>}
+      // No `facts`: no facts box is drawn, and the Cost Summary stands alone at the full width.
+      // (`facts` still works: the proposal below passes the four of before 2026-12-10.)
+      costTitle="Cost Summary"
+      costs={[
+        { label: 'Supplier Cost', value: '$24,300.00' },
+        { label: 'My Margin', value: '$6,150.00' },
+        { label: 'Sell Price', value: '$30,450.00' },
+        { label: 'Invoiced', value: '$7,612.50' },
+      ]}
+    />
+  </li>
+  <li>
+    {/* A proposal: a full itinerary card, each value its own. What it changes is a ChangeList, drawn at the foot. */}
+    <ItineraryCard
+      variant="proposal"
+      level={4}
+      name="Botswana Adventure, 4 travelers"
+      tags={<Tag variant="outline">Proposal</Tag>}
+      photo={<img src={proposalPictureUrl} alt="" />}
+      dates="Mar 12 – Mar 22, 2027"
+      stays={[{ name: 'Abu' }, { name: "Wilderness King's Pool" }, { name: 'Wilderness Little Mombo' }]}
+      status={<Status tone="neutral" pill>Quoted</Status>}
+      inactive={proposalIsInactive}
+      inactiveLabel="Inactive"
+      facts={[
+        { label: 'Booking Reference', value: '274568' },
+        { label: 'Travelers', value: '4 Adults' },
+        { label: 'Nights', value: '10 Nights' },
+        { label: 'Booking Team', value: 'Test agent Two, Test agent One' },
+      ]}
+      costTitle="Cost Summary"
+      costs={[
+        { label: 'Supplier Cost', value: '$35,632.00' },
+        { label: 'My Margin', value: '$9,018.00' },
+        { label: 'Sell Price', value: '$44,650.00' },
+        { label: 'Invoiced', value: '$0.00' },
+      ]}
+      changes={
+        <ChangeList
+          title="Changes from Botswana Adventure"
+          icon="branch"
+          wasWord="was"
+          nowWord="now"
+          rows={[
+            { label: 'Travelers', from: '2 Adults', to: '4 Adults' },
+            // A stay added or removed has no `from`: { label: 'Stays', to: 'added Benesse House Naoshima' }
+            { label: 'Sell Price', from: '$30,450.00', to: '$44,650.00', difference: '+$14,200.00' },
+          ]}
+        />
+      }
+      actions={<><Button variant="icon" aria-label="Make Botswana Adventure, 4 travelers inactive" onClick={makeInactive}><Icon name="view" /></Button><Button variant="soft" icon={<Icon name="edit" />} href={editUrl}>Edit Itinerary</Button><Menu ... /></>}
+    />
+  </li>
+  <li>
+    {/* An option made inactive: faded where it stands. It keeps its handle. */}
+    <ItineraryCard
+      variant="option"
+      inactive
+      level={4}
+      name="Botswana Adventure, shorter stay"
+      photo={<img src={shorterPictureUrl} alt="" />}
+      handle={<ItineraryCardHandle label="Move Botswana Adventure, shorter stay. Drag it, or use the up and down arrow keys." />}
+      actions={<><Button variant="icon" aria-label="Make Botswana Adventure, shorter stay active" onClick={makeActive}><Icon name="view-off" /></Button>...</>}
+      ...
+    />
+  </li>
+</ItineraryCards>
 ```
 
 ### Known gaps
 
-- **The photo's size (88 px wide, 4 to 3) is the wireframe's box,** kept by the decision of 2026-11-27 (specimen 05). No source says how large the photo is in the new layout.
-- **The name is in the serif at 19 px,** chosen 2026-11-27 (specimen 02, decision 3).
-- **Today's card has a drag handle and a "Quoted" button with an icon.** Neither is here: dragging is out of the wireframe, and the status is a word (flow pick UN-13).
-- **On the sand line, fact names pass by a thin margin:** 4.53 against the 4.5 needed.
-- **TEMPORARY values used:** the two stand-in fonts. The rest were chosen on 2026-11-27.
+Added on 2026-12-10, third pass (a stay that is not confirmed):
+
+- **On a faded card the icon is the only thing that marks the stay,** because every name there is already in the muted colour. A still lighter name would fail as text (#928272 is 3.60 : 1 there). Not changed.
+- **The icon keeps its amber on a faded card: the keeper's pick, not the owner's.** The decision names no faded look. It follows the status dot, which keeps its tone on a faded card (owner, 2026-12-08). The other way, the icon in the muted colour with every other mark, is one rule.
+- **The lighter name is the same colour as a label.** `--color-text-secondary` is also the colour of the Booking Team's label, of "None yet" and of a fact's name. It is the only existing text colour lighter than the text colour that passes 4.5 : 1, and the lead's brief names it. On the stays line nothing else is in it, so there it reads as "this one is different"; the icon says how.
+- **6 px between the name and the icon** is the room a Flag had after a name (the gap already in the rule). Not chosen by the owner for the icon.
+- **Nothing seen says the words "not confirmed",** and there is no hover tip: the owner's decision. Someone who does not know the triangle learns the meaning from the Status at the top.
+- **On a line too narrow for a long name and its icon, the icon goes under the name by itself,** as a Flag did. Not seen at any width that was tried: at a card 1150 px wide with this status the fourth stay wraps and the icon stays with its name.
+- **The amber is only just above the line:** 3.32 : 1 on the card and 3.22 : 1 faded, where a mark needs 3. On the page colour it would be 3.09 : 1 and on Sand 80 2.83 : 1; the stays line is on neither.
+- **A stay's older `flag` and the Flag component are kept.** Once the builder passes `notConfirmed`, no screen uses Flag, and `flag` on a stay has no user. Not removed: nobody asked, and the client page passes it today.
+- **Seen in a headless browser on the components page only** (Chrome, at 100%, the drawn stand-in picture, 2026-12-10): a live card and a faded card in the card's form since spec 004, and the older card under "Stays". Not seen: the client page, the real component running, a screen at 125%, a phone. Not heard in a screen reader.
+- **TEMPORARY values this part reads:** none. (`--color-icon-warning` is the owner's and is not `TEMPORARY`.)
+
+Added on 2026-12-10, second pass (the Booking Team line, no facts box):
+
+- **Where the status and actions have dropped under the lines, the Booking Team's action is too close to them. Measured on the components page (headless browser, 2026-12-10).** The status and actions sit 4 px under the last line once they drop (the polish of this day made it 4; it was 8), and the action's button is 32 px tall on a 19.6 px line, so it reaches about 8 px below its line. On a card 612 px wide (the client page at 1280 with the changelog open) with "Provisional hold", names and Edit: the drawn Edit button and the drawn eye button overlap by 3.8 px, one above the other, and their press areas by 15.8 px. With "None yet" and Edit on the same card the two drawn buttons do not touch (Edit ends 5 px left of the eye), and their press areas overlap in a corner about 2.5 × 15.8 px (by reckoning from the measured places). A card 612 px wide with "Quoted" keeps its status and actions on the top line, and nothing is near the action. On the client page today Edit is shown only on an empty team. Ways out, none built, each a choice for the owner: more room between the rows of the top part, which is 8 px now (`--space-2`): 12 px clears the drawn buttons, 24 px clears the press areas, by reckoning from the measured places; or the action drawn as plain words with no 32 px button around them (a new Button look); or the action somewhere else than the end of the line.
+- **Focus goes to the Booking Team's action before the eye, Edit and More,** though those are higher on the card: the name's column comes before the status and actions in the markup, as it must for a narrow card to drop them under. Not changed.
+- **`people` is on the card twice,** on the Travelers line and on the Booking Team line. Keeper's pick between the two the lead's brief allowed; `BOOKING_TEAM_ICON` in `ItineraryCard.tsx` switches it off. The Icon set has no other icon for a team, and none was added.
+- **Picked by the keeper inside existing tokens, not chosen by the owner:** the label in the muted text colour; 6 px between the label and the names (a word space, as between the name and the amount of the Cost Summary's figure, is the other precedent); the names at weight 400, as the other lines, not 500 as a fact's value; 4 px before the action, as in Facts; "None yet" muted.
+- **On a faded card the label and the names are one colour.** Only the 6 px sets them apart. A colon that is seen, or a heavier or lighter weight for one of them, would be a new choice.
+- **A long team wraps as a sentence,** and a break can fall inside a name ("Test agent" / "Two") or inside the label. Keeping each name whole would need the names as a list, as the stays are; not asked for. At a card 612 px wide with "Quoted" the label and "None yet" and Edit already take two lines (measured): there the name's column is at its narrowest.
+- **The name's column is now taller than the picture** (118.4 px against 100 with one line of stays), so the picture no longer spans the lines beside it and the top part of a card is 18.4 px taller. With the facts box gone a card with a folded summary is 209 px tall; with two facts it was 216.
+- **The Cost Summary alone is the full width of the card,** up to 1088 px on a card 1150 wide: folded, its title is at the far left and its figure and arrow at the far right; open, its two columns are each half of that (520 px, measured), with a cost's name at the left end of its column and its amount at the right end: 343 px of empty room between "Supplier Cost" and "$31,900.00", where the 464 px panel has about 31. The panel was given one width on 2026-12-04 so that "a cost is never far from its name"; alone, it loses that. This is what the card has always done with no facts, and nobody has chosen it for a card that never has facts. Other ways, none built: the panel keeps its 464 px and the rest of the line is empty; or the panel is the full width and its lines keep to 464 px inside it. A question for the owner.
+- **The line above the Cost Summary and the panel under it are now the only things under the top part.** The older gap "The line above the two panels and the panels themselves both separate" is more plainly seen with one panel. Not changed.
+- **`facts` and the facts panel's styles are kept,** for the older samples and any page that still passes facts. With the client page passing none, nothing on that page will use them, nor `--size-card-facts-min`. Not removed: nobody asked.
+- **Facts pulls its own action by 6 px,** as this line first did; measured here, that made the line 1.8 px taller than its neighbours, so this line pulls by half the button's height instead. A fact's line with an action in it was not measured and may be taller than the lines around it in the same way. Not changed: Facts was not in this task.
+- **Seen in a headless browser on the components page only** (Chrome, 1440 wide, the drawn stand-in picture, 2026-12-10): the samples under "Since 2026-12-10" at their own widths, and the two samples with Edit again at 612 and 700 px. Not seen: the client page, the real component running (the samples are hand-shaped markup with the real style files), hover and focus on the action, a screen at 125%, a phone. Not heard in a screen reader.
+- **TEMPORARY values this line reads:** the stand-in body font; nothing else.
+
+Added on 2026-12-10 (the travelers line, the folding Cost Summary, the chip, the branch mark, the polish):
+
+- **The chip is PROVISIONAL (open item O-99).** Only its place is built. Its look is the existing Tag/Outline, as the lead's brief says, until the client's screenshot arrives. One thing the kit's own file shows, for when the look is chosen: the kit draws its tag on a photo as a white pill at 92% with a soft shadow and no edge, 12 px in from the photo's top left corner; this project's Tag has a thin edge in the shadow's place because it was made for a card, where nothing has a shadow (Tag's page; `--color-tag-edge` is `TEMPORARY`). Which of the two a chip on a picture should have is the owner's choice. Not changed.
+- **The chip's 6 px from the corner was not chosen by the owner.** It is what the builder's stand-in used; the kit's own tag on a photo is 12 px in. One token in one rule.
+- **A card with no picture shows no chip,** so no Booking Reference at all, now that the reference has left the facts. Every itinerary is meant to have a picture (owner, 2026-12-08), and what a card with none shows is still not decided (the gap of 2026-12-08 below). A question for the owner.
+- **A long reference is clipped** by the thumbnail's edge. Six characters measure 62 to 65 px of a picture 180 px wide, and fit on the smallest thumbnail (90 px). Nothing longer was tried.
+- **The chip is read before the itinerary's name,** because the picture is first in the card. Moving it after the name for a screen reader only was not built.
+- **The figure is passed as a name and an amount, not as one string.** The lead's brief says "the page passes the figure text". Two parts let the card set the amount as amounts are set in the open summary (heavier, in the text colour) and its name muted; one string would be one weight and one colour. If one string is wanted, it is a small change here.
+- **The figure shows while folded only: the lead's judgment,** flipped by `COST_FIGURE_WHEN_OPEN` in `ItineraryCard.tsx`. With it on, the row would show the figure above the same line in the summary.
+- **Picked by the keeper inside existing tokens, not chosen by the owner:** the figure's type (14 px, as a cost line; name 400 muted, amount 500 in the text colour); a word space between the name and the amount; the folded panel not stretching to the height of the facts beside it (the other way, a stretched panel with the row at its top, leaves an empty panel under the row; a row centred in it would jump on opening); the branch mark at the small size (15 px) with 6 px after it (its colour was the keeper's too, the icon colour, until the owner chose orange on 2026-12-10, ledger F-60), as the icons on the dates and stays lines; the travelers line between the dates and the stays.
+- **The two fold arrows on a proposal are not the same colour or in the same place.** The Cost Summary's is in its heading's muted colour and 12 px inside the panel's right edge; the ChangeList's is in the text colour at the card's content edge. Each takes its heading's colour, as FoldToggle does everywhere. Not changed.
+- **The folded panel is shorter than the facts beside it** (about 40 px against 65 with two facts). Seen on the components page; whether it reads well on the client page was not looked at.
+- **On a faded card the heading row turns to the text colour under the pointer,** as a ChangeList's title does (the gap of 2026-12-08 below). FoldToggle's own hover.
+- **Folding is instant;** only the arrow turns. Left to the motion phase. The card gets about 32 px taller when one summary opens (57 px where the facts and the summary are stacked; both measured), and the cards under it move down with no transition.
+- **The fold is forgotten when the card is drawn afresh,** as a ChangeList's is. A card that only changes place in its list keeps it, as long as the page keeps its key.
+- **On a card between about 700 and 823 px wide the dates line can break before "nights".** There the name's column is at its narrowest (208 to about 240 px) while the thumbnail keeps its full 180, as it has since 2026-12-08, and the dates line is longer now that the page adds the nights. Seen at 772 px (the client page at 1440 with the changelog open): "Mar 12 – Mar 25, 2027 · 13" then "nights". How the top line shares its room is the open question of 2026-12-08 below; a no-break space between the number and "nights" in the page's string would keep the two together. Not changed here.
+- **The older figures on this page for where the thumbnail narrows and where the status and actions drop were not measured again.** The polish does not change any width, but the page now passes a round Edit button, not "Edit Itinerary" with words, so the group is narrower than when those were measured.
+- **Seen in a headless browser on the components page only** (Chrome, 1440 wide, the drawn stand-in picture, 2026-12-10): the three samples, the open and no-figure samples, the faded sample, and the card at 772 and 360 px. Not seen: the client page, a real photo under the chip, a screen at 125%, a phone, hover and focus, the real component running (the samples are hand-shaped markup with the real style files). Not heard in a screen reader: the fold's name, the chip's hidden words.
+- **TEMPORARY values these parts read:** `--color-tag-edge` (through the chip's Tag), `--opacity-inactive`, the two stand-in fonts, and through FoldToggle `--duration-quick` and `--easing-standard`.
+
+Added on 2026-12-08, third pass (a proposal's colours and the folding changes):
+
+- **On the slim proposal the title row's 44 px press area reaches about 10 px over the bottom of the status and actions above it** (there are only 4 px between them there). The page has not drawn a slim proposal since 2026-12-08, so nothing was changed for it; if the slim form is used again this must be fixed first.
+- **On a faded card the title turns from the muted colour to the text colour under the pointer.** That is FoldToggle's own hover. Whether a faded card's title should stay muted is a visual choice and was not made here.
+- **On a live card the hover shows only by the pointer,** as FoldToggle's page says: the title is already in the text colour.
+- **Folding is instant;** only the arrow turns (`--duration-quick`, `--easing-standard`, both `TEMPORARY`). Left to the motion phase.
+- **The fold is forgotten when the card is drawn afresh:** after a reload, and if the page takes the card off and puts it back. A proposal that only changes place in its list keeps it.
+- **The room around the folded row is 10 px above (to the line) and 14 px below (the card's own padding).** Both are values the card already had; making them equal would be a new choice.
+- **Not looked at in a browser by its maker.** Type-checked only; the samples page is hand-shaped markup with the real style files.
+
+Added on 2026-12-08, second pass (the thumbnail and the full proposal). The card widths in the second and third of these (700, 823, 772, 612 and the thumbnail sizes at them) were measured with the action buttons 4 px apart; since the fourth pass they are 12 px apart, the group is up to 16 px wider, and these figures are older. Not measured again.
+
+- **How the thumbnail gives way on a narrow card was picked by the keeper, not the owner.** The lead's brief says it "must not push the status and action buttons off the top line" and "may shrink but keeps its proportions", and names no figures. Picked: the name's column gives way first, to its 208; then the thumbnail, to half its width (90 × 50); then the status and actions drop. Half is a pick; the old photo box's 88 (`--size-photo`) is the nearest named size.
+- **In one list, thumbnails can be different sizes on cards between about 700 and 823 px wide.** How much the thumbnail must give way depends on how wide that card's status and actions are. Measured on the components page with a list 772 px wide, which is the client page at 1440 with the changelog open: a Lead with "Confirmed" has a thumbnail 161 × 90, an Option with "Provisional hold" 129 × 72, and a Proposal (its card 740) the full 180 × 100. So the pictures, and the names beside them, do not line up from card to card at that width. Two other ways, neither built: the thumbnail keeps 180 always and the status and actions drop sooner (at 772 they would drop on every card); or the thumbnail has one smaller fixed size on a narrow card (needs a figure, and a rule for "narrow" that a token cannot give a container query). A question for the owner.
+- **On a card under about 700 px the status and actions are under the top part.** The client page at 1280 with the changelog open has cards 612 px wide (measured there on 2026-12-05). At 612 on the components page every card with a thumbnail has them dropped. Measured there with the picture taken out: at 612 a card with "Confirmed" or "Quoted" keeps them on the top line, and one with "Provisional hold" has already dropped them. So at that width the picture is what moves them, on most cards. No thumbnail size keeps them up there: the name's column (208) and the status and actions alone nearly fill the 550 inside the card.
+- **The top part is top-aligned, not centred.** The name starts level with the top of the picture, and the dates and stays end about 29 px above its foot on a card with one line of stays. So the grip and a proposal's tail stay level with the name. Centring the words on the picture was not built; not chosen by the owner.
+- **What a card with no picture shows is not decided.** The owner's words are that every itinerary has one. A card given no `photo` draws nothing before the name, so its words start 192 px left of its neighbours'. A stand-in of the thumbnail's size (a fill, an icon) was not built: nobody asked for one.
+- **While a picture loads, or if it fails, the thumbnail is an empty Sand 80 box.** The kit names a colour for "behind a photo while it loads", Brown #221F20 (`--color-brown`, used by nothing). It was not used: a near-black box on a pale card, even for a moment, is a look nobody has chosen. A question for the owner.
+- **The line above what a proposal changes is faint,** 1.09 : 1 on a proposal, the same as the line above its facts. The lead's brief allowed "a separating line or spacing"; the line was built, to match the one above the facts. Another way, not built: the table on a white panel of its own, like the facts and the Cost Summary. Its names and old values would then start exactly under the fact names and values above (136 and 16 inside the panel's 12), which they miss by 12 px now. A question for the owner.
+- **A faded picture is only lighter, not grey.** It is at 60% over the faded card. Whether that reads as "inactive" on a strong photo was not looked at: the sample picture is a flat stand-in.
+- **The thumbnail's size was read from a capture, by the lead.** "About 180 × 100" is in spec 002; the keeper did not measure the client's live card.
+- **Seen on the components page only, in a headless browser at 1440 wide, with a drawn stand-in picture.** Not seen: the client page, a real photo, a photo of another shape than 4 : 3, a screen at 125%, a phone.
+- **The stand-in picture on the components page is drawn, not a photo.** Its three colours (Sand 40, Sand 20, Paper) are written out in that page's script, because a picture cannot read the tokens. It is the page's own, not part of the system.
+- **The slim proposal is kept but has no user once the builder passes the full values.** It can be taken out then; not done, because the page still uses it today.
+
+- **A faded card's status dot has its colour but not its ring** (2026-12-08). The change list says "status dot colour: turns sand, keeps its own tone" and names nothing else, so the ring is still taken off, as on every faded card since 2026-12-05. To bring the ring back, the one rule left under "The status dot keeps the colour of its own tone" in `ItineraryCard.css` is removed. A question for the owner.
+
+- **Values with no kit source, tagged `TEMPORARY`:** the width of the handle strip (32, the kit's small control size); the width of the Cost Summary block (464 since 2026-12-05, measured to hold "Supplier Cost" and "$100,000.00" per column; 420 before); the width of the facts' name column (136); the landing line's colour (dark green); the dimming of a dragged card (50%).
+- **Set by the decision of 2026-12-04 on the lead's judgment, not by the owner in person:** the two strips' fills and hovers, the proposal's fill and tail colour, the Inactive look, and where the two blocks stack. The owner can overrule any of them. Specimen 07 still shows the values from before for the tail, the indent and the Option strip's hover. The proposal's indent is the owner's since 2026-12-05 (32, the handle strip).
+- **Picked by the keeper on 2026-12-05 because the lead's brief asked for a pick, not chosen by the owner:** the gap above a proposal (6; it was 4, and 8 is the next step); where the tail comes in (level with the middle of the name); and inside a ChangeList, 6 between the title and the rows, 4 between rows, 8 on each side of the arrow, 16 after the name column, 4 more above the title than a line of words has, and weight 600 for the difference ("heavier" in the brief; 600 is the kit's weight for a total).
+- **The arrow in a ChangeList is the letter-like sign "→", not a drawing.** The Icon set has no arrow, and none was added. Whether the stand-in font draws it, or the browser borrows it from another font, was not looked at on screen. If it looks out of place, the way out is an `arrow` icon in the Icon set: a request for the owner.
+- **A ChangeList's values do not start under the values of its parent's facts.** They start 152 px in from the card's content edge; the parent's start 164 px in, because the facts are on a panel with 12 of padding. Not asked for; not changed.
+- **A ChangeList on a narrow card was looked at on screen on 2026-12-05 (third pass)** by narrowing the list in the browser: rows stack cleanly down to a card 300 wide; no value wraps.
+- **A ChangeList was not heard in a screen reader.** The sentence is in the markup; some screen readers may pause between its parts, because each part is its own column.
+- **The words of a proposal and its parent line up when both have a picture or neither has,** and both thumbnails are at the same size (see the 2026-12-08 gaps above for when they are not). With a `photo` on one only, the names start 192 px apart; with the older `tile` on one only, 64.
+- **The hover of a handle strip is faint:** 1.27 : 1 on the Lead, 1.20 : 1 on an Option. The kit's Green hover is used for the Lead because it is the kit's own hover for solid dark green. The pointer changes too. If the hover must be seen by itself, it needs another sign; not chosen.
+- **The quiet colours of a faded card were picked by the keeper, not the owner** (2026-12-05, third pass; the brief said "their quiet colours" and named none): the Lead's strip Green soft, an Option's Sand 80, the grip #76695C, Tag/Solid as the outlined pill, the status dot the neutral sand with no ring (the sand was undone on 2026-12-08 by the owner's decision: the dot keeps its tone; "no ring" is still the keeper's), values at 400. Each is an existing token. The fill is still the 60% mix (`--opacity-inactive`, `TEMPORARY`), now solid.
+- **Where "Inactive" sits:** after the page's own tags, not straight after the name. Picked by the keeper; the other way round is a one-line change.
+- **A red Flag on a faded card would fail:** #76695C on the red flag's fill measures 4.10 : 1. The page puts only amber flags on cards (4.83 : 1). Not changed: no red flag is used there.
+- **The status word in its pill is the closest to the line,** 4.53 : 1 (#76695C on Sand 80), as on any card.
+- **The tail of a faded proposal still fades by opacity** (1.97 : 1, a part needs 3). Not in the brief; not changed.
+- **On a faded card the three live controls no longer fall below the minimum.** Since the second pass of 2026-12-05 the eye, Edit Itinerary and More are at full strength.
+- **ChangeList: the arrows of two rows no longer line up.** The old values start at one place on every row, but the arrows and new values follow each old value. Keeping them in columns and still letting a row stack would need a fixed break width (a container query cannot read a token), which would break or overflow when a value is longer than planned. The owner may prefer the columns back with a fixed break; not done.
+- **A cancelled itinerary's eye is unavailable and is drawn at full strength too,** in the Button's own unavailable look. Not looked at on screen beside the faded card.
+- **A faded card that is dragged is at 50%** where it was left, on top of its quiet colours. Not chosen.
+- **Nothing moves when a card fades or comes back.** No transition: left to the motion phase. Opacity is one of the two things the kit lets move.
+- **The slim proposal's room above and below (10) is not chosen.** The lead's brief of 2026-12-05 says "compact padding" and gives no figure. 10 is the kit's step for "blocks inside a card" and the fact panel's own padding (`--space-2-5`); 8 and 12 are the steps on either side; a full card has 14. The sides stay 14 so a slim and a full proposal start their names at the same place.
+- **Where the tail meets the card is reckoned, not looked at on screen.** It comes in level with the middle of the name's row, taken as 24 px tall (the height of a tag): 24 px under the top of a slim proposal, 28 on the full form. A name that wraps onto two lines keeps the tail on its first line. The card's own corner (14) ends above that, so the tail meets a straight edge.
+- **The faded fill needs a browser from 2023 or later** (`color-mix()`). In an older one the card keeps its own fill and edge; the words are still muted.
+- **The first two passes of 2026-12-05 were not looked at on screen; the third was,** on the client page at 1280, 1440 and 1920, changelog folded and open, and on the components page at 1440.
+- **A strip with no handle is not a sign of anything by itself.** It keeps the lead's colour and the line-up; a card that cannot be moved is told apart only by the missing grip.
+- **The grip is level with the name when the name's row holds a tag.** It is centred on a row 24 px tall, the height of a tag. A name with no tag at all has a row about 3 px shorter, and the grip would sit about 1.5 px low.
+- **The tail's level part is short.** The tail starts under the middle of the handle strip, as before; with the card set in 32 px its level part is 16 px long, 10 of which is the corner. The bend is the whole of it.
+- **The 804 px break is worked out, and was seen on screen to hold** (a card 772 wide stacks; 880 does not): 804 less the line (2), the strip (32) and the padding (28) leaves 742; less the gap (10) and the Cost Summary (464) leaves 268 for the facts (`--size-card-facts-min`). A full Proposal has no strip, so it stacks at a card about 774 wide. The slim proposal has nothing to stack.
+- **At the narrowest side-by-side width the facts are tight:** the name column takes 136 of the 244 px inside the facts panel, so a long Booking Team wraps onto several lines.
+- **No shadow on hover.** The kit's card hover is the green edge "plus" a faint shadow. The rule for this project is that nothing that sits on the page has a shadow, so only the edge is built. `--shadow-card-hover` holds the kit's value, unused. A question for the owner.
+- **The line above the two panels and the panels themselves both separate.** Spec 002 asks for "under a line" and for the kit's panel look; built as asked. It may read as one separator too many.
+- **The Cost Summary heading** is set as the kit's label (12 / 500, +0.04em) in the muted colour. The kit also has a small capitals label (10 / 500). Not chosen by the owner.
+- **The dragging itself is not here.** The card draws the looks; the page moves things. Nothing animates while dragging: left to the motion phase.
+- **A long list of stays wraps** onto more lines; nothing is cut off.
+- **TEMPORARY values used:** the two stand-in fonts; `--size-handle`, `--size-card-cost`, `--size-facts-label` (through Facts), `--color-landing`, `--opacity-dragged`, `--opacity-inactive`; `--duration-standard` and `--easing-standard`.

@@ -1,0 +1,32 @@
+/* Flag: a pale pill inside an edge of the same colour, with dark words
+   (kit, Flags). Amber for something missing, red for something wrong.
+   Tokens only. */
+
+.ds-flag {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: var(--space-0-5) var(--space-2);
+  border: var(--border-width) solid var(--color-flag-amber-edge);
+  border-radius: var(--radius-full);
+  background: var(--color-flag-amber-fill);
+  color: var(--color-flag-amber-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-flag);
+  letter-spacing: var(--letter-spacing-control);
+  vertical-align: middle;
+}
+
+.ds-flag--amber {
+  border-color: var(--color-flag-amber-edge);
+  background: var(--color-flag-amber-fill);
+  color: var(--color-flag-amber-text);
+}
+
+.ds-flag--red {
+  border-color: var(--color-flag-red-edge);
+  background: var(--color-flag-red-fill);
+  color: var(--color-flag-red-text);
+}

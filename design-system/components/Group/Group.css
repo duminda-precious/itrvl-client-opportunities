@@ -1,5 +1,6 @@
 /* Group: a heading with a count, over the things it counts. It can fold
-   and unfold. Tokens only. */
+   and unfold. Its heading has the look of the kit's sub heading: a muted
+   label and count, then a 1px rule to the edge. Tokens only. */
 
 .ds-group {
   font-family: var(--font-family-body);
@@ -7,32 +8,46 @@
 
 .ds-group__heading {
   margin: 0;
-  color: var(--color-text);
-  font-size: var(--font-size-value);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-subheading);
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-value);
-  letter-spacing: var(--letter-spacing-body);
+  line-height: var(--line-height-control);
+  letter-spacing: var(--letter-spacing-control);
 }
 
 .ds-group__title,
 .ds-group__toggle {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: var(--space-2);
   box-sizing: border-box;
-  min-height: var(--target-min);
+  width: 100%;
+  min-height: var(--size-control-small);
 }
 
 .ds-group__toggle {
+  position: relative;
   margin: 0;
-  padding: 0 var(--space-2) 0 0;
+  padding: 0;
   border: 0;
-  border-radius: var(--radius-small);
+  border-radius: var(--radius-mid);
   background: transparent;
   color: inherit;
   font: inherit;
   letter-spacing: inherit;
+  text-align: start;
   cursor: pointer;
+}
+
+/* The heading is drawn 32 tall. The area that answers a press is --target-min. */
+.ds-group__toggle::after {
+  content: '';
+  position: absolute;
+  inset: min(0px, calc((var(--size-control-small) - var(--target-min)) / 2)) 0;
+}
+
+.ds-group__toggle:hover {
+  color: var(--color-text);
 }
 
 .ds-group__toggle:focus-visible {
@@ -40,43 +55,49 @@
   outline-offset: var(--focus-offset);
 }
 
-/* The count: a dark green badge beside the heading. */
-.ds-group__count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  min-width: var(--space-5);
-  padding: var(--space-1);
-  border-radius: var(--radius-full);
-  background: var(--color-action);
-  color: var(--color-on-action);
-  font-size: var(--font-size-caption);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-value);
+.ds-group__label {
+  white-space: nowrap;
 }
 
-/* The fold mark: a small drawn arrow. It points down when the group is
-   folded and up when it is open. The state is also in aria-expanded. */
+/* The count: a small muted number beside the label, as in the kit. */
+.ds-group__count {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The fold mark: a small arrow. It points down when the group is folded
+   and up when it is open. The state is also in aria-expanded. */
 .ds-group__mark {
+  display: inline-flex;
   flex: none;
-  box-sizing: border-box;
-  width: var(--space-2);
-  height: var(--space-2);
-  margin-inline-start: var(--space-1);
-  border-right: var(--border-width-strong) solid currentColor;
-  border-bottom: var(--border-width-strong) solid currentColor;
-  transform: translateY(calc(-1 * var(--border-width-strong))) rotate(45deg);
+  transition: transform var(--duration-quick) var(--easing-standard);
 }
 
 .ds-group__toggle[aria-expanded='true'] .ds-group__mark {
-  transform: translateY(var(--border-width-strong)) rotate(-135deg);
+  transform: rotate(180deg);
+}
+
+.ds-group__rule {
+  flex: 1 1 0;
+  height: var(--border-width);
+  min-width: var(--space-4);
+  margin-inline-start: var(--space-1);
+  background: var(--color-border);
 }
 
 .ds-group__body {
-  padding-top: var(--space-2);
+  padding-top: var(--space-1-5);
 }
 
 .ds-group__body[hidden] {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-group__mark {
+    transition: none;
+  }
 }

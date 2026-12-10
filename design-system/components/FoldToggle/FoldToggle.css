@@ -1,0 +1,70 @@
+/* FoldToggle: a button that fills the heading it sits in and folds the part
+   under that heading. The words at the left, a small arrow at the right end.
+   It sets no type and no colour of its own: family, size, weight, line
+   height, letter spacing and colour all come from the heading. The hover,
+   the focus ring and the turning arrow are Group/Foldable's. Tokens only. */
+
+.ds-fold-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-mid);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* The row is drawn as tall as the heading's own line. The area that answers
+   a press is at least --target-min tall, centred on the row. */
+.ds-fold-toggle::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: max(100%, var(--target-min));
+  transform: translateY(-50%);
+}
+
+/* Group/Foldable's hover: the words and the arrow take the text colour. In a
+   heading that is already in the text colour this changes nothing to see. */
+.ds-fold-toggle:hover {
+  color: var(--color-text);
+}
+
+.ds-fold-toggle:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* The words take the room; the arrow is pushed to the right end. */
+.ds-fold-toggle__words {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* The fold mark, as in Group: the arrow points down when folded and up when
+   open. The state is also in aria-expanded. */
+.ds-fold-toggle__mark {
+  display: inline-flex;
+  flex: none;
+  transition: transform var(--duration-quick) var(--easing-standard);
+}
+
+.ds-fold-toggle[aria-expanded='true'] .ds-fold-toggle__mark {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-fold-toggle__mark {
+    transition: none;
+  }
+}

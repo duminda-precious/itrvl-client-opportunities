@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef } from 'react'
 import type { FormEvent, ReactNode, SyntheticEvent } from 'react'
 import { Button } from '../Button/Button.tsx'
+import { Icon } from '../Icon/Icon.tsx'
 import './Dialog.css'
 
 export type DialogProps = {
@@ -8,9 +9,9 @@ export type DialogProps = {
   open: boolean
   /** The dialog's title. It is also its name for a screen reader. */
   title: string
-  /** The words on the close control, for example "Close". */
+  /** The name of the close control, for example "Close". The control is a round button with a cross; the name is read by a screen reader and shown as its hover tip. */
   closeLabel: string
-  /** Called for Close and for the Esc key. The screen then sets `open` to false. */
+  /** Called for the close control and for the Esc key. The screen then sets `open` to false. */
   onClose: () => void
   /** The body: text, Facts, fields or a ChoiceList. */
   children: ReactNode
@@ -57,8 +58,8 @@ export function Dialog({ open, title, closeLabel, onClose, children, actions, er
         <h2 className="ds-dialog__title" id={titleId}>
           {title}
         </h2>
-        <Button variant="text" onClick={onClose}>
-          {closeLabel}
+        <Button variant="icon" aria-label={closeLabel} onClick={onClose}>
+          <Icon name="close" />
         </Button>
       </div>
       <div className="ds-dialog__body">{children}</div>

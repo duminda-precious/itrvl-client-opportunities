@@ -1,43 +1,244 @@
 // SAMPLE
-// Every name, date, place, reference and price in this file is sample content,
-// taken as drawn from project/wireframes/v2/01-client-opportunities.html.
-// The agent names and "Recent Activity" are the client's own, from today's page.
+// Every name, date, place, reference, team and price in this file is sample
+// content, as given by spec 002 ("Sample content", and its end section
+// "Simplification of 2026-12-05", which wins). The agent names and "Recent
+// Activity" are the client's own, from today's page.
 //
-// Every itinerary is a version of its opportunity (owner, 2026-11-28), numbered
-// in the order it was made. In each opportunity the itineraries are listed in
-// the order of the stack: the top one first.
+// In each opportunity the itineraries are in the agent's order, active and
+// inactive alike: the lead first, then the options. An inactive itinerary
+// keeps its place in the list, and so does a cancelled one. A proposal comes straight after the itinerary
+// it was made from (its parent), and is an itinerary of its own. The
+// `version` number is kept but never shown (decision 2026-12-03).
+//
+// SAMPLE agents (spec 004, section 5; decision 2026-12-10): an itinerary has
+// no Assigned Agent of its own. The client's Assigned Agent, in the client
+// header, stands for all of the client's itineraries. An itinerary keeps its
+// Booking Team. The Japan lead and its proposal have an ops person on
+// theirs, "Test ops One": a made-up name, in the pattern of the client's
+// test agents. `sampleAgents` is the list the client header's Change
+// Assigned Agent window offers (row 2b). From no source.
+//
+// SAMPLE pictures: every itinerary's `photo` is a stock photograph from
+// Wikimedia Commons, matched to its destination and standing in for the
+// client's own pictures (spec 002, row 10c). The files, and who made each,
+// are in `app/public/sample/` (see `CREDITS.md` there).
+//
+// SAMPLE client details (spec 003, "Content"): everything in `claireDetails`
+// below is made up so the Client Details subpage reads as real. The passport,
+// the insurance policy, the address, the phone numbers and the health notes
+// belong to no real person. Only the name and the email are from spec 002.
 
-import type { Activity, Client, Opportunity } from './types.ts'
+import type { Activity, ClientDetails, Opportunity, SampleClient } from './types.ts'
 
-export const client: Client = {
-  name: 'Claire Whitman',
-  email: 'claire.whitman@example.com',
-}
+const BOTSWANA_STAYS = ['Abu', "Wilderness King's Pool", 'Wilderness Little Mombo']
+// SAMPLE: the stays of the Rwanda, South Africa and Seychelles lead. From no source.
+const RWANDA_STAYS = ['Wilderness Bisate', 'Singita Boulders Lodge', 'Four Seasons Resort Seychelles']
 
-export const agents: string[] = [
+/** SAMPLE. The agents the Change Assigned Agent window offers (spec 004,
+    row 2b): the test agents already named on today's page and in this file. */
+export const sampleAgents: string[] = [
   'Test agent Zero',
   'Test agent One',
   'Test agent Two',
   'Test agent Three',
   'Test agent Four',
-  'Test agent Five',
 ]
 
-/** The agent who is using the page. A new opportunity starts with this agent. */
-export const currentAgent = 'Test agent Two'
+/** SAMPLE. The address of one of the sample pictures in `app/public/sample/`. */
+const samplePhoto = (file: string) => `/sample/${file}.jpg`
 
-/** Newest first. */
-export const recentActivity: Activity[] = [
-  { what: 'Client logged in', when: '2 Nov 2026 at 1:09 PM', detail: 'IP 127.0.0.1' },
-  { what: 'Client viewed Botswana Adventure', when: '1 Nov 2026 at 4:22 PM', detail: 'Client portal' },
-  { what: 'Client portal shared', when: '28 Oct 2026 at 10:15 AM', detail: 'Test agent Two' },
+/** Newest first. Kept as it is on today's page; the times are written month
+    first, as spec 002 asks ("Formats"). */
+const claireActivity: Activity[] = [
+  { what: 'Client logged in', when: 'Nov 2, 2026, 1:09 PM', detail: 'IP 127.0.0.1' },
+  { what: 'Client viewed Botswana Adventure', when: 'Nov 1, 2026, 4:22 PM', detail: 'Client portal' },
+  { what: 'Client portal shared', when: 'Oct 28, 2026, 10:15 AM', detail: 'Test agent Two' },
 ]
 
-export const opportunities: Opportunity[] = [
+// The current opportunities in the order of the spec's end section; the first
+// is showing on arrival. Then the past ones.
+const claireOpportunities: Opportunity[] = [
+  {
+    // Rest of World. A confirmed lead with a proposal under it, two options,
+    // and a cancelled itinerary: every kind of itinerary in one opportunity
+    // (spec 002, row 15a).
+    id: 'j',
+    name: 'Claire Whitman Japan',
+    group: 'current',
+    leadId: 'j1',
+    // The changelog, oldest first. The dates and times are not from any
+    // source: examples.
+    log: [
+      { at: '2026-11-03T16:45', what: 'created', itineraryId: 'j5' },
+      { at: '2026-11-10T09:20', what: 'created', itineraryId: 'j1' },
+      { at: '2026-11-12T15:05', what: 'created', itineraryId: 'j2', fromId: 'j1' },
+      { at: '2026-11-16T11:40', what: 'created', itineraryId: 'j3' },
+      { at: '2026-11-24T10:05', what: 'created', itineraryId: 'j4', fromId: 'j1' },
+    ],
+    itineraries: [
+      {
+        id: 'j1',
+        version: 1,
+        name: 'Japan for Christmas',
+        photo: samplePhoto('japan-kyoto'),
+        region: 'Rest of World',
+        start: '2027-12-18',
+        end: '2027-12-30',
+        nights: 12,
+        stays: ['Aman Tokyo', 'Hoshinoya Kyoto', 'Park Hyatt Niseko'],
+        status: 'Confirmed',
+        bookingReference: '881204',
+        travelers: '2 Adults, 2 Children',
+        // SAMPLE: with an ops person (spec 004, section 3).
+        bookingTeam: ['Test agent Three', 'Test agent Two', 'Test ops One'],
+        supplierCost: 42300,
+        margin: 8460,
+        sellPrice: 50760,
+        invoiced: 12690,
+        place: 'active',
+      },
+      {
+        // A proposal: its parent with the stay at Benesse House Naoshima
+        // added, which the client has not yet said yes to. It is an itinerary
+        // of its own (spec 002, rows 11a and 11e), and everything on it is
+        // SAMPLE. The spec gives its dates, nights, added stay and Sell
+        // Price. The Booking Reference is an example in the run of its
+        // opportunity's others. The Supplier Cost and My Margin are worked
+        // out at its parent's margin share (8,460 of 50,760, one sixth):
+        // 48,200 and 9,640. Travelers, agent and team are the same as its parent's,
+        // so its changes table has no row for them. Invoiced stays 0, as it
+        // was before this change: no source gives it.
+        id: 'j4',
+        version: 4,
+        parentId: 'j1',
+        name: 'Japan for Christmas, with Naoshima',
+        photo: samplePhoto('japan-naoshima'),
+        region: 'Rest of World',
+        start: '2027-12-18',
+        end: '2028-01-01',
+        nights: 14,
+        stays: ['Aman Tokyo', 'Hoshinoya Kyoto', 'Benesse House Naoshima', 'Park Hyatt Niseko'],
+        status: 'Quoted',
+        bookingReference: '881221',
+        travelers: '2 Adults, 2 Children',
+        // SAMPLE: with an ops person (spec 004, section 3).
+        bookingTeam: ['Test agent Three', 'Test agent Two', 'Test ops One'],
+        supplierCost: 48200,
+        margin: 9640,
+        sellPrice: 57840,
+        invoiced: 0,
+        place: 'active',
+      },
+      {
+        id: 'j2',
+        version: 2,
+        name: 'Japan for Christmas, Tokyo and Kyoto',
+        photo: samplePhoto('japan-tokyo'),
+        region: 'Rest of World',
+        start: '2027-12-18',
+        end: '2027-12-27',
+        nights: 9,
+        stays: ['Aman Tokyo', 'Hoshinoya Kyoto'],
+        status: 'Quoted',
+        bookingReference: '881207',
+        // From the spec's earlier sample of this itinerary.
+        travelers: '2 Adults, 2 Children',
+        bookingTeam: ['Test agent Three'],
+        supplierCost: 31500,
+        margin: 6300,
+        sellPrice: 37800,
+        invoiced: 0,
+        place: 'active',
+      },
+      {
+        // A different trip, as an option.
+        id: 'j3',
+        version: 3,
+        name: 'South Korea in Winter',
+        photo: samplePhoto('korea-seoul'),
+        region: 'Rest of World',
+        start: '2027-12-19',
+        end: '2027-12-29',
+        nights: 10,
+        stays: ['Four Seasons Seoul', 'Park Hyatt Busan'],
+        status: 'Quoted',
+        bookingReference: '881215',
+        // The spec gives no travelers for this option: the family of the
+        // opportunity's other itineraries is used. Not from any source.
+        travelers: '2 Adults, 2 Children',
+        bookingTeam: ['Test agent Three'],
+        supplierCost: 27400,
+        margin: 5480,
+        sellPrice: 32880,
+        invoiced: 0,
+        place: 'active',
+      },
+      {
+        // Cancelled: in the list, faded, last, as Cape Town's is (spec 002,
+        // row 15a). It reads as the lead this opportunity had first: the
+        // same three stays over New Year, the earliest Booking Reference and
+        // the earliest line in the changelog; the trip was then moved to
+        // Christmas. Everything on it is SAMPLE and from no source. Its
+        // Supplier Cost and My Margin keep the share of the opportunity's
+        // others (the margin is a fifth of the cost). It was made before the
+        // others; the `version` numbers, which are never shown, are left as
+        // they were, so it has the next free one.
+        id: 'j5',
+        version: 5,
+        name: 'Japan for New Year',
+        photo: samplePhoto('japan-kyoto-garden'),
+        region: 'Rest of World',
+        start: '2027-12-27',
+        end: '2028-01-08',
+        nights: 12,
+        stays: ['Aman Tokyo', 'Hoshinoya Kyoto', 'Park Hyatt Niseko'],
+        status: 'Cancelled',
+        bookingReference: '881196',
+        travelers: '2 Adults, 2 Children',
+        bookingTeam: ['Test agent Three'],
+        supplierCost: 44100,
+        margin: 8820,
+        sellPrice: 52920,
+        invoiced: 0,
+        place: 'inactive',
+      },
+    ],
+  },
+  {
+    // Rest of World. One paid lead; one of its four stays failed to book.
+    id: 'i',
+    name: 'Claire Whitman Italy',
+    group: 'current',
+    leadId: 'i1',
+    // The date and time are not from any source: an example.
+    log: [{ at: '2026-10-27T14:30', what: 'created', itineraryId: 'i1' }],
+    itineraries: [
+      {
+        id: 'i1',
+        version: 1,
+        name: 'Italian Lakes and Amalfi',
+        photo: samplePhoto('italy-como'),
+        region: 'Rest of World',
+        start: '2027-06-05',
+        end: '2027-06-16',
+        nights: 11,
+        stays: ['Grand Hotel Tremezzo', 'Hotel Splendido', 'Le Sirenuse', 'Hotel de Russie'],
+        staysNotConfirmed: ['Hotel Splendido'],
+        status: 'Confirmed',
+        bookingReference: '902118',
+        travelers: '2 Adults',
+        bookingTeam: ['Test agent Two'],
+        supplierCost: 38900,
+        margin: 7780,
+        sellPrice: 46680,
+        invoiced: 11670,
+        place: 'active',
+      },
+    ],
+  },
   {
     id: 'a',
     name: 'Claire Whitman Botswana',
-    agent: 'Test agent Two',
     group: 'current',
     leadId: 'a1',
     // The changelog, oldest first. The dates and times are the lead's brief (2026-11-28).
@@ -48,64 +249,42 @@ export const opportunities: Opportunity[] = [
       { at: '2026-10-09T11:05', what: 'created', itineraryId: 'a2', fromId: 'a3' },
       { at: '2026-10-14T16:18', what: 'created', itineraryId: 'a1', fromId: 'a2' },
       { at: '2026-10-14T16:20', what: 'lead', itineraryId: 'a1' },
-      { at: '2026-11-18T09:30', what: 'created', itineraryId: 'a5', fromId: 'a1' },
     ],
     itineraries: [
       {
-        // A change proposal the client has not paid for: a copy of V4 with two
-        // more travelers. It sits on top of the stack but is not the lead.
-        // Sell Price is as given by the lead's brief. Supplier Cost and My
-        // Margin are worked out, not given: the same margin share as V4
-        // (6,150 of 30,450), so that the two still add up to the Sell Price.
-        id: 'a5',
-        version: 5,
-        kind: 'proposal',
-        name: 'Botswana Adventure, 4 travelers',
-        start: '2027-03-12',
-        end: '2027-03-22',
-        nights: 10,
-        stays: "Abu, Wilderness King's Pool, Wilderness Little Mombo",
-        status: 'Awaiting payment',
-        travelers: '4 Adults',
-        bookingAgent: 'Test agent Two',
-        supplierCost: 35632,
-        margin: 9018,
-        sellPrice: 44650,
-        invoiced: 0,
-        place: 'active',
-      },
-      {
         id: 'a1',
         version: 4,
-        kind: 'option',
         name: 'Botswana Adventure',
+        photo: samplePhoto('botswana-elephants'),
+        region: 'Africa',
         start: '2027-03-12',
         end: '2027-03-22',
         nights: 10,
-        stays: "Abu, Wilderness King's Pool, Wilderness Little Mombo",
+        stays: BOTSWANA_STAYS,
         status: 'Quoted',
         bookingReference: '274567',
         travelers: '2 Adults',
-        bookingAgent: 'Test agent Two',
+        bookingTeam: ['Test agent Two', 'Test agent One'],
         supplierCost: 24300,
         margin: 6150,
         sellPrice: 30450,
-        invoiced: 0,
+        invoiced: 7612.5,
         place: 'active',
       },
       {
         id: 'a2',
         version: 3,
-        kind: 'option',
         name: 'Botswana Adventure with Victoria Falls',
+        photo: samplePhoto('victoria-falls'),
+        region: 'Africa',
         start: '2027-03-12',
         end: '2027-03-25',
         nights: 13,
-        stays: "Matetsi Victoria Falls, Abu, Wilderness King's Pool, Wilderness Little Mombo",
+        stays: ['Matetsi Victoria Falls', ...BOTSWANA_STAYS],
         status: 'Quoted',
         bookingReference: '773978',
         travelers: '2 Adults',
-        bookingAgent: 'Test agent Two',
+        bookingTeam: ['Test agent Two'],
         supplierCost: 31900,
         margin: 8050,
         sellPrice: 39950,
@@ -115,16 +294,17 @@ export const opportunities: Opportunity[] = [
       {
         id: 'a3',
         version: 2,
-        kind: 'option',
         name: 'Botswana Adventure, shorter stay',
+        photo: samplePhoto('botswana-mokoro'),
+        region: 'Africa',
         start: '2027-03-14',
         end: '2027-03-21',
         nights: 7,
-        stays: 'Abu, Wilderness Little Mombo',
+        stays: ['Abu', 'Wilderness Little Mombo'],
         status: 'Quoted',
         bookingReference: '774014',
         travelers: '2 Adults',
-        bookingAgent: 'Test agent Two',
+        bookingTeam: ['Test agent Two'],
         supplierCost: 17400,
         margin: 4400,
         sellPrice: 21800,
@@ -132,18 +312,20 @@ export const opportunities: Opportunity[] = [
         place: 'active',
       },
       {
+        // Inactive: faded, last in the list.
         id: 'a4',
         version: 1,
-        kind: 'original',
         name: 'Botswana Adventure, first draft',
+        photo: samplePhoto('botswana-zebras'),
+        region: 'Africa',
         start: '2027-03-12',
         end: '2027-03-20',
         nights: 8,
-        stays: "Abu, Wilderness King's Pool",
+        stays: ['Abu', "Wilderness King's Pool"],
         status: 'Quoted',
         bookingReference: '111AAA',
         travelers: '2 Adults',
-        bookingAgent: 'Test agent One',
+        bookingTeam: ['Test agent One'],
         supplierCost: 21000,
         margin: 5300,
         sellPrice: 26300,
@@ -153,30 +335,92 @@ export const opportunities: Opportunity[] = [
     ],
   },
   {
+    // A confirmed lead with two open proposals under it (spec 002, row 15b).
     id: 'b',
     name: 'August 2027 Rwanda, South Africa, Seychelles',
-    agent: 'Test agent One',
     group: 'current',
     leadId: 'b1',
-    // The date and time are not from any source: an example.
-    log: [{ at: '2026-10-20T13:15', what: 'created', itineraryId: 'b1' }],
+    // The dates and times are not from any source: examples.
+    log: [
+      { at: '2026-10-20T13:15', what: 'created', itineraryId: 'b1' },
+      { at: '2026-11-18T10:30', what: 'created', itineraryId: 'b2', fromId: 'b1' },
+      { at: '2026-11-26T15:10', what: 'created', itineraryId: 'b3', fromId: 'b1' },
+    ],
     itineraries: [
       {
         id: 'b1',
         version: 1,
-        kind: 'original',
         name: 'A Wildlife Odyssey: Rwanda, South Africa and Seychelles',
+        photo: samplePhoto('rwanda'),
+        region: 'Africa',
         start: '2027-08-10',
         end: '2027-08-28',
         nights: 18,
+        // SAMPLE. No source gives this itinerary's stays. It had none until
+        // its two proposals were added (spec 002, row 15b): what a proposal
+        // changes is worked out against these, so without them every stay
+        // of a proposal would read as "added".
+        stays: RWANDA_STAYS,
         status: 'Confirmed',
         bookingReference: '222BBB',
         travelers: '2 Adults',
-        bookingAgent: 'Test agent One',
+        bookingTeam: ['Test agent One'],
         supplierCost: 62400,
         margin: 12500,
         sellPrice: 74900,
         invoiced: 18725,
+        place: 'active',
+      },
+      {
+        // An open proposal: its parent with three nights in Cape Town added
+        // before the Seychelles, which the client has not yet said yes to.
+        // An itinerary of its own (spec 002, rows 11e and 15b); everything
+        // on it is SAMPLE and from no source. Travelers and team are its
+        // parent's, so its changes table has no row for them. Its Supplier
+        // Cost and My Margin add up to its Sell Price, at about its parent's
+        // margin share. Invoiced is 0: nothing is invoiced on a proposal.
+        id: 'b2',
+        version: 2,
+        parentId: 'b1',
+        name: 'A Wildlife Odyssey, with Cape Town',
+        photo: samplePhoto('cape-winelands'),
+        region: 'Africa',
+        start: '2027-08-10',
+        end: '2027-08-31',
+        nights: 21,
+        stays: ['Wilderness Bisate', 'Singita Boulders Lodge', 'One&Only Cape Town', 'Four Seasons Resort Seychelles'],
+        status: 'Quoted',
+        bookingReference: '222BBC',
+        travelers: '2 Adults',
+        bookingTeam: ['Test agent One'],
+        supplierCost: 67900,
+        margin: 13600,
+        sellPrice: 81500,
+        invoiced: 0,
+        place: 'active',
+      },
+      {
+        // The second open proposal of the same parent: the same dates and
+        // nights, with the Seychelles stay changed to North Island. SAMPLE,
+        // from no source, worked out as the one above.
+        id: 'b3',
+        version: 3,
+        parentId: 'b1',
+        name: 'A Wildlife Odyssey, with North Island',
+        photo: samplePhoto('seychelles'),
+        region: 'Africa',
+        start: '2027-08-10',
+        end: '2027-08-28',
+        nights: 18,
+        stays: ['Wilderness Bisate', 'Singita Boulders Lodge', 'North Island'],
+        status: 'Quoted',
+        bookingReference: '222BBD',
+        travelers: '2 Adults',
+        bookingTeam: ['Test agent One'],
+        supplierCost: 71400,
+        margin: 14300,
+        sellPrice: 85700,
+        invoiced: 0,
         place: 'active',
       },
     ],
@@ -184,7 +428,6 @@ export const opportunities: Opportunity[] = [
   {
     id: 'c',
     name: 'Claire Whitman Cape Town',
-    agent: 'Test agent Two',
     group: 'past',
     leadId: 'c1',
     // Spread over February to April 2025, as the lead's brief asks. The exact
@@ -200,16 +443,17 @@ export const opportunities: Opportunity[] = [
       {
         id: 'c1',
         version: 3,
-        kind: 'option',
         name: 'Cape Town and the Winelands',
+        photo: samplePhoto('cape-town'),
+        region: 'Africa',
         start: '2025-06-01',
         end: '2025-06-15',
         nights: 14,
-        stays: 'One&Only Cape Town, Client Own Stay in Cape Town',
+        stays: ['One&Only Cape Town', 'Client Own Stay in Cape Town'],
         status: 'Confirmed',
         bookingReference: '640112',
         travelers: '4 Adults, 1 Child',
-        bookingAgent: 'Test agent Two',
+        bookingTeam: ['Test agent Two'],
         supplierCost: 29900,
         margin: 6650,
         sellPrice: 36550,
@@ -219,16 +463,17 @@ export const opportunities: Opportunity[] = [
       {
         id: 'c2',
         version: 2,
-        kind: 'option',
         name: 'Cape Town and the Garden Route',
+        photo: samplePhoto('garden-route'),
+        region: 'Africa',
         start: '2025-06-01',
         end: '2025-06-18',
         nights: 17,
-        stays: 'One&Only Cape Town',
+        stays: ['One&Only Cape Town'],
         status: 'Quoted',
         bookingReference: '640105',
         travelers: '4 Adults, 1 Child',
-        bookingAgent: 'Test agent Two',
+        bookingTeam: ['Test agent Two'],
         supplierCost: 35200,
         margin: 7900,
         sellPrice: 43100,
@@ -236,18 +481,20 @@ export const opportunities: Opportunity[] = [
         place: 'active',
       },
       {
+        // Cancelled: in the list, faded, last.
         id: 'c3',
         version: 1,
-        kind: 'original',
         name: 'Cape Town, first quote',
+        photo: samplePhoto('cape-town-bo-kaap'),
+        region: 'Africa',
         start: '2025-06-01',
         end: '2025-06-12',
         nights: 11,
-        stays: 'One&Only Cape Town',
+        stays: ['One&Only Cape Town'],
         status: 'Cancelled',
         bookingReference: '640098',
         travelers: '4 Adults, 1 Child',
-        bookingAgent: 'Test agent Two',
+        bookingTeam: ['Test agent Two'],
         supplierCost: 25700,
         margin: 5700,
         sellPrice: 31400,
@@ -259,7 +506,6 @@ export const opportunities: Opportunity[] = [
   {
     id: 'd',
     name: 'March 2020 Botswana',
-    agent: 'Test agent Zero',
     group: 'past',
     leadId: 'd1',
     // The date and time are not from any source: an example.
@@ -268,16 +514,17 @@ export const opportunities: Opportunity[] = [
       {
         id: 'd1',
         version: 1,
-        kind: 'original',
         name: 'Botswana Adventure',
+        photo: samplePhoto('botswana-elephants'),
+        region: 'Africa',
         start: '2020-03-14',
         end: '2020-03-15',
         nights: 1,
-        stays: 'Abu',
+        stays: ['Abu'],
         status: 'Confirmed',
         bookingReference: '274001',
         travelers: '2 Adults',
-        bookingAgent: 'Test agent Zero',
+        bookingTeam: ['Test agent Zero'],
         supplierCost: 10910,
         margin: 2760,
         sellPrice: 14150,
@@ -287,3 +534,100 @@ export const opportunities: Opportunity[] = [
     ],
   },
 ]
+
+/** SAMPLE. Claire Whitman's details, a value in every field (spec 003,
+    "Content"). All of it is made up: the passport number is not a real
+    passport's, the insurer and its policy do not exist, and the phone numbers
+    are from the range kept for examples (555 01xx). */
+const claireDetails: ClientDetails = {
+  title: 'Ms',
+  firstName: 'Claire',
+  lastName: 'Whitman',
+  preferredName: 'Claire',
+  phone: '+1 415 555 0134',
+  email: 'claire.whitman@example.com',
+  communication: ['email', 'phone'],
+  address: '2418 Larkspur Lane\nMill Valley, CA 94941\nUnited States',
+  mobility: 'Comfortable walking for two to three hours a day. Prefers rooms on the ground floor or near a lift.',
+  goals: 'Time together as a family while the children still travel with them. Wildlife first, then a few quiet days to rest.',
+  internalNotes: 'Decides quickly once the dates are fixed. Prefers a short call to a long email.',
+  emergencyName: 'Daniel Whitman',
+  emergencyPhone: '+1 415 555 0178',
+  emergencyRelationship: 'Brother',
+  passportName: 'Claire Elizabeth Whitman',
+  dateOfBirth: '1981-03-14',
+  passportIssued: '2022-06-09',
+  passportNumber: 'X12345678',
+  passportCountry: 'United States',
+  passportExpiry: '2032-06-08',
+  health: 'Allergic to shellfish. Mild asthma; carries an inhaler.',
+  food: 'No shellfish. Otherwise eats everything and likes to try local cooking.',
+  drink: 'Dry white wine. No spirits.',
+  otherRequirements: 'Twin beds for the children. A late check-out on the last day where it can be arranged.',
+  insuranceProvider: 'Sample Travel Assurance',
+  insurancePhone: '+1 800 555 0199',
+  insurancePolicy: 'SAMPLE-TI-204817',
+  insuranceNotes: 'Covers trip cancellation and medical evacuation. Renews each January.',
+}
+
+/** The empty client has only a name and an email (spec 003, "Content"). */
+const jamesDetails: ClientDetails = {
+  title: '',
+  firstName: 'James',
+  lastName: 'Okafor',
+  preferredName: '',
+  phone: '',
+  email: 'james.okafor@example.com',
+  communication: [],
+  address: '',
+  mobility: '',
+  goals: '',
+  internalNotes: '',
+  emergencyName: '',
+  emergencyPhone: '',
+  emergencyRelationship: '',
+  passportName: '',
+  dateOfBirth: '',
+  passportIssued: '',
+  passportNumber: '',
+  passportCountry: '',
+  passportExpiry: '',
+  health: '',
+  food: '',
+  drink: '',
+  otherRequirements: '',
+  insuranceProvider: '',
+  insurancePhone: '',
+  insurancePolicy: '',
+  insuranceNotes: '',
+}
+
+/** The client the page shows on arrival. */
+export const sampleClient: SampleClient = {
+  id: 'claire',
+  client: {
+    name: 'Claire Whitman',
+    email: 'claire.whitman@example.com',
+    assignedAgent: 'Test agent Two',
+  },
+  details: claireDetails,
+  opportunities: claireOpportunities,
+  recentActivity: claireActivity,
+}
+
+/** A client with no opportunities yet, shown when the address ends
+    `?client=empty` (spec 002, 2026-12-05). */
+export const emptyClient: SampleClient = {
+  id: 'empty',
+  client: {
+    name: 'James Okafor',
+    email: 'james.okafor@example.com',
+    assignedAgent: 'Test agent Four',
+  },
+  details: jamesDetails,
+  opportunities: [],
+  // Spec 002 gives no Recent Activity for this client. One event of the
+  // first client's is reused so the section is not empty: it does not name
+  // an itinerary. Not from any source for this client.
+  recentActivity: [{ what: 'Client logged in', when: 'Nov 2, 2026, 1:09 PM', detail: 'IP 127.0.0.1' }],
+}

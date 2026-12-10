@@ -1,5 +1,5 @@
-/* Status: a coloured dot plus the word (sheet line 42). Never colour alone.
-   Tokens only. */
+/* Status: a 7px dot with a soft ring, then the word (kit, Status).
+   Never colour alone: the word is always there. Tokens only. */
 
 .ds-status {
   display: inline-flex;
@@ -7,40 +7,46 @@
   gap: var(--space-2);
   color: var(--color-text);
   font-family: var(--font-family-body);
-  font-size: inherit;
+  font-size: var(--font-size-status);
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-value);
-  letter-spacing: var(--letter-spacing-body);
+  line-height: var(--line-height-control);
+  letter-spacing: var(--letter-spacing-control);
   white-space: nowrap;
 }
 
 .ds-status__dot {
   flex: none;
-  width: var(--space-2);
-  height: var(--space-2);
+  width: var(--size-status-dot);
+  height: var(--size-status-dot);
   border-radius: var(--radius-full);
-  background: var(--color-status-not-available);
+  background: var(--color-status-neutral);
 }
 
-.ds-status--available .ds-status__dot {
-  background: var(--color-status-available);
+/* Tone neutral: the kit's sand dot, which has no ring. */
+.ds-status--neutral .ds-status__dot {
+  background: var(--color-status-neutral);
 }
 
-.ds-status--on-request .ds-status__dot {
-  background: var(--color-status-on-request);
+.ds-status--green .ds-status__dot {
+  background: var(--color-status-green);
+  box-shadow: 0 0 0 var(--size-status-ring) var(--color-status-green-ring);
 }
 
-.ds-status--not-available .ds-status__dot {
-  background: var(--color-status-not-available);
+.ds-status--amber .ds-status__dot {
+  background: var(--color-status-amber);
+  box-shadow: 0 0 0 var(--size-status-ring) var(--color-status-amber-ring);
 }
 
-.ds-status--danger .ds-status__dot {
-  background: var(--color-status-danger);
+.ds-status--red .ds-status__dot {
+  background: var(--color-status-red);
+  box-shadow: 0 0 0 var(--size-status-ring) var(--color-status-red-ring);
 }
 
-/* Status/Pill: in lists and tables the status sits in a sand pill. */
+/* Status/Pill: in a list, the status sits in a sand pill. */
 .ds-status--pill {
-  padding: var(--space-1) var(--space-3);
+  box-sizing: border-box;
+  min-height: var(--size-status-pill);
+  padding: 0 var(--space-3);
   border-radius: var(--radius-full);
   background: var(--color-surface-fill);
   font-size: var(--font-size-caption);

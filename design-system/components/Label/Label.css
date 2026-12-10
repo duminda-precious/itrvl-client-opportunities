@@ -1,25 +1,28 @@
-/* Label: the word that says where something stands (Lead, Active, Inactive,
-   Current, Past, Showing, New copy). The word carries the meaning; the fill
-   only helps the eye. Tokens only. */
+/* Label: the word that says where something stands (Current, Past; and
+   the older Lead, Active, Inactive, Showing, New copy). The word carries
+   the meaning; the fill only helps the eye.
+   In the kit's look: the sand pill of a status, with no dot, in the kit's
+   label type (12 / 500, +0.04em). Tokens only. */
 
 .ds-label {
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
-  padding: var(--space-1) var(--space-2);
+  min-height: var(--size-tag);
+  padding: 0 var(--space-2-5);
   border-radius: var(--radius-full);
   background: var(--color-surface-fill);
   color: var(--color-text);
   font-family: var(--font-family-body);
   font-size: var(--font-size-caption);
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-value);
-  letter-spacing: var(--letter-spacing-body);
+  line-height: var(--line-height-control);
+  letter-spacing: var(--letter-spacing-control);
   white-space: nowrap;
   vertical-align: middle;
 }
 
-/* Label/Lead and Label/Showing: the sheet's tag, green soft with dark green. */
+/* Label/Lead and Label/Showing: green soft with dark green. */
 .ds-label--lead,
 .ds-label--showing {
   background: var(--color-action-soft);

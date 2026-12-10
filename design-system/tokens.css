@@ -1,181 +1,296 @@
 /* Design tokens for the itrvl "opportunities" prototype.
 
    Where each value comes from
-   - "sheet NN" is a line of the short style sheet, the one this project follows:
-     project/sources/duminda-handoff/3 Style sheet for Claude.md
-   - "full sheet" is 4 Full style sheet.html. It is used only where the short
-     sheet gives nothing.
-   - "wireframe v2" is project/wireframes/v2/. Only sizes come from it, never a look.
-   - "Chosen 2026-11-27 (choice N)" is the owner's decision of that date in
-     project/decisions.md: all 14 choices on design-system/specimens/index.html
-     were accepted. N is the number of the choice on that page.
+   - "kit" is the client's ROW components kit, the source of the look since
+     the owner's decision of 2026-12-03:
+     project/sources/2026-12-01-round-2/3 ROW Components Kit.html
+     The words after "kit" are the kit's own name for the value, or the part
+     of the kit that uses it.
+   - "Kept 2026-12-03" is a value that is not the kit's, kept by that decision.
+   - "Chosen 2026-11-27 (choice N)" is an earlier decision of the owner that
+     the kit does not replace, because the kit gives no value there.
+   - "wireframe v2" is project/wireframes/v2/. Only sizes come from it.
+   - "legacy" is a name the older components and the page still use. It is
+     kept so they go on working; new work uses the kit's name beside it.
 
-   TEMPORARY means the owner has not chosen the value yet. Six values still
-   carry the tag: the two font families (stand-ins until the real fonts and
-   their licence arrive) and the four motion values (until the motion phase).
+   TEMPORARY means the owner has not chosen the value yet. The values that
+   carry the tag are listed in design-system/README.md. Motion values stay
+   TEMPORARY until the motion phase, even where the kit gives them.
 
    Screens and components use these names only, never a raw value. */
 
 :root {
   /* ------------------------------------------------------------------
-     COLOUR: brand and neutral, named as the short sheet names them
+     COLOUR: brand and neutral, as the kit's palette names them
      ------------------------------------------------------------------ */
-  --color-page: #F9F6F4;          /* sheet 9: Page, background behind everything */
-  --color-paper: #FFFFFF;         /* sheet 10: Paper, panels, cards, menus, dialogs */
-  --color-sand-80: #F0ECE9;       /* sheet 11: Sand 80, light fills, status pills */
-  --color-sand-40: #D3C7BC;       /* sheet 12: Sand 40, input and chip borders. Since choice 2 it is no longer the edge of a field. It is the faint edge of the "kept room" box. */
-  --color-line: rgba(0, 0, 0, 0.1); /* sheet 13: Line, panel borders, dividers */
-  --color-green: #123438;         /* sheet 14: Dark green, primary button, selected, current step */
-  --color-green-hover: #1C454B;   /* sheet 15: Green hover */
-  --color-green-soft: #D0D6D7;    /* sheet 16: Green soft, soft buttons, tags */
-  --color-ink: #070606;           /* sheet 17: Text */
-  --color-ink-muted: #928272;     /* sheet 18: Text muted. Since choice 1 it is no longer the colour of labels and captions (see --color-text-secondary). It is the edge of a field and the words of an unavailable control. */
-  --color-available: #4DAA62;     /* sheet 19: Available */
-  --color-on-request: #D59918;    /* sheet 19: On request */
-  --color-danger: #C34747;        /* sheet 19: Danger */
-  --color-orange: #FF6E00;        /* sheet 20: Orange, rare accent only. No component uses it. */
-  --color-not-available: #C5B5A5; /* full sheet only ("Not available", darkSand.white20). Chosen 2026-11-27 (choice 7) */
+  --color-green: #123438;            /* kit, Dark green (darkGreen.base): main action, current state, count badges */
+  --color-green-hover: #1C454B;      /* kit, Dark green hover: main button on hover */
+  --color-green-soft: #D0D6D7;       /* kit, Green soft (darkGreen.white80): soft buttons */
+  --color-green-soft-hover: #A0AEAF; /* kit, darkGreen.white60: a soft button on hover */
+  --color-page: #F9F6F4;             /* kit, Page: behind everything, row hover, the fact panel inside a card */
+  --color-paper: #FFFFFF;            /* kit, Paper: panels, cards, menus, dialogs */
+  --color-sand-80: #F0ECE9;          /* kit, Sand 80: status pills, icon button hover, dividers inside a panel */
+  --color-sand-40: #D3C7BC;          /* kit, Sand 40: outlined button and chip borders, the dashed empty section */
+  --color-sand-20: #C5B5A5;          /* kit, Sand 20: step number rings, the Not available dot */
+  --color-ink: #070606;              /* kit, Text: names, values, body */
+  --color-ink-muted: #928272;        /* kit, Text muted. NOT used for text here (3.71:1 on Paper; see --color-text-secondary). Used where the kit uses it for things that are not text: an icon, the edge of a field. */
+  --color-line: rgba(0, 0, 0, 0.1);  /* kit, Line: card and panel borders */
+  --color-brown: #221F20;            /* kit, Brown: behind a photo while it loads. No component uses it yet. */
+  --color-available: #4DAA62;        /* kit, Good (successGreen.base): the green dot on white */
+  --color-available-on-photo: #71BB81; /* kit, Good on a photo. No component uses it yet: the page has no photos. */
+  --color-on-request: #D59918;       /* kit, Needs attention (infoYellow.black20): the amber dot on white, the amber flag's edge */
+  --color-on-request-on-photo: #FFBE33; /* kit, Needs attention on a photo. No component uses it yet. */
+  --color-amber-pale: #FFF3D9;       /* kit, Amber flag fill (infoYellow.white80) */
+  --color-amber-soft: #FFE7B4;       /* kit, Current step (infoYellow.white60). No component uses it yet. */
+  --color-amber-ink: #4A3200;        /* kit, the amber flag's text (infoYellow.black80) */
+  --color-danger: #C34747;           /* kit, Danger (errorRed.base): errors and destructive actions only */
+  --color-red-pale: #FCDADA;         /* kit, Red flag fill (errorRed.white80) */
+  --color-red-mid: #9C3939;          /* kit, the red flag's edge (errorRed.black20) */
+  --color-red-ink: #270E0E;          /* kit, the red flag's text (errorRed.black80) */
+  --color-orange: #FF6E00;           /* kit, Vivid orange: "Use rarely". No component uses it. */
+  --color-not-available: var(--color-sand-20); /* legacy name for Sand 20 */
 
   /* ------------------------------------------------------------------
      COLOUR: surfaces
      ------------------------------------------------------------------ */
-  --color-surface-page: var(--color-page);       /* sheet 9 */
-  --color-surface: var(--color-paper);           /* sheet 10: panels, cards */
-  --color-surface-raised: var(--color-paper);    /* sheet 10: menus, dialogs; the notice */
-  --color-surface-fill: var(--color-sand-80);    /* sheet 11: light fills, status pills; sheet 43: key facts on a sand line */
-  --color-surface-hover: var(--color-page);      /* sheet 44: hover tints with the page colour */
-  --color-surface-selected: var(--color-sand-80); /* chosen 2026-11-27 (choice 6): the fill of the opportunity that is showing. The sheet names none. */
-  --color-surface-disabled: var(--color-sand-80); /* chosen 2026-11-27 (choice 10): the fill of an unavailable control. No source. */
-  --color-scrim: rgba(7, 6, 6, 0.4);             /* chosen 2026-11-27 (choice 10): the shade behind a dialog. No source. */
+  --color-surface-page: var(--color-page);        /* kit, Page */
+  --color-surface: var(--color-paper);            /* kit, Paper: panels, cards */
+  --color-surface-raised: var(--color-paper);     /* kit, Paper: menus, dialogs; the notice */
+  --color-surface-fill: var(--color-sand-80);     /* kit, Sand 80: status pills, the hover of an icon button and a text button, the picture tile */
+  --color-surface-panel: var(--color-page);       /* kit: the fact panel inside a card is the page colour */
+  --color-surface-hover: var(--color-page);       /* kit: a row and a menu item tint with the page colour on hover */
+  --color-surface-selected: var(--color-sand-80); /* chosen 2026-11-27 (choice 6): the fill of the opportunity that is showing. The kit names none. */
+  --color-surface-disabled: var(--color-sand-80); /* chosen 2026-11-27 (choice 10): the fill of an unavailable control. The kit draws none. */
+  --color-surface-handle-lead: var(--color-green);                  /* decision 2026-12-04 (audit round 1, lead's judgment): the lead card's handle strip is solid dark green, the kit's Dark green. 13.34:1 against the card. Was Green soft. */
+  --color-surface-handle-lead-hover: var(--color-green-hover);      /* the kit's hover of a solid dark green fill. 1.27:1 against the fill at rest: faint. The pointer also turns to a grabbing hand. */
+  --color-surface-handle-option: var(--color-sand-40);              /* decision 2026-12-04 (audit round 1, lead's judgment): an option card's handle strip is Sand 40, so it reads as a strip. 1.66:1 against the card. Was Sand 80 (1.17:1). */
+  --color-surface-handle-option-hover: var(--color-sand-20);        /* lead's brief 2026-12-04: "its hover one step darker". Sand 20 is the next sand down. 1.20:1 against the fill at rest. The kit gives no hover for a sand fill. */
+  --color-on-handle-lead: var(--color-on-action);                   /* decision 2026-12-04: the grip on the lead's strip is white, and so is the focus mark there. 13.34:1 on the strip, 10.49:1 on its hover. */
+  --color-scrim: rgba(7, 6, 6, 0.4);              /* chosen 2026-11-27 (choice 10): the shade behind a dialog. The kit gives none. */
 
   /* ------------------------------------------------------------------
      COLOUR: semantic
      ------------------------------------------------------------------ */
-  --color-text: var(--color-ink);                /* sheet 17 */
-  --color-text-secondary: #76695C;               /* chosen 2026-11-27 (choice 1). Not the sheet's value: the sheet's Text muted #928272 (line 18) measured 3.71:1 on Paper where small text needs 4.5:1. This is the same sand-brown, darker: 5.32:1 on Paper, 4.95:1 on Page, 4.53:1 on Sand 80. */
-  --color-text-disabled: var(--color-ink-muted); /* chosen 2026-11-27 (choice 10): the words of an unavailable control, the sheet's #928272. No source for the look. 3.16:1 on Sand 80, 3.71:1 on Paper; an unavailable control is exempt from the contrast rule. */
-  --color-border: var(--color-line);             /* sheet 13 and 36: panels, dividers, 1px line */
-  --color-border-field: var(--color-ink-muted);  /* chosen 2026-11-27 (choice 2). Not the sheet's use: the sheet's Sand 40 #D3C7BC (line 12) measured 1.66:1 on Paper where the edge of a field needs 3:1. This is the sheet's Text muted #928272 used as the edge: 3.71:1 on Paper, 3.45:1 on Page. */
-  --color-border-kept-room: var(--color-sand-40); /* owner, 2026-11-27 (ten points, point 2): the dashed "kept room" box has a faint edge of its own, the sheet's Sand 40 #D3C7BC, the look it had before choice 2. Decoration only: 1.66:1 on Paper, 1.54:1 on Page. */
-  --color-action: var(--color-green);            /* sheet 14 and 40 */
-  --color-action-hover: var(--color-green-hover); /* sheet 15 */
-  --color-action-soft: var(--color-green-soft);  /* sheet 16 and 41 */
-  --color-on-action: #FFFFFF;                    /* sheet 40: white text */
-  --color-selected: var(--color-green);          /* sheet 14: selected, current step */
-  --color-focus: var(--color-green);             /* chosen 2026-11-27 (choice 10): the full sheet's button outline. The short sheet gives no focus state. */
-  --color-error: var(--color-danger);            /* sheet 19 */
-  --color-success: var(--color-available);       /* sheet 19 */
-  --color-status-available: var(--color-available);       /* sheet 19 and 42 */
-  --color-status-on-request: var(--color-on-request);     /* sheet 19 and 42 */
-  --color-status-not-available: var(--color-not-available); /* full sheet only. Chosen 2026-11-27 (choice 7) */
-  --color-status-danger: var(--color-danger);             /* sheet 19 and 42 */
+  --color-text: var(--color-ink);                 /* kit, Text */
+  --color-text-secondary: #76695C;                /* kept 2026-12-03 (first chosen 2026-11-27, choice 1). Not the kit's value: the kit's Text muted #928272 measures 3.71:1 on Paper where small text needs 4.5:1. This is the same sand-brown, darker: 5.32:1 on Paper, 4.95:1 on Page, 4.53:1 on Sand 80. */
+  --color-text-disabled: var(--color-ink-muted);  /* chosen 2026-11-27 (choice 10): the words of an unavailable control, #928272. 3.71:1 on Paper, 3.16:1 on Sand 80; an unavailable control is exempt, and its reason is written beside it. The kit draws an unavailable menu word in Sand 20 (1.99:1); that is a question for the owner (README). */
+  --color-text-danger: var(--color-danger);       /* kit: a destructive menu item is red. 4.87:1 on Paper, 4.53:1 on the page-colour hover. */
+  --color-icon: var(--color-ink-muted);           /* kit: icons in fact lines, in menus and on the round icon button are Text muted #928272. An icon is not text: 3.71:1 on Paper, 3.45:1 on Page, 3.16:1 on Sand 80; a part needs 3:1. */
+  --color-icon-disabled: var(--color-sand-20);    /* added 2026-12-08, spec 002 "UX round 1 of 2026-12-08" row 6 (decision of that day: "an unavailable icon button is drawn visibly lighter than an available one"). No new colour: Sand 20, which the kit uses for a menu word that cannot be chosen and for the Not available dot; the lead's brief of 2026-12-08 names it. Only an unavailable Button/Icon reads it. 1.99:1 on Paper, 1.85:1 on Page, 1.94:1 on a faded card; a control that cannot be used is exempt. Against the available icon's #928272 it is 1.86:1. The words of an unavailable control (--color-text-disabled) are not changed. The owner has not picked this step in person and can overrule it. */
+  --color-icon-warning: #B78415;                  /* added 2026-12-10 (owner: "B, darker amber"; ledger F-59; spec 004, section 6): the warning icon after a stay that is not confirmed. NOT a kit value: the kit's Needs attention #D59918 (--color-on-request) mixed 14% with black, because #D59918 measures 2.50:1 on Paper and a mark needs 3:1. This one: 3.32:1 on Paper, 3.22:1 on a faded card (#FDFBFB), 3.09:1 on Page. Below 3 on Sand 80 (2.83:1): not for a mark on that fill. Not for text anywhere (text needs 4.5:1). Only ItineraryCard reads it. */
+  --color-border: var(--color-line);              /* kit, Line: the 1px line of a card and a panel */
+  --color-border-inner: var(--color-sand-80);     /* kit, Sand 80: "dividers inside a panel", the divider in a menu */
+  --color-border-strong: var(--color-sand-40);    /* kit, Sand 40: the edge of an outlined button and a chip, the dashed edge of the empty section */
+  --color-border-hover: rgba(18, 52, 56, 0.3);    /* kit, Card hover: "border to green 30%" */
+  --color-border-field: var(--color-ink-muted);   /* chosen 2026-11-27 (choice 2): the edge of a field is #928272, 3.71:1 on Paper. The kit draws no field. */
+  --color-border-kept-room: var(--color-sand-40); /* legacy: the dashed "kept room" box (owner, 2026-11-27) */
+  --color-action: var(--color-green);             /* kit, Dark green */
+  --color-action-hover: var(--color-green-hover); /* kit, Dark green hover */
+  --color-action-soft: var(--color-green-soft);   /* kit, Green soft */
+  --color-action-soft-hover: var(--color-green-soft-hover); /* kit: "Hover is white60" */
+  --color-on-action: #FFFFFF;                     /* kit: white words on dark green */
+  --color-selected: var(--color-green);           /* kit: dark green for the current state */
+  --color-focus: var(--color-green);              /* kit: outline 2px solid dark green, 2px out */
+  --color-error: var(--color-danger);             /* kit, Danger */
+  --color-success: var(--color-available);        /* kit, Good */
+
+  /* Status: a dot with a soft ring, plus the word (kit, Status). */
+  --color-status-green: var(--color-available);          /* kit: the dot of "Available" */
+  --color-status-green-ring: rgba(77, 170, 98, 0.18);    /* kit: its ring */
+  --color-status-amber: var(--color-on-request);         /* kit: the dot of "On request" */
+  --color-status-amber-ring: rgba(213, 153, 24, 0.2);    /* kit: its ring */
+  --color-status-neutral: var(--color-sand-20);          /* kit: the dot of "Not available". The kit gives it no ring. */
+  --color-status-red: var(--color-danger);               /* kit, Danger. The kit draws no red status; spec 002 needs one (Cancelled). */
+  --color-status-red-ring: rgba(195, 71, 71, 0.18);      /* TEMPORARY: no kit value. The Danger colour at the green ring's 18%. */
+  --color-status-available: var(--color-status-green);       /* legacy name */
+  --color-status-on-request: var(--color-status-amber);      /* legacy name */
+  --color-status-not-available: var(--color-status-neutral); /* legacy name */
+  --color-status-danger: var(--color-status-red);            /* legacy name */
+
+  /* Flag: a pale pill inside an edge of the same colour, dark words (kit, Flags). */
+  --color-flag-amber-fill: var(--color-amber-pale);  /* kit */
+  --color-flag-amber-edge: var(--color-on-request);  /* kit */
+  --color-flag-amber-text: var(--color-amber-ink);   /* kit. 10.92:1 on the fill */
+  --color-flag-red-fill: var(--color-red-pale);      /* kit */
+  --color-flag-red-edge: var(--color-red-mid);       /* kit */
+  --color-flag-red-text: var(--color-red-ink);       /* kit. 14.00:1 on the fill */
+
+  /* Tag (kit, Tags): a white pill with dark green words. Tag/Solid and Tag/Label (2026-12-04) read --color-action, --color-on-action and --color-text-secondary. */
+  --color-tag-fill: var(--color-paper);           /* kit: the tag is white */
+  --color-tag-text: var(--color-green);           /* kit */
+  --color-tag-edge: var(--color-sand-40);         /* TEMPORARY: the kit's tag floats on a photo and has a shadow. On a card nothing has a shadow, so the edge of the kit's chip stands in. Options on specimens/07-round-2-open-choices.html. */
+
+  /* Itinerary card: the parts the kit does not draw. */
+  --color-tail: var(--color-ink-muted);           /* lead's brief 2026-12-04: the line that joins a proposal to its parent is #928272, the colour that passes for things that are not text. 3.45:1 on Page. Was Sand 40 (1.54:1). No kit value. */
+  --color-landing: var(--color-green);            /* TEMPORARY: the line that shows where a dragged card will land. No kit value; dark green is the kit's colour for the current state. */
+
+  /* Top bar: owner, 2026-12-08: today's top bar, placeholder (ledger F-35; spec 002, rows 12a to 12e). The bar itself is the kit's Dark green (--color-green, the capture's own #123438), its words and icons are --color-on-action, the block at its right end is --color-orange (the capture's own #FF6E00) and the round search button is Green soft. Only the two values below are new. */
+  --color-top-bar-control: #415C5F;               /* TEMPORARY: owner, 2026-12-08: today's top bar, placeholder. The grey-green fill of the "Masquerade" and client buttons, read off the owner's capture of today's bar (the pixel is #415C5F; dark green with 20% white is #415D60). Not a kit value. White words on it 7.19:1; against the bar 1.86:1. */
+  --color-top-bar-control-hover: #597174;         /* TEMPORARY: owner, 2026-12-08: today's top bar, placeholder. The same fill on hover: dark green with 30% white, one step lighter. The capture shows no hover, so no source gives this; the owner has not chosen it. White words on it 5.20:1. */
 
   /* ------------------------------------------------------------------
      TYPE: families
-     Athelas and Atyp Display are licensed and no files were supplied
-     (brief blank 6), so the sheet's own fallbacks stand in. Swap the two
-     lines below when the files and the licence arrive; nothing else changes.
+     The kit's own stacks. Atyp Display and Athelas are licensed and cannot
+     load here, so Hanken Grotesk and Crimson Pro stand in for them, as in
+     the kit (owner, 2026-12-03). design-system/fonts.css loads the two
+     stand-ins. A computer that has Athelas or Atyp Display installed shows
+     the real font. When the licensed files arrive, only fonts.css changes.
      ------------------------------------------------------------------ */
-  --font-family-title: Georgia, serif;          /* TEMPORARY stand-in. Sheet 23: Serif, Athelas (fallback Georgia) */
-  --font-family-body: system-ui, sans-serif;    /* TEMPORARY stand-in. Sheet 24: Sans, Atyp Display (fallback system-ui) */
+  --font-family-title: 'Athelas', 'Crimson Pro', Georgia, serif;                /* TEMPORARY stand-in. Kit, --serif: places, stays and page titles */
+  --font-family-body: 'Atyp Display', 'Hanken Grotesk', system-ui, sans-serif;  /* TEMPORARY stand-in. Kit, --ui: everything else */
 
   /* TYPE: weights */
-  --font-weight-regular: 400;                   /* sheet 25 to 27, 29 */
-  --font-weight-medium: 500;                    /* sheet 28 and 30 */
+  --font-weight-regular: 400;                   /* kit */
+  --font-weight-medium: 500;                    /* kit */
+  --font-weight-semibold: 600;                  /* kit: the count badge, a total */
 
-  /* TYPE: sizes. 1rem is 16px. */
-  --font-size-title: 1.5rem;                    /* sheet 25: Page title, serif 24 / 400 */
-  --font-size-name: 1.1875rem;                  /* sheet 26: Name on card, serif 19 / 400 */
-  --font-size-body: 0.875rem;                   /* sheet 27: Body, sans 14 / 400 */
-  --font-size-value: 0.875rem;                  /* sheet 28: Value, button, sans 14 / 500. The full sheet says 12.5 to 14; chosen 2026-11-27 (choice 14): the short sheet's 14. */
-  --font-size-caption: 0.75rem;                 /* sheet 29: Caption, sans 12 / 400, muted */
-  --font-size-label: 0.625rem;                  /* sheet 30: Small label, sans 10 / 500, uppercase */
+  /* TYPE: sizes. 1rem is 16px. The role is the kit's "Typefaces and sizes" table; where a component's own style gives a finer size, that size has its own name. */
+  --font-size-title: 1.5rem;                    /* 24: kit, Page or panel title, serif 24 / 400 / 1.2 */
+  --font-size-name: 1.125rem;                   /* 18: kit, Stay name on a card, serif 18 / 400 / 1.15. Was 19 (chosen 2026-11-27, choice 3). */
+  --font-size-heading: 1.125rem;                /* 18: kit, Section heading, sans 18 / 500 / 1.2 */
+  --font-size-subheading: 0.9375rem;            /* 15: kit, the sub heading with a rule, sans 15 / 500; also the first line of the empty section */
+  --font-size-body: 0.875rem;                   /* 14: kit, Body, sans 14 / 400 / 1.4 */
+  --font-size-value: 0.875rem;                  /* 14: kit, the label of the main button, a menu item, a value. Sans 14 / 500 */
+  --font-size-control: 0.8125rem;               /* 13: kit, the label of a soft, outlined and text button */
+  --font-size-status: 0.78125rem;               /* 12.5: kit, the word of a status with no pill */
+  --font-size-caption: 0.75rem;                 /* 12: kit, Caption, count, sans 12 / 400 / 1.4. At 500 it is the kit's "Label, button, status": a flag, a status in a pill, the segmented control */
+  --font-size-tag: 0.71875rem;                  /* 11.5: kit, the tag */
+  --font-size-count: 0.6875rem;                 /* 11: kit, the count badge, sans 11 / 600 */
+  --font-size-label: 0.625rem;                  /* 10: kit, Small caps label, sans 10 / 500, uppercase */
 
   /* TYPE: letter spacing */
-  --letter-spacing-body: 0.02em;                /* sheet 27: +0.02em */
-  --letter-spacing-label: 0.14em;               /* sheet 30: +0.14em */
+  --letter-spacing-body: 0.02em;                /* kit: body, captions, buttons, the serif names */
+  --letter-spacing-control: 0.04em;             /* kit: labels, status, flags, tags, the sub heading, the segmented control */
+  --letter-spacing-label: 0.14em;               /* kit: Small caps label */
 
-  /* TYPE: line heights. The short sheet gives none. Chosen 2026-11-27 (choice 10). */
-  --line-height-title: 1.2;                     /* full sheet, Page title */
-  --line-height-name: 1.15;                     /* full sheet, Stay name on a photo */
-  --line-height-body: 1.4;                      /* full sheet, Body */
-  --line-height-value: 1.2;                     /* full sheet's own samples */
-  --line-height-caption: 1.4;                   /* full sheet, Caption */
-  --line-height-label: 1.4;                     /* no source; set to match the caption */
-
-  /* ------------------------------------------------------------------
-     SPACING. Sheet 33: "4, 8, 12 inside components. 16 to 28 between them."
-     ------------------------------------------------------------------ */
-  --space-1: 0.25rem;                           /* 4: sheet 33 */
-  --space-2: 0.5rem;                            /* 8: sheet 33 */
-  --space-3: 0.75rem;                           /* 12: sheet 33 */
-  --space-4: 1rem;                              /* 16: sheet 33, the low end of "16 to 28" */
-  --space-5: 1.25rem;                           /* 20: inside the sheet's range; the step is the full sheet's. Chosen 2026-11-27 (choice 10) */
-  --space-6: 1.5rem;                            /* 24: inside the sheet's range; no source names the step. Chosen 2026-11-27 (choice 10) */
-  --space-7: 1.75rem;                           /* 28: sheet 33, the high end of "16 to 28" */
-  --space-10: 2.5rem;                           /* 40: full sheet only, dialog padding. Chosen 2026-11-27 (choice 10) */
+  /* TYPE: line heights */
+  --line-height-title: 1.2;                     /* kit, Page or panel title */
+  --line-height-name: 1.15;                     /* kit, Stay name on a card */
+  --line-height-heading: 1.2;                   /* kit, Section heading */
+  --line-height-body: 1.4;                      /* kit, Body */
+  --line-height-value: 1.2;                     /* kit: a menu item, the first line of the empty section */
+  --line-height-caption: 1.4;                   /* kit, Caption */
+  --line-height-flag: 1.3;                      /* kit, the flag */
+  --line-height-control: 1;                     /* kit: one line inside a pill or a button */
+  --line-height-label: 1.4;                     /* legacy: the small label in the older components. The kit sets it at 1. */
 
   /* ------------------------------------------------------------------
-     SHAPE
+     SPACING. Kit, Spacing: 4 name to place; 6 to 8 lines inside a card,
+     flags in a row; 10 to 12 blocks inside a card; 14 card padding;
+     16 to 28 between cards and panels; 40 dialog padding.
+     The number in a name is in steps of 4px; "-5" is a half step.
+     The kit's samples also use 7, 9 and 11px in a few places. They are not
+     in the kit's table; the nearest step in the table's range is used.
      ------------------------------------------------------------------ */
-  --radius-small: 0.5rem;                       /* 8: sheet 34, inputs and small fills */
-  --radius-medium: 0.75rem;                     /* 12: sheet 34, rows and inner blocks */
-  --radius-large: 1rem;                         /* 16: sheet 34, panels, cards, dialogs */
-  --radius-full: 999rem;                        /* sheet 35: main buttons, chips, pills, search bars fully rounded */
-
-  --border-width: 1px;                          /* sheet 36: 1px line */
-  --border-width-strong: 2px;                   /* no source. The line under the current tab, the edge of a failed block, the drawn arrows. Chosen 2026-11-27 (choice 10) */
-  --focus-width: 2px;                           /* full sheet's button outline. Chosen 2026-11-27 (choice 10) */
-  --focus-offset: 2px;                          /* full sheet's button outline. Chosen 2026-11-27 (choice 10) */
+  --space-0-5: 0.125rem;                        /* 2: kit, the flag's padding above and below */
+  --space-1: 0.25rem;                           /* 4: kit, name to place; the segmented control's padding */
+  --space-1-5: 0.375rem;                        /* 6: kit, lines inside a card, flags in a row, the menu's padding */
+  --space-2: 0.5rem;                            /* 8: kit, lines inside a card; a flag's and a text button's side padding */
+  --space-2-5: 0.625rem;                        /* 10: kit, blocks inside a card; the fact panel's padding; the empty section's gap */
+  --space-3: 0.75rem;                           /* 12: kit, blocks inside a card; a soft button's side padding */
+  --space-3-5: 0.875rem;                        /* 14: kit, card padding; an outlined button's side padding */
+  --space-4: 1rem;                              /* 16: kit, between cards and panels */
+  --space-4-5: 1.125rem;                        /* 18: kit, the main button's side padding */
+  --space-5: 1.25rem;                           /* 20: kit, inside "16 to 28" */
+  --space-5-5: 1.375rem;                        /* 22: kit, the empty section's padding */
+  --space-6: 1.5rem;                            /* 24: kit, inside "16 to 28" */
+  --space-7: 1.75rem;                           /* 28: kit, the high end of "16 to 28" */
+  --space-8: 2rem;                              /* 32: owner, 2026-12-08: the gap between the client page's columns. Not a kit value. */
+  --space-10: 2.5rem;                           /* 40: kit, dialog padding */
 
   /* ------------------------------------------------------------------
-     ELEVATION. Sheet 36: "no shadow" on panels; "Shadows only on menus,
-     popovers, dialogs." The short sheet gives no shadow value.
+     SHAPE. Kit, Corner radius.
      ------------------------------------------------------------------ */
-  --shadow-none: none;                          /* sheet 36 */
-  --shadow-raised: 0 4px 16px rgba(0, 0, 0, 0.2); /* full sheet, "Raised big", menus and popovers. Also used for the dialog and the notice. Chosen 2026-11-27 (choice 10) */
+  --radius-inner: 0.25rem;                      /* 4: kit, "inner": small inner pieces */
+  --radius-mid: 0.5rem;                         /* 8: kit, "mid": buttons that are not round, inputs, menu items */
+  --radius-tile: 0.625rem;                      /* 10: kit: thumbnails, the fact panel inside a card */
+  --radius-card: 0.875rem;                      /* 14: kit: stay cards and list rows, the empty section */
+  --radius-outer: 1rem;                         /* 16: kit, "outer": panels, menus, dialogs */
+  --radius-full: 128px;                         /* kit, "Full": main buttons, chips, pills, flags */
+  --radius-small: var(--radius-mid);            /* legacy name for 8 */
+  --radius-medium: 0.75rem;                     /* legacy, 12: not a step of the kit. Only the older components use it (ItineraryRow, OpportunityRow, Skeleton, EmptyState before round 2, FailedState, KeptRoom). */
+  --radius-large: var(--radius-outer);          /* legacy name for 16 */
+
+  --border-width: 1px;                          /* kit: the 1px line */
+  --border-width-strong: 2px;                   /* chosen 2026-11-27 (choice 10); no kit value. The edge of a failed block, the proposal's tail, the landing line. */
+  --focus-width: 2px;                           /* kit: outline 2px. Every focus ring in the system reads this name. On a screen set to 125% a browser draws it as 2 whole screen dots, which it reports as 1.6px; the value here is the kit's 2. */
+  --focus-offset: 2px;                          /* kit: outline-offset 2px */
+
+  /* ------------------------------------------------------------------
+     ELEVATION. Kit, Shadows: "Things that sit on the page use a 1px line,
+     not a shadow. Shadows are for things that float."
+     ------------------------------------------------------------------ */
+  --shadow-none: none;
+  --shadow-raised-small: 0 2px 4px rgba(0, 0, 0, 0.2);        /* kit, raisedSmall. No component uses it yet. */
+  --shadow-raised: 0 4px 16px rgba(0, 0, 0, 0.2);             /* kit, raisedBig: menus, popovers. Also the dialog, the notice and a card that is lifted while it is dragged. */
+  --shadow-button-hover: 0 4px 12px rgba(18, 52, 56, 0.22);   /* kit: under the main button on hover, when it lifts */
+  --shadow-card-hover: 0 4px 14px rgba(18, 52, 56, 0.07);     /* kit, Card hover. No component uses it: the lead's brief of 2026-12-03 keeps shadows off cards that sit on the page. See README. */
+
+  --lift-hover: -1px;                           /* kit: the main button lifts 1px on hover */
+  --opacity-dragged: 0.5;                       /* TEMPORARY: a card left dimmed in its place while it is dragged. No kit value. */
+  --opacity-inactive: 0.6;                      /* TEMPORARY: first set 2026-12-05 for an itinerary card made inactive. Since the second audit of that day (decision 2026-12-05, "an inactive card fades by colour, not see-through") the card no longer fades its words by it: they turn to the muted text colour. The card still reads it for its fill and edge (mixed with the page colour, so solid), its picture (the thumbnail since 2026-12-08, and the older tile) and a proposal's tail. The page reads it for the copy of a card that follows the pointer while dragging. No source gives the figure; the owner has not chosen one. */
 
   /* ------------------------------------------------------------------
      LAYERS. Stacking order, not a brand value. The dialog uses the
      browser's own top layer and needs no number.
      ------------------------------------------------------------------ */
+  --layer-raised: 1;                            /* the landing line, over the cards beside it */
   --layer-menu: 20;
   --layer-notice: 30;
 
   /* ------------------------------------------------------------------
-     SIZES of parts. The wireframe's sizes were chosen 2026-11-27 (choice 10).
+     SIZES of parts.
      ------------------------------------------------------------------ */
-  --target-min: 2.75rem;                        /* 44: the minimum touch target. Not a brand value. */
-  --size-control: 2.75rem;                      /* 44: sheet 40, primary button 44px tall */
-  --size-photo: 5.5rem;                         /* 88: the photo box in wireframe v2 */
-  --ratio-photo: 4 / 3;                         /* the photo box in wireframe v2 (88 by 66) */
-  --size-menu-min: 15.625rem;                   /* 250: wireframe v2 */
+  --target-min: 2.75rem;                        /* 44: the smallest area that answers a press. Not a brand value. A control drawn smaller keeps this area around it. */
+  --size-control: 2.75rem;                      /* 44: kit, the main button */
+  --size-control-medium: 2.125rem;              /* 34: kit, the outlined button */
+  --size-control-small: 2rem;                   /* 32: kit, the soft button, the text button, the round icon button, a choice in the segmented control */
+  --size-status-pill: 1.625rem;                 /* 26: kit, the status pill */
+  --size-tag: 1.5rem;                           /* 24: kit, the tag */
+  --size-count: 1.25rem;                        /* 20: kit, the count badge. No component uses it yet. */
+  --size-status-dot: 7px;                       /* kit: the status dot */
+  --size-status-ring: 3px;                      /* kit: the soft ring around it */
+  --size-icon: 1rem;                            /* 16: kit, an icon */
+  --size-icon-small: 0.9375rem;                 /* 15: kit, an icon at the start of a fact line */
+  --icon-stroke: 1.8;                           /* kit: the line of an icon, on its 24-unit grid */
+  --size-tile: 3.25rem;                         /* 52: kit, the thumbnail on a stay card */
+  --size-thumbnail: 11.25rem;                   /* 180: owner, 2026-12-08, "every itinerary needs an image thumbnail, just like the existing UIs" (ledger F-32; spec 002, row 10b: "about 180 × 100 px there"). The width of the picture on an itinerary card where the card has room. The figure was read off the owner's capture of today's client page by the lead; the keeper did not measure it. Not a kit value: the kit's own thumbnail is --size-tile, 52 and square. */
+  --ratio-thumbnail: 9 / 5;                     /* owner, 2026-12-08, as above (spec 002, row 10b: "wide, about 9 : 5"). The shape of that picture: 180 wide is 100 tall. It keeps this shape when a narrow card makes it smaller. */
+  --size-top-bar: 4rem;                         /* TEMPORARY, 64: owner, 2026-12-08: today's top bar, placeholder (spec 002, row 12a: "about 64 px high"). The height of the top bar; the page below it is shorter by this much (row 12e). The figure is the lead's reading of the owner's capture, which is larger than life; the keeper did not measure it. Not a kit value. */
+  --size-handle: var(--size-control-small);     /* TEMPORARY, 32: the width of the handle strip on an itinerary card. No kit value; the kit's small control size stands in. */
+  --size-proposal-indent: var(--size-handle);   /* 32: owner, 2026-12-05, "reduce the gap on the left side and move the edge of the child card more towards the left". A proposal is set in by the width of its parent's handle strip and no more, so its left edge is the inner edge of that strip and its words start where its parent's do. Was 70 (2026-12-04), and 40 before that. It follows --size-handle, which is still TEMPORARY. */
+  --size-card-block-min: 30rem;                 /* legacy, 480: the narrowest each block of a card stood beside the other before 2026-12-04. No component uses it now; see the three sizes below. */
+  --size-card-cost: 29rem;                      /* TEMPORARY, 464: the width of the Cost Summary block wherever it stands beside the facts. Was 420 (lead's brief 2026-12-04, "about 400 to 420"); raised 2026-12-05 (second audit: "$42,300.00" broke at 420). Measured on screen at the stand-in font, 14 px: "Supplier Cost" 94.1 px at 400, "$100,000.00" 92.2 px at 500, 16 between them, so one column needs 203; two need 430 with the 24 between them, and the block's padding brings it to 454. 464 is the next whole rem, so each column has 208, 5 px to spare. The block falls to one column below this width. Not chosen by the owner. */
+  --size-card-facts-min: 16.75rem;              /* 268: the narrowest the facts block stands beside the Cost Summary. Worked out, not chosen (2026-12-04). With the Cost Summary at 464 since 2026-12-05, the two stack on a card narrower than 804 (line 2, handle strip 32, padding 28, facts 268, gap 10, Cost Summary 464); it was 760. */
+  --size-facts-label: 8.5rem;                   /* TEMPORARY, 136: the width of the name column in Facts/Pairs and Facts/Panel, so values start at the same place on every card (lead's brief 2026-12-04). Sized to hold "Booking Reference" on one line, by reckoning, not measured on screen. */
+  --size-menu-min: 13.75rem;                    /* 220: kit, the menu's width. Was 250 (wireframe v2). */
   --size-dialog: 31.25rem;                      /* 500: wireframe v2 */
   --size-notice-max: 47.5rem;                   /* 760: wireframe v2 */
   --size-skeleton-row: 5.75rem;                 /* 92: wireframe v2 */
   --size-skeleton-panel: 26.25rem;              /* 420: wireframe v2 */
+  --size-photo: 5.5rem;                         /* legacy, 88: the photo box of the card before round 2. No component uses it now. */
+  --ratio-photo: 4 / 3;                         /* legacy: as above */
 
   /* ------------------------------------------------------------------
-     PAGE LAYOUT. The sizes of the client page in wireframe v2
-     (project/wireframes/v2/, the same in all 20 pages). The owner agreed
-     on 2026-11-27 (ten points, point 7) to add them as tokens before the
-     build. The values are the wireframe's, not a visual choice of the brand.
-     The gap between the list and the opened opportunity is 28, which is
-     --space-7; the gap between the lead card and the kept room is 16,
-     which is --space-4.
+     PAGE LAYOUT. The sizes of the client page in wireframe v2, agreed by
+     the owner on 2026-11-27. Not a visual choice of the brand.
      ------------------------------------------------------------------ */
-  --layout-page-width: 90rem;                   /* 1440: wireframe v2, ".page{width:1440px}"; brief blank 4. The full width, gutters included. */
-  --layout-page-gutter: 3.75rem;                /* 60: wireframe v2, the space left and right of the page (".page{padding:20px 60px 140px}") */
-  --layout-list-column: 22.5rem;                /* 360: wireframe v2, the narrow column that holds the opportunity list (".panes{grid-template-columns:360px minmax(0,1fr)}") */
-  --layout-kept-room-column: 14.375rem;         /* 230: wireframe v2, the column beside the lead card that holds the kept-room box (".leadrow{grid-template-columns:minmax(0,1fr) 230px}") */
+  --layout-page-width: 90rem;                   /* 1440: wireframe v2 */
+  --layout-page-gutter: 3.75rem;                /* 60: wireframe v2 */
+  --layout-list-column: 22.5rem;                /* 360: wireframe v2, the narrow column that holds the opportunity list */
+  --layout-kept-room-column: 14.375rem;         /* 230: wireframe v2, the column that held the kept-room box */
+  --layout-itinerary-list-max: 75rem;           /* 1200: decision 2026-12-04, "the list is capped in width on very wide windows"; lead's brief, "about 1,200" */
+  --layout-changelog-panel: 20rem;              /* 320: decision 2026-12-04, "the open changelog is wider (about 320 px)" */
 
   /* ------------------------------------------------------------------
      MOTION. Every value stays TEMPORARY until the motion phase.
-     Sheet 37: "150 to 320ms, exits faster than entrances. Reduced motion
-     means fades only." The components only fade colours for now.
+     Kit, Motion: instant 80, fast 150, base 220, slow 320. "Only transform
+     and opacity animate"; a colour may fade. Reduced motion: fades only.
      ------------------------------------------------------------------ */
-  --duration-quick: 150ms;                      /* TEMPORARY: sheet 37, the low end; the full sheet uses it for exits and a button press */
-  --duration-standard: 220ms;                   /* TEMPORARY: inside the sheet's range; the step is the full sheet's (menus opening, colour changes) */
-  --duration-slow: 320ms;                       /* TEMPORARY: sheet 37, the high end; the full sheet uses it for dialogs */
-  --easing-standard: ease-out;                  /* TEMPORARY: no source gives an easing */
+  --duration-instant: 80ms;                     /* TEMPORARY: kit, "instant": instant feedback */
+  --duration-quick: 150ms;                      /* TEMPORARY: kit, "fast": exits, a button press */
+  --duration-standard: 220ms;                   /* TEMPORARY: kit, "base": menus and chips opening, colour changes */
+  --duration-slow: 320ms;                       /* TEMPORARY: kit, "slow": dialogs, step changes, the segmented control's highlight */
+  --easing-standard: ease-out;                  /* TEMPORARY: the kit gives no easing */
+  --duration-notice-stay: 10000ms;              /* TEMPORARY, 10 seconds: how long a notice stays before the page takes it away. Decision 2026-12-04, "leave after about 10 seconds". Not a movement: nothing animates with it. Written in ms so a page can read the number with parseFloat. */
 }

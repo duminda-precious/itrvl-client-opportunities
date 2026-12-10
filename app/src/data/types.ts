@@ -1,71 +1,135 @@
-// The shapes of the things on the client page.
+// The shapes of the things on the client page (spec 002, round 2).
 
-/** "Awaiting payment" is the status of a change proposal the client has not paid for. */
-export type BookingStatus = 'Quoted' | 'Confirmed' | 'Cancelled' | 'Awaiting payment'
+/** The booking status an itinerary is given. A fourth status on the page,
+    "1 of 4 stays not confirmed", is not kept here: it is worked out from
+    `staysNotConfirmed`. "Provisional hold" is parked (spec 002, 2026-12-05). */
+export type BookingStatus = 'Quoted' | 'Confirmed' | 'Cancelled'
 
-/** Where an itinerary stands inside its opportunity. The lead is one of the active ones. */
+/** Whether an itinerary is active or was made inactive with the eye. An
+    inactive itinerary keeps its place in the list, faded (decision
+    2026-12-05). The lead can be inactive and is still the lead. A proposal
+    has its own eye, apart from its parent's (spec 002, row 11c). */
 export type Place = 'active' | 'inactive'
 
-/** What kind of version an itinerary is: the first one, an option made before
-    booking, or a change proposal made after it. */
-export type VersionKind = 'original' | 'option' | 'proposal'
+/** Which side of the client's business an itinerary belongs to. Kept in the
+    data; no longer shown on the card (spec 002, 2026-12-05). */
+export type Region = 'Africa' | 'Rest of World'
 
 export type Itinerary = {
   id: string
-  /** Every itinerary of an opportunity is a version, numbered in the order it was made: 1 is the first. */
+  /** The order it was made in: 1 is the first. Kept in the data, never shown (decision 2026-12-03). */
   version: number
-  kind: VersionKind
   name: string
+  /** The picture on its card: the address of a file in `app/public/`, for
+      example "/sample/japan-kyoto.jpg". Left out, the card has no picture
+      (spec 002, rows 10a to 10c). */
+  photo?: string
+  region: Region
   /** Travel dates, as year-month-day. */
   start: string
   end: string
   nights: number
-  /** The names of the stays, already written out. Left out when there are none. */
-  stays?: string
+  /** The names of the stays, in order. Empty when there are none. */
+  stays: string[]
+  /** The stays that failed to book, by name. Left out when every stay is confirmed. */
+  staysNotConfirmed?: string[]
   status: BookingStatus
-  /** A fresh copy has none. */
+  /** A proposal has its own, as it is an itinerary of its own (spec 002,
+      row 11e). A fresh copy has none. */
   bookingReference?: string
   travelers: string
-  bookingAgent: string
+  /** The names on the itinerary's Booking Team: none, one or several, such as
+      an ops person. An itinerary has no Assigned Agent of its own: the
+      client's stands for all of its itineraries (spec 004, section 5;
+      decision 2026-12-10). */
+  bookingTeam: string[]
   supplierCost: number
   margin: number
   sellPrice: number
   invoiced: number
+  /** A proposal has its own place: it is made inactive by its own eye, and
+      not by its parent's (spec 002, row 11c). */
   place: Place
-  /** Made on this visit with Duplicate Itinerary. */
-  newCopy?: boolean
+  /** Given, this itinerary is a proposal: a changed copy of the itinerary with
+      this id, which the client has not yet said yes to. It is an itinerary of
+      its own, with its own Booking Reference, dates, stays, travelers,
+      nights, Booking Team and costs (spec 002, rows 11a and 11e). */
+  parentId?: string
 }
 
 export type Opportunity = {
   id: string
   name: string
-  /** The Assigned Agent. */
-  agent: string
   group: 'current' | 'past'
-  /** The id of the lead itinerary. None while the opportunity is empty. */
+  /** The id of the lead itinerary. None while the opportunity is empty.
+      It is always the first itinerary in `itineraries`, active or not. */
   leadId: string | null
-  /** The versions, in the order of the stack: the top one first. */
+  /** In the agent's order, active and inactive alike: the lead first, then
+      the options. A proposal comes straight after its parent. */
   itineraries: Itinerary[]
-  /** The changelog: what happened to the versions, in the order it happened.
+  /** The changelog: what happened to the itineraries, in the order it happened.
       Left out when nothing has been recorded yet. */
   log?: LogEvent[]
 }
 
-/** One thing that happened to a version of an opportunity. */
+/** One thing that happened to an itinerary of an opportunity. */
 export type LogEvent = {
   /** When, as year-month-day, a T, then hour:minute on a 24-hour clock: "2026-10-03T10:12". */
   at: string
-  /** A version was created, made the lead, made inactive or made active. */
+  /** An itinerary was created, made the lead, made inactive or made active. */
   what: 'created' | 'lead' | 'inactive' | 'active'
   /** The id of the itinerary it happened to. */
   itineraryId: string
-  /** For "created": the id of the version it was made from. None for the Original. */
+  /** For "created": the id of the itinerary it was made from. None for the first one. */
   fromId?: string
 }
 
 export type Client = {
   name: string
   email: string
+  /** Each client has one Assigned Agent (decision 2026-12-03). It can be
+      changed from the client header (spec 004, row 2b). */
+  assignedAgent: string
+}
+
+/** The client's own information, as the Client Details subpage holds it
+    (spec 003). Every value is text as typed; none is required. A date is
+    year-month-day ("2031-04-17"), or "" for none. */
+export type ClientDetails = {
+  // General Information
+  title: string
+  firstName: string
+  lastName: string
+  preferredName: string
+  phone: string
+  email: string
+  /** The Communication Preferences that are ticked, in the order drawn: 'email', 'phone', 'video'. */
+  communication: string[]
+  address: string
+  mobility: string
+  goals: string
+  internalNotes: string
+  // Emergency Contact Information
+  emergencyName: string
+  emergencyPhone: string
+  emergencyRelationship: string
+  // Passport Information
+  passportName: string
+  dateOfBirth: string
+  passportIssued: string
+  passportNumber: string
+  passportCountry: string
+  passportExpiry: string
+  // Diet and Medical
+  health: string
+  food: string
+  drink: string
+  otherRequirements: string
+  // Travel Insurance
+  insuranceProvider: string
+  insurancePhone: string
+  insurancePolicy: string
+  insuranceNotes: string
 }
 
 /** One event under Recent Activity. */
@@ -74,4 +138,15 @@ export type Activity = {
   when: string
   /** The extra information shown after the date: an IP address, a place, an agent. */
   detail: string
+}
+
+/** A sample client with everything the page shows for them. */
+export type SampleClient = {
+  id: string
+  client: Client
+  /** What the Client Details subpage opens with (spec 003). Its First Name,
+      Last Name and Email Address are the same as `client`'s name and email. */
+  details: ClientDetails
+  opportunities: Opportunity[]
+  recentActivity: Activity[]
 }

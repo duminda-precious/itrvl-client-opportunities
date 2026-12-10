@@ -4,51 +4,193 @@ The tokens and components every screen is built from. The system keeper is the o
 
 ## What is here
 
-- `tokens.css`: colour, type, spacing, shape, elevation, layer, size and motion values, as CSS custom properties. The app loads it once, in `app/src/main.tsx`. Each line says where its value comes from.
+- `tokens.css`: colour, type, spacing, shape, elevation, layer, size and motion values, as CSS custom properties. Each line says where its value comes from.
+- `fonts.css`: loads the two stand-in fonts from Google Fonts, the way the kit does. The app loads it once, before `tokens.css`.
 - `components/`: the components, one folder each, with their states and their documentation. `components/all-components.html` shows every one of them with its states; open it by double-click.
-- `specimens/`: pages showing the options for each visual choice, for the owner to pick from. Start at `specimens/index.html`; open it by double-click. No server is needed.
+- `specimens/`: pages showing the options for each visual choice, for the owner to pick from. `specimens/07-round-2-open-choices.html` holds the choices that are waiting now. `specimens/index.html` holds the 14 choices of 2026-11-27, kept as a record. Open them by double-click; no server is needed.
 
-The app imports from here as `@ds`, for example `import '@ds/tokens.css'` and `import { Button } from '@ds/components/Button/Button.tsx'`.
+The app imports from here as `@ds`, for example `import '@ds/fonts.css'`, `import '@ds/tokens.css'` and `import { Button } from '@ds/components/Button/Button.tsx'`.
 
 ## Where the values come from
 
-- **The short style sheet** (`project/sources/duminda-handoff/3 Style sheet for Claude.md`) is followed wherever it gives a value. Those values carry no tag.
-- **The full style sheet** and **today's screens** are used only where the short sheet says nothing. Each such value was shown to the owner as a choice and accepted on 2026-11-27.
+- **The client's ROW components kit** (`project/sources/2026-12-01-round-2/3 ROW Components Kit.html`) is the source of the look since the owner's decision of 2026-12-03. Its colours, type roles, corners, shadows, spacing steps, control sizes and motion times are in `tokens.css` under clear names, each marked "kit".
+- **One value is added beside the kit's:** the amber of the warning icon, `--color-icon-warning` #B78415 (owner, 2026-12-10). The kit's amber #D59918 is too light for a mark on a white card (2.50 : 1); this is the same amber, darker (3.32 : 1). The kit's amber stays where the kit uses it: the status dot and the flag's edge.
+- **One value is kept against the kit:** muted text, `--color-text-secondary`, stays #76695C (owner, 2026-11-27 and again 2026-12-03). The kit's Text muted #928272 measures 3.71 : 1 on Paper, 3.45 : 1 on Page and 3.16 : 1 on Sand 80; small text needs 4.5. #928272 is still used where the kit uses it for things that are not text: an icon (`--color-icon`), the edge of a field, the words of a control that cannot be used. (The icon of a round icon button that cannot be used is Sand 20 since 2026-12-08, `--color-icon-disabled`.)
+- **Earlier choices of the owner (2026-11-27) stay where the kit gives no value:** the field, the dialog's shade, the notice, the failed block's edge.
 - **Wireframe version 2** gives a few sizes (the width of a dialog, the heights of the loading blocks). Its look is never used.
-- **The fonts are stand-ins.** Athelas and Atyp Display are licensed and no files were supplied, so `--font-family-title` is Georgia and `--font-family-body` is the computer's own interface font. Swapping the two tokens swaps the fonts everywhere.
+- **The fonts are stand-ins.** Athelas and Atyp Display are licensed and no files were supplied. The kit itself stands Crimson Pro in for Athelas and Hanken Grotesk in for Atyp Display, from Google Fonts; `fonts.css` does the same. The two family tokens name the real font first, so a computer that has it installed shows it. Swapping the two tokens, or the one line in `fonts.css`, swaps the fonts everywhere.
 
 ## Rules
 
 - **Tokens only.** A screen or a component never holds a raw colour, size, spacing or duration. If a value is missing, it is added here first.
-- **`TEMPORARY` means not yet chosen.** The tag is removed when the owner's choice is in `project/decisions.md`. Six values carry it now: the two font families (stand-ins) and the four motion values (until the motion phase).
+- **`TEMPORARY` means not yet chosen.** The tag is removed when the owner's choice is in `project/decisions.md`. The list is below.
 - **Every visual value is the owner's choice.** Options are shown as specimens; nothing is picked for the owner.
 - **A change here reaches every screen.** Before a token or component that screens already use is changed, everything that uses it is listed and the owner is asked.
-- **Known gaps are written on the component's own page:** a missing variant, a contrast figure below the minimum, a sample that was not compiled.
-- **Contrast is measured, not estimated.** The figures are on specimen 01 and on each component's page.
+- **The kit's rules bind every component:** a status is never colour alone; nothing that sits on the page has a shadow; only transform and opacity move; an empty section names what will appear, how to add it, and offers one action; a destructive menu item is last, in red, under a divider.
+- **Known gaps are written on the component's own page:** a missing variant, a contrast figure below the minimum, a value with no source.
+- **Contrast is measured, not estimated.** The figures are on each component's page; the ones that fall short are also on specimen 07.
 
-## What the owner chose on 2026-11-27
+## Tokens tagged TEMPORARY
 
-All 14 choices on `specimens/index.html` were accepted as suggested (`project/decisions.md`). The specimen pages are kept as a record, with the chosen option marked.
+| Token | Value now | Why it is not settled |
+|---|---|---|
+| `--font-family-title`, `--font-family-body` | Athelas then Crimson Pro; Atyp Display then Hanken Grotesk | Stand-ins until the licensed files arrive. |
+| `--color-status-red-ring` | the Danger red at 18% | The kit draws rings for green and amber only. |
+| `--color-tag-edge` | Sand 40 | The kit's tag has a shadow; on a card nothing has one. Options on specimen 07. |
+| `--color-landing` | dark green | The line that shows where a dragged card will land. No kit value. |
+| `--opacity-dragged` | 0.5 | A card dimmed while it is dragged. No kit value. |
+| `--opacity-inactive` | 0.6 | Since the second audit of 2026-12-05 no word is faded by it (an inactive card fades by colour). It still sets an inactive card's fill and edge, its thumbnail (the picture, since 2026-12-08) and older picture tile, a proposal's tail, and the page's dragged copy. No source gives a figure. |
+| `--color-top-bar-control` | #415C5F | Owner, 2026-12-08: today's top bar, placeholder. The grey-green fill of the "Masquerade" and client buttons, read off the owner's capture. Not a kit value. |
+| `--color-top-bar-control-hover` | #597174 | The same fill on hover: dark green with 30% white. The capture shows no hover; no source gives it and the owner has not chosen it. |
+| `--size-top-bar` | 64 | The height of the top bar (spec 002, row 12a: "about 64 px"). The lead's reading of the capture, which is larger than life. |
+| `--size-handle` | 32 | The width of a card's handle strip. No kit value. |
+| `--size-card-cost` | 464 | The width of the Cost Summary block on a card. Was 420 (brief of 2026-12-04, "about 400 to 420"); raised 2026-12-05 so "Supplier Cost" and "$100,000.00" fit on one line in each of its two columns, measured at the stand-in font. |
+| `--size-facts-label` | 136 | The width of the name column in Facts/Pairs and Facts/Panel. Sized to hold "Booking Reference", by reckoning. |
+| `--duration-notice-stay` | 10 seconds | How long a notice stays. The decision of 2026-12-04 says "about 10 seconds". |
+| `--duration-instant`, `--duration-quick`, `--duration-standard`, `--duration-slow` | 80, 150, 220, 320 ms (the kit's) | Every motion value waits for the motion phase. |
+| `--easing-standard` | ease-out | The kit gives no easing. Waits for the motion phase. |
 
-- **Two values are not the sheet's own,** because the sheet's failed contrast as the sheet uses them:
-  - Muted text, `--color-text-secondary`: #76695C, in place of the sheet's Text muted #928272. Measured 5.32 : 1 on Paper, 4.95 : 1 on Page, 4.53 : 1 on Sand 80 (the sheet's value: 3.71, 3.45, 3.16; small text needs 4.5).
-  - The edge of a field, `--color-border-field`: the sheet's Text muted #928272, in place of the sheet's Sand 40 #D3C7BC. Measured 3.71 : 1 on Paper, 3.45 : 1 on Page (the sheet's value: 1.66, 1.54; an edge needs 3).
-- **The other 12 stay as drawn:** trip names in the serif at 19 / 400; group headings sans 14 / 500 with a dark green count badge, and a dialog's title serif 24; the sheet's green-soft tag for Lead and Showing, sand pills for the rest; the showing row as a word, a Sand 80 fill and a dark green edge; status dots Quoted amber, Confirmed green, Cancelled sand; tabs as words with a dark green line; the notice as Paper with a line and a shadow; the values the short sheet does not give, as on specimen 05; Title Case on buttons and tabs; dates as "12 Mar 2027"; money as "$12,450"; value and button text 14 / 500.
-- **The sheet's #928272 is still used** for the words of an unavailable control (`--color-text-disabled`), as drawn on specimen 05: 3.16 : 1 on Sand 80, 3.71 : 1 on Paper. An unavailable control is exempt from the contrast rule, and its reason is always written beside it in the text colour.
-- **Later the same day** the owner settled ten more points. Two changed this folder: the dashed "kept room" box has a faint edge of its own (`--color-border-kept-room`, the sheet's Sand 40 #D3C7BC: 1.66 : 1 on Paper, 1.54 : 1 on Page, decoration only), and the page layout sizes of wireframe version 2 were added as tokens.
+Three names left this list on 2026-12-04, because the decision of that day (audit round 1, taken on the lead's judgment under the owner's "no gates" for round 2) gives their values: `--color-surface-handle-option-hover` (now Sand 20), `--color-tail` (now #928272) and `--size-proposal-indent` (then 70). The owner has not chosen the first two in person and can overrule them. `--size-proposal-indent` is the owner's since 2026-12-05: the width of the handle strip, 32 (it reads `--size-handle`, which is still `TEMPORARY`).
+
+## What was added on 2026-12-10: one colour, one icon, and how a stay that is not confirmed is marked
+
+For two decisions of the owner that day (ledger F-59; spec 004, section 6): "Yes, go ahead" and "B, darker amber".
+
+- **New token, the owner's, not `TEMPORARY`:** `--color-icon-warning`, #B78415. **Not a kit value:** it is the kit's Needs attention amber #D59918 mixed 14% with black. The kit's amber measures 2.50 : 1 on Paper and a mark needs 3 : 1; this one measures 3.32 : 1 on Paper, 3.22 : 1 on a faded card and 3.09 : 1 on Page. It is below 3 on Sand 80 (2.83 : 1) and is not for text. Only ItineraryCard reads it.
+- **Icon:** a new name, `warning`, a triangle with an exclamation mark in it, in the kit's line. 24 names now.
+- **ItineraryCard:** a stay can be passed `notConfirmed` (the words a screen reader hears). The card then draws its name in `--color-text-secondary` (by colour, never see-through) and the small `warning` icon after it in the new amber. The older `flag` on a stay is still drawn when passed.
+- **Flag:** not changed, and no longer used on a stay.
+- **By adding only.** No existing token was changed, no prop was removed or renamed, and the app compiles unchanged. The one screen that uses the card, the client page, sees nothing until the builder passes `notConfirmed` in place of the Flag.
+
+The same day's other changes to ItineraryCard (the Travelers line, the folding Cost Summary, the chip on the picture, the Booking Team line, no facts box) and the `branch` icon are on those components' own pages; none of them added or changed a token.
+
+## What was added on 2026-12-08, seventh pass: one spacing step
+
+`--space-8` (2rem, 32) is new: the gap between the client page's three columns (ledger F-38; the owner's decision of that day, "32px"). It sits between `--space-7` (28) and `--space-10` (40). Not a kit value and not `TEMPORARY`. By adding only: no existing token and no component was touched, so no screen changes until the builder uses it.
+
+## What was added on 2026-12-08, sixth pass: the form pieces for Client Details
+
+For spec 003, the Client Details subpage (ledger F-37; the owner's decision of that day, which agreed the system gains the form pieces it needs). No screen uses them yet. Nothing that a built screen uses changed its look or its props. The app compiles unchanged.
+
+- **Field:** `TextAreaField` (several lines), `DateField` (the browser's own date input) and `CheckboxGroup` (a `fieldset` with its `legend` and a box per choice) were added, in the field's existing label, edge, corner, focus, error and disabled looks. `TextField` gained two optional props, `type` and `inputMode`; left out, it is as before.
+- **Panel:** new. The outlined, unfilled box with a serif heading that the client page draws for Recent Activity, as a component.
+- **SaveBar:** new. A message with Cancel and Save that sticks to the foot of the scrolling area.
+- **The back control** is `Button/Text` with the `chevron-left` icon; nothing was added for it.
+- **No new token.** Three looks were put together from existing tokens and are not the owner's own choice yet: the checkbox (16 px box from `--size-icon`, 4 corner from `--radius-inner`, dark green when ticked), the SaveBar's surface (the Notice's: Paper, line, 16 corners, raised shadow) and its Cancel as Button/Outline. Each is written under "Known gaps" on its page.
+- **Contrast, measured:** on each page. New figures on the page colour: text 18.81 : 1, dark green 12.40 : 1, the Panel's outline 1.26 : 1 (a grouping line, not a control).
+
+## What changed on 2026-12-08, fifth pass: a proposal's colours and the folding changes
+
+For the owner's decision of that day (ledger F-36; spec 002, rows 13a to 13c). One component, ItineraryCard; the only screen that uses it is the client page, which needs no change. The app compiles unchanged.
+
+- **ItineraryCard/Proposal:** an option's colours, plain and faded: a white card with its two panels in the page colour. The rule that swapped the two was removed. Outline, indent, tail, no handle and the "Proposal" tag are unchanged. The older Inactive variant was not touched.
+- **ItineraryCard/ChangeList:** its title row is a `FoldToggle` that shows and hides the rows. It starts folded and keeps its own state; no prop was added.
+- **No new token, no new component.** FoldToggle itself was not changed.
+- **By calculation:** on the white card, text 20.24 : 1, muted text 5.32 : 1, the arrow between values 3.71 : 1, the focus ring 13.34 : 1; on the panels 18.81 : 1 and 4.95 : 1; faded, 5.16 : 1.
+- **Reported, not decided:** the slim proposal's press area, the hover on a faded card, and the 10 and 14 px around the folded row. All on ItineraryCard's page under "Known gaps".
+
+## What was added on 2026-12-08, fourth pass: the top bar
+
+For "Top bar, 2026-12-08" in spec 002 (rows 12a to 12e; ledger F-35; the owner's decision of that day: today's top bar is drawn at the top of the client page as a placeholder). By adding only: no existing token and no existing component was changed except `Icon`, which gained three names. No screen changes until the builder uses the new piece.
+
+- **New component:** `TopBar` (`components/TopBar/`). A `header` across the full width, 64 px high, dark green: the menu button and the logo at the left; at the right "Masquerade", the round search button, the client button, and an orange block the full height of the bar with a people icon above "Client Details" in small underlined capitals. Every control is a real button that can be focused and pressed and does nothing unless the page passes `onPress`.
+- **It is the one component whose look is not the kit's.** It is read off the owner's capture of the client's live bar. It is a drawn placeholder, not a designed component.
+- **Three new tokens, all `TEMPORARY`:** `--color-top-bar-control` (#415C5F, the capture's grey-green), `--color-top-bar-control-hover` (#597174; the capture shows no hover) and `--size-top-bar` (64). The bar itself is `--color-green` and the block is `--color-orange`: the capture's pixels are exactly the kit's #123438 and #FF6E00. `--color-orange` had no user until now; the kit says of it "Use rarely".
+- **Three new icons:** `menu`, `masks`, `people`. The magnifier is the kit's `search`.
+- **Measured:** white on the bar 13.34 : 1; white on the grey-green buttons 7.19 : 1, and 5.20 : 1 on hover; the dark icon on the search button 13.76 : 1, and 8.83 : 1 on hover. **White on the orange block is 2.81 : 1**, where its small words need 4.5 and its icon needs 3: it fails, and is built as in the capture because it is the client's live bar. The alternatives are on TopBar's page.
+- **Reported, not decided:** the search button's fill is Green soft #D0D6D7 where the capture has a plain light grey #E0E0E0; the orange block has no hover; the type sizes are the system's nearest roles, not measured off the capture. All on TopBar's page as known gaps.
+
+## What changed on 2026-12-08
+
+The design-system half of "UX round 1 of 2026-12-08" in spec 002 (rows 5, 6, 7 and the Button part of row 8; the owner's decision of that day). The only screen that uses these components is the client page; the app compiles unchanged.
+
+- **New token name, no new colour:** `--color-icon-disabled`, which is Sand 20 (`--color-sand-20`). Only an unavailable Button/Icon reads it. `--color-text-disabled` and `--color-icon` were not touched, so nothing else changed colour.
+- **Button:** an unavailable Button/Icon is drawn in Sand 20, lighter than an available one (both were #928272). New prop `title`, the browser's own hover tip; a Button/Icon with an `aria-label` shows it as its tip without being asked.
+- **Dialog:** the close control is a round Button/Icon with the cross, not the word "Close". `closeLabel` is its name and its tip.
+- **Menu:** the round icon button shows its `ariaLabel` as its hover tip.
+- **ItineraryCard:** on a faded card the status dot keeps the colour of its own tone; it still has no ring.
+- **What a page that passes nothing new will see change:** every Button/Icon and every Menu with `trigger="icon"` gains a hover tip; every Dialog's close control becomes the cross; the eye of a cancelled itinerary is lighter; a faded card with a green, amber or red status shows that colour in its dot.
+- **Measured:** Sand 20 as an unavailable icon is 1.99 : 1 on Paper, 1.85 : 1 on Page and 1.94 : 1 on a faded white card (a control that cannot be used is exempt), and 1.86 : 1 against an available icon. The other figures are on Button's, Dialog's and ItineraryCard's pages.
+
+## What changed on 2026-12-08, third pass: the thumbnail and the full proposal
+
+For two decisions of the owner that day (ledger F-32 and F-33; spec 002, "Thumbnails and the full proposal card", rows 10a, 10b, 10d, 11a, 11b, 11d): "every itinerary needs an image thumbnail, just like the existing UIs", and "the proposal is also considered as an independent itinerary, but connected to the lead itinerary". They reverse two points of 2026-12-05 (no picture tile; the slim proposal). One component changed, ItineraryCard; one screen uses it, the client page (`app/src/screens/ClientPage/ItineraryList.tsx`, three places). The app compiles unchanged.
+
+- **Two new tokens, both the owner's, neither `TEMPORARY`:** `--size-thumbnail` (180 px) and `--ratio-thumbnail` (9 / 5), the width and the shape of the picture on an itinerary card: 180 × 100. Only ItineraryCard reads them. The figure is spec 002's "about 180 × 100 px", read from the owner's capture by the lead. No existing token was changed. `--size-tile` (52) is still the older square tile; `--size-photo` and `--ratio-photo` are still legacy and unused.
+- **ItineraryCard, `photo`:** from the 52 px tile to a wide thumbnail at the left of the top part, before the name, on every variant; 10 corners; the picture cropped to fill, never stretched; faded to 60% on an inactive card. On a narrower card it gets smaller, keeping its shape, before the status and actions leave the top line.
+- **ItineraryCard, `changes`:** from directly under the name to the foot of the card, under the facts and costs, under a line. A proposal was already able to draw everything an option draws; nothing had to be added for that.
+- **No prop was added, removed or renamed.** The builder passes `photo={<img src={url} alt="" />}` to any card, and dates, stays, facts, costs and its own eye to a proposal, with no page CSS.
+- **What the client page will see before the builder changes it:** nothing. It passes no `photo`, and its proposals are still slim.
+- **Picked by the keeper, not the owner, and reported:** how the thumbnail gives way on a narrow card (to half its width, then the status and actions drop); the line above the changes at the foot; the words level with the top of the picture. The figures, the other ways and what was not looked at are on ItineraryCard's page, under "Known gaps".
+- **Measured on the components page:** the thumbnail is 180 × 100 on a card from 791 to 823 px wide and up (it depends on how wide the status is); at 772 it is 129 to 161 px wide on a lead or an option; under about 700 the status and actions are under the top part.
+
+## What was added on 2026-12-08, second pass
+
+For "UX round 1, addition of 2026-12-08: Recent Activity folds" in spec 002 (rows 9a to 9e; ledger F-31; the owner's decision of that day). By adding only: no token and no existing component was touched, so no screen changes until the builder uses the new piece.
+
+- **New component:** `FoldToggle` (`components/FoldToggle/`). A button that goes inside a heading, fills its row and folds the part under it: the words at the left, a `chevron-down` at the right end that turns when open. It takes its type and colour from the heading. Its hover, focus ring and turning arrow are Group/Foldable's.
+- **No new token, no new icon.**
+- **Measured:** the figures are the heading's own; they are on FoldToggle's page.
+- **Reported, not decided:** in a heading already in the text colour the hover shows only by the pointer. It is on FoldToggle's page as a known gap.
+
+## What changed on 2026-12-05, second audit
+
+For the decision of that day on money, the changes table and inactive cards. All by adding; every existing prop works, and the app compiles unchanged.
+
+- **Token value changed:** `--size-card-cost` from 420 to 464 (`TEMPORARY`). Only ItineraryCard reads it. On the client page every Cost Summary is 44 px wider and its facts 44 px narrower, and the two stack on a card under 804 px (was 760): at 1440 with the changelog open they now stack.
+- **Facts, two columns:** a name and a value never wrap; the columns fall to one by themselves (new hook `--ds-facts-column-min`, set by the holder). The `--ds-facts-rows` count is no longer set.
+- **ItineraryCard:** new prop `inactiveLabel`; an inactive card fades by colour, not opacity; the slim proposal's ChangeList takes the full width under the name row.
+- **ChangeList:** no value wraps; the difference follows the new value; a row too narrow stacks. The arrows of two rows no longer line up.
+
+## What changed on 2026-12-05
+
+For the owner's two decisions of that day: an itinerary is made inactive with an eye and its card fades where it stands; the page is simplified. Everything was added; nothing was removed or renamed. The only screen that uses these components is the client page.
+
+- **New token:** `--opacity-inactive` (0.6, `TEMPORARY`).
+- **Icon:** `view-off`, an eye crossed out.
+- **Button:** `aria-pressed`, passed through.
+- **ItineraryCard:** `inactive` (fades any card where it stands) and `tile` (the picture tile is now drawn only when asked for); `dates` and `facts` are optional; a Lead or Option with no handle keeps its strip, empty; a Proposal with no dates, stays, facts or costs takes a slim form. The `Inactive` variant is kept and no longer used by the page.
+- **What a page that passes nothing new will see change:** the picture tile is gone from every card, and a Lead or Option card with no handle gains its strip.
+- **Below the minimum, reported:** on a faded card the eye, the three dots and the words "Edit Itinerary" do not reach the contrast a live control needs, at any of the three figures offered. The figures and the ways out are on ItineraryCard's page.
+
+## What changed on 2026-12-05, second pass
+
+For what the owner said on seeing the proposal card that day: the changes are to be clearer, as a table; the proposal moves left until its words line up with its parent's. One screen uses what changed, the client page; one component reads the token, ItineraryCard.
+
+- **Token value that moved:** `--size-proposal-indent` from 70 to 32. It is now `var(--size-handle)`, the width of the handle strip. Read in two places, both in `ItineraryCard.css`: how far a proposal is set in, and how long its tail's level part is. Specimen 07 names the token in a table with an older figure (40); the specimen was not changed.
+- **No new token.**
+- **ItineraryCard:** a new part, `ChangeList` (`components/ItineraryCard/ChangeList.tsx`), the table of what a proposal changes; the `changes` place can hold it; the tail redrawn for the smaller indent; the gap above a proposal from 4 to 6; on a faded card the eye, Edit Itinerary and More stay at full strength. Its page has the list, the figures and what was not looked at.
+
+## What changed on 2026-12-04
+
+The design-system half of the fixes from the first audit of the round 2 client page (decision of 2026-12-04). Everything that reads the changed names is one component, ItineraryCard, with Facts and Tag inside it; the only screen that uses them is the client page.
+
+- **Token values that moved:** `--color-surface-handle-lead` Green soft to dark green; `--color-surface-handle-lead-hover` Green soft hover to the kit's Green hover; `--color-surface-handle-option` Sand 80 to Sand 40; `--color-surface-handle-option-hover` Sand 40 to Sand 20; `--color-tail` Sand 40 to #928272; `--size-proposal-indent` 40 to 70.
+- **New tokens:** `--color-on-handle-lead` (white: the grip and the focus mark on the lead's strip); `--size-card-cost` (420); `--size-card-facts-min` (268); `--size-facts-label` (136); `--layout-itinerary-list-max` (1200); `--layout-changelog-panel` (320); `--duration-notice-stay` (10 seconds).
+- **No longer read by any component:** `--size-card-block-min` (480). Kept, marked legacy.
+- **The focus ring was already the kit's 2 px** (`--focus-width`), and every ring in the system reads that one name. The audit measured 1.6 px on the page. That figure is what a browser reports for a 2 px line on a screen set to 125%: it draws 2 whole screen dots, which is 1.6 px. Nothing was changed; the note is on the token. Whether the audit's screen was at 125% was not checked.
+- **Components:** ItineraryCard, Facts, Tag, Button, Notice and Icon; each one's page says what changed.
+
+## What changed on 2026-12-03
+
+- **`tokens.css` was rewritten to the kit's values.** Every name that existed before still exists, so nothing that reads a token broke. Values that moved: the name on a card 19 to 18 px; the fonts, from Georgia and the computer's own font to the kit's stand-ins; the menu 250 to 220 px wide; corners of 4, 10 and 14 added beside 8 and 16; new half steps of spacing (2, 6, 10, 14, 18, 22); new control heights 34 and 32 beside 44.
+- **Sixteen components** were added or changed; `components/README.md` lists them.
+- **Older names kept so older parts keep working** (marked "legacy" in `tokens.css`): `--radius-small`, `--radius-medium` (12, which the kit does not have), `--radius-large`, `--color-status-available`, `--color-status-on-request`, `--color-status-not-available`, `--color-status-danger`, `--color-not-available`, `--size-photo`, `--ratio-photo`, the four `--layout-*` sizes.
+- **Kit values held as tokens that no component uses yet:** `--color-brown`, `--color-available-on-photo`, `--color-on-request-on-photo`, `--color-amber-soft`, `--color-orange`, `--font-weight-semibold`, `--font-size-count`, `--size-count`, `--radius-inner`, `--shadow-raised-small`, `--shadow-card-hover`, `--duration-instant`, `--duration-slow`. They are there so the kit's whole set has names.
+- **The specimen pages 01 to 06 are drawn from `tokens.css`,** so they now show the kit's values, not the ones that were on screen when the owner chose on 2026-11-27. The decisions themselves are in `project/decisions.md`.
 
 ## Token groups
 
 | Group | Names | Note |
 |---|---|---|
-| Brand and neutral colour | `--color-page`, `--color-paper`, `--color-sand-80`, `--color-sand-40`, `--color-line`, `--color-green`, `--color-green-hover`, `--color-green-soft`, `--color-ink`, `--color-ink-muted`, `--color-available`, `--color-on-request`, `--color-danger`, `--color-orange`, `--color-not-available` | The sheet's own names. Components do not use these directly. |
-| Surface colour | `--color-surface-page`, `--color-surface`, `--color-surface-raised`, `--color-surface-fill`, `--color-surface-hover`, `--color-surface-selected`, `--color-surface-disabled`, `--color-scrim` | What a thing sits on. |
-| Semantic colour | `--color-text`, `--color-text-secondary`, `--color-text-disabled`, `--color-border`, `--color-border-field`, `--color-border-kept-room`, `--color-action`, `--color-action-hover`, `--color-action-soft`, `--color-on-action`, `--color-selected`, `--color-focus`, `--color-error`, `--color-success`, `--color-status-*` | What a colour is for. Components use these. |
-| Type | `--font-family-*`, `--font-weight-*`, `--font-size-*`, `--letter-spacing-*`, `--line-height-*` | The six roles of the sheet: title, name, body, value, caption, label. |
-| Spacing | `--space-1` to `--space-7`, `--space-10` | 4, 8, 12 inside components; 16 to 28 between them; 40 for a dialog's padding. |
-| Shape | `--radius-small`, `--radius-medium`, `--radius-large`, `--radius-full`, `--border-width`, `--border-width-strong`, `--focus-width`, `--focus-offset` | 8, 12, 16 and fully rounded. |
-| Elevation | `--shadow-none`, `--shadow-raised` | Shadows only on things that float. |
-| Layers | `--layer-menu`, `--layer-notice` | The dialog uses the browser's own top layer. |
-| Sizes | `--target-min`, `--size-control`, `--size-photo`, `--ratio-photo`, `--size-menu-min`, `--size-dialog`, `--size-notice-max`, `--size-skeleton-row`, `--size-skeleton-panel` | The sizes of parts. |
-| Page layout | `--layout-page-width` (1440), `--layout-page-gutter` (60), `--layout-list-column` (360), `--layout-kept-room-column` (230) | The sizes of the client page in wireframe version 2, for the page shell. Added 2026-11-27 with the owner's agreement. The gap between the two panes is `--space-7`; between the lead card and the kept room, `--space-4`. |
-| Motion | `--duration-quick`, `--duration-standard`, `--duration-slow`, `--easing-standard` | All `TEMPORARY` until the motion phase. |
+| Brand and neutral colour | `--color-green`, `-green-hover`, `-green-soft`, `-green-soft-hover`, `--color-page`, `--color-paper`, `--color-sand-80`, `-sand-40`, `-sand-20`, `--color-ink`, `--color-ink-muted`, `--color-line`, `--color-brown`, `--color-available`, `--color-on-request`, their `-on-photo` pair, `--color-amber-pale`, `-amber-soft`, `-amber-ink`, `--color-danger`, `--color-red-pale`, `-red-mid`, `-red-ink`, `--color-orange` | The kit's palette. Components do not use these directly. A few are held for the kit's sake and used by nothing yet (brown, the two on-photo colours, amber soft, orange). |
+| Surface colour | `--color-surface-page`, `--color-surface`, `-raised`, `-fill`, `-panel`, `-hover`, `-selected`, `-disabled`, `-handle-lead`, `-handle-lead-hover`, `-handle-option`, `-handle-option-hover`, `--color-on-handle-lead`, `--color-scrim` | What a thing sits on. |
+| Semantic colour | `--color-text`, `-text-secondary`, `-text-disabled`, `-text-danger`, `--color-icon`, `--color-icon-disabled`, `--color-icon-warning`, `--color-border`, `-border-inner`, `-border-strong`, `-border-hover`, `-border-field`, `-border-kept-room`, `--color-action`, `-action-hover`, `-action-soft`, `-action-soft-hover`, `--color-on-action`, `--color-selected`, `--color-focus`, `--color-error`, `--color-success`, `--color-status-*`, `--color-flag-*`, `--color-tag-*`, `--color-tail`, `--color-landing` | What a colour is for. Components use these. |
+| Type | `--font-family-*`, `--font-weight-*` (400, 500, 600), `--font-size-*`, `--letter-spacing-*`, `--line-height-*` | The kit's roles: title 24 serif, name 18 serif, heading 18, sub heading 15, body 14, value 14, control 13, status 12.5, caption 12, tag 11.5, count 11, small capitals label 10. |
+| Spacing | `--space-0-5` to `--space-8`, `--space-10` | The kit: 4, 8 and 12 inside a component, with its half steps; 16 to 28 between components; 40 for a dialog's padding. Not from the kit: 32 (`--space-8`), the owner's gap between the client page's columns, 2026-12-08. |
+| Shape | `--radius-inner` (4), `-mid` (8), `-tile` (10), `-card` (14), `-outer` (16), `-full`, `--border-width`, `--border-width-strong`, `--focus-width`, `--focus-offset` | The kit's corners. |
+| Elevation | `--shadow-none`, `--shadow-raised-small`, `--shadow-raised`, `--shadow-button-hover`, `--shadow-card-hover`, `--lift-hover`, `--opacity-dragged`, `--opacity-inactive` | Shadows only on things that float. `--shadow-raised-small` and `--shadow-card-hover` hold the kit's values and are used by nothing. |
+| Layers | `--layer-raised`, `--layer-menu`, `--layer-notice` | The dialog uses the browser's own top layer. |
+| Sizes | `--target-min`, `--size-control` (44), `-control-medium` (34), `-control-small` (32), `--size-status-pill`, `--size-tag`, `--size-count`, `--size-status-dot`, `--size-status-ring`, `--size-icon`, `--size-icon-small`, `--icon-stroke`, `--size-tile`, `--size-thumbnail`, `--ratio-thumbnail`, `--size-handle`, `--size-proposal-indent`, `--size-card-cost`, `--size-card-facts-min`, `--size-facts-label`, `--size-card-block-min` (legacy), `--size-menu-min`, `--size-dialog`, `--size-notice-max`, `--size-skeleton-row`, `--size-skeleton-panel` | The sizes of parts. |
+| Page layout | `--layout-page-width`, `--layout-page-gutter`, `--layout-list-column`, `--layout-kept-room-column`, `--layout-itinerary-list-max`, `--layout-changelog-panel` | The sizes of the client page: the first four from wireframe version 2, the last two from the decision of 2026-12-04 (the widest the itinerary list grows, 1200; the open changelog panel, 320). For the page; no component reads them. |
+| Motion | `--duration-instant`, `--duration-quick`, `--duration-standard`, `--duration-slow`, `--easing-standard`, `--duration-notice-stay` | All `TEMPORARY` until the motion phase. `--duration-notice-stay` is how long a notice stays, for the page to read; nothing moves with it. |
