@@ -32,6 +32,11 @@
    plan details."; ledger F-60): the icon before a ChangeList's title is in
    the kit's orange, --color-orange, on a live card and on a faded one. No
    new token; no other icon changed.
+   Fifth pass of that day (owner; ledger F-63 and F-64): the picture grows
+   to the height of the name's column beside it, keeping its width, and is
+   never shorter than its 9 : 5 shape; and the one figure in a folded Cost
+   Summary's heading row is set exactly as the title beside it. No new
+   token.
    Tokens only. */
 
 /* ---- The list that holds the cards ----------------------------------- */
@@ -222,13 +227,29 @@
    until it is at its full width; the name's column has the rest. The third
    is the narrowest the thumbnail is drawn beside the name: half its width.
    So on a narrowing card the name's column comes down to its smallest first,
-   then the thumbnail gets smaller, keeping its shape, and only when it is at
-   half its width do the status and actions drop under. On a card too narrow
+   then the thumbnail gets narrower (see the next paragraph for its height),
+   and only when it is at half its width do the status and actions drop under. On a card too narrow
    for the half thumbnail and the name side by side, the name goes under the
-   thumbnail, which is then at its full width again. */
+   thumbnail, which is then at its full width again.
+
+   Since 2026-12-10, fifth pass (owner; ledger F-63): the picture grows to
+   the height of the name's column beside it (the name, the dates, the
+   travelers, the stays, the Booking Team), keeping its width. It is
+   stretched to the height of the line it shares with that column, so its
+   foot is level with the foot of the last line of words. Its 9 : 5 shape is
+   now its least height, not its height: 100 at its full width, so a card
+   whose words are shorter than that keeps the picture it had. The picture
+   is cropped to the taller shape, never stretched (see the img rule below).
+   Alone on its line (a card too narrow for the name beside it) there is no
+   column to follow and it is 9 : 5 again.
+   KNOWN GAP, the owner's choice, not changed here: where a narrow card
+   makes the thumbnail narrower it no longer keeps its shape, because it
+   stays as tall as the column: a tall strip, down to 90 wide. The ways out
+   are on the card's page, under "Known gaps". */
 .ds-itinerary-card__thumbnail {
   position: relative;
   flex: 9999 1 calc(var(--size-thumbnail) / 2);
+  align-self: stretch;
   box-sizing: border-box;
   min-width: 0;
   max-width: var(--size-thumbnail);
@@ -544,22 +565,19 @@
   min-height: calc(var(--font-size-body) * var(--line-height-body));
 }
 
-/* The one figure: set as a cost line is, so the amount reads the same folded
-   as it does among the lines when open. Its name takes the heading's muted
-   colour; its amount is in the text colour, heavier. It never wraps. */
+/* The one figure. Since 2026-12-10, fifth pass (owner: "don't make it
+   prominent when collapsed"; ledger F-64) it is set exactly as the title
+   beside it: it sets no size, weight, line height, letter spacing or colour
+   of its own, so its name and its amount both take the heading's (the kit's
+   label, 12 / 500, in the muted text colour). The amount is no heavier and
+   no darker than its name or the title. Until then it was set as a cost
+   line: 14 / 400, the amount in the text colour at 500. All that is its own
+   is its place, at the right; figures of one width; and that it never
+   wraps. */
 .ds-itinerary-card__cost-figure {
   margin-inline-start: auto;
-  font-size: var(--font-size-body);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-body);
-  letter-spacing: var(--letter-spacing-body);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-.ds-itinerary-card__cost-figure-value {
-  color: var(--color-text);
-  font-weight: var(--font-weight-medium);
 }
 
 /* What a proposal changes: a ChangeList (the table of changes, at the foot
@@ -660,14 +678,10 @@
   color: var(--color-text-secondary);
 }
 
-/* The figure in a folding Cost Summary's heading row: its amount takes the
-   colour of the row, as its name does. */
-.ds-itinerary-card--faded .ds-itinerary-card__cost-figure-value {
-  color: inherit;
-}
-
-/* No value is heavier than the words around it. */
-.ds-itinerary-card--faded .ds-itinerary-card__cost-figure-value,
+/* No value is heavier than the words around it. (The figure in a folded
+   Cost Summary's heading row is not named here since 2026-12-10, fifth
+   pass: it is set as the title beside it on every card, faded or not, so
+   it is already no heavier and no darker than the words around it.) */
 .ds-itinerary-card--faded .ds-facts .ds-facts__value,
 .ds-itinerary-card--faded .ds-facts .ds-facts__strong,
 .ds-itinerary-card--faded .ds-change-list .ds-change-list__to,

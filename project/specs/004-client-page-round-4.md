@@ -47,6 +47,13 @@ Spacing, alignment and type on the card and header after the changes above, insi
 - On the stays line, an unconfirmed stay shows no "Not confirmed" chip. Its name is drawn in a lighter colour (not opacity), followed by a small yellow warning-triangle icon. Hidden words for screen readers: "not confirmed".
 - Needs a new `warning` icon (system keeper).
 
+### 7. Layout and card polish from the preview (F-61 to F-64, decisions 2026-12-10)
+
+- 7a. The opened opportunity has no maximum width: it fills the middle column.
+- 7b. The gap between the three columns is 48 px (`--space-12`), up from 32.
+- 7c. The card's picture grows to the height of the text beside it, 180 px wide (design system).
+- 7d. The folded Cost Summary figure is set like its "Cost Summary" title (design system).
+
 ## Components used
 
 ItineraryCard (changed: booking chip, dates line, travelers line, Booking Team line, folding Cost Summary, unconfirmed stay mark; no facts box) · Tag (booking chip, provisional) · FoldToggle · Icon `edit`, `branch`, `warning` (added 2026-12-10) · token `--color-icon-warning` (added) · Button · Dialog · Field (select) · Status (unchanged).

@@ -56,8 +56,9 @@ export type BookingTeam = {
 
 /** The one figure in the heading row of a folding Cost Summary: its name and
     its amount, already written out, for example "Sell Price" and
-    "$30,450.00". They are drawn as one of the cost lines is: the name muted,
-    the amount heavier. */
+    "$30,450.00". Since 2026-12-10, fifth pass (owner, ledger F-64), both are
+    drawn exactly as the title beside them is: the same size, weight and
+    muted colour, the amount no heavier and no darker. */
 export type CostFigure = {
   label: string
   value: ReactNode
@@ -76,7 +77,7 @@ export type ItineraryCardProps = {
   label?: ReactNode
   /** Older: draws the small square picture tile before the name, with a picture icon in it. Ignored when `photo` is given. New work passes `photo`. */
   tile?: boolean
-  /** The picture: an img with an empty `alt` (the name is beside it). Given, the card draws the wide thumbnail at the left of its top part, before the name, on every variant. The picture fills the thumbnail and is cropped, never stretched. Left out, there is no thumbnail and the name starts at the card's content edge. */
+  /** The picture: an img with an empty `alt` (the name is beside it). Given, the card draws the wide thumbnail at the left of its top part, before the name, on every variant. The picture fills the thumbnail and is cropped, never stretched. Since 2026-12-10, fifth pass (owner, ledger F-63), the thumbnail is as tall as the name's column beside it and never shorter than its 9 : 5 shape, so the picture is cropped to whatever shape that makes. Left out, there is no thumbnail and the name starts at the card's content edge. */
   photo?: ReactNode
   /** PROVISIONAL (spec 004, row 1b; open item O-99: the look waits for the client's screenshot). The chip on the top right corner of the picture: a Tag/Outline holding the Booking Reference. Drawn only on a card that has a `photo`. On a faded card the picture fades and the chip does not: its word turns to the muted text colour, as every Tag on a faded card. Since 2026-12-10. */
   photoChip?: ReactNode
@@ -110,7 +111,7 @@ export type ItineraryCardProps = {
   costs?: Fact[]
   /** The Cost Summary folds: its heading row is a FoldToggle, as the title of a ChangeList is, and the cost lines start folded away, every time the card is drawn. Each card keeps its own state. Needs `costTitle`: with none there is nothing to press, and the summary is drawn open as before. Since 2026-12-10 (spec 004, row 1f). */
   costFolds?: boolean
-  /** With `costFolds`: the one figure at the right of the heading row, for example `{ label: 'Sell Price', value: '$30,450.00' }`. The page picks which. Drawn while the summary is folded. Left out, the row holds the title and the arrow only. */
+  /** With `costFolds`: the one figure at the right of the heading row, for example `{ label: 'Sell Price', value: '$30,450.00' }`. The page picks which. Drawn while the summary is folded, set as the title is. Left out, the row holds the title and the arrow only. */
   costFigure?: CostFigure
   /** While dragging. `dragging`: this card, dimmed where it was. `lifted`: the copy that follows the pointer. */
   state?: 'dragging' | 'lifted'

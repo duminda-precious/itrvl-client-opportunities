@@ -133,7 +133,7 @@
   flex: 1 1 0;
   grid-template-columns: var(--cp-side) minmax(0, 1fr) var(--size-tile);
   grid-template-rows: minmax(0, 1fr);
-  gap: var(--space-8);
+  gap: var(--space-12);
   min-height: 0;
 }
 
@@ -429,15 +429,13 @@
   flex: none;
 }
 
-/* The opened opportunity: its header and its list of cards, capped in
-   width on a wide window so a card does not stretch too far, and set on the
-   left of the column. The header is capped with the list, so its controls
-   end where the cards end. */
+/* The opened opportunity: its header and its list of cards. It fills the
+   middle column, with no maximum width (spec 004, 7a; ledger F-61), so the
+   header's controls end where the cards end: at the column's right edge. */
 .cp-opp {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  max-width: var(--layout-itinerary-list-max);
 }
 
 .cp-opp[hidden] {
