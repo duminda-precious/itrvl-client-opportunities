@@ -2,12 +2,12 @@
    client's ROW components kit.
 
    Tokens only: no raw colour, size, spacing or duration. The one exception
-   is the window width in the media query near the end, which says why.
+   is the page's width in the container query near the end, which says why.
 
    The parts with no design-system component are made here from tokens, as
    the spec says: the client header, the side menu and its items, Recent
-   Activity, the changelog panel and its strip, the page's columns, and the
-   bar that follows the pointer while a card is dragged.
+   Activity, the page's columns, and the bar that follows the pointer while a
+   card is dragged. The changelog panel and its strip are in Changelog.css.
 
    No rule in this file restyles a design-system class (ds-). The components
    carry the kit's spacing themselves. */
@@ -18,12 +18,14 @@
    itself: the header stays at the top, and under it the side menu, the
    opened opportunity and the changelog each fill the rest of the height and
    scroll on their own. It fills the window's width: no width limit and no
-   centring. */
+   centring. It is a container, so the changelog's place can follow the
+   page's width measured in the text's size (see "Right: the changelog"). */
 .cp-page {
   /* The side menu's width: 258, as before round 2. No token names it, so it
      is built from the kept-room column plus --space-7. */
   --cp-side: calc(var(--layout-kept-room-column) + var(--space-7));
 
+  container: cp-page / inline-size;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -624,174 +626,69 @@
 
 /* ---- Right: the changelog -------------------------------------------- */
 
-/* The cell that holds the changelog, folded or open. */
-.cp-log {
-  display: grid;
-  min-width: 0;
-  min-height: 0;
-}
-
-/* In the look of the kit's side panel: white, a 1px line, 16 corners, no
-   shadow (but see "The open changelog in a narrower window" below). Its
-   heading holds still and only the list scrolls. It holds the
-   changelog of the opportunity that is open in the middle: every entry, the
-   latest at the top. */
-.cp-changelog {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3-5);
-  box-sizing: border-box;
-  min-width: 0;
-  min-height: 0;
-  padding: var(--space-4-5);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-outer);
-  background: var(--color-surface);
-}
-
-.cp-changelog[hidden] {
-  display: none;
-}
-
-.cp-changelog__head {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-/* The control that folds the panel away, at the right of its heading. */
-.cp-changelog__hide {
-  display: inline-flex;
-  margin-inline-start: auto;
-}
-
-.cp-changelog__list {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  overflow-y: auto;
-  list-style: none;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-sand-40) transparent;
-}
-
-/* One thing that happened: when, then what. A thin line parts two entries,
-   because each can run to several lines in this narrow column. */
-.cp-changelog__entry {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-0-5);
-  padding-block: var(--space-3);
-  border-top: var(--border-width) solid var(--color-border-inner);
-  overflow-wrap: anywhere;
-}
-
-.cp-changelog__entry:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.cp-changelog__when {
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-caption);
-  line-height: var(--line-height-caption);
-}
-
-/* The itinerary an entry is about, by its name. */
-.cp-changelog__name {
-  font-weight: var(--font-weight-medium);
-}
-
-/* The changelog folded away (the start): the kit's rail, the height of the
-   column, white with the panel's line and corners. The whole rail is one
-   button. From the top: the mark that says it opens, the word written down
-   the rail, and the count. */
-.cp-logstrip {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2-5);
-  box-sizing: border-box;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  margin: 0;
-  padding: var(--space-4-5) 0;
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-outer);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-family: var(--font-family-body);
-  letter-spacing: var(--letter-spacing-body);
-  cursor: pointer;
-  transition: border-color var(--duration-standard) var(--easing-standard);
-}
-
-/* As a card of the kit: on hover the edge turns green. */
-.cp-logstrip:hover {
-  border-color: var(--color-border-hover);
-}
-
-.cp-logstrip:focus-visible {
-  outline: var(--focus-width) solid var(--color-focus);
-  outline-offset: calc(-1 * var(--focus-width));
-}
-
-/* The arrow takes the colour the kit gives an icon. */
-.cp-logstrip__mark {
-  display: inline-flex;
-  color: var(--color-icon);
-}
-
-.cp-logstrip__word {
-  writing-mode: vertical-rl;
-}
-
-/* ---- The open changelog in a narrower window --------------------------- */
+/* The panel and its strip have a file of their own: Changelog.css. */
 
 /* Owner's decision of 2026-12-08 (spec 002, UX round 1, row 2d): in a window
    narrower than 1440 px the open changelog lies over the right side of the
-   page instead of making the cards narrower. At 1440 px and wider nothing
-   here applies. 1440 is the figure of that decision and the one raw value
-   in this file: a media query cannot read a token. */
-@media (width < 1440px) {
-  /* The columns stay as they are with the changelog folded, so the cards
-     keep their width and nothing in the middle moves when the panel opens
-     or folds away. */
+   page instead of making the cards narrower. The columns stay as they are
+   with the changelog folded, so the cards keep their width and nothing in
+   the middle moves when the panel opens or folds away. At 1440 px and wider
+   this does not apply. The panel's own part is in Changelog.css.
+
+   Larger text needs a wider window (spec 005, row R20): the columns grow with
+   the text, so the width is asked for in rem, the size of the page's text,
+   whether the browser's own setting or the page gave it. A media query would
+   know only the browser's. 87rem is the figure of that decision, 1440 at the
+   normal text size, less the page's padding of 24 on both sides, which the
+   query does not count. It is the one raw value in this file: a query cannot
+   read a token. Changelog.css asks the same question; the two go together. */
+@container cp-page (width < 87rem) {
   .cp-columns--log-open {
     grid-template-columns: var(--cp-side) minmax(0, 1fr) var(--size-tile);
   }
+}
 
-  /* The rail's cell is the panel's frame: the panel keeps its right edge and
-     its height, and reaches out to the left over the cards. */
-  .cp-log {
-    position: relative;
-  }
+/* ---- A card that was gone to ------------------------------------------- */
 
-  /* Now it floats, so it has the shadow of things that float. It is on the
-     layer of a menu: over the cards, under a notice, which stays readable
-     at the foot of the middle column. */
-  .cp-changelog {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-end: 0;
-    z-index: var(--layer-menu);
-    width: var(--layout-changelog-panel);
-    box-shadow: var(--shadow-raised);
+/* Spec 005, section 5. A button in the changelog brought this card to the
+   top: it has the system's focus ring, on the card's own box, for as long as
+   it holds keyboard focus. The room above it is what the ring, at its
+   widest, and the small lift of a proposal's card need, so neither is cut
+   off; it is no more than the gap between two cards, so nothing of the card
+   above is left showing. */
+[data-cp-gone] {
+  outline: none;
+  scroll-margin-block-start: var(--space-2-5);
+}
+
+[data-cp-gone] > * {
+  border-radius: var(--radius-card);
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+  animation: cp-ring-settles var(--duration-slow) var(--easing-standard);
+}
+
+/* At each press that goes to the card the ring settles in once, from twice
+   its width, so the press shows also when the card was in view already. An
+   outline takes no room, so nothing moves; and at its widest it still fits
+   in the room the scrolling area has beside the cards. */
+@keyframes cp-ring-settles {
+  from {
+    outline-width: calc(2 * var(--focus-width));
   }
 }
 
 /* ---- Reduced motion ---------------------------------------------------- */
 
-/* Colours still change and the menu button still appears; nothing fades. */
+/* Colours still change, and the menu button and a card's ring still appear;
+   nothing fades or settles. */
 @media (prefers-reduced-motion: reduce) {
   .cp-menu__row,
-  .cp-menu__more,
-  .cp-logstrip {
+  .cp-menu__more {
     transition: none;
+  }
+
+  [data-cp-gone] > * {
+    animation: none;
   }
 }

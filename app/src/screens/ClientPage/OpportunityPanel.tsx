@@ -9,7 +9,7 @@ import { Menu } from '@ds/components/Menu/Menu.tsx'
 import type { MenuItem } from '@ds/components/Menu/Menu.tsx'
 import type { Itinerary, Opportunity } from '../../data/types.ts'
 import { ItineraryList } from './ItineraryList.tsx'
-import type { ItineraryAction } from './ItineraryList.tsx'
+import type { GoneTo, ItineraryAction } from './ItineraryList.tsx'
 import { words } from './words.ts'
 import type { LeaveTarget } from './words.ts'
 
@@ -23,6 +23,8 @@ export type OpportunityPanelProps = {
   onDelete: () => void
   onItineraryAction: (itinerary: Itinerary, action: ItineraryAction) => void
   onItineraryMove: (itinerary: Itinerary, toIndex: number) => void
+  /** The card a button in the changelog went to, if any (spec 005, section 5). */
+  goneTo: GoneTo | null
   onLeave: (target: LeaveTarget) => void
 }
 
@@ -36,6 +38,7 @@ export function OpportunityPanel({
   onDelete,
   onItineraryAction,
   onItineraryMove,
+  goneTo,
   onLeave,
 }: OpportunityPanelProps) {
   // The name while it is being renamed. Null when it is not.
@@ -151,6 +154,7 @@ export function OpportunityPanel({
           opportunity={opportunity}
           onAction={onItineraryAction}
           onMove={onItineraryMove}
+          goneTo={goneTo}
           onLeave={onLeave}
         />
       )}

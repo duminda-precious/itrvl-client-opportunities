@@ -757,6 +757,7 @@
 .ds-itinerary-card--faded .ds-itinerary-card__name,
 .ds-itinerary-card--faded .ds-itinerary-card__changes,
 .ds-itinerary-card--faded .ds-change-list,
+.ds-itinerary-card--faded .ds-change-list__rows,
 .ds-itinerary-card--faded .ds-facts,
 .ds-itinerary-card--faded .ds-status,
 .ds-itinerary-card--faded .ds-flag,
@@ -964,12 +965,19 @@
    one. No fill of its own and no lines between rows: it sits on the card's
    own fill, at its foot. Since 2026-12-05 (second audit): no value wraps,
    and a row that does not fit on one line stacks, its name above and
-   "old → new difference" under it. */
+   "old → new difference" under it.
+   Since 2026-12-14 (spec 005, Revision 2) the rows are a piece of their own,
+   ChangeRows, which also stands without the title. So the rows set their own
+   type and colour, the same as the table's. */
 .ds-change-list {
   display: flex;
   flex-direction: column;
   gap: var(--space-1-5);
   min-width: 0;
+}
+
+.ds-change-list,
+.ds-change-list__rows {
   color: var(--color-text);
   font-family: var(--font-family-body);
   font-size: var(--font-size-body);
@@ -1061,6 +1069,14 @@
   white-space: nowrap;
 }
 
+/* The arrow with the new value, and the two with the difference. Only the
+   narrow form below draws these holders; everywhere else their parts stand
+   in the change as if the holders were not there. */
+.ds-change-list__after,
+.ds-change-list__now {
+  display: contents;
+}
+
 /* The arrow is a mark, not a word: the icon colour, and not read out. */
 .ds-change-list__arrow {
   color: var(--color-icon);
@@ -1072,6 +1088,62 @@
 
 .ds-change-list__difference {
   font-weight: var(--font-weight-semibold);
+}
+
+/* ---- ItineraryCard/ChangeRows, the narrow form --------------------------- */
+
+/* The rows alone, in a narrow column such as the changelog panel (owner,
+   2026-12-14; spec 005, Revision 2, rows R10 and R11). The colours and the
+   weights are the card's, from the rules above. What differs: the caption
+   size, a column of names only as wide as the longest of them, 8 after it,
+   and where a change breaks. */
+.ds-change-list__rows--narrow {
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+/* The place the unseen words are measured from, so that they scroll with
+   their row in a panel that scrolls. */
+.ds-change-list__rows--narrow .ds-change-list__row {
+  position: relative;
+  column-gap: var(--space-2);
+}
+
+/* A name longer than the column makes its own room; it is never cut off. */
+.ds-change-list__rows--narrow .ds-change-list__label {
+  width: auto;
+  min-width: var(--size-change-label-narrow);
+}
+
+/* The change takes what is left beside the name, and breaks in there. Only
+   where its widest unbroken part (the new dates, with their arrow) is wider
+   than that does it go under the name, as on the card. */
+.ds-change-list__rows--narrow .ds-change-list__change {
+  flex: 1 1 0;
+  min-width: min-content;
+}
+
+/* Old value on one line, then "→ new value difference" on the next, when all
+   of it does not fit on one. The arrow never leaves its new value; the
+   difference goes under it only when there is no room after it. */
+.ds-change-list__rows--narrow .ds-change-list__after {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+}
+
+.ds-change-list__rows--narrow .ds-change-list__now {
+  display: flex;
+  align-items: baseline;
+  column-gap: var(--space-2);
+}
+
+/* A stay added or removed: a name, not an amount. It wraps when it is wider
+   than the column. */
+.ds-change-list__rows--narrow .ds-change-list__to--alone {
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 /* Words for a screen reader only: "was", "now" and the punctuation between

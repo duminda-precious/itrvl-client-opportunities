@@ -16,7 +16,7 @@ import { Tag } from '@ds/components/Tag/Tag.tsx'
 import type { Itinerary, Opportunity } from '../../data/types.ts'
 import { changeRows } from './changelog.ts'
 import { canLead, cardsOf, isInactive, isProposal, proposalsOf } from './changes.ts'
-import { cardControlIds, eyeId, focusFirst, handleId } from './focus.ts'
+import { cardControlIds, cardId, eyeId, focusFirst, handleId } from './focus.ts'
 import { formatDates, formatMoney, formatNightCount } from './format.ts'
 import { StatusWord } from './StatusWord.tsx'
 import { words } from './words.ts'
@@ -25,12 +25,19 @@ import type { LeaveTarget } from './words.ts'
 /** The eye switches an itinerary between active and inactive; Duplicate makes a copy. */
 export type ItineraryAction = 'toggle-inactive' | 'duplicate'
 
+/** The card that "Go to Itinerary" or "Make This the Lead" in the changelog
+    brought into view. It holds keyboard focus and has the ring; when focus
+    moves on, it is a card like the others again. */
+export type GoneTo = { itineraryId: string }
+
 export type ItineraryListProps = {
   opportunity: Opportunity
   onAction: (itinerary: Itinerary, action: ItineraryAction) => void
   /** An itinerary was moved to another place in the agent's order.
       Place 0 is the top: the itinerary there is the lead. */
   onMove: (itinerary: Itinerary, toIndex: number) => void
+  /** The card a button in the changelog went to, if any (spec 005, section 5). */
+  goneTo: GoneTo | null
   onLeave: (target: LeaveTarget) => void
 }
 
@@ -96,7 +103,7 @@ type CardOptions = {
     joined to its parent by a line outside the cards (ClientPage.css, "A
     proposal and its parent"). Its handle takes it to the top only, where it
     becomes the lead; let go anywhere else it stays under its parent. */
-export function ItineraryList({ opportunity, onAction, onMove, onLeave }: ItineraryListProps) {
+export function ItineraryList({ opportunity, onAction, onMove, goneTo, onLeave }: ItineraryListProps) {
   const [drag, setDrag] = useState<Drag | null>(null)
   // What a screen reader is told after a card has moved.
   const [moved, setMoved] = useState('')
@@ -592,6 +599,15 @@ export function ItineraryList({ opportunity, onAction, onMove, onLeave }: Itiner
     />
   )
 
+  /** What every card's list item has so the changelog can go to it. The one
+      gone to can hold focus, and has the itinerary's name for a screen reader. */
+  const placeOf = (itinerary: Itinerary) => ({
+    id: cardId(itinerary.id),
+    ...(goneTo?.itineraryId === itinerary.id
+      ? { tabIndex: -1, 'aria-label': itinerary.name, 'data-cp-gone': '' }
+      : null),
+  })
+
   /** An itinerary and the proposals under it, one list item each. They go
       everywhere together, up and down the order. */
   const block = (itinerary: Itinerary, index: number) => {
@@ -603,7 +619,7 @@ export function ItineraryList({ opportunity, onAction, onMove, onLeave }: Itiner
     // thing in the order: the last card's last proposal, when it has one.
     const landsAfter = landingSlot === cards.length && index === cards.length - 1
     return [
-      <li key={itinerary.id} data-cp-block={itinerary.id}>
+      <li key={itinerary.id} data-cp-block={itinerary.id} {...placeOf(itinerary)}>
         {fullCard(itinerary, {
           index,
           dimmed,
@@ -612,7 +628,7 @@ export function ItineraryList({ opportunity, onAction, onMove, onLeave }: Itiner
         })}
       </li>,
       ...proposals.map((proposal, at) => (
-        <li key={proposal.id} data-cp-block={itinerary.id}>
+        <li key={proposal.id} data-cp-block={itinerary.id} {...placeOf(proposal)}>
           {proposalCard(proposal, itinerary, {
             dimmed: dimmed || drag?.id === proposal.id,
             landing: landsAfter && at === proposals.length - 1 ? 'after' : undefined,

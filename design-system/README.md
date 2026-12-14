@@ -52,6 +52,29 @@ The app imports from here as `@ds`, for example `import '@ds/fonts.css'`, `impor
 
 Three names left this list on 2026-12-04, because the decision of that day (audit round 1, taken on the lead's judgment under the owner's "no gates" for round 2) gives their values: `--color-surface-handle-option-hover` (now Sand 20), `--color-tail` (now #928272) and `--size-proposal-indent` (then 70). The owner has not chosen the first two in person and can overrule them. `--size-proposal-indent` is the owner's since 2026-12-05: the width of the handle strip, 32 (it reads `--size-handle`, which is still `TEMPORARY`).
 
+## What changed on 2026-12-14: the rows of a ChangeList on their own, and a wider changelog panel
+
+For the owner's decision that day (ledger F-71; spec 005, Revision 2): "increase the width a bit … similar to how the changes are shown in the proposal item list. Like before versus after".
+
+- **New part of ItineraryCard: `ChangeRows`** (`components/ItineraryCard/ChangeRows.tsx`): the rows of a `ChangeList` without its title and its fold, with a form for a narrow column (`narrow`). ChangeList draws its own rows with it, so the proposal's card and the changelog share one table.
+- **The proposal's card is unchanged:** every part of its table measured the same before and after, in place, size, colour and type. The figures are on ItineraryCard's page.
+- **Token value that moved, the owner's:** `--layout-changelog-panel` from 20rem (320) to 23rem (368). Read in three places, all the changelog's own: once in `app/src/screens/ClientPage/ClientPage.css`, twice in `Changelog.css`.
+- **New token:** `--size-change-label-narrow` (3.75rem, 60), the column of names in the narrow form. Read by ChangeRows only. The figure is the lead's, "about 60 px".
+
+## What was added on 2026-12-14: a smaller main button
+
+For the owner's request that day (ledger F-73; spec 005, row R19).
+
+- **Button:** `size="medium"`, for Button/Primary only: the outlined button's height (34), side padding (14) and text size (13), in the main button's colours. For a main action inside a dense list. Not a kit size.
+- **By adding only.** No token was added or changed, and a button that does not pass it is drawn as before.
+
+## What was added on 2026-12-14: six icons from Tabler, for the changelog
+
+For the owner's decision that day (ledger F-72; spec 005, Revision 4, row R17): the changelog's entry icons are the ones of the A/B drawing.
+
+- **Icon:** six new names, `tabler-git-branch`, `tabler-plus`, `tabler-check`, `tabler-chevron-up`, `tabler-eye`, `tabler-eye-off`. 30 names now. Copied unchanged from Tabler Icons v3.58.0 (MIT), with Tabler's own line of 2 on the grid, not the kit's 1.8. For the changelog's round marks only; the two sets are never mixed in one list.
+- **By adding only.** No token was added or changed, and the 24 icons that were there keep their names and drawings.
+
 ## What changed on 2026-12-10, fifth pass: one spacing step, the taller picture, the quieter folded figure
 
 For three decisions of the owner that day (ledger F-62, F-63 and F-64).
@@ -201,6 +224,6 @@ The design-system half of the fixes from the first audit of the round 2 client p
 | Shape | `--radius-inner` (4), `-mid` (8), `-tile` (10), `-card` (14), `-outer` (16), `-full`, `--border-width`, `--border-width-strong`, `--focus-width`, `--focus-offset` | The kit's corners. |
 | Elevation | `--shadow-none`, `--shadow-raised-small`, `--shadow-raised`, `--shadow-button-hover`, `--shadow-card-hover`, `--lift-hover`, `--opacity-dragged`, `--opacity-inactive` | Shadows only on things that float. `--shadow-raised-small` and `--shadow-card-hover` hold the kit's values and are used by nothing. |
 | Layers | `--layer-raised`, `--layer-menu`, `--layer-notice` | The dialog uses the browser's own top layer. |
-| Sizes | `--target-min`, `--size-control` (44), `-control-medium` (34), `-control-small` (32), `--size-status-pill`, `--size-tag`, `--size-count`, `--size-status-dot`, `--size-status-ring`, `--size-icon`, `--size-icon-small`, `--icon-stroke`, `--size-tile`, `--size-thumbnail`, `--ratio-thumbnail`, `--size-handle`, `--size-proposal-indent`, `--size-card-cost`, `--size-card-facts-min`, `--size-facts-label`, `--size-card-block-min` (legacy), `--size-menu-min`, `--size-dialog`, `--size-notice-max`, `--size-skeleton-row`, `--size-skeleton-panel` | The sizes of parts. |
-| Page layout | `--layout-page-width`, `--layout-page-gutter`, `--layout-list-column`, `--layout-kept-room-column`, `--layout-itinerary-list-max`, `--layout-changelog-panel` | The sizes of the client page: the first four from wireframe version 2, the last two from the decision of 2026-12-04 (the widest the itinerary list grows, 1200; the open changelog panel, 320). For the page; no component reads them. |
+| Sizes | `--target-min`, `--size-control` (44), `-control-medium` (34), `-control-small` (32), `--size-status-pill`, `--size-tag`, `--size-count`, `--size-status-dot`, `--size-status-ring`, `--size-icon`, `--size-icon-small`, `--icon-stroke`, `--size-tile`, `--size-thumbnail`, `--ratio-thumbnail`, `--size-handle`, `--size-proposal-indent`, `--size-card-cost`, `--size-card-facts-min`, `--size-facts-label`, `--size-change-label-narrow`, `--size-card-block-min` (legacy), `--size-menu-min`, `--size-dialog`, `--size-notice-max`, `--size-skeleton-row`, `--size-skeleton-panel` | The sizes of parts. |
+| Page layout | `--layout-page-width`, `--layout-page-gutter`, `--layout-list-column`, `--layout-kept-room-column`, `--layout-itinerary-list-max`, `--layout-changelog-panel` | The sizes of the client page: the first four from wireframe version 2, then the widest the itinerary list grows (1200, decision of 2026-12-04) and the open changelog panel (368, decision of 2026-12-14; it was 320). For the page; no component reads them. |
 | Motion | `--duration-instant`, `--duration-quick`, `--duration-standard`, `--duration-slow`, `--easing-standard`, `--duration-notice-stay` | All `TEMPORARY` until the motion phase. `--duration-notice-stay` is how long a notice stays, for the page to read; nothing moves with it. |

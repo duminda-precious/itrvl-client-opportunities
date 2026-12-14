@@ -116,7 +116,8 @@ export const words = {
   makeActive: (itinerary: string) => `Make ${itinerary} active`,
   /** The eye on a cancelled itinerary, which cannot be made active. */
   eyeCancelled: 'Not available: this itinerary is cancelled.',
-  /** The heading of a proposal's changes: "Changes from Japan for Christmas". */
+  /** The heading of a proposal's changes: "Changes from Japan for Christmas".
+      In the changelog, the name of the rows under See Changes, for a screen reader. */
   changesFrom: (parent: string) => `Changes from ${parent}`,
   /** What changed, one row each in a proposal's changes. */
   changeDates: 'Dates',
@@ -165,21 +166,41 @@ export const words = {
   /** As now: the names of the two controls that open the changelog panel and fold it away. */
   showChangelog: (count: number) => `Show changelog (${count})`,
   hideChangelog: 'Hide changelog',
-  /** Spec 002: "Itinerary created", "Option created from [name]", "Proposal created from [name]". */
-  logCreated: 'Itinerary created',
-  logOptionFrom: 'Option created from ',
-  logProposalFrom: 'Proposal created from ',
-  /** Spec 002: "[name] was made the lead", "[name] was made inactive", "[name] was made active". */
-  logMadeLead: ' was made the lead',
-  logMadeInactive: ' was made inactive',
-  logMadeActive: ' was made active',
-  /** As now: the words of the differences. Before the earlier value, in
-      brackets: "4 Adults (was 2 Adults)". */
-  logWas: 'was',
-  logAdded: 'added',
-  logRemoved: 'removed',
-  /** Between two places in one entry: "added Abu and Wilderness Little Mombo". */
-  logAnd: ' and ',
+  // Everything below is word for word from spec 005, "Copy".
+  /** On the folded strip: "1 to do", "2 to do". */
+  toDoCount: (count: number) => `${count} to do`,
+  /** The strip's name for a screen reader: "Show changelog (7), 1 to do". */
+  showChangelogToDo: (count: number, toDo: number) => `Show changelog (${count}), ${toDo} to do`,
+  today: 'Today',
+  yesterday: 'Yesterday',
+  /** What happened. */
+  logItineraryCreated: 'Itinerary created',
+  logProposalCreated: 'Proposal created',
+  logConfirmed: 'Client confirmed',
+  logMadeLead: 'Made the lead',
+  logMadeInactive: 'Made inactive',
+  logMadeActive: 'Made active',
+  logFrom: (name: string) => `Made from ${name}`,
+  /** In a "Client confirmed" entry with something to do. */
+  toDoAsk: (lead: string) => `The lead is ${lead}. Make this one the lead instead? It will move to the top.`,
+  /** The panel's buttons. Make This the Lead is `menuMakeLead`, as in a card's menu. */
+  goToItinerary: 'Go to Itinerary',
+  goToProposal: 'Go to Proposal',
+  seeChanges: 'See Changes',
+  hideChanges: 'Hide Changes',
+  /** A button's name for a screen reader also says which itinerary: "Go to Itinerary: Japan for Christmas". */
+  buttonFor: (button: string, itinerary: string) => `${button}: ${itinerary}`,
+  /** The plain-words line: what a proposal changes from the itinerary it was made from. */
+  nightsLonger: (count: number) => `${count} ${count === 1 ? 'night' : 'nights'} longer`,
+  nightsShorter: (count: number) => `${count} ${count === 1 ? 'night' : 'nights'} shorter`,
+  newDates: 'New dates',
+  staysAdded: (count: number) => `${count} ${count === 1 ? 'stay' : 'stays'} added`,
+  staysRemoved: (count: number) => `${count} ${count === 1 ? 'stay' : 'stays'} removed`,
+  newTravelers: 'New travelers',
+  priceMore: (amount: string) => `${amount} more`,
+  priceLess: (amount: string) => `${amount} less`,
+  /** Between two facts on one line. */
+  logJoin: ' · ',
 } as const
 
 /** Every control that is a placeholder: the prototype stops at the press and

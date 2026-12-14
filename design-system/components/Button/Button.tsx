@@ -3,9 +3,17 @@ import './Button.css'
 
 export type ButtonVariant = 'primary' | 'soft' | 'outline' | 'text' | 'icon'
 
-export type ButtonProps = {
-  /** Button/Primary, Button/Soft, Button/Outline, Button/Text or Button/Icon. */
-  variant: ButtonVariant
+/** Only Button/Primary has a second size. Left out, every button has the one size the kit gives it. */
+type ButtonLook =
+  | {
+      /** Button/Primary, Button/Soft, Button/Outline, Button/Text or Button/Icon. */
+      variant: 'primary'
+      /** Button/Primary/Medium: as tall as the outlined button, with its side padding and text size. For a main action inside a dense list, beside small buttons (owner, 2026-12-14; spec 005, row R19). Left out, the kit's main button, 44 px tall. */
+      size?: 'medium'
+    }
+  | { variant: Exclude<ButtonVariant, 'primary'>; size?: undefined }
+
+export type ButtonProps = ButtonLook & {
   /** The label: a short verb that says what happens. For Button/Icon, the Icon itself; give `aria-label` too. */
   children: ReactNode
   /** An Icon. It goes before the label. Not for Button/Icon. */
@@ -33,6 +41,7 @@ export type ButtonProps = {
 
 export function Button({
   variant,
+  size,
   children,
   icon,
   unavailable = false,
@@ -49,7 +58,9 @@ export function Button({
   'aria-controls': ariaControls,
   'aria-pressed': ariaPressed,
 }: ButtonProps) {
-  const classes = ['ds-button', `ds-button--${variant}`, className].filter(Boolean).join(' ')
+  const classes = ['ds-button', `ds-button--${variant}`, size ? `ds-button--${size}` : '', className]
+    .filter(Boolean)
+    .join(' ')
   // An icon alone does not say what it does: Button/Icon shows its name as the browser's
   // hover tip unless the page gives a tip of its own (spec 002, UX round 1 of 2026-12-08, row 8).
   const tip = title ?? (variant === 'icon' ? ariaLabel : undefined)

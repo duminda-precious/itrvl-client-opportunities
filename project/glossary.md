@@ -17,3 +17,5 @@ The glossary is printed at the start of every session.
 | put a pin on it | park it: not designed and not built now, written to open-items.md as parked | pinning something to the top of a list | 2026-12-03 |
 | placeholders (round 2) | controls that are drawn and can be pressed but do nothing except say where they would lead; the page does not need to work end to end | square-bracket placeholder text, which the rules do not allow; missing content is still SAMPLE content | 2026-12-03 |
 | proposal | a changed copy of a confirmed itinerary that the client has not yet said yes to; it belongs to that itinerary (its parent) and is drawn under it | an option, which is a separate itinerary of its own; or the lead | 2026-12-03 |
+| Claude design file | a canvas of screens made with Claude's own Design tool, opened by a link; for looking at ideas only | the prototype in `app/`, the design system, or a Figma file | 2026-12-14 |
+| a copy of an itinerary | of a confirmed one: a proposal. Of any other: just another itinerary, independent, with no tag and no connection to the first | an "option" (a word no longer used in the changelog) | 2026-12-14 |

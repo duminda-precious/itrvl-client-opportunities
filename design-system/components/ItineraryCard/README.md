@@ -32,7 +32,9 @@ Changed on 2026-12-10, fourth pass, for the owner's decision of that day (ledger
 
 Changed on 2026-12-10, third pass, for two decisions of the owner that day (ledger F-59; spec 004, section 6): "An unconfirmed stay on the itinerary card loses its 'Not confirmed' chip: its name is drawn in a lighter colour (not see-through) with a yellow warning-triangle icon after it; screen readers still hear 'not confirmed'", and for the icon's colour, "B, darker amber". **A stay can be marked as not confirmed** by one new optional field on a stay, `notConfirmed`. The card draws the lighter name and the icon itself; the page passes no Flag. One new token, the owner's: `--color-icon-warning` (#B78415, not a kit value). One new icon, `warning`. Nothing was removed or renamed: a stay's older `flag` is still drawn when passed. The list is under "Changed on 2026-12-10, third pass" below.
 
-Files: `ItineraryCard.tsx` (`ItineraryCard`, `ItineraryCardHandle`, `ItineraryCards`), `ChangeList.tsx` (`ChangeList`), `ItineraryCard.css` (the styles of both). It uses Icon, Facts and, since 2026-12-10, FoldToggle; ChangeList uses FoldToggle and, since 2026-12-10, Icon. The page passes in Tag, Status, Button, Menu and, on a proposal, a ChangeList. (Until 2026-12-10 it also passed a Flag after a stay that is not confirmed.)
+Changed on 2026-12-14, for the owner's decision of that day (ledger F-71; spec 005, Revision 2): **the rows of a ChangeList can be used on their own**, as `ChangeRows`, without the title and the fold, and have a form for a narrow column. ChangeList draws its rows with it, so the card and the changelog share one table. The card looks and works as it did. The list is under "Changed on 2026-12-14" below.
+
+Files: `ItineraryCard.tsx` (`ItineraryCard`, `ItineraryCardHandle`, `ItineraryCards`), `ChangeList.tsx` (`ChangeList`), `ChangeRows.tsx` (`ChangeRows`, since 2026-12-14), `ItineraryCard.css` (the styles of all three). It uses Icon, Facts and, since 2026-12-10, FoldToggle; ChangeList uses FoldToggle and, since 2026-12-10, Icon. The page passes in Tag, Status, Button, Menu and, on a proposal, a ChangeList. (Until 2026-12-10 it also passed a Flag after a stay that is not confirmed.)
 
 What a card holds, from the top:
 
@@ -133,6 +135,8 @@ In words: on a wide card the picture is 180 × 118 and ends with the last line. 
 | `ItineraryCard/Proposal`, slim | As the Proposal below, but it draws only the name with its tags, what it changes under it (a ChangeList), and the status and actions on the right. 10 px of room above and below (a full card has 14); no dividing line and no panels. The card takes this form by itself when it is given no `photo`, no `dates`, no `stays`, no `facts` and no `costs`. | **Kept, not for new work.** The client page used it from 2026-12-05 to 2026-12-08, when a proposal did not repeat its parent's dates, stays, team or costs. |
 | `ItineraryCard/Proposal` | **A full itinerary card since 2026-12-08:** it draws everything an Option draws when given it (the thumbnail, dates, stays, status, actions with an eye of its own, facts, costs, the faded look and `inactiveLabel`), each with its own values, and what it changes at the foot. No handle. Since 2026-12-08, third pass, it has an Option's colours: white inside its 1 px line, its two panels in the page colour (until then the two were swapped). Set in 32 px from the left, the width of its parent's handle strip (`--size-proposal-indent`, which now follows `--size-handle`): its left edge is the inner edge of that strip, and its words start exactly where its parent's words start, on the slim form and the full one. It sits 6 px under the card above, not the list's 10, and is joined to it by a "tail": a 2 px line in #928272 that comes straight down from under the middle of its parent's handle strip, rounds one corner (10 px) and runs right into the proposal's left edge, level with the middle of its name. The gap after it is the list's 10. | A proposal, directly under its parent. It moves with its parent. |
 | `ItineraryCard/ChangeList` | A part, passed as a proposal's `changes` and drawn at the foot of the card. A title in the kit's label style (12 / 500) in the text colour; since 2026-12-08, third pass, the title row is a FoldToggle with its arrow at the right end, and the rows start folded away. Since 2026-12-10 the title can have an icon before it (`icon`): the small icon (15 px), 6 px before the words, in the kit's orange (`--color-orange`) since the fourth pass of 2026-12-10 (it was in the icon colour); a proposal passes `branch`. Under it, when open, one row per thing that changed: the name of what changed, in the muted text colour, 136 px wide (the name column of Facts) and 16 after it, so every old value starts at the same place; then the change, as one piece: the old value in the muted text colour, an arrow in the icon colour, the new value in the text colour at weight 500, and directly after it, 8 px on, the difference at weight 600. Every value is on one line. A row with no old value shows its name and its new value. When a row does not fit on one line, it stacks: its name, and under it the whole change. Since 2026-12-05 the rows are not one table of columns, so the arrows of two rows do not line up. 6 px between the title and the rows, 4 px between rows. No fill of its own, no lines between rows. | What a proposal changes from its parent. |
+| `ItineraryCard/ChangeRows` | The rows of a ChangeList alone: no title, no fold. Same markup, colours and weights. | Where the page has its own words and its own button above the rows. On a card, use ChangeList. |
+| `ItineraryCard/ChangeRows/Narrow` (`narrow`) | Everything in the caption size (12), not 14. The names in a column 60 px wide, 8 before the change, so the values line up; a name longer than that makes its own room. When a change does not fit beside its name on one line, the old value has the first line, and the arrow, the new value and the difference follow on the second. The arrow never leaves its new value. A date or an amount never breaks. A stay added or removed wraps when its name is wider than the column. 8 px between the parts of a change and 4 px between rows, as on a card. | A column about 230 to 400 px wide: the changelog panel, where the rows have 298 px. |
 | `ItineraryCard/Inactive` | **No longer used by the page since 2026-12-05;** kept so nothing that names it breaks. No handle, but an empty strip of the handle's width on the left, in the page colour, so the words line up with the active cards above. The card is the page colour, its two panels are white, and its name is in the muted text colour. | Before 2026-12-05: an itinerary made inactive, inside the Inactive group. Now: pass `inactive` to the card in its own variant; see "Faded" below. |
 
 Faded, set by the page on any variant:
@@ -203,6 +207,26 @@ Looks while dragging, set by the page:
 | `className` | string | none | Goes on the outer box. |
 
 Since 2026-12-08, third pass, it has two states, folded and open, and keeps them itself: there is no prop for it, and it starts folded each time it is drawn. It also exports the type `ChangeListRow`.
+
+`ChangeRows`, from `@ds/components/ItineraryCard/ChangeRows.tsx` (since 2026-12-14)
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `rows` | `ChangeListRow[]` | required | As on ChangeList. With no rows, nothing is drawn. |
+| `wasWord` | string | required | As on ChangeList. |
+| `nowWord` | string | required | As on ChangeList. |
+| `narrow` | boolean | `false` | The form for a narrow column (see "Variants"). Left out, the rows are as on a card. |
+| `id` | string | none | Goes on the list. Not for showing and hiding: that id goes on the box round it. |
+| `aria-label` | string | none | The list's name for a screen reader, when no words on the page name it. |
+| `aria-labelledby` | string | none | The id of the words on the page that name it. |
+| `className` | string | none | Goes on the list. |
+
+It is a list only: no title, no fold, no state. The caller shows and hides it, by putting it in a plain box with `hidden`; the list has a layout of its own and would not obey `hidden` itself. The type `ChangeListRow` is here now, and `ChangeList.tsx` still exports it, so nothing that takes it from there has to change.
+
+Changed on 2026-12-14 (owner; ledger F-71; spec 005, Revision 2). One part was added, `ChangeRows`. No prop of the card or of ChangeList was added, removed or renamed. One token was added, `--size-change-label-narrow` (60). `npx tsc -b` and `oxlint`, from `app/`, are both clean. What uses these files: one screen, the client page (`ItineraryList.tsx` draws the card and the ChangeList; `changelog.ts` and `Changelog.tsx` take the type `ChangeListRow`).
+
+- **One table.** ChangeList draws its rows through ChangeRows. Two holders were added to a row's markup, round the arrow with the new value and round those two with the difference. On a card they take no part in the layout (`display: contents`); only the narrow form uses them.
+- **The card, measured before and after** on the client page: the Japan proposal, at windows of 1280, 1440 and 1920 px, with its changes folded, open, faded and folded again, and with the list narrowed to 620, 480, 360 and 300 px. The card's size and fill, and the place, size, colour and type of every part of its table, are the same. At 1440 px the card is 246 px tall folded and 342.4 open.
 
 Changed on 2026-12-10, sixth pass (owner; ledger F-65; spec 004, section 8). No prop and no token was added, removed or changed; the page passes what it passed. Checked without running the app: `tsc -b` and `oxlint`, from `app/`, both clean. What uses this file: one screen, the client page (`app/src/screens/ClientPage/ItineraryList.tsx`), and the samples on the components page. The page's own CSS names none of the classes that changed, and it finds a card's controls by id, not by their order: **the page needs no change.**
 
@@ -383,7 +407,9 @@ Changed on 2026-12-03, all by adding: `variant`, `tags`, `photo`, `status`, `han
 | With `changes`, open | The rows under the title, 6 px below it. The arrow points up. | Pressing the title row folds it. The state is the ChangeList's own and is lost when the card is taken off the page. A line of words passed as `changes` does not fold. |
 | ChangeList, a row with no old value | The name, then the new value across the columns after it. No arrow. | |
 | ChangeList, no rows | Nothing is drawn. | |
-| ChangeList, narrow | A row that does not fit on one line stacks: its name, then the whole change under it. On a card too narrow even for that, the change breaks between its parts (after the arrow, before the difference), never inside a value. | |
+| ChangeRows, narrow, in 254 px or more | Every change stands beside its name, on one line or two. | In the stand-in font, which is narrower, from about 235 px. |
+| ChangeRows, narrow, down to 230 px | A row whose longest unbroken part no longer fits beside the name goes under it, as on a card: "Dates", the old dates, then the arrow and the new dates. The other rows stay beside their names. At 230 the price difference has a line of its own. | Tried down to 200 px: nothing is cut off or runs out of the column. |
+| ChangeList on a narrow card | A row that does not fit on one line stacks: its name, then the whole change under it. On a card too narrow even for that, the change breaks between its parts (after the arrow, before the difference), never inside a value. | |
 | Inactive variant (older) | The empty strip is not a control: it cannot be pressed or reached. | |
 | Dragged, lifted, landing place | See above. | Set by the page. |
 | No stays | The stays line is left out. | |
@@ -431,6 +457,7 @@ Changed on 2026-12-03, all by adding: `variant`, `tags`, `photo`, `status`, `han
 - **Faded is not the only sign of inactive.** With `inactiveLabel` the card shows and reads the word after the name. Without it the card does not say "inactive" to a screen reader, and a fade cannot be heard. Either way, the page must say it on the control that switches it: the eye's name ("Make Botswana Adventure active"), or `aria-pressed` on a button with a name that does not change. Use one of the two, not both: a name that changes and a pressed state together read as "Make … active, pressed".
 - **Touch target:** the handle is drawn 32 px wide and the full height of the card; it answers a press over 44 px of width, the extra reaching out to the left of the card. Edit Itinerary and the More button are drawn 32 px and answer over 44 px of height.
 - **Contrast of what is new on 2026-12-08, second pass, by calculation from the token values** (nothing new is text). The line above what a proposal changes, Sand 80: 1.09 : 1 on a proposal's page colour, 1.17 : 1 on a white card, 1.14 : 1 on a faded white card. It is the same line, at the same figures, as the one above the facts; it is decoration, and the table's title under it (18.81 : 1) says what the block is. The empty thumbnail's Sand 80 against the card: 1.17 : 1 on white, 1.09 : 1 on a proposal; faded, 1.08 and 1.05. The words of the ChangeList at the foot are on the same fills as before, so their figures below stand. A real picture's contrast against the card cannot be given: it depends on the picture.
+- **ChangeRows (2026-12-14):** a list, read out row by row as a ChangeList's is: "Nights: was 12 Nights, now 14 Nights". Nothing in it takes focus, so it has no keyboard behaviour, focus state or touch target of its own; the button that opens it belongs to the caller, which gives that button `aria-expanded` and `aria-controls`. Give the list a name with `aria-label` or `aria-labelledby`. Contrast, by calculation from the token values (the text is 12 px, so it needs 4.5; the arrow is a mark and needs 3): on the white panel, new value and difference 20.24 : 1, name and old value 5.32 : 1, arrow 3.71 : 1; on a To Do card, the page colour, 18.81, 4.95 and 3.45.
 - **Contrast of a ChangeList, measured (2026-12-05),** on a proposal's page colour: the title and the new value, and the difference, 18.81 : 1. The name of what changed and the old value, #76695C, 4.95 : 1 (needs 4.5). The arrow, #928272, 3.45 : 1 (a mark, needs 3). On a white card they would be 20.24, 5.32 and 3.71.
 - **Contrast of the actions on a faded card, measured (2026-12-05, second pass).** They are at full strength; what is behind them is the faded card. The eye and the three dots, #928272: 3.61 : 1 on a faded white card, 3.45 : 1 on a faded proposal, 3.16 : 1 on their own hover fill (a part needs 3; faded they were 2.01). The words "Edit Itinerary", dark green on Green soft: 9.07 : 1, and 5.82 : 1 on hover (faded they were 3.12). The focus ring, dark green: 12.96 : 1 against a faded white card, 12.40 : 1 against a faded proposal. As decoration: the fill of Edit Itinerary against the faded card 1.43 : 1.
 - **Contrast of a faded card, measured on screen (2026-12-05, third pass), by colour.** Read from the rendered page and the components page; no opacity on any word. The faded white card's fill is #FDFBFB (white mixed 60% with the page colour); a faded proposal's is the page colour #F9F6F4.
@@ -465,6 +492,7 @@ Changed on 2026-12-03, all by adding: `variant`, `tags`, `photo`, `status`, `han
 | Pass a proposal everything an option gets, each with the proposal's own value, and its `changes`. | Copy the parent's values into a proposal, or leave the Sell Price in its costs different from the new Sell Price in its ChangeList. |
 | Give the control that switches a card on and off a name that says which way it goes. | Leave the fade as the only sign that an itinerary is inactive. |
 | Pass a proposal's changes as a `ChangeList`: one row per thing that changed, and only those. Leave `from` off a stay that was added or removed. | Write "was" or an arrow into a value, or pass a row for something that did not change. |
+| Use `ChangeRows` with `narrow` where a page shows the same changes in a narrow column, and pass it the same rows. | Draw the rows again in the page's CSS, or restyle `ds-change-list` there. Or use `ChangeRows` on a card: that is a ChangeList. |
 | Put the Sell Price's difference in `difference`, with its sign. | Rely on the heavier weight to say it is a difference: write the sign. |
 | Pass only the lists that have something in them. | Pass an empty `facts` list and expect a panel: the block is left out. Or count on the slim form in new work. |
 | Put a Tag/Solid "Lead" in the lead's `tags`. | Leave the dark green strip as the only sign of the lead. |
@@ -574,7 +602,27 @@ import { ChangeList } from '@ds/components/ItineraryCard/ChangeList.tsx'
 </ItineraryCards>
 ```
 
+The rows on their own, in a narrow column, shown and hidden by a button of the page:
+
+```tsx
+import { ChangeRows } from '@ds/components/ItineraryCard/ChangeRows.tsx'
+
+<Button variant="outline" aria-expanded={open} aria-controls={rowsId} onClick={() => setOpen(!open)}>
+  {open ? 'Hide Changes' : 'See Changes'}
+</Button>
+{/* The plain box carries the id and `hidden`. */}
+<div id={rowsId} hidden={!open}>
+  <ChangeRows narrow rows={rows} wasWord="was" nowWord="now" aria-label="Changes from Japan for Christmas" />
+</div>
+```
+
 ### Known gaps
+
+Added on 2026-12-14 (`ChangeRows`):
+
+- **Picked by the keeper, because neither the brief nor the owner gave it:** in the narrow form, 4 px between rows and 8 px on each side of the arrow (both as on the card); the difference goes to the second line with the new value, not alone; and under about 254 px the Dates row goes under its name, because the new dates with their arrow (186 px in Atyp Display) are wider than what is left beside it.
+- **In a row with an old and a new value, neither value ever breaks, as on a card.** One wider than the whole column would run out of it. The longest in the sample, the dates, needs 186 px. Only a stay added or removed wraps.
+- **Not heard in a screen reader.** The words are in the markup. Seen in one browser only.
 
 Added on 2026-12-10, sixth pass (row 1: the status and actions on the name's row):
 

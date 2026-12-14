@@ -23,9 +23,11 @@ Files: `Icon.tsx`, `Icon.css`.
 
 The names it can draw:
 
-| From the kit, unchanged | Made for this system, in the kit's line |
-|---|---|
-| `calendar`, `place`, `add`, `edit`, `delete`, `check`, `search`, `view`, `refresh`, `bed` | `grip`, `picture`, `more`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `close`, `view-off`, `menu`, `masks`, `people`, `branch`, `warning` |
+| From the kit, unchanged | Made for this system, in the kit's line | From Tabler, unchanged, in Tabler's line |
+|---|---|---|
+| `calendar`, `place`, `add`, `edit`, `delete`, `check`, `search`, `view`, `refresh`, `bed` | `grip`, `picture`, `more`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `close`, `view-off`, `menu`, `masks`, `people`, `branch`, `warning` | `tabler-git-branch`, `tabler-plus`, `tabler-check`, `tabler-chevron-up`, `tabler-eye`, `tabler-eye-off` |
+
+**Which set to use.** The first two columns are the system's own set: use them everywhere. The Tabler six are for the round marks in the changelog only. One list never mixes the two sets.
 
 `close`, a cross, was added on 2026-12-04 for the close button of a Notice. The kit draws no cross.
 
@@ -37,11 +39,27 @@ The names it can draw:
 
 `warning` was added on 2026-12-10 for a stay that is not confirmed on an itinerary card (owner, that day: "Yes, go ahead", ledger F-59; spec 004, section 6). It follows Material's "warning_amber", made plain in the kit's 1.8 line with round ends and round corners: a triangle standing on its base (from 12, 3.5 down to 2, 20.5 and 22, 20.5 on the 24 grid) with an exclamation mark in it, a short upright line and a dot under it. The dot is a line so short that only its round ends show, so it is as thick as the line. Like every icon here it has no colour of its own. **The itinerary card colours it** with `--color-icon-warning`, #B78415, the darker amber the owner chose for it the same day ("B, darker amber"): the kit's own amber #D59918 measures 2.50 : 1 on Paper, and a mark needs 3. That is the one place in the system where an icon is given a colour to carry a meaning; see "Do and don't". Seen in a headless browser on the components page at 15 px and 16 px, in the text colour and in the amber; the triangle and the mark inside it are both clear at 15 px.
 
+**The Tabler six** were added on 2026-12-14 (owner, that day: "The ones in my A/B drawing", ledger F-72; spec 005, Revision 4, row R17).
+
+| Name | In the changelog | Nearest in the system's own set |
+|---|---|---|
+| `tabler-git-branch` | Proposal created | `branch` |
+| `tabler-plus` | Itinerary created | `add` (the same shape, in a lighter line) |
+| `tabler-check` | Client confirmed | `check` |
+| `tabler-chevron-up` | Made the lead | `chevron-up` (the same shape, in a lighter line) |
+| `tabler-eye` | Made active | `view` |
+| `tabler-eye-off` | Made inactive | `view-off` |
+
+- **Whose choice:** the owner chose `git-branch` and `plus`. The other four come from the same set so that one list does not mix two styles; that is the lead's judgment.
+- **Source:** github.com/tabler/tabler-icons, v3.58.0, `icons/outline/[name].svg`, copied path by path. No package is installed. The licence is at the foot of this page.
+- **Names:** "tabler-", then Tabler's own name. `check` and `chevron-up` exist in both sets, so a name must say which set it is from; and with Tabler's own name after it, the drawing can be found at its source.
+- **The line:** Tabler draws with a line of 2 on the 24 grid, round ends; the system's own icons have 1.8. At Icon/Small, 15 px, that is 1.25 px against 1.125 px. The six keep their 2, as in the drawing the owner chose from. It is part of the drawing, so there is no token for it; `--icon-stroke` is unchanged and still sets every other icon.
+
 ### Props
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `name` | one of the 24 names above | required | Which drawing. |
+| `name` | one of the 30 names above | required | Which drawing. |
 | `size` | `'small' \| 'medium'` | `'medium'` | Icon/Small or Icon/Medium. |
 | `label` | string | none | Given, a screen reader reads the icon by this name. Left out, the icon is hidden from it. |
 | `className` | string | none | |
@@ -65,6 +83,7 @@ An icon is not a control. It has one state. Its colour follows the control it is
 |---|---|
 | Put an icon before the word it goes with. | Use an icon in place of a word, except on Button/Icon with an `aria-label`. |
 | Let the icon take the colour of its text. | Colour an icon to carry a meaning. One exception, the owner's (2026-12-10): `warning` after a stay that is not confirmed is amber, and the itinerary card sets that, not the screen. |
+| Use the `tabler-` icons in the changelog's round marks, all from that set. | Put a `tabler-` icon beside the system's own in one list, or use it to replace `branch`, `add`, `check`, `chevron-up`, `view` or `view-off` elsewhere. |
 | Ask for a new name when a spec needs one. | Paste a drawing from somewhere else into a screen. |
 
 ### Code example
@@ -78,6 +97,7 @@ import { Icon } from '@ds/components/Icon/Icon.tsx'
 
 ### Known gaps
 
+- **Six things are drawn twice, once in each set** (2026-12-14). The owner did not ask for the icons outside the changelog to change, so a proposal's branch looks one way on its card and another in the changelog.
 - **Nine icons are not the kit's drawings.** The kit draws no grip, picture, three dots, chevron, cross or crossed-out eye. Spec 002 names Material outlined icons for the first seven, and the cross follows Material's "close"; those eight follow those shapes, drawn on the kit's grid with the kit's line. The ninth, `view-off`, is the kit's own eye with a line added. No icon font is loaded. Whether the client's own icons should replace them is a question for the owner.
 - **`view-off` was not looked at on screen.** The line is drawn straight over the eye, from 4,4 to 20,20 on the 24 grid, with no gap cut where it crosses the eye's outline and its centre. At 16 px the crossing may look crowded; the other way to draw it is to cut the eye's line on each side of the stroke. It follows no drawing of today's client page: the capture of that page was not used to trace from.
 - **`branch` was looked at only as a rough test drawing, not in a browser.** Its maker drew the same lines with a small script at 16 px and 15 px beside `chevron-right`, `check` and `edit`; the component itself and the components page were not opened. At 16 px its two arrowheads are about 2 px each and sit close together. A plainer drawing, with the arrowhead on the branch only and the main line left bare, was tried and is easier to read at that size, but is further from "fork_right"; which of the two to keep is a question for the owner. The Material drawing itself was not opened; the shape was taken from memory of it.
@@ -88,3 +108,31 @@ import { Icon } from '@ds/components/Icon/Icon.tsx'
 - **Five kit icons are here that spec 002 does not use yet:** `delete`, `check`, `search`, `refresh`, `bed`. (`view` is used since 2026-12-05.) They were copied with the rest of the kit's set. `delete` and `edit` are drawn in the Menu samples.
 - **Two sizes only.** The kit has no larger icon.
 - **TEMPORARY values used:** none.
+
+### Licence of the Tabler drawings
+
+For the six `tabler-` icons, from github.com/tabler/tabler-icons:
+
+```text
+MIT License
+
+Copyright (c) 2020-2026 Paweł Kuna
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

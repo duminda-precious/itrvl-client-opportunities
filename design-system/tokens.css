@@ -264,6 +264,7 @@
   --size-card-cost: 29rem;                      /* TEMPORARY, 464: the width of the Cost Summary block wherever it stands beside the facts. Was 420 (lead's brief 2026-12-04, "about 400 to 420"); raised 2026-12-05 (second audit: "$42,300.00" broke at 420). Measured on screen at the stand-in font, 14 px: "Supplier Cost" 94.1 px at 400, "$100,000.00" 92.2 px at 500, 16 between them, so one column needs 203; two need 430 with the 24 between them, and the block's padding brings it to 454. 464 is the next whole rem, so each column has 208, 5 px to spare. The block falls to one column below this width. Not chosen by the owner. */
   --size-card-facts-min: 16.75rem;              /* 268: the narrowest the facts block stands beside the Cost Summary. Worked out, not chosen (2026-12-04). With the Cost Summary at 464 since 2026-12-05, the two stack on a card narrower than 804 (line 2, handle strip 32, padding 28, facts 268, gap 10, Cost Summary 464); it was 760. */
   --size-facts-label: 8.5rem;                   /* TEMPORARY, 136: the width of the name column in Facts/Pairs and Facts/Panel, so values start at the same place on every card (lead's brief 2026-12-04). Sized to hold "Booking Reference" on one line, by reckoning, not measured on screen. */
+  --size-change-label-narrow: 3.75rem;          /* 60: the width of the column of names in ItineraryCard/ChangeRows, narrow, so the values line up. Lead's brief 2026-12-14, "as narrow as the longest label allows … about 60 px". Measured on screen at 12 px: "Sell Price" 54.8 and "Travelers" 52.7 in Atyp Display, 52.1 and 51.7 in the stand-in font. */
   --size-menu-min: 13.75rem;                    /* 220: kit, the menu's width. Was 250 (wireframe v2). */
   --size-dialog: 31.25rem;                      /* 500: wireframe v2 */
   --size-notice-max: 47.5rem;                   /* 760: wireframe v2 */
@@ -281,7 +282,7 @@
   --layout-list-column: 22.5rem;                /* 360: wireframe v2, the narrow column that holds the opportunity list */
   --layout-kept-room-column: 14.375rem;         /* 230: wireframe v2, the column that held the kept-room box */
   --layout-itinerary-list-max: 75rem;           /* 1200: decision 2026-12-04, "the list is capped in width on very wide windows"; lead's brief, "about 1,200" */
-  --layout-changelog-panel: 20rem;              /* 320: decision 2026-12-04, "the open changelog is wider (about 320 px)" */
+  --layout-changelog-panel: 23rem;              /* 368: owner, 2026-12-14, "increase the width a bit" (ledger F-71; spec 005, Revision 2, row R9). The figure is the lead's: the widest that keeps the lead's status beside its name in a window of 1440. Was 320 (decision 2026-12-04). */
 
   /* ------------------------------------------------------------------
      MOTION. Every value stays TEMPORARY until the motion phase.

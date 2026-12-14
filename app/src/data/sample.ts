@@ -71,8 +71,10 @@ const claireOpportunities: Opportunity[] = [
     log: [
       { at: '2026-11-03T16:45', what: 'created', itineraryId: 'j5' },
       { at: '2026-11-10T09:20', what: 'created', itineraryId: 'j1' },
-      { at: '2026-11-12T15:05', what: 'created', itineraryId: 'j2', fromId: 'j1' },
+      { at: '2026-11-12T15:05', what: 'created', itineraryId: 'j2' },
       { at: '2026-11-16T11:40', what: 'created', itineraryId: 'j3' },
+      // SAMPLE (spec 005): the lead was confirmed before its proposal was made.
+      { at: '2026-11-19T14:25', what: 'confirmed', itineraryId: 'j1' },
       { at: '2026-11-24T10:05', what: 'created', itineraryId: 'j4', fromId: 'j1' },
     ],
     itineraries: [
@@ -211,7 +213,11 @@ const claireOpportunities: Opportunity[] = [
     group: 'current',
     leadId: 'i1',
     // The date and time are not from any source: an example.
-    log: [{ at: '2026-10-27T14:30', what: 'created', itineraryId: 'i1' }],
+    log: [
+      { at: '2026-10-27T14:30', what: 'created', itineraryId: 'i1' },
+      // SAMPLE (spec 005).
+      { at: '2026-11-05T11:15', what: 'confirmed', itineraryId: 'i1' },
+    ],
     itineraries: [
       {
         id: 'i1',
@@ -244,11 +250,15 @@ const claireOpportunities: Opportunity[] = [
     // The changelog, oldest first. The dates and times are the lead's brief (2026-11-28).
     log: [
       { at: '2026-10-03T10:12', what: 'created', itineraryId: 'a4' },
-      { at: '2026-10-06T14:40', what: 'created', itineraryId: 'a3', fromId: 'a4' },
+      { at: '2026-10-06T14:40', what: 'created', itineraryId: 'a3' },
       { at: '2026-10-06T14:41', what: 'inactive', itineraryId: 'a4' },
-      { at: '2026-10-09T11:05', what: 'created', itineraryId: 'a2', fromId: 'a3' },
-      { at: '2026-10-14T16:18', what: 'created', itineraryId: 'a1', fromId: 'a2' },
-      { at: '2026-10-14T16:20', what: 'lead', itineraryId: 'a1' },
+      { at: '2026-10-09T11:05', what: 'created', itineraryId: 'a2' },
+      { at: '2026-10-14T16:18', what: 'created', itineraryId: 'a1' },
+      // SAMPLE: which one was the lead before (spec 005, Revision 2).
+      { at: '2026-10-14T16:20', what: 'lead', itineraryId: 'a1', leadBeforeId: 'a3' },
+      // SAMPLE (spec 005): the client confirmed an itinerary that is not the
+      // lead, so the changelog of this opportunity has something to do.
+      { at: '2026-12-11T09:30', what: 'confirmed', itineraryId: 'a2' },
     ],
     itineraries: [
       {
@@ -281,7 +291,8 @@ const claireOpportunities: Opportunity[] = [
         end: '2027-03-25',
         nights: 13,
         stays: ['Matetsi Victoria Falls', ...BOTSWANA_STAYS],
-        status: 'Quoted',
+        // SAMPLE (spec 005, "Sample content"): confirmed, and not the lead.
+        status: 'Confirmed',
         bookingReference: '773978',
         travelers: '2 Adults',
         bookingTeam: ['Test agent Two'],
@@ -343,6 +354,8 @@ const claireOpportunities: Opportunity[] = [
     // The dates and times are not from any source: examples.
     log: [
       { at: '2026-10-20T13:15', what: 'created', itineraryId: 'b1' },
+      // SAMPLE (spec 005): the lead was confirmed before its proposals were made.
+      { at: '2026-11-02T16:50', what: 'confirmed', itineraryId: 'b1' },
       { at: '2026-11-18T10:30', what: 'created', itineraryId: 'b2', fromId: 'b1' },
       { at: '2026-11-26T15:10', what: 'created', itineraryId: 'b3', fromId: 'b1' },
     ],
@@ -434,10 +447,13 @@ const claireOpportunities: Opportunity[] = [
     // days and times are not from any source: examples.
     log: [
       { at: '2025-02-04T09:45', what: 'created', itineraryId: 'c3' },
-      { at: '2025-03-03T15:20', what: 'created', itineraryId: 'c2', fromId: 'c3' },
+      { at: '2025-03-03T15:20', what: 'created', itineraryId: 'c2' },
       { at: '2025-03-03T15:22', what: 'inactive', itineraryId: 'c3' },
-      { at: '2025-04-08T11:30', what: 'created', itineraryId: 'c1', fromId: 'c2' },
-      { at: '2025-04-08T11:32', what: 'lead', itineraryId: 'c1' },
+      { at: '2025-04-08T11:30', what: 'created', itineraryId: 'c1' },
+      // SAMPLE: which one was the lead before (spec 005, Revision 2).
+      { at: '2025-04-08T11:32', what: 'lead', itineraryId: 'c1', leadBeforeId: 'c2' },
+      // SAMPLE (spec 005).
+      { at: '2025-04-10T10:20', what: 'confirmed', itineraryId: 'c1' },
     ],
     itineraries: [
       {
@@ -509,7 +525,11 @@ const claireOpportunities: Opportunity[] = [
     group: 'past',
     leadId: 'd1',
     // The date and time are not from any source: an example.
-    log: [{ at: '2020-01-09T10:05', what: 'created', itineraryId: 'd1' }],
+    log: [
+      { at: '2020-01-09T10:05', what: 'created', itineraryId: 'd1' },
+      // SAMPLE (spec 005).
+      { at: '2020-01-14T15:30', what: 'confirmed', itineraryId: 'd1' },
+    ],
     itineraries: [
       {
         id: 'd1',

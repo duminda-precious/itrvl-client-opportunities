@@ -8,6 +8,14 @@ export const handleId = (itineraryId: string) => `cp-handle-${itineraryId}`
 /** A card's eye. On every card: lead, option and proposal. */
 export const eyeId = (itineraryId: string) => `cp-eye-${itineraryId}`
 
+/** A card itself: where "Go to Itinerary" in the changelog lands (spec 005, section 5). */
+export const cardId = (itineraryId: string) => `cp-card-${itineraryId}`
+
+/** The strip that opens the changelog, the panel, and the arrow that folds it. */
+export const SHOW_CHANGELOG_ID = 'cp-changelog-show'
+export const CHANGELOG_PANEL_ID = 'cp-changelog-panel'
+export const HIDE_CHANGELOG_ID = 'cp-changelog-hide'
+
 /** An opportunity's item in the side menu. */
 export const menuItemId = (opportunityId: string) => `cp-menu-item-${opportunityId}`
 
@@ -16,6 +24,29 @@ export const NEW_OPPORTUNITY_ID = 'cp-new-opportunity'
 
 /** A card's handle, or its eye when it has no handle. */
 export const cardControlIds = (itineraryId: string) => [handleId(itineraryId), eyeId(itineraryId)]
+
+/** Plays the ring's settling in again (ClientPage.css, "A card that was gone
+    to"). Reading the size in between makes the browser see the two steps. */
+function restartRing(card: HTMLElement): void {
+  const ringed = card.firstElementChild
+  if (!(ringed instanceof HTMLElement)) return
+  ringed.style.animation = 'none'
+  void ringed.offsetWidth
+  ringed.style.animation = ''
+}
+
+/** Brings a card to the top of the middle column and gives it keyboard focus,
+    so Tab goes on from there (spec 005, section 5). It moves smoothly, or at
+    once when the device asks for less motion. A card that still holds focus
+    from the last time has its ring already, so the ring is started again. */
+export function goToCard(itineraryId: string): void {
+  const card = document.getElementById(cardId(itineraryId))
+  if (!card) return
+  const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  card.scrollIntoView({ block: 'start', behavior: lessMotion ? 'instant' : 'smooth' })
+  if (document.activeElement === card) restartRing(card)
+  card.focus({ preventScroll: true })
+}
 
 /** Puts focus on the first of these controls that is on the page and seen. */
 export function focusFirst(ids: string[]): void {

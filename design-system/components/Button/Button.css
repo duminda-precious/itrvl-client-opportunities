@@ -71,6 +71,17 @@
   transform: translateY(var(--lift-hover));
 }
 
+/* Button/Primary/Medium: the outlined button's height, side padding and text
+   size, in the main button's colours (owner, 2026-12-14; spec 005, row R19).
+   Not a kit size: the kit draws one main button, 44 tall. Named after
+   --size-control-medium. */
+.ds-button--primary.ds-button--medium {
+  --ds-button-height: var(--size-control-medium);
+
+  padding: 0 var(--space-3-5);
+  font-size: var(--font-size-control);
+}
+
 /* Button/Soft */
 .ds-button--soft {
   background: var(--color-action-soft);

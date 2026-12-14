@@ -11,18 +11,20 @@ Files: `Button.tsx`, `Button.css`. An icon is an `Icon`.
 | Variant | Drawn | Use when (kit's words in quotes) |
 |---|---|---|
 | `Button/Primary` | 44 px tall, fully round, solid dark green, white words 14 / 500 | "The one main action on the screen." |
+| `Button/Primary/Medium` (`size="medium"`) | As Button/Primary, but 34 px tall, 14 px at each side, words 13 / 500: the size of Button/Outline. Not a kit size. | The main action inside a dense list, beside small buttons: Make This the Lead in a changelog entry, next to Go to Itinerary. Everywhere else the main action is Button/Primary. |
 | `Button/Soft` | 32 px tall, fully round, green soft fill, dark green words 13 / 500 | "To change something already chosen": Edit Itinerary. |
 | `Button/Outline` | 34 px tall, fully round, a 1 px Sand 40 edge, dark green words | "A second way forward": Import Booking, Share Client Portal. Also the look of a menu button that has words. |
 | `Button/Text` | 32 px tall, 8 corners, no fill, dark green words | "Low-stakes actions", and links: Edit, Undo. |
 | `Button/Icon` | 32 px round, no fill, an icon in #928272 and no words | The kit: "for remove". Spec 002: the three dots that open a menu, the chevron that folds the changelog, the eye, and the cross that closes a Dialog or a Notice. Always give `aria-label`: it is the button's name, and since 2026-12-08 also its hover tip. |
 
-Each variant has one size, the kit's own. There is no `size` prop.
+Each variant has one size, the kit's own. Only Button/Primary has a second one, `size="medium"`, since 2026-12-14. The word is the tokens' own: the system's control heights are `--size-control` (44), `--size-control-medium` (34) and `--size-control-small` (32), so "medium" is 34, and "small" would say 32.
 
 ### Props
 
 | Property | Type | Default | Description |
 |---|---|---|---|
 | `variant` | `'primary' \| 'soft' \| 'outline' \| 'text' \| 'icon'` | required | The look. There is no default, so each use is a choice. |
+| `size` | `'medium'` | none | Button/Primary only: 34 px tall, as Button/Outline. Left out, the button has its variant's own size. On any other variant it is a type error, so `tsc` stops it. New on 2026-12-14. |
 | `children` | node | required | The label. For Button/Icon, the `Icon` itself. |
 | `icon` | node | none | An `Icon`, placed before the label. Not for Button/Icon. |
 | `unavailable` | boolean | `false` | The action cannot be used now. |
@@ -34,6 +36,8 @@ Each variant has one size, the kit's own. There is no `size` prop.
 | `aria-expanded`, `aria-controls` | boolean, string | none | For a button that folds something open and shut. New on 2026-12-03. |
 | `aria-pressed` | boolean | none | For a button that switches something on and off: `true` while it is on. Passed to the element as it is; not passed to a link. New on 2026-12-05. |
 | `autoFocus`, `id`, `className`, `aria-describedby` | | none | Passed to the element. |
+
+Changed on 2026-12-14 (owner: "Can we make this button similar to the 'See Changes' button in size?"; ledger F-73; spec 005, row R19): `size="medium"` added, for Button/Primary. Nothing was removed and no token was added. A button that does not pass it is drawn as before. Measured on screen: the medium Primary and an Outline button are both 34 px tall, with 14 px at each side and words at 13 px. Hover (the lift and the shadow), focus, unavailable and reduced motion are Button/Primary's own, unchanged.
 
 Changed on 2026-12-08 (spec 002, "UX round 1 of 2026-12-08", rows 6 and 8). Two things, and nothing was removed:
 
@@ -65,7 +69,7 @@ Changed on 2026-12-03: `'icon'` added to `variant`; `aria-expanded` and `aria-co
 - **Keyboard:** Tab reaches it; Enter or Space presses a button; Enter follows a link.
 - **Screen reader:** read by its label, or by `aria-label` when the label alone does not say what it acts on ("More actions for Claire Whitman Botswana"). Unavailable is announced through `aria-disabled`, and the button can still be reached, so the reason beside it can be read. Tie the reason to the button with `aria-describedby`. For a toggle, either keep one name and set `aria-pressed` ("Inactive, pressed"), or change the name with the state and leave `aria-pressed` out ("Make Botswana Adventure active"). Both together read wrongly.
 - **Hover tip:** a Button/Icon shows its name as the browser's own tip (`title`), for a person who sees the icon and does not know it. The tip shows for a pointer only: not on a touch screen, and not when the button is reached with the keyboard. The name for a screen reader is still `aria-label`; the tip is the same words, so nothing new is said.
-- **Touch target:** the area that answers a press is at least 44 px tall for every variant, though Soft, Text and Icon are drawn 32 px and Outline 34 px. For Button/Icon it is 44 by 44. For Button/Text it is also at least 44 px wide: a short word such as "Edit" is drawn about 41 px wide, and the area reaches out evenly on both sides to make up the rest. Two small buttons stacked closer than 12 px apart would share part of that area: keep small buttons side by side, or 12 px apart.
+- **Touch target:** the area that answers a press is at least 44 px tall for every variant, though Soft, Text and Icon are drawn 32 px, and Outline and the medium Primary 34 px. For Button/Icon it is 44 by 44. For Button/Text it is also at least 44 px wide: a short word such as "Edit" is drawn about 41 px wide, and the area reaches out evenly on both sides to make up the rest. Two small buttons stacked closer than 12 px apart would share part of that area: keep small buttons side by side, or 12 px apart.
 - **Contrast, measured:** white on dark green 13.34 : 1; white on Green hover 10.49 : 1; dark green on Green soft 9.07 : 1; dark green on Green soft hover 5.82 : 1; dark green on Paper 13.34 : 1, on Page 12.40 : 1, on Sand 80 11.36 : 1. The Icon button's icon, #928272: 3.71 : 1 on Paper, 3.45 : 1 on Page (an icon needs 3). Unavailable: #928272 on Sand 80 3.16 : 1, on Paper 3.71 : 1 (a control that cannot be used is exempt, which is why the reason is written in the text colour). Unavailable Icon button, Sand 20 #C5B5A5 (measured 2026-12-08): 1.99 : 1 on Paper, 1.85 : 1 on Page, 1.94 : 1 on a faded white card, 1.85 : 1 on a faded proposal; exempt in the same way. Against an available icon's #928272 it is 1.86 : 1, which is what tells the two apart.
 - **Below the minimum:** the Outline button's edge is the kit's Sand 40: 1.66 : 1 on Paper, 1.54 : 1 on Page. An edge that is the only sign of a control needs 3. Here the button is also marked by its dark green label (13.34 : 1). Reported to the owner; see known gaps.
 
@@ -74,6 +78,7 @@ Changed on 2026-12-03: `'icon'` added to `variant`; `aria-expanded` and `aria-co
 | Do | Don't |
 |---|---|
 | Use one Primary in a view. | Put two Primary buttons side by side. |
+| Use `size="medium"` for a main action inside a dense list, where the buttons beside it are small. | Use it to make room in a dialog, a page heading or a save bar: those keep the 44 px button. Or restyle a button in the page's CSS. |
 | Write the label as a short verb that says what happens. | Use "OK" or "Submit". |
 | Keep an unavailable button on screen and say why. | Hide a button the person expects, or leave an unavailable one unexplained. |
 | Give an Icon button, and two buttons with the same word, an `aria-label` that names what each acts on. | Rely on position to tell two "More" buttons apart. |
@@ -86,6 +91,8 @@ import { Icon } from '@ds/components/Icon/Icon.tsx'
 
 // SAMPLE wording, from spec 002.
 <Button variant="primary" icon={<Icon name="add" />} onClick={build}>Build New Itinerary</Button>
+// In a changelog entry, beside small buttons.
+<Button variant="primary" size="medium" onClick={makeLead}>Make This the Lead</Button>
 <Button variant="soft" icon={<Icon name="edit" />} href={editUrl}>Edit Itinerary</Button>
 <Button variant="outline" onClick={importBooking}>Import Booking</Button>
 // The hover tip is "Show the changelog", from aria-label. No `title` is needed.
@@ -114,6 +121,6 @@ Its words are dark green: 13.34 : 1 on Paper, 12.40 : 1 on the page colour. The 
 - **No "on" look for a toggle.** `aria-pressed` is passed through and draws nothing; no source draws a toggle button. If a toggle must show its state without changing its icon, it needs a look; not asked for, not chosen.
 - **No pressed look.** The kit times a "button press" at 150 ms and draws nothing for it. Left to the motion phase.
 - **No loading state.** No source draws one. Until it is decided, a screen can set `unavailable` while an action runs.
-- **One size per variant.** The kit draws no small Primary and no large Soft.
+- **One size per variant, but for Primary.** The kit draws no smaller Primary; the medium one is the owner's (2026-12-14). There is no large Soft.
 - **Every button changed size on 2026-12-03** except Primary: Soft and Text went from 44 to 32, Outline from 44 to 34. The area that answers a press stayed 44 tall.
 - **TEMPORARY values used:** `--font-family-body` (a stand-in font), and `--duration-quick`, `--duration-standard` and `--easing-standard` (until the motion phase).

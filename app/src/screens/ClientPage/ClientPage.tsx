@@ -9,12 +9,24 @@ import { Notice } from '@ds/components/Notice/Notice.tsx'
 import { currentClient as sample } from '../../data/current.ts'
 import { sampleAgents } from '../../data/sample.ts'
 import type { Client, Itinerary, Opportunity } from '../../data/types.ts'
-import { changelogOf } from './changelog.ts'
+import { Changelog } from './Changelog.tsx'
+import { changelogOf, toDoCountOf } from './changelog.ts'
 import { activeCountOf, duplicate, inactiveCountOf, isInactive, leadOf, moveTo, setInactive } from './changes.ts'
 import { ChangeAgentDialog, NewOpportunityDialog } from './Dialogs.tsx'
-import { cardControlIds, eyeId, focusFirst, menuItemId, NEW_OPPORTUNITY_ID } from './focus.ts'
-import { formatItineraryCount, nowStamp } from './format.ts'
-import type { ItineraryAction } from './ItineraryList.tsx'
+import {
+  cardControlIds,
+  cardId,
+  CHANGELOG_PANEL_ID,
+  eyeId,
+  focusFirst,
+  goToCard,
+  HIDE_CHANGELOG_ID,
+  menuItemId,
+  NEW_OPPORTUNITY_ID,
+  SHOW_CHANGELOG_ID,
+} from './focus.ts'
+import { dayOf, formatItineraryCount, nowStamp } from './format.ts'
+import type { GoneTo, ItineraryAction } from './ItineraryList.tsx'
 import { OpportunityPanel } from './OpportunityPanel.tsx'
 import { StatusDot } from './StatusWord.tsx'
 import { leaveWords, words } from './words.ts'
@@ -42,15 +54,54 @@ type NoticeState = {
   returnTo: Element | null
 }
 
+/** Why the changelog is open, or why it stays folded (spec 005, section 1).
+    Kept until the page is loaded again. */
+type ChangelogState = {
+  /** Opened by the designer: it stays open from one opportunity to the next. */
+  byHand: boolean
+  /** The opportunity it opened by itself for, because there is something to
+      do. Open for that one only. */
+  byItselfFor: string | null
+  /** The opportunities with something to do where it was folded: it does not
+      open by itself for them again. */
+  foldedFor: string[]
+}
+
+/** An opportunity comes up, at the first load or from the side menu: the
+    changelog opens by itself when there is something to do in it. */
+function withChangelogFor(state: ChangelogState, opportunity: Opportunity | undefined): ChangelogState {
+  const opens = opportunity !== undefined && toDoCountOf(opportunity) > 0 && !state.foldedFor.includes(opportunity.id)
+  return { ...state, byItselfFor: opens ? opportunity.id : null }
+}
+
+/** The designer folds the changelog at this opportunity. */
+function withChangelogFolded(state: ChangelogState, opportunityId: string | null, hasToDo: boolean): ChangelogState {
+  const remembered = opportunityId !== null && (hasToDo || state.byItselfFor === opportunityId)
+  return {
+    byHand: false,
+    byItselfFor: null,
+    foldedFor: remembered ? [...state.foldedFor, opportunityId] : state.foldedFor,
+  }
+}
+
 /** On arrival the first current opportunity is showing. */
 function firstShowing(opportunities: Opportunity[]): string | null {
   return (opportunities.find((opportunity) => opportunity.group === 'current') ?? opportunities[0])?.id ?? null
 }
 
-const HIDE_CHANGELOG_ID = 'cp-changelog-hide'
-const CHANGELOG_PANEL_ID = 'cp-changelog-panel'
-/** What counts as a control when a press lands on the page (row 16a). */
-const COVERABLE_CONTROLS = 'a[href], button, input, select, textarea, [tabindex]'
+/** What counts as a control when a press lands on the page (row 16a). A card
+    the changelog went to can hold focus, but it is not a control. */
+const COVERABLE_CONTROLS = 'a[href], button, input, select, textarea, [tabindex]:not([data-cp-gone])'
+
+/** The two columns an open changelog can lie over: the side menu, which it
+    reaches with large text, and the middle. Both are as tall as the changelog.
+    The notice is not in them: it stays on top of the changelog. */
+const COVERABLE_COLUMNS = '.cp-list, [data-cp-scroll]'
+
+/** The open changelog lies over the cards: the window is narrower than
+    1440 px, or wider but with text too large for a column more. The stylesheet
+    decides, and is asked here. */
+const liesOver = (panel: Element) => getComputedStyle(panel).position === 'absolute'
 
 /** The line under an opportunity's title in the side menu (UX round 1,
     2026-12-08, row 2b). The active lead and options are counted first:
@@ -97,41 +148,53 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
   // Recent Activity in the side menu folds from its heading. Folded at the
   // start, on every load (spec 002, row 9c as amended 2026-12-08).
   const [activityOpen, setActivityOpen] = useState(false)
-  // The changelog panel on the right: folded to a slim strip at the start.
-  // The state belongs to the page, so it stays as left when another opportunity is selected.
-  const [changelogOpen, setChangelogOpen] = useState(false)
-  const showChangelogRef = useRef<HTMLButtonElement>(null)
+
+  const findOpportunity = (id: string | null) => data.opportunities.find((opportunity) => opportunity.id === id)
+  /** The opportunity that is open in the middle. */
+  const showing = findOpportunity(data.showingId)
+  const { showingId } = data
+  const showingHasToDo = showing !== undefined && toDoCountOf(showing) > 0
+
+  // The changelog panel on the right: folded to a slim strip, unless the
+  // opportunity that comes up has something to do (spec 005, section 1).
+  const [changelogState, setChangelogState] = useState<ChangelogState>(() =>
+    withChangelogFor({ byHand: false, byItselfFor: null, foldedFor: [] }, showing),
+  )
+  const changelogOpen = changelogState.byHand || (showingId !== null && changelogState.byItselfFor === showingId)
   const changelogToggled = useRef(false)
 
-  // The control that was pressed leaves the page, so focus moves to the one that takes its place.
+  // The control that was pressed leaves the page, so focus moves to the one
+  // that takes its place. Opening by itself moves no focus.
   useEffect(() => {
     if (!changelogToggled.current) return
     changelogToggled.current = false
-    if (changelogOpen) document.getElementById(HIDE_CHANGELOG_ID)?.focus()
-    else showChangelogRef.current?.focus()
+    document.getElementById(changelogOpen ? HIDE_CHANGELOG_ID : SHOW_CHANGELOG_ID)?.focus()
   }, [changelogOpen])
 
-  // In a window where the open changelog lies over the cards (narrower than
-  // 1440 px; the stylesheet decides, and is asked here), it folds by itself
-  // when keyboard focus moves to, or a press lands on, a control that it
-  // covers: focus is never hidden under it (spec 002, row 16a). Focus stays
+  // Where the open changelog lies over the cards (the stylesheet decides, and
+  // is asked here), it folds by itself when keyboard focus moves to, or a press
+  // lands on, a control that it covers, among the cards or in the side menu:
+  // focus is never hidden under it (spec 002, row 16a; spec 005, R21). Focus stays
   // on that control. Where the changelog has a column of its own, and for
-  // every control it does not cover, nothing changes.
+  // every control it does not cover, nothing changes. It counts as folded by
+  // the designer (spec 005, section 1).
   useEffect(() => {
     if (!changelogOpen) return
     const foldWhenCovering = (event: Event) => {
       const panel = document.getElementById(CHANGELOG_PANEL_ID)
       const target = event.target
       if (!panel || !(target instanceof Element) || panel.contains(target)) return
-      if (getComputedStyle(panel).position !== 'absolute') return
-      // The panel lies over the cards, the full height of their column: a
-      // control among the cards is covered when it reaches under the panel's
-      // width, also while it is scrolled out of sight.
+      if (!liesOver(panel)) return
+      // The panel is as tall as the columns it lies over: a control in them is
+      // covered when it reaches under the panel's width, also while it is
+      // scrolled out of sight.
       const control = target.closest(COVERABLE_CONTROLS)
-      if (!control?.closest('[data-cp-scroll]')) return
+      if (!control?.closest(COVERABLE_COLUMNS)) return
       const box = control.getBoundingClientRect()
       const over = panel.getBoundingClientRect()
-      if (box.right > over.left && box.left < over.right) setChangelogOpen(false)
+      if (box.right > over.left && box.left < over.right) {
+        setChangelogState((before) => withChangelogFolded(before, showingId, showingHasToDo))
+      }
     }
     document.addEventListener('focusin', foldWhenCovering)
     document.addEventListener('pointerdown', foldWhenCovering)
@@ -139,11 +202,12 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
       document.removeEventListener('focusin', foldWhenCovering)
       document.removeEventListener('pointerdown', foldWhenCovering)
     }
-  }, [changelogOpen])
+  }, [changelogOpen, showingId, showingHasToDo])
 
   const toggleChangelog = (open: boolean) => {
     changelogToggled.current = true
-    setChangelogOpen(open)
+    if (open) setChangelogState((before) => ({ ...before, byHand: true }))
+    else setChangelogState((before) => withChangelogFolded(before, showingId, showingHasToDo))
   }
 
   const [notice, setNotice] = useState<NoticeState | null>(null)
@@ -167,12 +231,32 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
     run()
   })
 
+  // The card a button in the changelog went to. It has the ring for as long as
+  // it holds keyboard focus, so a slow reader does not miss it and focus is
+  // never without a mark (spec 005, section 5). When focus moves on, the card
+  // can no longer hold it. Going to another window is not moving on: the card
+  // is then still the page's active element, and has focus again on return.
+  const [goneTo, setGoneTo] = useState<GoneTo | null>(null)
+  useEffect(() => {
+    const card = goneTo ? document.getElementById(cardId(goneTo.itineraryId)) : null
+    if (!card) return
+    const onFocusMoved = () => {
+      if (document.activeElement !== card) setGoneTo(null)
+    }
+    // Both are needed: focus can go to nothing at all, and a card that the
+    // page moves in the list loses focus without hearing of it.
+    card.addEventListener('blur', onFocusMoved)
+    document.addEventListener('focusin', onFocusMoved)
+    return () => {
+      card.removeEventListener('blur', onFocusMoved)
+      document.removeEventListener('focusin', onFocusMoved)
+    }
+  }, [goneTo])
+
   const nextNumber = () => {
     counter.current += 1
     return counter.current
   }
-
-  const findOpportunity = (id: string | null) => data.opportunities.find((opportunity) => opportunity.id === id)
 
   // ---- Notices -------------------------------------------------------
 
@@ -230,7 +314,12 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
 
   // ---- The side menu ---------------------------------------------------
 
-  const show = (id: string) => setData({ ...data, showingId: id })
+  const show = (id: string) => {
+    // The one that is showing already does not come up again.
+    if (id === showingId) return
+    setData({ ...data, showingId: id })
+    setChangelogState((before) => withChangelogFor(before, findOpportunity(id)))
+  }
 
   // ---- Itinerary actions --------------------------------------------
 
@@ -302,6 +391,29 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
       default:
         break
     }
+  }
+
+  // ---- From the changelog (spec 005) ---------------------------------
+
+  /** Go to Itinerary, Go to Proposal: the card comes to the top of the middle
+      column with a ring round it, and takes keyboard focus. It waits for the
+      next drawing of the page, so a card that has just moved is found where
+      it now stands. A panel that lies over the cards folds out of the way;
+      the designer did not fold it, so it may open by itself again. */
+  const goTo = (itineraryId: string) => {
+    const panel = document.getElementById(CHANGELOG_PANEL_ID)
+    if (panel && liesOver(panel)) setChangelogState((before) => ({ ...before, byHand: false, byItselfFor: null }))
+    setGoneTo({ itineraryId })
+    focusNext.current = () => goToCard(itineraryId)
+  }
+
+  /** Make This the Lead in the changelog: the same change as in a card's
+      menu, with its notice and its Undo, then to the card. */
+  const makeLeadFromLog = (opportunity: Opportunity, itineraryId: string) => {
+    const itinerary = opportunity.itineraries.find((one) => one.id === itineraryId)
+    if (!itinerary) return
+    onItineraryMove(opportunity, itinerary, 0)
+    goTo(itineraryId)
   }
 
   // ---- Opportunity actions ------------------------------------------
@@ -376,9 +488,9 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
 
   const hasOpportunities = data.opportunities.length > 0
 
-  // The changelog of the opportunity that is open in the middle, the latest entry first.
-  const showing = findOpportunity(data.showingId)
-  const changelog = showing ? changelogOf(showing).reverse() : []
+  // The changelog of the opportunity that is open in the middle.
+  const today = dayOf(nowStamp())
+  const changelog = showing ? changelogOf(showing, today) : null
 
   const current = data.opportunities.filter((opportunity) => opportunity.group === 'current')
   const past = data.opportunities.filter((opportunity) => opportunity.group === 'past')
@@ -433,7 +545,7 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
 
   // An opportunity with nothing in its changelog has no changelog on the
   // page, folded or open (UX round 1, 2026-12-08, row 3).
-  const hasChangelog = hasOpportunities && changelog.length > 0
+  const hasChangelog = changelog !== null && changelog.count > 0
 
   const columns = ['cp-columns', hasChangelog ? null : 'cp-columns--no-log', hasChangelog && changelogOpen ? 'cp-columns--log-open' : null]
     .filter(Boolean)
@@ -555,6 +667,7 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
                     onDelete={() => deleteOpportunity(opportunity)}
                     onItineraryAction={(itinerary, action) => onItineraryAction(opportunity, itinerary, action)}
                     onItineraryMove={(itinerary, toIndex) => onItineraryMove(opportunity, itinerary, toIndex)}
+                    goneTo={goneTo}
                     onLeave={leave}
                   />
                 ))
@@ -605,74 +718,18 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
           </div>
 
           {/* The changelog: a side panel on the right that folds away to a slim
-              strip with its count (the start). Every entry of the opened
-              opportunity, the latest at the top. A client with no opportunities,
-              or an opportunity with no entries, has nothing to show, so there
-              is no strip and no panel. */}
-          {hasChangelog ? (
-            <div className="cp-log">
-              {changelogOpen ? null : (
-                <button
-                  ref={showChangelogRef}
-                  className="cp-logstrip"
-                  type="button"
-                  aria-expanded="false"
-                  aria-controls={CHANGELOG_PANEL_ID}
-                  aria-label={words.showChangelog(changelog.length)}
-                  title={words.showChangelog(changelog.length)}
-                  onClick={() => toggleChangelog(true)}
-                >
-                  <span className="cp-logstrip__mark">
-                    <Icon name="chevron-left" />
-                  </span>
-                  <span className="cp-heading cp-logstrip__word">{words.changelog}</span>
-                  {changelog.length > 0 ? <span className="cp-count">{changelog.length}</span> : null}
-                </button>
-              )}
-              <section
-                className="cp-changelog"
-                id={CHANGELOG_PANEL_ID}
-                aria-labelledby="cp-changelog-heading"
-                hidden={!changelogOpen}
-              >
-                <div className="cp-changelog__head">
-                  <h2 className="cp-heading" id="cp-changelog-heading">
-                    {words.changelog}
-                  </h2>
-                  {changelog.length > 0 ? <span className="cp-count">{changelog.length}</span> : null}
-                  <span className="cp-changelog__hide">
-                    <Button
-                      variant="icon"
-                      id={HIDE_CHANGELOG_ID}
-                      aria-label={words.hideChangelog}
-                      aria-expanded={true}
-                      aria-controls={CHANGELOG_PANEL_ID}
-                      onClick={() => toggleChangelog(false)}
-                    >
-                      <Icon name="chevron-right" />
-                    </Button>
-                  </span>
-                </div>
-                <ol className="cp-changelog__list" key={data.showingId}>
-                  {changelog.map((entry) => (
-                    <li className="cp-changelog__entry" key={entry.key}>
-                      <span className="cp-changelog__when">{entry.when}</span>
-                      {entry.detail !== undefined ? (
-                        <>
-                          <span className="cp-changelog__name">{entry.name}</span>
-                          <span>{entry.detail}</span>
-                        </>
-                      ) : (
-                        <span>
-                          <span className="cp-changelog__name">{entry.name}</span>
-                          {entry.after}
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            </div>
+              strip. It is the opened opportunity's. A client with no
+              opportunities, or an opportunity with no entries, has nothing to
+              show, so there is no strip and no panel. */}
+          {showing && changelog !== null && hasChangelog ? (
+            <Changelog
+              opportunityId={showing.id}
+              log={changelog}
+              open={changelogOpen}
+              onOpenChange={toggleChangelog}
+              onGoTo={goTo}
+              onMakeLead={(itineraryId) => makeLeadFromLog(showing, itineraryId)}
+            />
           ) : null}
         </div>
 

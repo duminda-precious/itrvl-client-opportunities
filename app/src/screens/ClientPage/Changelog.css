@@ -1,0 +1,326 @@
+/* The changelog (spec 005): the panel, the days and entries in it, and its
+   folded strip. Tokens only; the one exception is the page's width in the
+   container query near the end, which says why. No rule here restyles a
+   design-system class (ds-). The heading and the count are the page's shared
+   small parts, in ClientPage.css. */
+
+/* The cell that holds the changelog, folded or open. */
+.cp-log {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* In the look of the kit's side panel: white, a 1px line, 16 corners, no
+   shadow (but see "The open changelog in a narrower window" below). Its
+   heading holds still and everything under it scrolls together. */
+.cp-changelog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3-5);
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--space-4-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-outer);
+  background: var(--color-surface);
+}
+
+.cp-changelog[hidden] {
+  display: none;
+}
+
+.cp-changelog__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* The control that folds the panel away, at the right of its heading. */
+.cp-changelog__hide {
+  display: inline-flex;
+  margin-inline-start: auto;
+}
+
+/* The scrolling area reaches to the panel's right edge, so the scroll bar
+   stands in the panel's own padding and takes no width from the words. The
+   padding on the other sides, taken back by the margin, keeps the focus
+   rings from being cut off. Words kept for a screen reader are placed from
+   here: placed from the page, those below the fold would make the page
+   itself taller. */
+.cp-changelog__scroll {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  margin-block: calc(-1 * var(--space-1));
+  margin-inline: calc(-1 * var(--space-1)) calc(-1 * var(--space-4-5));
+  padding-block: var(--space-1);
+  padding-inline-start: var(--space-1);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-sand-40) transparent;
+}
+
+/* As wide as the heading row above it, with a scroll bar or without. */
+.cp-changelog__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: calc(var(--layout-changelog-panel) - 2 * (var(--space-4-5) + var(--border-width)));
+}
+
+.cp-unbroken {
+  white-space: nowrap;
+}
+
+/* What happened, and the time at the right on the same line. The words keep
+   their line; a time too long for what is left goes on to a second one. */
+.cp-entry__first {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.cp-entry__time {
+  flex: 1 1 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.cp-entry__detail {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  overflow-wrap: anywhere;
+}
+
+.cp-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-tag);
+  height: var(--size-tag);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-fill);
+  color: var(--color-text-secondary);
+}
+
+/* The branch in the orange it has on the proposal's card (decision 2026-12-10). */
+.cp-mark[data-mark='proposal'] {
+  color: var(--color-orange);
+}
+
+/* The lead's own colours, as the strip on its card. */
+.cp-mark[data-mark='lead'] {
+  background: var(--color-surface-handle-lead);
+  color: var(--color-on-handle-lead);
+}
+
+/* A text button's words stand a little in from its edge. The pull sets them
+   under the words above, whether the button follows another or is alone. */
+.cp-goto {
+  display: inline-flex;
+  margin-inline-start: calc(-1 * var(--space-2));
+}
+
+.cp-goto__words {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-0-5);
+}
+
+.cp-see {
+  display: inline-flex;
+  align-self: flex-start;
+}
+
+/* ---- The days and their entries ------------------------------------------ */
+
+.cp-day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+}
+
+.cp-day__heading {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-caption);
+}
+
+.cp-day__entries {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+/* What happened is level with the middle of the mark. */
+.cp-entry__body {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-block-start: calc((var(--size-tag) - var(--font-size-body) * var(--line-height-body)) / 2);
+}
+
+/* The one heavy line of an entry. */
+.cp-entry__what {
+  flex: none;
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+}
+
+.cp-entry__name {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Made the lead: the old lead quiet, the new one heavier, and the arrow in
+   the icon colour, as the old and the new value under See Changes. The old
+   lead has its own line, so the arrow always starts one. */
+.cp-entry__before {
+  display: block;
+  color: var(--color-text-secondary);
+}
+
+.cp-entry__arrow {
+  color: var(--color-icon);
+}
+
+.cp-entry__now {
+  font-weight: var(--font-weight-medium);
+}
+
+.cp-entry__name + .cp-entry__detail {
+  margin-block-start: var(--space-0-5);
+}
+
+/* The gap keeps the areas that answer a press apart when the buttons are on
+   two lines. */
+.cp-entry__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-start: var(--space-2);
+}
+
+.cp-entry__actions[data-words-only] {
+  margin-block-start: 0;
+}
+
+.cp-entry__actions + div {
+  margin-block-start: var(--space-3);
+}
+
+/* ---- The folded strip ---------------------------------------------------- */
+
+/* The changelog folded away (the start): the kit's rail, the height of the
+   column, white with the panel's line and corners. The whole rail is one
+   button. From the top: the mark that says it opens, what there is to do,
+   the word written down the rail, and the count. */
+.cp-logstrip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2-5);
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: var(--space-4-5) 0;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-outer);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  letter-spacing: var(--letter-spacing-body);
+  cursor: pointer;
+  transition: border-color var(--duration-standard) var(--easing-standard);
+}
+
+/* As a card of the kit: on hover the edge turns green. */
+.cp-logstrip:hover {
+  border-color: var(--color-border-hover);
+}
+
+.cp-logstrip:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+/* The arrow takes the colour the kit gives an icon. */
+.cp-logstrip__mark {
+  display: inline-flex;
+  color: var(--color-icon);
+}
+
+.cp-logstrip__word {
+  writing-mode: vertical-rl;
+}
+
+/* "1 to do", written down the strip like the word under it: the one solid
+   thing on the strip, in the colour of the button it leads to. */
+.cp-logstrip__todo {
+  padding: var(--space-2) var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-caption);
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+
+/* ---- The open changelog in a narrower window --------------------------- */
+
+/* Owner's decision of 2026-12-08 (spec 002, UX round 1, row 2d): in a window
+   narrower than 1440 px the open changelog lies over the right side of the
+   page. With larger text it does so in a wider window too (spec 005, row
+   R20). The columns' part of this is in ClientPage.css, which also says where
+   87rem, the one raw value in this file, comes from. */
+@container cp-page (width < 87rem) {
+  /* The rail's cell is the panel's frame: the panel keeps its right edge and
+     its height, and reaches out to the left over the cards. */
+  .cp-log {
+    position: relative;
+  }
+
+  /* Now it floats, so it has the shadow of things that float. It is on the
+     layer of a menu: over the cards, under a notice, which stays readable
+     at the foot of the middle column. */
+  .cp-changelog {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: var(--layer-menu);
+    width: var(--layout-changelog-panel);
+    box-shadow: var(--shadow-raised);
+  }
+}
+
+/* ---- Reduced motion ---------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-logstrip {
+    transition: none;
+  }
+}

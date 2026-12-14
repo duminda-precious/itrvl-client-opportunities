@@ -27,14 +27,26 @@ export type IconName =
   | 'people'
   | 'branch'
   | 'warning'
+  | 'tabler-git-branch'
+  | 'tabler-plus'
+  | 'tabler-check'
+  | 'tabler-chevron-up'
+  | 'tabler-eye'
+  | 'tabler-eye-off'
 
 const dot = (cx: number, cy: number) => (
   <circle className="ds-icon__dot" cx={cx} cy={cy} r={1.5} key={`${cx}-${cy}`} />
 )
 
+// A drawing from Tabler, with Tabler's own line of 2 on the grid in place of
+// the kit's 1.8 (--icon-stroke). The 2 is part of the drawing, in grid units
+// like its paths, so it stands here and is not a token.
+const tabler = (drawing: ReactNode) => <g strokeWidth={2}>{drawing}</g>
+
 // "Kit" marks a drawing copied from the ROW components kit, unchanged.
 // "System" marks one the kit does not draw: made on the same grid, with the
 // same line, after the Material outlined icon that spec 002 names.
+// "Tabler" marks one copied path by path from Tabler Icons, outline set.
 const SHAPES: Record<IconName, ReactNode> = {
   // System, after Material "drag_indicator": the handle's grip of dots.
   grip: [dot(9, 6), dot(15, 6), dot(9, 12), dot(15, 12), dot(9, 18), dot(15, 18)],
@@ -146,6 +158,42 @@ const SHAPES: Record<IconName, ReactNode> = {
       <path d="M12 3.5L2 20.5h20z" />
       <path d="M12 10.5V14M12 17v.01" />
     </>
+  ),
+  // Tabler, all six: for the round marks in the changelog only (owner,
+  // 2026-12-14, ledger F-72; spec 005, Revision 4, row R17). Each is named
+  // "tabler-" and then Tabler's own name. Copied unchanged from
+  // github.com/tabler/tabler-icons, v3.58.0, icons/outline/[name].svg.
+  // MIT License, Copyright (c) 2020-2026 Paweł Kuna; its text is in README.md.
+  'tabler-git-branch': tabler(
+    <>
+      <path d="M5 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+      <path d="M5 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+      <path d="M15 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+      <path d="M7 8l0 8" />
+      <path d="M9 18h6a2 2 0 0 0 2 -2v-5" />
+      <path d="M14 14l3 -3l3 3" />
+    </>,
+  ),
+  'tabler-plus': tabler(
+    <>
+      <path d="M12 5l0 14" />
+      <path d="M5 12l14 0" />
+    </>,
+  ),
+  'tabler-check': tabler(<path d="M5 12l5 5l10 -10" />),
+  'tabler-chevron-up': tabler(<path d="M6 15l6 -6l6 6" />),
+  'tabler-eye': tabler(
+    <>
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" />
+    </>,
+  ),
+  'tabler-eye-off': tabler(
+    <>
+      <path d="M10.585 10.587a2 2 0 0 0 2.829 2.828" />
+      <path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87" />
+      <path d="M3 3l18 18" />
+    </>,
   ),
 }
 

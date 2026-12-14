@@ -37,6 +37,10 @@
 /* This page only: the frames around the samples. Nothing here is in the system. */
 .pg-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 12px; width: 100%; }
 .pg-icon { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-tile); background: var(--color-surface); font-size: var(--font-size-caption); }
+.pg-marks { display: inline-flex; gap: 8px; flex: none; }
+.pg-mark { display: inline-flex; align-items: center; justify-content: center; width: var(--size-tag); height: var(--size-tag); border-radius: var(--radius-full); background: var(--color-surface-fill); color: var(--color-text-secondary); }
+.pg-mark--proposal { color: var(--color-orange); }
+.pg-mark--lead { background: var(--color-surface-handle-lead); color: var(--color-on-handle-lead); }
 .pg-icon small { display: block; color: var(--color-text-secondary); }
 .pg-stack { display: flex; flex-direction: column; gap: 12px; }
 .pg-cards { padding: 16px; border-radius: var(--radius-outer); background: var(--color-surface-page); border: 1px dashed var(--color-border-strong); }
@@ -51,6 +55,7 @@
 .pg-column { position: relative; height: 140px; border: 1px dashed var(--color-border-strong); border-radius: var(--radius-outer); background: var(--color-surface-page); }
 .pg-target { position: relative; display: inline-flex; }
 .pg-target::after { content: ''; position: absolute; inset: calc((32px - 44px) / 2) min(0px, calc((100% - 44px) / 2)); border: 1px dashed var(--color-border-field); pointer-events: none; }
+.pg-row-columns { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; padding: 16px; border: 1px solid var(--color-border); border-radius: var(--radius-outer); background: var(--color-surface); }
 .pg-caption { margin: 8px 0 20px; }
 .pg-menus { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; min-height: 330px; }
 .pg-menus .ds-menu { width: 240px; }
@@ -102,6 +107,12 @@
   <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h4a4.5 4.5 0 0 1 4.5 4.5V20"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.3a4.5 4.5 0 0 1 3.5 4.2V20"/></symbol>
   <symbol id="i-branch" viewBox="0 0 24 24"><path d="M8.5 20V4M5 7.5l3.5-3.5 3.5 3.5"/><path d="M8.5 19a5 5 0 0 1 5-5H19M16 11l3 3-3 3"/></symbol>
   <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3.5L2 20.5h20z"/><path d="M12 10.5V14M12 17v.01"/></symbol>
+  <symbol id="i-tabler-git-branch" viewBox="0 0 24 24"><g stroke-width="2"><path d="M5 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M5 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M15 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M7 8l0 8"/><path d="M9 18h6a2 2 0 0 0 2 -2v-5"/><path d="M14 14l3 -3l3 3"/></g></symbol>
+  <symbol id="i-tabler-plus" viewBox="0 0 24 24"><g stroke-width="2"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></g></symbol>
+  <symbol id="i-tabler-check" viewBox="0 0 24 24"><g stroke-width="2"><path d="M5 12l5 5l10 -10"/></g></symbol>
+  <symbol id="i-tabler-chevron-up" viewBox="0 0 24 24"><g stroke-width="2"><path d="M6 15l6 -6l6 6"/></g></symbol>
+  <symbol id="i-tabler-eye" viewBox="0 0 24 24"><g stroke-width="2"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/></g></symbol>
+  <symbol id="i-tabler-eye-off" viewBox="0 0 24 24"><g stroke-width="2"><path d="M10.585 10.587a2 2 0 0 0 2.829 2.828"/><path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87"/><path d="M3 3l18 18"/></g></symbol>
 </svg>
 
 <div class="sp-wrap">
@@ -146,7 +157,17 @@
       <div class="pg-icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-people"/></svg><span>people<small>system</small></span></div>
       <div class="pg-icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-branch"/></svg><span>branch<small>system</small></span></div>
       <div class="pg-icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg><span>warning<small>system</small></span></div>
+      <div class="pg-icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-git-branch"/></svg><span>tabler-git-branch<small>Tabler</small></span></div>
+      <div class="pg-icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-plus"/></svg><span>tabler-plus<small>Tabler</small></span></div>
+      <div class="pg-icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-check"/></svg><span>tabler-check<small>Tabler</small></span></div>
+      <div class="pg-icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-chevron-up"/></svg><span>tabler-chevron-up<small>Tabler</small></span></div>
+      <div class="pg-icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-eye"/></svg><span>tabler-eye<small>Tabler</small></span></div>
+      <div class="pg-icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-eye-off"/></svg><span>tabler-eye-off<small>Tabler</small></span></div>
     </div>
+  </div>
+  <div class="sp-stage sp-stage--paper" style="margin-top:12px">
+    <div class="sp-state"><span class="pg-marks"><span class="pg-mark pg-mark--proposal"><svg class="ds-icon ds-icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-git-branch"/></svg></span><span class="pg-mark"><svg class="ds-icon ds-icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-plus"/></svg></span><span class="pg-mark"><svg class="ds-icon ds-icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-check"/></svg></span><span class="pg-mark pg-mark--lead"><svg class="ds-icon ds-icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-chevron-up"/></svg></span><span class="pg-mark"><svg class="ds-icon ds-icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-eye"/></svg></span><span class="pg-mark"><svg class="ds-icon ds-icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-eye-off"/></svg></span></span><span class="sp-small">The six from Tabler (since 2026-12-14, spec 005, Revision 4), at Icon/Small, 15 px, in the changelog's round marks: the only place they are for. Tabler's own line, 2 on the grid: 1.25 px here. MIT licence, see the Icon page.</span></div>
+    <div class="sp-state"><span class="pg-marks"><span class="pg-mark pg-mark--proposal"><svg class="ds-icon ds-icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-branch"/></svg></span><span class="pg-mark"><svg class="ds-icon ds-icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-add"/></svg></span><span class="pg-mark"><svg class="ds-icon ds-icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span><span class="pg-mark pg-mark--lead"><svg class="ds-icon ds-icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-up"/></svg></span><span class="pg-mark"><svg class="ds-icon ds-icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-view"/></svg></span><span class="pg-mark"><svg class="ds-icon ds-icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-view-off"/></svg></span></span><span class="sp-small">For comparison, the nearest in the system's own set, unchanged and used everywhere else: branch, add, check, chevron-up, view, view-off. Line 1.8: 1.125 px here.</span></div>
   </div>
   <div class="sp-stage sp-stage--paper" style="margin-top:12px">
     <div class="sp-state"><svg class="ds-icon ds-icon--small ds-itinerary-card__stay-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-warning"/></svg><span class="sp-small">warning, Icon/Small, 15 px, in <code>--color-icon-warning</code> #B78415 as the itinerary card draws it: 3.32 : 1 on Paper (a mark needs 3)</span></div>
@@ -181,6 +202,12 @@
     <div class="sp-state"><button class="ds-button ds-button--outline" type="button" aria-disabled="true"><span class="ds-button__label">Import Booking</span></button><span class="sp-small">Outline, unavailable</span></div>
     <div class="sp-state"><button class="ds-button ds-button--text" type="button" aria-disabled="true"><span class="ds-button__label">Edit</span></button><span class="sp-small">Text, unavailable</span></div>
     <div class="sp-state"><button class="ds-button ds-button--icon" type="button" aria-label="More actions" title="More actions" aria-disabled="true"><span class="ds-button__icon" aria-hidden="true"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></span></button><span class="sp-small">Icon, unavailable: Sand 20, lighter than the Button/Icon above. 1.99 : 1 on Paper, 1.86 : 1 against an available one</span></div>
+  </div>
+  <div class="sp-stage sp-stage--paper" style="margin-top:12px">
+    <div class="sp-state"><button class="ds-button ds-button--primary ds-button--medium" type="button"><span class="ds-button__label">Make This the Lead</span></button><span class="sp-small">Button/Primary/Medium (<code>size="medium"</code>, since 2026-12-14): 34 px tall, words 13. For a main action inside a dense list</span></div>
+    <div class="sp-state"><button class="ds-button ds-button--outline" type="button"><span class="ds-button__label">See Changes</span></button><span class="sp-small">Button/Outline beside it: the same height, side padding and text size</span></div>
+    <div class="sp-state"><button class="ds-button ds-button--primary" type="button"><span class="ds-button__label">Make This the Lead</span></button><span class="sp-small">Button/Primary, for comparison: 44 px tall, words 14</span></div>
+    <div class="sp-state"><button class="ds-button ds-button--primary ds-button--medium" type="button" aria-disabled="true"><span class="ds-button__label">Make This the Lead</span></button><span class="sp-small">Primary/Medium, unavailable</span></div>
   </div>
   <div class="sp-stage" style="margin-top:12px">
     <div class="sp-state"><button class="ds-button ds-button--primary" type="button"><span class="ds-button__icon" aria-hidden="true"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-add"/></svg></span><span class="ds-button__label">New Opportunity</span></button><span class="sp-small">On the page colour</span></div>
@@ -397,6 +424,14 @@
     </ul>
   </div>
   <p class="sp-small pg-caption">The full proposal under its lead, holding a ChangeList in its <code>changes</code> place. Since 2026-12-08 that place is the foot of the card: under the facts and the Cost Summary, under a 1 px line of its own (Sand 80, as the line above the facts) with 10 px above the table. Since 2026-12-08, third pass, the title row is a FoldToggle, its arrow at the right end, and the rows start folded; this one is drawn <b>open</b> to show the table, and the proposal in the first list above is folded. The proposal's own Sell Price, in its Cost Summary, is the new Sell Price in the table. The title is the kit's label (12 / 500) in the text colour. Then one row per thing that changed: the name of what changed (136 px, then 16), and the change as one piece: the old value in the muted text colour, an arrow in the icon colour, the new value at weight 500, and directly after it the difference at weight 600. No value wraps. A row too narrow for one line stacks: its name, then the whole change under it. Since 2026-12-05 the arrows of two rows do not line up. A screen reader does not meet the arrow; it hears each row as a sentence, "Sell Price: was $50,760.00, now $57,840.00, +$7,080.00", from two words the page passes in (<code>wasWord</code>, <code>nowWord</code>). By calculation on the proposal's white card (since 2026-12-08, third pass): title and new value 20.24 : 1; name and old value 5.32 : 1; the arrow 3.71 : 1; the focus ring round the title row 13.34 : 1.</p>
+
+  <h3 class="sp-h3">ItineraryCard/ChangeRows: the rows alone, in a narrow column</h3>
+  <div class="pg-row-columns">
+    <div style="width: 298px" data-change-rows></div>
+    <div style="width: 278px" data-change-rows></div>
+    <div style="width: 230px" data-change-rows></div>
+  </div>
+  <p class="sp-small pg-caption">Since 2026-12-14 (spec 005, Revision 2) the rows of a ChangeList can stand without its title and its fold, and have a form for a narrow column (<code>narrow</code>), for the changelog panel. The three columns are 298 px (what the rows have in the panel), 278 and 230. It is the same table as on the card, with its colours and weights, in the caption size (12): the names in a column of 60 px (<code>--size-change-label-narrow</code>), 8 before the change. A change too long for one line breaks before its arrow, and never inside a date or an amount; a stay's name wraps when it alone is wider than the column. At 230 the new dates do not fit beside the name, so that row goes under it, as on a card. The page shows and hides the list and gives it its name. Contrast on white: new value 20.24 : 1; name and old value 5.32 : 1; the arrow 3.71 : 1. <span class="sp-sample">SAMPLE</span></p>
 
   <h3 class="sp-h3">Faded: the lead and its proposal</h3>
   <div class="pg-cards">
@@ -845,17 +880,22 @@ United States</textarea></div><span class="sp-small">Field/TextArea, 3 rows</spa
       (list.icon ? '<span class="ds-change-list__title-words">' + icon(list.icon, 'small') + '<span>' + list.title + '</span></span>' : list.title) +
       '</span><span class="ds-fold-toggle__mark" aria-hidden="true">' + icon('chevron-down') + '</span></button></p>' +
       '<div id="' + id + '-rows"' + (list.open ? '' : ' hidden') + '>' +
-      '<ul class="ds-change-list__rows" role="list" aria-labelledby="' + id + '">' + list.rows.map(function (row) {
+      changeRows(list.rows, 'aria-labelledby="' + id + '"', false) + '</div></div>';
+  }
+  // ItineraryCard/ChangeRows, shaped to match ChangeRows.tsx: the rows alone, also drawn by the list above.
+  function changeRows(rows, name, narrow) {
+    return '<ul class="ds-change-list__rows' + (narrow ? ' ds-change-list__rows--narrow' : '') + '" role="list" ' + name + '>' + rows.map(function (row) {
         var difference = row[3] ? '<span class="ds-change-list__difference">' + unseen(', ') + row[3] + '</span>' : '';
         return '<li class="ds-change-list__row"><span class="ds-change-list__label">' + row[0] + unseen(': ') + '</span>' +
           '<span class="ds-change-list__change">' +
           (row[1] === null
             ? '<span class="ds-change-list__to ds-change-list__to--alone">' + row[2] + '</span>'
             : '<span class="ds-change-list__from">' + unseen('was ') + row[1] + unseen(', ') + '</span>' +
+              '<span class="ds-change-list__after"><span class="ds-change-list__now">' +
               '<span class="ds-change-list__arrow" aria-hidden="true">\u2192</span>' +
-              '<span class="ds-change-list__to">' + unseen('now ') + row[2] + '</span>') +
-          difference + '</span></li>';
-      }).join('') + '</ul></div></div>';
+              '<span class="ds-change-list__to">' + unseen('now ') + row[2] + '</span></span>' + difference + '</span>') +
+          (row[1] === null ? difference : '') + '</span></li>';
+      }).join('') + '</ul>';
   }
   function card(c, o) {
     var hasStrip = c.variant === 'lead' || c.variant === 'option';
@@ -970,6 +1010,16 @@ United States</textarea></div><span class="sp-small">Field/TextArea, 3 rows</spa
       (o.landing === 'after' ? landing : '') +
     '</div>';
   }
+  // SAMPLE content: the Japan proposal's changes as the client page shows them, and one stay removed.
+  document.querySelectorAll('[data-change-rows]').forEach(function (place) {
+    place.innerHTML = changeRows([
+      ['Nights', '12 Nights', '14 Nights'],
+      ['Dates', 'Dec 18 \u2013 Dec 30, 2027', 'Dec 18, 2027 \u2013 Jan 1, 2028'],
+      ['Stays', null, 'added Benesse House Naoshima'],
+      ['Stays', null, 'removed Four Seasons Resort Seychelles'],
+      ['Sell Price', '$50,760.00', '$57,840.00', '+$7,080.00']
+    ], 'aria-label="Changes from Japan for Christmas"', true);
+  });
   document.querySelectorAll('[data-card]').forEach(function (place) {
     place.innerHTML = card(SAMPLES[place.getAttribute('data-card')], {
       state: place.getAttribute('data-state'),

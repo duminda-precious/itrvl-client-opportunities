@@ -80,13 +80,16 @@ function arrange(opportunity: Opportunity, order: Itinerary[]): Opportunity {
   }
 }
 
-/** Writes "was made the lead" in the changelog when the change moved the lead. */
+/** Writes "Made the lead" in the changelog when the change moved the lead,
+    with the one that was the lead until then. Every change of lead comes
+    through here, whichever control made it. */
 function withLeadLogged(before: Opportunity, after: Opportunity, at: string, ...first: LogEvent[]): Opportunity {
   const events = [...first]
-  if (after.leadId !== null && after.leadId !== before.leadId) {
-    events.push({ at, what: 'lead', itineraryId: after.leadId })
+  if (after.leadId === null || after.leadId === before.leadId) {
+    return events.length > 0 ? withLog(after, ...events) : after
   }
-  return events.length > 0 ? withLog(after, ...events) : after
+  events.push({ at, what: 'lead', itineraryId: after.leadId, leadBeforeId: before.leadId ?? undefined })
+  return withLog(after, ...events)
 }
 
 /** Moves an itinerary, with its proposals, to another place in the agent's
@@ -133,7 +136,8 @@ export function setInactive(opportunity: Opportunity, itineraryId: string, inact
 
 /** A copy in the same opportunity, active, as the first option. It is an
     itinerary of its own, not a proposal, and it takes none of the source's
-    proposals. It has no Booking Reference: no source says what a copy's
+    proposals, and the changelog keeps no connection to the source (spec 005,
+    section 3). It has no Booking Reference: no source says what a copy's
     reference is (wireframe v2, judgment 10). */
 export function duplicate(opportunity: Opportunity, itineraryId: string, copyId: string, at: string): Opportunity {
   const source = opportunity.itineraries.find((itinerary) => itinerary.id === itineraryId)
@@ -150,5 +154,5 @@ export function duplicate(opportunity: Opportunity, itineraryId: string, copyId:
   }
   const cards = cardsOf(opportunity)
   const after = arrange(opportunity, [...cards.slice(0, 1), copy, ...cards.slice(1)])
-  return withLeadLogged(opportunity, after, at, { at, what: 'created', itineraryId: copyId, fromId: source.id })
+  return withLeadLogged(opportunity, after, at, { at, what: 'created', itineraryId: copyId })
 }

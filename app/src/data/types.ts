@@ -76,12 +76,20 @@ export type Opportunity = {
 export type LogEvent = {
   /** When, as year-month-day, a T, then hour:minute on a 24-hour clock: "2026-10-03T10:12". */
   at: string
-  /** An itinerary was created, made the lead, made inactive or made active. */
-  what: 'created' | 'lead' | 'inactive' | 'active'
+  /** An itinerary was created, made the lead, made inactive or made active,
+      or the client confirmed it (spec 005, section 7). */
+  what: 'created' | 'lead' | 'inactive' | 'active' | 'confirmed'
   /** The id of the itinerary it happened to. */
   itineraryId: string
-  /** For "created": the id of the itinerary it was made from. None for the first one. */
+  /** For "created": the id of the itinerary it was made from, only when it
+      was made as a proposal. A copy of any other itinerary has no connection
+      to the first (decision 2026-12-14). Kept apart from the itinerary's
+      `parentId`, which a proposal loses when it becomes the lead: the
+      changelog says what it was when it was made (spec 005, sections 3 and 7). */
   fromId?: string
+  /** For "lead": the id of the itinerary that was the lead before it. Left out
+      when that is not known (spec 005, section 7). */
+  leadBeforeId?: string
 }
 
 export type Client = {
