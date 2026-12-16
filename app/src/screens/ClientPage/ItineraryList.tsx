@@ -1,42 +1,62 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, PointerEvent as ReactPointerEvent } from 'react'
+import { Banner } from '@ds/components/Banner/Banner.tsx'
 import { Button } from '@ds/components/Button/Button.tsx'
 import type { Fact } from '@ds/components/Facts/Facts.tsx'
 import { Icon } from '@ds/components/Icon/Icon.tsx'
-import { ChangeList } from '@ds/components/ItineraryCard/ChangeList.tsx'
 import {
   ItineraryCard,
   ItineraryCardHandle,
   ItineraryCards,
 } from '@ds/components/ItineraryCard/ItineraryCard.tsx'
 import type { BookingTeam, CostFigure, ItineraryCardProps, Stay } from '@ds/components/ItineraryCard/ItineraryCard.tsx'
+import { ProposalFoot } from '@ds/components/ItineraryCard/ProposalFoot.tsx'
+import { ProposalList } from '@ds/components/ItineraryCard/ProposalList.tsx'
+import type { ProposalListGroup, ProposalListItem } from '@ds/components/ItineraryCard/ProposalList.tsx'
 import { Menu } from '@ds/components/Menu/Menu.tsx'
 import type { MenuItem } from '@ds/components/Menu/Menu.tsx'
 import { Tag } from '@ds/components/Tag/Tag.tsx'
 import type { Itinerary, Opportunity } from '../../data/types.ts'
-import { changeRows } from './changelog.ts'
-import { canLead, cardsOf, isInactive, isProposal, proposalsOf } from './changes.ts'
+import { changedInShort, changeRows } from './changelog.ts'
+import {
+  canLead,
+  canMarkConfirmed,
+  canMoveTo,
+  isInactive,
+  isOpenProposal,
+  isProposal,
+  leadOf,
+  openProposalCountOf,
+  originalOf,
+  proposalsOf,
+} from './changes.ts'
 import { cardControlIds, cardId, eyeId, focusFirst, handleId } from './focus.ts'
 import { formatDates, formatMoney, formatNightCount } from './format.ts'
 import { StatusWord } from './StatusWord.tsx'
 import { words } from './words.ts'
 import type { LeaveTarget } from './words.ts'
 
-/** The eye switches an itinerary between active and inactive; Duplicate makes a copy. */
-export type ItineraryAction = 'toggle-inactive' | 'duplicate'
+/** What a card's own controls ask the page to do. The eye switches an
+    itinerary between active and inactive; Duplicate makes a copy; Make This
+    the Lead and Mark as Confirmed are in its menu (spec 006, section 8). */
+export type ItineraryAction = 'toggle-inactive' | 'duplicate' | 'make-lead' | 'mark-confirmed'
 
-/** The card that "Go to Itinerary" or "Make This the Lead" in the changelog
-    brought into view. It holds keyboard focus and has the ring; when focus
-    moves on, it is a card like the others again. */
+/** The card the page went to: from the changelog, from "Go to Original",
+    from an original's list of proposals, or from the lead's name above the
+    list (spec 005, section 5; spec 006, section 7). It holds keyboard focus
+    and has the ring; when focus moves on, it is a card like the others again. */
 export type GoneTo = { itineraryId: string }
 
 export type ItineraryListProps = {
   opportunity: Opportunity
   onAction: (itinerary: Itinerary, action: ItineraryAction) => void
-  /** An itinerary was moved to another place in the agent's order.
-      Place 0 is the top: the itinerary there is the lead. */
+  /** A card was moved to another place in the agent's order. Place 0 is the
+      top: the card there is the favorite. */
   onMove: (itinerary: Itinerary, toIndex: number) => void
-  /** The card a button in the changelog went to, if any (spec 005, section 5). */
+  /** Go to a card of this list: the page scrolls to it, outlines it and
+      gives it keyboard focus (spec 006, section 7). */
+  onGoTo: (itineraryId: string) => void
+  /** The card the page went to, if any. */
   goneTo: GoneTo | null
   onLeave: (target: LeaveTarget) => void
 }
@@ -47,15 +67,15 @@ export type ItineraryListProps = {
 const DRAG_START_DISTANCE = 4
 const SCROLL_EDGE = 56
 const SCROLL_STEP = 14
-// The landing place of a dragged proposal that is anywhere but the top: no
-// place in the order, it goes back under its parent (spec 002, row 18c).
-const BACK_UNDER_PARENT = -1
+
+/** A name for a screen reader, made from words that are also seen: the word
+    joiner (U+2060) that keeps a sign with its amount on screen is left out,
+    so it is not read out or copied (spec 006, Revision 1, row R5). */
+const spoken = (text: string) => text.replaceAll('\u2060', '')
 
 /** A press on a handle, from the moment the pointer goes down. */
 type Gesture = {
   id: string
-  /** The card is a proposal: it has one landing place, the top. */
-  proposal: boolean
   pointerId: number
   handle: HTMLButtonElement
   startX: number
@@ -73,8 +93,7 @@ type Gesture = {
 type Drag = {
   id: string
   /** The landing place under the pointer: 0 is above the first card, 1 is
-      between the first and the second, and so on. For a proposal it is 0 or
-      BACK_UNDER_PARENT. */
+      between the first and the second, and so on. */
   slot: number
   /** Where the pointer is. The lifted bar hangs below and to the right of it. */
   x: number
@@ -82,31 +101,26 @@ type Drag = {
   width: number
 }
 
-type CardOptions = {
-  /** Its place in the agent's order, from 0. The card at 0 is the lead. */
-  index: number
-  dimmed: boolean
-  landing?: 'before' | 'after'
-  /** It has proposals under it: the joining line starts from this card. */
-  joins: boolean
-}
-
-/** The itineraries of one opportunity as one list of cards (spec 002, as
-    simplified on 2026-12-05): the lead at the top, then the options, each
-    followed by its proposals. An inactive itinerary is faded where it stands.
-    Every card has its picture, and a proposal is a full card of its own
-    (rows 10a to 11f, 2026-12-08).
-    In a current opportunity with two or more itineraries the cards can be
-    moved by their handles; the one at the top is the lead.
-    Trial, owner 2026-12-09 (F-39; spec 002, rows 18a to 18c): a proposal has
-    a handle too, stands at the same left edge as the other cards, and is
-    joined to its parent by a line outside the cards (ClientPage.css, "A
-    proposal and its parent"). Its handle takes it to the top only, where it
-    becomes the lead; let go anywhere else it stays under its parent. */
-export function ItineraryList({ opportunity, onAction, onMove, goneTo, onLeave }: ItineraryListProps) {
+/** The itineraries of one opportunity as one list of cards, in the agent's
+    order, proposals included (spec 006, linked proposals, Version A).
+    The top card is the favorite, the one the client sees first. The lead can
+    be any card: it has the Lead tag and the dark green strip wherever it
+    stands, and only Make This the Lead changes it. A proposal is a card like
+    any other and stands where the agent put it; it and its original name
+    each other at their foot, and each foot goes to the other card.
+    A line above the cards names the favorite, the lead and the open proposals.
+    An inactive itinerary is faded where it stands.
+    In a current opportunity with two or more itineraries every card can be
+    moved, alone: by dragging its handle, by the arrow keys on the handle, or
+    from its menu. A move changes the order and nothing else. */
+export function ItineraryList({ opportunity, onAction, onMove, onGoTo, goneTo, onLeave }: ItineraryListProps) {
   const [drag, setDrag] = useState<Drag | null>(null)
   // What a screen reader is told after a card has moved.
   const [moved, setMoved] = useState('')
+  // How many times each proposal was gone to from its original's list. A
+  // proposal's foot opens its rows of what changed at each new count (spec
+  // 006, row 7b). Going to it any other way opens nothing.
+  const [wentFromList, setWentFromList] = useState<Record<string, number>>({})
   const noteId = useId()
 
   const rootRef = useRef<HTMLDivElement>(null)
@@ -115,61 +129,45 @@ export function ItineraryList({ opportunity, onAction, onMove, goneTo, onLeave }
   // The card whose handle takes focus again once the list has been rebuilt.
   const focusAfterMove = useRef<string | null>(null)
 
-  const cards = cardsOf(opportunity)
+  const cards = opportunity.itineraries
+  const isCurrent = opportunity.group === 'current'
   // Nothing to move with one itinerary, and nothing is moved in a past
-  // opportunity: no handle.
-  const canMove = opportunity.group === 'current' && cards.length > 1
+  // opportunity: no handle (spec 006, row 1e).
+  const canMove = isCurrent && cards.length > 1
   const isDragging = drag !== null
+
+  const lead = leadOf(opportunity)
+  const openProposalCount = openProposalCountOf(opportunity)
 
   // ---- Measuring -------------------------------------------------------
 
-  /** The box around a card and its proposals, as it is on screen now. */
-  const blockBox = (id: string) => {
-    const parts = Array.from(rootRef.current?.querySelectorAll<HTMLElement>(`[data-cp-block="${id}"]`) ?? [])
-    if (parts.length === 0) return null
-    const first = parts[0].getBoundingClientRect()
-    const last = parts[parts.length - 1].getBoundingClientRect()
-    return { top: first.top, bottom: last.bottom, width: first.width }
-  }
+  /** A card's box, as it is on screen now. */
+  const cardBox = (id: string) =>
+    rootRef.current?.querySelector<HTMLElement>(`[data-cp-block="${id}"]`)?.getBoundingClientRect() ?? null
 
   /** The landing place for a pointer at this height: the number of cards
       whose middle is above it. Read from the screen, in the order drawn. */
   const slotAt = (y: number) => {
-    const ids: string[] = []
-    rootRef.current?.querySelectorAll<HTMLElement>('[data-cp-block]').forEach((part) => {
-      const id = part.dataset.cpBlock
-      if (id && !ids.includes(id)) ids.push(id)
-    })
     let slot = 0
-    for (const id of ids) {
-      const box = blockBox(id)
-      if (box && y > (box.top + box.bottom) / 2) slot += 1
-    }
+    rootRef.current?.querySelectorAll<HTMLElement>('[data-cp-block]').forEach((card) => {
+      const box = card.getBoundingClientRect()
+      if (y > (box.top + box.bottom) / 2) slot += 1
+    })
     return slot
   }
 
-  /** A proposal's one landing place is the top (row 18c). The pointer is
-      there while it is above the middle of the first card itself, not of
-      that card and its proposals: a proposal of the lead starts below it. */
-  const topAt = (y: number) => {
-    const first = rootRef.current?.querySelector<HTMLElement>('[data-cp-block]')
-    if (!first) return false
-    const box = first.getBoundingClientRect()
-    return y < (box.top + box.bottom) / 2
-  }
-
-  /** The landing place of the card that is being dragged, at this height. */
-  const slotFor = (current: Gesture, y: number) => {
-    if (!current.proposal) return slotAt(y)
-    return topAt(y) ? 0 : BACK_UNDER_PARENT
-  }
+  /** The place in the order a card would take, dropped at a landing place.
+      Taking the card out of the order shifts every place after it up by one. */
+  const placeFor = (from: number, slot: number) => (slot > from ? slot - 1 : slot)
 
   // ---- Moving ----------------------------------------------------------
 
+  /** Moves a card to a place, if the move can be made (spec 006, row 1d:
+      never one that would leave a cancelled card at the top). */
   const move = (itinerary: Itinerary, toIndex: number) => {
+    if (!canMoveTo(opportunity, itinerary.id, toIndex)) return
     focusAfterMove.current = itinerary.id
-    // A proposal that becomes the lead is one more itinerary in the order.
-    setMoved(words.movedTo(itinerary.name, toIndex + 1, cards.length + (isProposal(itinerary) ? 1 : 0)))
+    setMoved(words.movedTo(itinerary.name, toIndex + 1, cards.length))
     onMove(itinerary, toIndex)
   }
 
@@ -194,12 +192,10 @@ export function ItineraryList({ opportunity, onAction, onMove, goneTo, onLeave }
 
   const onHandlePointerDown = (itinerary: Itinerary) => (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (event.button !== 0 || !event.isPrimary || gesture.current) return
-    // A proposal is measured with its parent: every card is the same width.
-    const box = blockBox(itinerary.parentId ?? itinerary.id)
+    const box = cardBox(itinerary.id)
     if (!box) return
     gesture.current = {
       id: itinerary.id,
-      proposal: isProposal(itinerary),
       pointerId: event.pointerId,
       handle: event.currentTarget,
       startX: event.clientX,
@@ -221,7 +217,7 @@ export function ItineraryList({ opportunity, onAction, onMove, goneTo, onLeave }
     if (!current.started) {
       if (Math.hypot(current.x - current.startX, current.y - current.startY) < DRAG_START_DISTANCE) return
       current.started = true
-      setDrag({ id: current.id, slot: slotFor(current, current.y), x: current.x, y: current.y, width: current.width })
+      setDrag({ id: current.id, slot: slotAt(current.y), x: current.x, y: current.y, width: current.width })
       return
     }
     // The lifted bar follows the pointer without the list being drawn again.
@@ -229,27 +225,15 @@ export function ItineraryList({ opportunity, onAction, onMove, goneTo, onLeave }
     liftRef.current?.style.setProperty('--cp-lift-y', `${current.y}px`)
   }
 
-  const onHandlePointerUp = (itinerary: Itinerary) => (event: ReactPointerEvent<HTMLButtonElement>) => {
+  const onHandlePointerUp = (itinerary: Itinerary, index: number) => (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (event.pointerId !== gesture.current?.pointerId) return
     const slot = slotAt(event.clientY)
-    const atTop = topAt(event.clientY)
     const ended = endGesture()
     // A press that never became a drag changes nothing.
     if (!ended?.started) return
-    // A proposal dropped at the top becomes the lead, unless it is cancelled.
-    // Dropped anywhere else it stays under its parent (row 18c).
-    if (isProposal(itinerary)) {
-      if (atTop && canLead(itinerary)) move(itinerary, 0)
-      return
-    }
-    const from = cards.findIndex((one) => one.id === itinerary.id)
-    // Taking the card out of the order shifts every place after it up by one.
-    const to = slot > from ? slot - 1 : slot
-    // Dropped back where it was: nothing changes, and nothing is said.
-    if (from < 0 || to === from) return
-    // A cancelled itinerary dropped at the top stays where it was (row 16b).
-    if (to === 0 && !canLead(itinerary)) return
-    move(itinerary, to)
+    // Dropped back where it was, or where it cannot land (row 1d): nothing
+    // changes, and nothing is said.
+    move(itinerary, placeFor(index, slot))
   }
 
   /** The drag is given up: the browser took the pointer away. */
@@ -258,27 +242,15 @@ export function ItineraryList({ opportunity, onAction, onMove, goneTo, onLeave }
   }
 
   /** The arrow keys move the card one place. At the top or the bottom of the
-      order there is nowhere to go, and nothing happens. For a cancelled
-      itinerary the second place is as high as it goes: it cannot be moved
-      to the top, where it would be the lead (spec 002, row 16b). */
+      order there is nowhere to go, and nothing happens. Nor does a move that
+      would leave a cancelled card at the top (spec 006, row 1d). */
   const onHandleKeyDown = (itinerary: Itinerary, index: number) => (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return
     event.preventDefault()
     if (gesture.current) return
     const to = index + (event.key === 'ArrowUp' ? -1 : 1)
     if (to < 0 || to >= cards.length) return
-    if (to === 0 && !canLead(itinerary)) return
     move(itinerary, to)
-  }
-
-  /** A proposal's arrow keys (row 18c). It has one move: the up arrow takes
-      it to the top, where it becomes the lead, unless it is cancelled. The
-      down arrow has nowhere to take it. */
-  const onProposalKeyDown = (proposal: Itinerary) => (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return
-    event.preventDefault()
-    if (gesture.current) return
-    if (event.key === 'ArrowUp' && canLead(proposal)) move(proposal, 0)
   }
 
   // While a card is dragged: Esc gives the drag up; the middle column scrolls
@@ -309,7 +281,7 @@ export function ItineraryList({ opportunity, onAction, onMove, goneTo, onLeave }
             scroller.scrollTop += Math.ceil(SCROLL_STEP * (1 - Math.max(fromBottom, 0) / SCROLL_EDGE))
           }
         }
-        const slot = slotFor(current, current.y)
+        const slot = slotAt(current.y)
         const { x, y } = current
         setDrag((before) => (before && before.slot !== slot ? { ...before, slot, x, y } : before))
       }
@@ -327,36 +299,74 @@ export function ItineraryList({ opportunity, onAction, onMove, goneTo, onLeave }
 
   // The landing place that is drawn. The two places beside the dragged card
   // both mean "back where it was": no line is drawn for them, because the
-  // dimmed card already shows where it would land. Nor is one drawn at the
-  // top while a cancelled itinerary is dragged: it cannot land there (row 16b).
-  // A dragged proposal has no place in the order: anywhere but the top it
-  // goes back under its parent, and no line is drawn for that either.
+  // dimmed card already shows where it would land. Nor is one drawn where the
+  // card cannot land: a place that would leave a cancelled card at the top
+  // (spec 006, row 1d).
   const draggedIndex = drag ? cards.findIndex((one) => one.id === drag.id) : -1
-  const dragged = drag ? opportunity.itineraries.find((one) => one.id === drag.id) : undefined
-  const draggedProposal = dragged !== undefined && isProposal(dragged)
-  const landsBack =
-    drag !== null && (draggedProposal ? drag.slot !== 0 : drag.slot === draggedIndex || drag.slot === draggedIndex + 1)
-  const landsAsLead = drag?.slot === 0 && dragged !== undefined && !canLead(dragged)
-  const landingSlot = drag && !landsBack && !landsAsLead ? drag.slot : null
+  const dragged = draggedIndex >= 0 ? cards[draggedIndex] : undefined
+  const landingSlot =
+    drag && dragged && canMoveTo(opportunity, dragged.id, placeFor(draggedIndex, drag.slot)) ? drag.slot : null
+
+  // ---- Going to a card (spec 006, section 7) -----------------------------
+
+  /** A proposal in its original's list was pressed: the page goes to the
+      proposal's card, and its rows of what changed open (row 7b). */
+  const goToListed = (proposalId: string) => {
+    setWentFromList((before) => ({ ...before, [proposalId]: (before[proposalId] ?? 0) + 1 }))
+    onGoTo(proposalId)
+  }
+
+  /** Where another card is from the card at this place: above it or below
+      it. Worked out from the order each time the list is drawn, so it is
+      right after every move. */
+  const whereFrom = (index: number, other: Itinerary) => {
+    const above = cards.indexOf(other) < index
+    return { direction: above ? ('up' as const) : ('down' as const), word: above ? words.above : words.below }
+  }
 
   // ---- A card ----------------------------------------------------------
 
-  const copyToBuilder: MenuItem = { id: 'copy-to-builder', label: words.menuCopyToBuilder }
-
-  /** Spec 002, "Menus now". Make This the Lead is for an option that can
-      lead: not in a past opportunity, and not a cancelled itinerary (UX
-      round 1, 2026-12-08, row 2c). Its handle cannot take it to the top
-      either (row 16b). */
+  /** A card's three dots: in this order, only the items that apply to the
+      card (spec 006, section 8).
+      Mark as Confirmed is for a proposal that is not Confirmed or Cancelled.
+      Make This the Lead is for any card that is not the lead and not
+      cancelled, a proposal included; not in a past opportunity, as before
+      (spec 002, "Menus now").
+      The three move items are for a current opportunity, and each is there
+      only when its move can be made: not at the end of the order it moves
+      toward, and never a move that would leave a cancelled card at the top
+      (row 1d). So a cancelled card has no Move to Top, and the top card has
+      no Move Down while the card under it is cancelled.
+      Duplicate Itinerary is not on a proposal, as before. */
   const menuOf = (itinerary: Itinerary, index: number): MenuItem[] => {
-    const copies: MenuItem[] = [{ id: 'duplicate', label: words.menuDuplicate }, copyToBuilder]
-    const offered = index > 0 && opportunity.group === 'current' && canLead(itinerary)
-    return offered ? [{ id: 'make-lead', label: words.menuMakeLead }, ...copies] : copies
+    const items: MenuItem[] = []
+    if (canMarkConfirmed(itinerary)) items.push({ id: 'mark-confirmed', label: words.menuMarkConfirmed })
+    if (isCurrent && itinerary.id !== opportunity.leadId && canLead(itinerary)) {
+      items.push({ id: 'make-lead', label: words.menuMakeLead })
+    }
+    if (isCurrent) {
+      if (canMoveTo(opportunity, itinerary.id, 0)) items.push({ id: 'move-top', label: words.menuMoveTop })
+      if (index > 0 && canMoveTo(opportunity, itinerary.id, index - 1)) {
+        items.push({ id: 'move-up', label: words.menuMoveUp })
+      }
+      if (index < cards.length - 1 && canMoveTo(opportunity, itinerary.id, index + 1)) {
+        items.push({ id: 'move-down', label: words.menuMoveDown })
+      }
+    }
+    if (!isProposal(itinerary)) items.push({ id: 'duplicate', label: words.menuDuplicate })
+    items.push({ id: 'copy-to-builder', label: words.menuCopyToBuilder })
+    return items
   }
 
-  const onMenu = (itinerary: Itinerary) => (id: string) => {
+  /** Move Up and Move Down do what dragging the card one place does; Move to
+      Top what dragging it to the top does (spec 006, section 8). */
+  const onMenu = (itinerary: Itinerary, index: number) => (id: string) => {
     if (id === 'copy-to-builder') onLeave('copy-to-builder')
-    // The same change as dragging the card to the top (spec 002).
-    else if (id === 'make-lead') move(itinerary, 0)
+    else if (id === 'mark-confirmed') onAction(itinerary, 'mark-confirmed')
+    else if (id === 'make-lead') onAction(itinerary, 'make-lead')
+    else if (id === 'move-top') move(itinerary, 0)
+    else if (id === 'move-up') move(itinerary, index - 1)
+    else if (id === 'move-down') move(itinerary, index + 1)
     else if (id === 'duplicate') onAction(itinerary, 'duplicate')
   }
 
@@ -488,119 +498,204 @@ export function ItineraryList({ opportunity, onAction, onMove, goneTo, onLeave }
     } satisfies Partial<ItineraryCardProps>
   }
 
-  /** The handle of a card: the same one on a lead, an option and a proposal.
-      Only what the arrow keys do differs: a lead or an option is given its
-      place in the order (`index`), a proposal has none. */
-  const handleOf = (itinerary: Itinerary, index?: number) => (
+  /** The handle of a card: the same one on every card. */
+  const handleOf = (itinerary: Itinerary, index: number) => (
     <ItineraryCardHandle
       id={handleId(itinerary.id)}
       label={words.handle(itinerary.name)}
       title={words.handleTitle}
       onPointerDown={onHandlePointerDown(itinerary)}
       onPointerMove={onHandlePointerMove}
-      onPointerUp={onHandlePointerUp(itinerary)}
+      onPointerUp={onHandlePointerUp(itinerary, index)}
       onPointerCancel={onHandlePointerLost}
       onLostPointerCapture={onHandlePointerLost}
-      onKeyDown={index === undefined ? onProposalKeyDown(itinerary) : onHandleKeyDown(itinerary, index)}
+      onKeyDown={onHandleKeyDown(itinerary, index)}
     />
   )
 
-  /** A lead or an option card. With proposals under it, the joining line
-      starts from its left side (`joins`). */
-  const fullCard = (itinerary: Itinerary, { index, dimmed, landing, joins }: CardOptions) => {
-    const handle = canMove ? handleOf(itinerary, index) : undefined
+  /** The proposal of this itinerary that took its place: one that is the
+      lead and is Confirmed (spec 006, row 5d). None for any other itinerary. */
+  const replacementOf = (itinerary: Itinerary) =>
+    lead !== undefined && lead.parentId === itinerary.id && lead.status === 'Confirmed' ? lead : undefined
 
+  /** The tags after a card's name. What the card is comes first, where it
+      stands last, as the design file draws them: "Lead" on the lead,
+      wherever it is; "Proposal" on a proposal, unless it is the lead (row
+      4a); "Replaced by 881221" on an original whose proposal is the lead and
+      Confirmed (row 5d), with the proposal's name when it has no Booking
+      Reference; and "Favorite", the Tag/Favorite with its star, on the top
+      card (row 2a; Revision 2, row R9). */
+  const tagsOf = (itinerary: Itinerary, index: number) => {
+    const isLead = itinerary.id === opportunity.leadId
+    const replacement = replacementOf(itinerary)
+    const tags = [
+      isLead ? (
+        <Tag key="lead" variant="solid">
+          {words.tagLead}
+        </Tag>
+      ) : null,
+      !isLead && isProposal(itinerary) ? (
+        <Tag key="proposal" variant="outline">
+          {words.tagProposal}
+        </Tag>
+      ) : null,
+      replacement ? (
+        <Tag key="replaced" variant="outline">
+          {words.replacedBy(replacement.bookingReference ?? replacement.name)}
+        </Tag>
+      ) : null,
+      index === 0 ? (
+        <Tag key="favorite" variant="favorite" icon="tabler-star">
+          {words.tagFavorite}
+        </Tag>
+      ) : null,
+    ].filter((tag) => tag !== null)
+    // With none, the card draws no room for tags.
+    return tags.length > 0 ? tags : undefined
+  }
+
+  /** A small picture in a foot. Decorative: the itinerary's name is beside it. */
+  const smallPhotoOf = (itinerary: Itinerary) => (itinerary.photo ? <img src={itinerary.photo} alt="" /> : undefined)
+
+  /** A proposal's foot (spec 006, rows 4b to 4d): one row. On the left, the
+      way to its original: "Proposal for", or "Made from" once the proposal
+      is the lead, then the original's picture, name and Booking Reference,
+      its state when it is cancelled or inactive, and "Go to Original" with
+      an arrow to where the original stands. On the right, what changed in a
+      few words, which opens the before-and-after rows: the same rows as
+      before, worked out from the two itineraries. It starts closed and keeps
+      its own state. It takes the place of the "Changes from" heading the
+      card had (row 4e). */
+  const proposalFoot = (proposal: Itinerary, original: Itinerary, index: number) => {
+    const where = whereFrom(index, original)
+    const changed = changedInShort(original, proposal)
+    const state = original.status === 'Cancelled' ? words.cancelled : isInactive(original) ? words.inactive : undefined
+    const relation = proposal.id === opportunity.leadId ? words.madeFrom : words.proposalFor
+    // The link's name for a screen reader starts with the words seen on it (Revision 1, row R4).
+    const seen = [relation, original.name, original.bookingReference, state].filter(Boolean).join(' ')
     return (
-      <ItineraryCard
-        {...shownOf(itinerary)}
-        className={joins ? 'cp-join cp-join--from' : undefined}
-        variant={index === 0 ? 'lead' : 'option'}
-        tags={index === 0 ? <Tag variant="solid">{words.tagLead}</Tag> : undefined}
-        handle={handle}
-        state={dimmed ? 'dragging' : undefined}
-        landing={landing}
-        landingLabel={index === 0 ? words.dropToLead : undefined}
-        actions={
-          <>
-            {eye(itinerary)}
-            {editItinerary(itinerary)}
-            <Menu
-              kind="actions"
-              trigger="icon"
-              align="end"
-              label={<Icon name="more" />}
-              ariaLabel={words.moreActionsFor(itinerary.name)}
-              items={menuOf(itinerary, index)}
-              onSelect={onMenu(itinerary)}
-            />
-          </>
-        }
+      <ProposalFoot
+        relation={relation}
+        originalPhoto={smallPhotoOf(original)}
+        originalName={original.name}
+        originalReference={original.bookingReference}
+        originalState={state}
+        goToWords={words.goToOriginal}
+        direction={where.direction}
+        onGoTo={() => onGoTo(original.id)}
+        goToLabel={spoken(words.goToOriginalFor(seen, words.goToOriginal, where.word))}
+        summary={`${changed.nights}${words.changedJoin}${changed.price}`}
+        summaryNote={words.onPrice(formatMoney(original.sellPrice))}
+        showLabel={words.showChanged}
+        hideLabel={words.hideChanged}
+        rows={changeRows(original, proposal)}
+        wasWord={words.changeWas}
+        nowWord={words.changeNow}
+        openRequest={wentFromList[proposal.id]}
       />
     )
   }
 
-  /** A proposal: a full card of its own under its parent, with the same
-      things an option shows, each its own value, and its own eye. It adds
-      the Proposal tag and, at its foot, what it changes from its parent,
-      worked out from the two itineraries so the table always agrees with the
-      card above it. Its parent's eye does not fade it.
-      Trial, owner 2026-12-09 (F-39; spec 002, rows 18a and 18b): it is drawn
-      as the card's Option variant, because the card draws a handle strip on
-      Lead and Option only. That gives it the strip and the handle, the same
-      left edge and the full width, and takes away the Proposal variant's
-      indent and bent tail. The small gap above it and the line to its parent
-      are the page's (the `cp-join` classes, in ClientPage.css). In a past
-      opportunity it has no handle, like every card there. Move this into
-      ItineraryCard once the owner confirms the look. */
-  const proposalCard = (
-    proposal: Itinerary,
-    parent: Itinerary,
-    how: { dimmed: boolean; landing?: 'after'; joinsOn: boolean },
-  ) => (
+  /** One proposal in its original's list (row 5b): its picture, its name,
+      and under it its status, Booking Reference, nights and price against
+      the original, then an arrow to where it stands. A proposal made
+      inactive reads "Inactive" where its status would be, so the line says
+      why it is not counted as open (row 5e). */
+  const listedProposal = (proposal: Itinerary, original: Itinerary, index: number): ProposalListItem => {
+    const where = whereFrom(index, proposal)
+    const changed = changedInShort(original, proposal)
+    const status = isInactive(proposal) && proposal.status !== 'Cancelled' ? words.inactive : proposal.status
+    const line = [status, proposal.bookingReference, changed.nights, changed.price].filter(Boolean).join(words.proposalJoin)
+    return {
+      id: proposal.id,
+      photo: smallPhotoOf(proposal),
+      name: proposal.name,
+      detail: line,
+      direction: where.direction,
+      // For a screen reader: the name and the line that are seen, then where
+      // the proposal is (Revision 1, rows R4 and R5).
+      label: spoken(words.listedProposalFor(proposal.name, line, where.word)),
+    }
+  }
+
+  /** An original's foot (spec 006, rows 5a to 5f): its proposals, each a
+      button that goes to that card, in the order they stand in the list.
+      First the ones that are not the lead, under the count of the open ones:
+      "2 open proposals", or "No open proposals" when every one is cancelled
+      or inactive. Then the one that is the lead, under a heading of its own:
+      "1 accepted, now the lead" when it is Confirmed, "Now the lead" when it
+      is not. An itinerary with no proposals has no foot. */
+  const originalFoot = (original: Itinerary, index: number) => {
+    const proposals = proposalsOf(opportunity, original.id)
+    if (proposals.length === 0) return undefined
+    const others = proposals.filter((proposal) => proposal.id !== opportunity.leadId)
+    const nowLead = proposals.find((proposal) => proposal.id === opportunity.leadId)
+    const open = others.filter((proposal) => isOpenProposal(opportunity, proposal)).length
+    const groups: ProposalListGroup[] = []
+    if (others.length > 0) {
+      groups.push({
+        heading: open > 0 ? words.openProposals(open) : words.noOpenProposals,
+        items: others.map((proposal) => listedProposal(proposal, original, index)),
+      })
+    }
+    if (nowLead) {
+      groups.push({
+        heading: nowLead.status === 'Confirmed' ? words.acceptedNowLead : words.nowTheLead,
+        items: [listedProposal(nowLead, original, index)],
+      })
+    }
+    return <ProposalList groups={groups} onGoTo={goToListed} />
+  }
+
+  /** What joins a card to another: a proposal names its original, an
+      original lists its proposals. Any other card has no foot. */
+  const footOf = (itinerary: Itinerary, index: number) => {
+    const original = originalOf(opportunity, itinerary)
+    return original ? proposalFoot(itinerary, original, index) : originalFoot(itinerary, index)
+  }
+
+  /** One card. The lead has the card's Lead variant, with its dark green
+      strip, wherever it stands (spec 006, row 3a); every other card, a
+      proposal included, is the Option variant. The top card is the favorite
+      and has the favorite's orange edge; it goes by place, so it follows
+      whichever card stands there after a move (row 2a; Revision 2, row R9).
+      In a current opportunity with more than one card each has its handle
+      and moves alone (row 1b). */
+  const card = (itinerary: Itinerary, index: number) => (
     <ItineraryCard
-      {...shownOf(proposal)}
-      className={[
-        'cp-join cp-join--to',
-        how.joinsOn ? 'cp-join--on' : null,
-        isInactive(proposal) ? 'cp-join--faded' : null,
-      ]
-        .filter(Boolean)
-        .join(' ')}
-      variant="option"
-      tags={<Tag variant="outline">{words.tagProposal}</Tag>}
-      handle={opportunity.group === 'current' ? handleOf(proposal) : undefined}
-      changes={
-        <ChangeList
-          title={words.changesFrom(parent.name)}
-          // A proposal is a branch of its parent (spec 004, section 3b).
-          icon="branch"
-          rows={changeRows(parent, proposal)}
-          wasWord={words.changeWas}
-          nowWord={words.changeNow}
-        />
+      {...shownOf(itinerary)}
+      variant={itinerary.id === opportunity.leadId ? 'lead' : 'option'}
+      favorite={index === 0}
+      tags={tagsOf(itinerary, index)}
+      handle={canMove ? handleOf(itinerary, index) : undefined}
+      foot={footOf(itinerary, index)}
+      state={drag?.id === itinerary.id ? 'dragging' : undefined}
+      // The landing place after the very last card is drawn under it.
+      landing={
+        landingSlot === index ? 'before' : landingSlot === cards.length && index === cards.length - 1 ? 'after' : undefined
       }
-      state={how.dimmed ? 'dragging' : undefined}
-      landing={how.landing}
+      // Only the top place has words: a card dropped there is the favorite (row 2b).
+      landingLabel={index === 0 ? words.dropToFavorite : undefined}
       actions={
         <>
-          {eye(proposal)}
-          {editItinerary(proposal)}
+          {eye(itinerary)}
+          {editItinerary(itinerary)}
           <Menu
             kind="actions"
             trigger="icon"
             align="end"
             label={<Icon name="more" />}
-            ariaLabel={words.moreActionsFor(proposal.name)}
-            items={[copyToBuilder]}
-            onSelect={onMenu(proposal)}
+            ariaLabel={words.moreActionsFor(itinerary.name)}
+            items={menuOf(itinerary, index)}
+            onSelect={onMenu(itinerary, index)}
           />
         </>
       }
     />
   )
 
-  /** What every card's list item has so the changelog can go to it. The one
-      gone to can hold focus, and has the itinerary's name for a screen reader. */
+  /** What every card's list item has so the page can go to it. The one gone
+      to can hold focus, and has the itinerary's name for a screen reader. */
   const placeOf = (itinerary: Itinerary) => ({
     id: cardId(itinerary.id),
     ...(goneTo?.itineraryId === itinerary.id
@@ -608,40 +703,50 @@ export function ItineraryList({ opportunity, onAction, onMove, goneTo, onLeave }
       : null),
   })
 
-  /** An itinerary and the proposals under it, one list item each. They go
-      everywhere together, up and down the order. */
-  const block = (itinerary: Itinerary, index: number) => {
-    const proposals = proposalsOf(opportunity, itinerary.id)
-    // Dragged by its own handle, a card takes its proposals with it; a
-    // proposal dragged by its own goes alone.
-    const dimmed = drag?.id === itinerary.id
-    // The landing place after the very last card is drawn under the last
-    // thing in the order: the last card's last proposal, when it has one.
-    const landsAfter = landingSlot === cards.length && index === cards.length - 1
-    return [
-      <li key={itinerary.id} data-cp-block={itinerary.id} {...placeOf(itinerary)}>
-        {fullCard(itinerary, {
-          index,
-          dimmed,
-          landing: landingSlot === index ? 'before' : landsAfter && proposals.length === 0 ? 'after' : undefined,
-          joins: proposals.length > 0,
-        })}
-      </li>,
-      ...proposals.map((proposal, at) => (
-        <li key={proposal.id} data-cp-block={itinerary.id} {...placeOf(proposal)}>
-          {proposalCard(proposal, itinerary, {
-            dimmed: dimmed || drag?.id === proposal.id,
-            landing: landsAfter && at === proposals.length - 1 ? 'after' : undefined,
-            joinsOn: at < proposals.length - 1,
-          })}
-        </li>
-      )),
-    ]
-  }
-
   return (
     <div className="cp-itins" ref={rootRef} data-dragging={isDragging ? '' : undefined}>
-      <ItineraryCards label={opportunity.name}>{cards.map((itinerary, index) => block(itinerary, index))}</ItineraryCards>
+      {/* The line above the list (spec 006, section 6): who the client sees
+          first, who the lead is, and how many proposals are open. Since
+          Revision 2 (rows 6d and R11) it stands in a Banner, which sets it in
+          its own paragraph in the text colour; the words between the names
+          are marked quiet here, and the names and the count are heavier. The
+          lead's name is a Button/Inline that goes to the lead's card; the
+          span round it gives it the weight of the other names (Revision 1,
+          row R3). With no lead, or no open proposals, that part is left out.
+          An empty opportunity has no list and so no banner. */}
+      {cards.length > 0 ? (
+        <Banner className="cp-summary">
+          <span className="cp-summary__quiet">{words.seesFirst}</span>{' '}
+          <span className="cp-summary__name">{cards[0].name}</span>
+          {lead ? (
+            <>
+              <span className="cp-summary__quiet">
+                {words.summaryJoin}
+                {words.tagLead}
+              </span>{' '}
+              <span className="cp-summary__name">
+                <Button variant="inline" onClick={() => onGoTo(lead.id)}>
+                  {lead.name}
+                </Button>
+              </span>
+            </>
+          ) : null}
+          {openProposalCount > 0 ? (
+            <>
+              <span className="cp-summary__quiet">{words.summaryJoin}</span>
+              <span className="cp-summary__name">{words.openProposals(openProposalCount)}</span>
+            </>
+          ) : null}
+        </Banner>
+      ) : null}
+
+      <ItineraryCards label={opportunity.name}>
+        {cards.map((itinerary, index) => (
+          <li key={itinerary.id} data-cp-block={itinerary.id} {...placeOf(itinerary)}>
+            {card(itinerary, index)}
+          </li>
+        ))}
+      </ItineraryCards>
 
       {/* Where a moved card has landed, in words, for a screen reader. */}
       <p className="cp-hidden" aria-live="polite" aria-atomic="true">
@@ -668,16 +773,10 @@ export function ItineraryList({ opportunity, onAction, onMove, goneTo, onLeave }
           }
         >
           <ItineraryCard
-            variant={draggedIndex === 0 ? 'lead' : 'option'}
+            variant={dragged.id === opportunity.leadId ? 'lead' : 'option'}
             level={3}
             name={dragged.name}
-            tags={
-              draggedIndex === 0 ? (
-                <Tag variant="solid">{words.tagLead}</Tag>
-              ) : draggedProposal ? (
-                <Tag variant="outline">{words.tagProposal}</Tag>
-              ) : undefined
-            }
+            tags={tagsOf(dragged, draggedIndex)}
             status={<StatusWord itinerary={dragged} />}
             inactive={isInactive(dragged)}
             state="lifted"

@@ -15,7 +15,9 @@ The app imports from here as `@ds`, for example `import '@ds/fonts.css'`, `impor
 
 - **The client's ROW components kit** (`project/sources/2026-12-01-round-2/3 ROW Components Kit.html`) is the source of the look since the owner's decision of 2026-12-03. Its colours, type roles, corners, shadows, spacing steps, control sizes and motion times are in `tokens.css` under clear names, each marked "kit".
 - **One value is added beside the kit's:** the amber of the warning icon, `--color-icon-warning` #B78415 (owner, 2026-12-10). The kit's amber #D59918 is too light for a mark on a white card (2.50 : 1); this is the same amber, darker (3.32 : 1). The kit's amber stays where the kit uses it: the status dot and the flag's edge.
+- **A second value is added beside the kit's:** a pale orange, `--color-orange-pale` #FFF1E6 (2026-12-17), the fill of Tag/Favorite. The owner chose "Pale orange fill" (ledger F-75); the kit has no pale orange, and the figure is the lead's judgment: the kit's Vivid orange #FF6E00 mixed 90% with white, as light as the kit's pale amber. The owner can overrule it; two other figures are on Tag's page.
 - **One value is kept against the kit:** muted text, `--color-text-secondary`, stays #76695C (owner, 2026-11-27 and again 2026-12-03). The kit's Text muted #928272 measures 3.71 : 1 on Paper, 3.45 : 1 on Page and 3.16 : 1 on Sand 80; small text needs 4.5. #928272 is still used where the kit uses it for things that are not text: an icon (`--color-icon`), the edge of a field, the words of a control that cannot be used. (The icon of a round icon button that cannot be used is Sand 20 since 2026-12-08, `--color-icon-disabled`.)
+- **One shape is changed against the kit:** Button/Text is fully round (`--radius-full`) since 2026-12-17, as every other button; the kit draws it with 8 px corners (owner, ledger F-79). No token changed: `--radius-mid` is still 8 for the parts that read it.
 - **Earlier choices of the owner (2026-11-27) stay where the kit gives no value:** the field, the dialog's shade, the notice, the failed block's edge.
 - **Wireframe version 2** gives a few sizes (the width of a dialog, the heights of the loading blocks). Its look is never used.
 - **The fonts are stand-ins.** Athelas and Atyp Display are licensed and no files were supplied. The kit itself stands Crimson Pro in for Athelas and Hanken Grotesk in for Atyp Display, from Google Fonts; `fonts.css` does the same. The two family tokens name the real font first, so a computer that has it installed shows it. Swapping the two tokens, or the one line in `fonts.css`, swaps the fonts everywhere.
@@ -51,6 +53,79 @@ The app imports from here as `@ds`, for example `import '@ds/fonts.css'`, `impor
 | `--easing-standard` | ease-out | The kit gives no easing. Waits for the motion phase. |
 
 Three names left this list on 2026-12-04, because the decision of that day (audit round 1, taken on the lead's judgment under the owner's "no gates" for round 2) gives their values: `--color-surface-handle-option-hover` (now Sand 20), `--color-tail` (now #928272) and `--size-proposal-indent` (then 70). The owner has not chosen the first two in person and can overrule them. `--size-proposal-indent` is the owner's since 2026-12-05: the width of the handle strip, 32 (it reads `--size-handle`, which is still `TEMPORARY`).
+
+## What was added on 2026-12-17: a taller text button
+
+For the owner's choice of that day on audit point 1 (ledger F-80; spec 005, Revision 6, row R22): of four options, "A, changelog only" (decisions.md, 2026-12-17).
+
+- **Button:** `size="medium"` is allowed on Button/Text as well as Button/Primary. Button/Text/Medium is 34 px tall (`--size-control-medium`), the height of Button/Outline and Button/Primary/Medium, so that in a changelog entry the round hover fill of Go to Itinerary and Go to Proposal is as tall as See Changes and Make This the Lead beside them. Its side padding (8, the owner's "Keep 8 px" of the same day), words (13 / 500), round corners, colours, hover fill (Sand 80), focus ring and unavailable look are Button/Text's own. Not a kit size.
+- **By adding only.** One rule in `Button.css`, and the type in `Button.tsx`. No token was added or changed. A Button/Text that does not pass `size` is drawn as before, 32 px, on every page.
+- **The area that answers a press, by calculation:** 44 px tall (5 px above and below the 34), and at least 44 px wide, as Button/Text.
+- **Contrast: no figure changed,** as no colour did. The words are dark green: 13.34 : 1 on Paper, 11.36 : 1 on the Sand 80 hover fill (Button's page).
+- **What uses it:** nothing yet. The builder puts it on the two changelog buttons after this; no other text button takes it.
+- **Not seen:** no browser was started for this change.
+
+## What changed on 2026-12-17: the text button is fully round
+
+For the owner's words of that day (ledger F-79): "The buttons should have fully rounded corners… It has to be fully rounded corners 100%". Asked whether only Go to Itinerary or every text button, the owner chose "All seven" (decisions.md, 2026-12-17). The owner was told first that this departs from the kit's "text 32 with 8 corners".
+
+- **Button/Text:** its corners are `--radius-full`, where they were `--radius-mid` (8 px). In `Button.css` the corner the variant set for itself was taken out, so it has the base rule's, as Primary, Soft, Outline and Icon do. No other rule of the button changed.
+- **As it was:** its height (32), side padding (8), words, colours, hover fill (Sand 80), focus ring, press area (44 by at least 44), and its unavailable look. At rest it has no fill and no edge, so the round ends show only in the hover fill and the focus ring.
+- **No token was added and none moved. No prop changed.** Only the comment on `--radius-mid` in `tokens.css` says that Button/Text no longer reads it.
+- **Contrast: no figure changed,** as no colour did.
+- **What uses it:** on the client page, Go to Itinerary and Go to Proposal (changelog), Edit (Booking Team), + Build New Itinerary (empty opportunity), + New Opportunity (empty client) and Cancel (rename); on Client Details, Back to Opportunities; inside the system, the Notice's action and Menu's `text` trigger (on no page today). No page restyles the button, so all of them change with no change in `app/`. The components page and specimens 01, 02 and 04 to 07 load `Button.css` too, so a text button on them is round as well; specimen 04, a record of the choice of 2026-11-27, shows three.
+- **Left as they were, with 8 px corners:** Menu items, fields, FoldToggle, Group's toggle, the top bar's buttons, the Banner, and the buttons of a ProposalFoot and a ProposalList. They are not Button/Text. Button/Inline keeps its 4 px focus corners.
+- **Not seen:** no browser was started for this change. See the known gap on Button's page about the 8 px of side padding inside a round fill.
+
+## What changed on 2026-12-17: smaller words in a proposal's foot and in an original's list
+
+For the owner's words of that day, with a proposal's foot selected (ledger F-78): "Can we make the font sizes smaller, match the cost summary, sale price, and collapsible, so we can put more information in this row?" Asked, the owner chose "Same sizes as that row" and "Also the original's list" (decisions.md, 2026-12-17; spec 006, Revision 3, rows R12 and R13).
+
+- **ItineraryCard/ProposalFoot:** every word of its row is 12 px at the caption's line height (`--font-size-caption`, `--line-height-caption`), the size of the Cost Summary's title row. They were 14 px (`--font-size-body`, `--line-height-body`). A Status passed as the original's state takes the row's size.
+- **ItineraryCard/ProposalList:** the list's own size is 12 px where it was 14. Only a proposal's name was 14; the heading and the muted line were 12 already.
+- **As they were:** weights, colours, letter spacing, the icons and arrows, the two small pictures, gaps and paddings, the 44 px of each button, and the list of changes that opens under the foot (ChangeRows, 14 px).
+- **No token was added and none moved. No prop changed.** Two existing tokens are read in two more places.
+- **Contrast: no figure changed,** as no colour did; 12 px text needs the same 4.5 : 1 as 14 px, and every pair of words in the two parts is above it (the figures are on ItineraryCard's page).
+- **Not seen:** no browser was started for this change. The widths noted on ItineraryCard's page and on the components page for a ProposalFoot were measured at 14 px and have not been measured again.
+- **What uses these files:** one screen, the client page. It restyles neither part, so both are smaller there with no change in `app/`.
+
+## What was added on 2026-12-17: the banner above the list
+
+For the owner's words of that day, with the line above the list selected and a picture attached (ledger F-76): "Let's make this into a more prominent notification container. Something similar in this design, attached PNG." Asked, the owner chose "Amber, as the picture", "No title" and "Keep the link, no buttons" (decisions.md, 2026-12-17; spec 006, row 6d and Revision 2, row R10).
+
+- **New component: Banner** (`components/Banner/`), one variant, **Banner/Amber**: a block as wide as the place it is put in, in the kit's amber flag colours (pale amber fill, 1 px amber edge), 8 corners, an info icon at the start and then the words, which can hold a Button/Inline. It takes its words, an optional `tone` (amber is the only one) and a `className`. No title, no menu, no action button.
+- **Icon:** one more name from Tabler, `tabler-info-circle`. 35 names now. Copied unchanged from Tabler Icons v3.58.0 (MIT), in Tabler's line of 2. The Banner draws it; it is for nothing else.
+- **No new token, and no token moved.** The Banner reads the amber flag's three colour names (`--color-flag-amber-fill`, `-edge`, `-text`), which until now only Flag read, and existing spacing, corner, type and size names.
+- **Picked by the keeper, as the lead's brief asked, not by the owner:** the corner (8, the picture's is about 6), the room inside the edge (14 all round), the icon's size (15) and its colour (the amber flag's text colour, #4A3200, which is the picture's own), and the 4 between the icon and the words. The picture's figures and the other steps near each pick are on Banner's page under "The keeper's picks".
+- **Measured, from the token values, on the fill #FFF3D9:** the words 18.38 : 1; the muted words the line uses 4.83 : 1 (small text needs 4.5); Button/Inline's words and underline 18.38 : 1, and 9.53 : 1 under the pointer; its focus ring 12.12 : 1; the info icon 10.92 : 1 (a mark needs 3). Nothing failed, so no colour was swapped. The edge is 2.27 : 1 against the fill, 2.32 : 1 against the page colour and 2.50 : 1 against white; the fill against the page colour is 1.02 : 1: on the page it is the edge that draws the block.
+- **Reported, not decided:** the picture's words are in the amber flag's text colour, where the line keeps the text colour and the muted text colour it has today, as the brief asks. It is on Banner's page under "Known gaps".
+- **By adding only.** Flag, Notice, Tag, ItineraryCard and every existing token are as they were.
+- **What uses these files:** no screen yet. The client page draws the line as a plain paragraph until the builder puts it in a Banner (spec 006, row R11).
+
+## What was added on 2026-12-17: the favorite in orange
+
+For the owner's words of 2026-12-16, with the favorite card selected (ledger F-75): "All favorite itineraries should have an orange border, and the favorite chip needs to have orange icons and be more prominent than other chips." Asked on 2026-12-17, the owner chose "Pale orange fill" and "1 px" (decisions.md, 2026-12-17; spec 006, Revision 2, rows R7 and R8).
+
+- **Tag:** a fourth variant, **Tag/Favorite** (`variant="favorite"`): Tag/Outline's pill at the same size, padding, font and weight, filled pale orange, with a 1 px edge in the kit's orange and its icon in the kit's orange. The words stay the tag's dark green.
+- **ItineraryCard:** a new prop, `favorite`. The card's 1 px edge is the kit's orange in place of the grey line, at rest, under the pointer and with the focus inside; no wider, so nothing moves. On a faded card the orange edge is faded as the grey one is.
+- **One new token:** `--color-orange-pale`, #FFF1E6, next to `--color-orange`. **Not a kit value, and its figure is the lead's judgment, not the owner's pick:** orange mixed 90% with white. It is not tagged `TEMPORARY`, as the owner's choice of a pale orange fill is in `project/decisions.md`; the owner has not seen the figure and can overrule it. Only Tag reads it.
+- **Measured, from the token values:** the tag's dark green words on the pale orange **12.06 : 1** (small text needs 4.5); a muted word on it, on a faded card, 4.81 : 1; the tag's orange edge and orange star on it **2.54 : 1**; the card's orange edge 2.81 : 1 against the white card and 2.61 : 1 against the page colour, and faded 1.88 : 1 and 1.80 : 1. A mark or a part needs 3 : 1: **the orange edge of the tag, its star and the card's orange edge are all under it.** None is the only sign of the favorite: the word "Favorite" is.
+- **By adding only.** No existing token moved. A tag that is not `favorite` and a card that does not pass `favorite` are drawn as before. Tag/Outline, Tag/Solid and Tag/Label were not touched.
+- **Reported, not decided:** the copy of a card that follows the pointer while dragging keeps the hover green, favorite or not; a Tag/Favorite on a faded card keeps its fill, edge and star. Both are on the components' pages under "Known gaps".
+- **What uses these files:** one screen, the client page. It still passes Tag/Outline and no `favorite`, so it draws as before until the builder changes it (spec 006, row R9).
+
+## What was added on 2026-12-16: linked proposals on the itinerary card
+
+For the owner's request that day: "Can we integrate those [flows] and those designs into our itinerary interactions and change the design and the flows accordingly?" (spec 006, Version A of the design file the client picked).
+
+- **Icon:** four more names from Tabler, `tabler-star`, `tabler-arrow-up`, `tabler-arrow-down`, `tabler-link`. 34 names now. Copied unchanged from Tabler Icons v3.58.0 (MIT), in Tabler's line of 2.
+- **Tag:** `icon`, an icon before the words: the star before "Favorite".
+- **ItineraryCard:** `foot`, a place at the very end of the card, and two new parts to put in it. `ProposalFoot` (`components/ItineraryCard/ProposalFoot.tsx`): at a proposal's foot, a button that names its original and goes to it, and a button that opens what changed. `ProposalList` (`components/ItineraryCard/ProposalList.tsx`): at an original's foot, its proposals, each a button that goes to that card.
+- **Four new tokens,** for the two small pictures: `--size-thumbnail-link` (44) and `--ratio-thumbnail-link` (11 / 7) in a ProposalFoot; `--size-thumbnail-item` (54) and `--ratio-thumbnail-item` (3 / 2) in a ProposalList. The figures are the design file's (Version A, board A1). No existing size fits: the kit's tile is 52 and square, the card's own picture is 180. They are not tagged `TEMPORARY`, as the owner asked for the file's designs; the owner has not looked at the four figures one by one.
+- **By adding only.** No existing token moved. A card with no `foot`, a tag with no `icon`, and the 30 icons that were there are drawn as before. ChangeList and ChangeRows were not touched.
+- **Not added:** the outline on a card that was gone to. The client page already draws it with the system's focus ring (`data-cp-gone`), and spec 006 says to reuse it.
+- **Picked by the keeper, not chosen by the owner:** listed on ItineraryCard's page under "The keeper's picks".
+- **After the verifier's sheet (spec 006, Revision 1), the same day.** Row R3: **Button/Inline** (`variant="inline"`), a button inside a line of text, with the line's own type and colour and an underline; the client page had made one in its own stylesheet. A variant of Button, not a part of its own. Row R2: **the summary in a ProposalFoot wraps inside the card** where one of its parts is wider than the card (a narrow window with larger text); on a card with room nothing changes. No token was added for either.
 
 ## What changed on 2026-12-14: the rows of a ChangeList on their own, and a wider changelog panel
 
@@ -216,7 +291,7 @@ The design-system half of the fixes from the first audit of the round 2 client p
 
 | Group | Names | Note |
 |---|---|---|
-| Brand and neutral colour | `--color-green`, `-green-hover`, `-green-soft`, `-green-soft-hover`, `--color-page`, `--color-paper`, `--color-sand-80`, `-sand-40`, `-sand-20`, `--color-ink`, `--color-ink-muted`, `--color-line`, `--color-brown`, `--color-available`, `--color-on-request`, their `-on-photo` pair, `--color-amber-pale`, `-amber-soft`, `-amber-ink`, `--color-danger`, `--color-red-pale`, `-red-mid`, `-red-ink`, `--color-orange` | The kit's palette. Components do not use these directly. A few are held for the kit's sake and used by nothing yet (brown, the two on-photo colours, amber soft, orange). |
+| Brand and neutral colour | `--color-green`, `-green-hover`, `-green-soft`, `-green-soft-hover`, `--color-page`, `--color-paper`, `--color-sand-80`, `-sand-40`, `-sand-20`, `--color-ink`, `--color-ink-muted`, `--color-line`, `--color-brown`, `--color-available`, `--color-on-request`, their `-on-photo` pair, `--color-amber-pale`, `-amber-soft`, `-amber-ink`, `--color-danger`, `--color-red-pale`, `-red-mid`, `-red-ink`, `--color-orange`, `--color-orange-pale` (not a kit value; 2026-12-17) | The kit's palette. Components do not use these directly. A few are held for the kit's sake and used by nothing yet (brown, the two on-photo colours, amber soft, orange). |
 | Surface colour | `--color-surface-page`, `--color-surface`, `-raised`, `-fill`, `-panel`, `-hover`, `-selected`, `-disabled`, `-handle-lead`, `-handle-lead-hover`, `-handle-option`, `-handle-option-hover`, `--color-on-handle-lead`, `--color-scrim` | What a thing sits on. |
 | Semantic colour | `--color-text`, `-text-secondary`, `-text-disabled`, `-text-danger`, `--color-icon`, `--color-icon-disabled`, `--color-icon-warning`, `--color-border`, `-border-inner`, `-border-strong`, `-border-hover`, `-border-field`, `-border-kept-room`, `--color-action`, `-action-hover`, `-action-soft`, `-action-soft-hover`, `--color-on-action`, `--color-selected`, `--color-focus`, `--color-error`, `--color-success`, `--color-status-*`, `--color-flag-*`, `--color-tag-*`, `--color-tail`, `--color-landing` | What a colour is for. Components use these. |
 | Type | `--font-family-*`, `--font-weight-*` (400, 500, 600), `--font-size-*`, `--letter-spacing-*`, `--line-height-*` | The kit's roles: title 24 serif, name 18 serif, heading 18, sub heading 15, body 14, value 14, control 13, status 12.5, caption 12, tag 11.5, count 11, small capitals label 10. |

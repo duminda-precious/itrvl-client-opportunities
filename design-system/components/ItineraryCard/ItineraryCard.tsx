@@ -71,7 +71,7 @@ export type ItineraryCardProps = {
   level: 3 | 4
   /** The itinerary's name. */
   name: string
-  /** The Tags after the name: a Tag/Solid "Lead", a Tag/Label for the region ("Africa", "Rest of World"), a Tag/Outline "Proposal". */
+  /** The Tags after the name: a Tag/Solid "Lead", a Tag/Label for the region ("Africa", "Rest of World"), a Tag/Outline "Proposal", a Tag/Favorite "Favorite". */
   tags?: ReactNode
   /** Older: something drawn before the name. New work uses `tags`. */
   label?: ReactNode
@@ -101,8 +101,12 @@ export type ItineraryCardProps = {
   inactive?: boolean
   /** With `inactive`: a word or two drawn after the name as a Tag/Outline, for example "Inactive". Ignored when the card is not inactive. */
   inactiveLabel?: string
+  /** The card is the favorite: the top card of its list. Its 1 px edge is the kit's orange in place of the grey line, at rest, under the pointer and with the focus inside it; it does not turn to the hover green. The edge is no wider, so nothing moves. On an `inactive` card the orange edge is faded as the grey one is. On any variant. The card draws no word for it: the page passes the Tag/Favorite in `tags`. Left out, the card is exactly as it was. Since 2026-12-17 (owner, ledger F-75; spec 006, Revision 2, row R8). */
+  favorite?: boolean
   /** What a proposal changes from its parent: a ChangeList (the table of changes, in ChangeList.tsx beside this file), or one line of words. Drawn at the foot of the card, under the facts and costs, on any variant. */
   changes?: ReactNode
+  /** The card's foot: the last thing on the card, under the Cost Summary (and under `changes`, if both are given), behind a thin line. For what joins a proposal and its original: on a proposal a ProposalFoot (ProposalFoot.tsx beside this file), on an original a ProposalList (ProposalList.tsx). On any variant. Left out, the card is as it was. Since 2026-12-16 (owner; spec 006, sections 4 and 5). */
+  foot?: ReactNode
   /** The facts, on the left under the line. Since the decision of 2026-12-10 (spec 004, section 5) the client page passes none: the Booking Team has its own line (`bookingTeam`) and the Assigned Agent is not on the card. Left out or empty, no facts box is drawn at all, and no room is kept for it: the Cost Summary stands alone and takes the full width. */
   facts?: Fact[]
   /** The heading of the cost block, for example "Cost Summary". */
@@ -145,7 +149,9 @@ export function ItineraryCard({
   handle,
   inactive = false,
   inactiveLabel,
+  favorite = false,
   changes,
+  foot,
   facts,
   costTitle,
   costs,
@@ -196,6 +202,10 @@ export function ItineraryCard({
   // 2026-12-08; on the full form it was under the name). On the slim form that is directly
   // under the top line, as before.
   const changesBlock = changes ? <div className="ds-itinerary-card__changes">{changes}</div> : null
+  // The foot (since 2026-12-16; spec 006): a place of its own, not `changes`. `changes` is what a
+  // proposal changes; an original's list of its proposals is not that, and a ProposalFoot needs
+  // other room above and below it than a ChangeList does (see "The foot" in ItineraryCard.css).
+  const footBlock = foot ? <div className="ds-itinerary-card__foot">{foot}</div> : null
   // The word "Inactive" (from the page) after the name, as a Tag/Outline, on an inactive card only.
   const inactiveTag = inactive && inactiveLabel ? <Tag variant="outline">{inactiveLabel}</Tag> : null
 
@@ -204,6 +214,7 @@ export function ItineraryCard({
     `ds-itinerary-card--${variant}`,
     slim ? 'ds-itinerary-card--slim' : null,
     inactive ? 'ds-itinerary-card--faded' : null,
+    favorite ? 'ds-itinerary-card--favorite' : null,
   ]
     .filter(Boolean)
     .join(' ')
@@ -390,6 +401,7 @@ export function ItineraryCard({
             </div>
           ) : null}
           {changesBlock}
+          {footBlock}
         </div>
       </article>
       {landing === 'after' ? landingLine : null}

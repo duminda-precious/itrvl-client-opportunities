@@ -1,0 +1,67 @@
+/* Banner: a block as wide as the place it is put in, in the colours of the
+   kit's amber flag: the pale amber fill inside a 1px amber edge. An info
+   icon at the start, then the words. It sits on the page, so it has an edge
+   and no shadow (kit: "Things that sit on the page use a 1px line").
+
+   Owner, 2026-12-17 (ledger F-76; spec 006, row 6d and Revision 2, row R10),
+   after the picture project/sources/2026-12-17-F-76-banner-reference.png.
+   No title, no menu, no action button: an icon and the words only.
+
+   The sizes are the system's nearest to the picture's (measured on it):
+   corner 8 (the picture's is about 6), 14 inside the edge all round (the
+   picture's is 13 above and below, 15 at the start), the icon at 15 (the
+   picture's drawing is 12 across; at 15 this one's is 12.5), 4 between the
+   icon and the words (the picture's is 4).
+   Tokens only. */
+
+.ds-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  padding: var(--space-3-5);
+  border: var(--border-width) solid var(--color-flag-amber-edge);
+  border-radius: var(--radius-mid);
+  background: var(--color-flag-amber-fill);
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+/* Banner/Amber: the only tone. The three colours that make a tone. */
+.ds-banner--amber {
+  border-color: var(--color-flag-amber-edge);
+  background: var(--color-flag-amber-fill);
+}
+
+.ds-banner--amber .ds-banner__icon {
+  color: var(--color-flag-amber-text);
+}
+
+/* The icon stands in a box as tall as one line of the words, so it is level
+   with the first line however many lines the words run to. */
+.ds-banner__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: calc(var(--font-size-body) * var(--line-height-body));
+}
+
+/* The words: a paragraph that takes the rest of the width and wraps inside
+   it. A long name breaks inside itself rather than run out of a narrow
+   place. */
+.ds-banner__content {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* A name in the words is the system's medium weight, as in a Notice. */
+.ds-banner__content strong,
+.ds-banner__content b {
+  font-weight: var(--font-weight-medium);
+}

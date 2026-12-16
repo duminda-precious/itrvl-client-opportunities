@@ -2,6 +2,8 @@
 
 Phase 3 Flows, written 2026-11-27 by the flow designer. Nothing here is approved: the owner approves the maps and the MVP cut together at the Flow gate.
 
+Revised 2026-12-16 for Version A (F-74; spec 006): the names and the lists only. What changed is marked "2026-12-16" where it stands. The rest of this file is as written on 2026-11-27 and describes round 1.
+
 **What is mapped:** the opportunities layer on the client details page of the itrvl agent app (client, then opportunities, then itineraries). Desktop web, 1440 px wide, English only.
 
 **What is not mapped:** the trip builder, Edit Itinerary, the room modal, and the client portal. Where a journey leaves the client page, the map stops at the click and says so (`LEAVES PAGE`).
@@ -12,7 +14,7 @@ Phase 3 Flows, written 2026-11-27 by the flow designer. Nothing here is approved
 |---|---|---|
 | `01-see-a-clients-trips.md` | Open a client and see their opportunities, current and past | Brief flow 1 (fact #14); walkthrough U01 (fact #39) |
 | `02-work-inside-an-opportunity.md` | See the lead and the other versions; use the four actions that move here | Brief flow 2 (facts #15, #125, #151) |
-| `03-change-the-lead.md` | Make a different itinerary the lead | Brief flow 3 (fact #16); decision 2026-11-27 |
+| `03-change-the-lead.md` | Make a different itinerary the lead; and, since 2026-12-16, move a card and make it the favorite | Brief flow 3 (fact #16); decisions 2026-11-27, 2026-12-16; spec 006 |
 | `04-start-a-new-opportunity.md` | Create an opportunity from the client page | Brief flow 4 (fact #17); decision 2026-11-27 |
 | `05-edit-and-close-an-opportunity.md` | Rename it, change its Assigned Agent, and how it becomes past, closes or is deleted | Brief "Open for you to decide" 1, 3 and 4 (fact #21); fact #131; walkthrough U01 "Renaming a group" |
 | `06-copy-a-trip.md` | See where a copy went, as far as it shows on the client page | Brief flow 6 (facts #19, #139) |
@@ -21,6 +23,18 @@ Phase 3 Flows, written 2026-11-27 by the flow designer. Nothing here is approved
 | `mvp-cut.md` | Each step in or out of the first working wireframe, with the reason | |
 
 **Added 2026-12-08, round 3, not approved:** maps `08-` to `16-` and `brief-questions.md` cover the client's brief of 5 December ("opportunities and changing a confirmed ROW trip"). They are not listed above, and nothing else in this file was changed for them. Start at `08-tell-the-four-kinds-apart.md`.
+
+**Revised 2026-12-16 for Version A, not approved:** maps 03, 08, 10, 11, 12, 14 and 16 in full; in maps 02, 07 and 15 only the steps named at their top. Maps 09 and 13, `brief-questions.md` and `mvp-cut.md` were not revised and still describe the page before Version A. Three maps keep their file names and have new titles:
+
+| File | Title now | Where to follow |
+|---|---|---|
+| `03-change-the-lead.md` | Change the lead, and the favorite | Making any card the lead (part A); making a card the favorite (part B) |
+| `08-tell-the-four-kinds-apart.md` | Tell the four kinds apart | The favorite, the lead, a proposal, an original, a replaced original, the line above the list |
+| `10-start-a-change-from-the-confirmed-lead.md` | Start a change from a confirmed itinerary | Any confirmed itinerary as the start; where a new proposal lands is unknown |
+| `11-read-a-change-proposal.md` | Read a change proposal | Going from a proposal to its original and back (11.19 to 11.34) |
+| `12-make-a-paid-proposal-the-lead.md` | The client says yes to a proposal, and it becomes the lead | "Mark as Confirmed", the changelog's question, the original afterwards |
+| `14-several-proposals-under-one-lead.md` | Several proposals of one original | An original cancelled or made inactive (14.18, 14.19) |
+| `16-fix-a-wrong-lead-or-grouping.md` | Fix a wrong lead or a wrong grouping | A wrong favorite (16.20) |
 
 **Not mapped, listed only:** brief flow 5, "Start a trip in the builder" (pick the client, then the opportunity). Parked as open item O-17 by the decision of 2026-11-27. The maps touch it in one place: pressing Build New Itinerary inside an opportunity already tells the builder which client and which opportunity (step 2.11), so that route does not need the parked pick.
 
@@ -73,6 +87,18 @@ Three more labels are used in the step tables:
 
 An itinerary therefore carries two words at once, for example Lead and Quoted. The wireframes have to keep the two apart.
 
+**2026-12-16, Version A.** The row "its place in the opportunity" is history. What a card can carry now, beside its booking status (map 08, steps 8.15 to 8.21):
+
+| Mark | Which card | Source |
+|---|---|---|
+| **Favorite**, with a star | The top card of the list, whatever it is: "the itinerary the client sees first". Exactly one | Glossary 2026-12-16; spec 006, 2a |
+| **Lead**, with the dark strip | Any one card, chosen with "Make This the Lead". Not tied to a place | Decision 2026-12-16; spec 006, 3a |
+| **Proposal**, and "Proposal for [original]" at its foot | A changed copy of a confirmed itinerary that the client has not yet said yes to. Anywhere in the list | Glossary 2026-12-16; spec 006, section 4 |
+| A list of its proposals at its foot | An original: a confirmed itinerary a proposal was made from. No tag of its own | Spec 006, section 5 |
+| **Replaced by [Booking Reference]** | An original one of whose proposals is now the lead. It stays Confirmed | Decision 2026-12-16 |
+| **Inactive** | A state any card but a cancelled one can be in (the eye) | Decisions 2026-12-05, 2026-12-08 |
+| The status "Cancelled", faded | A cancelled itinerary. It cannot take the top place | Decision 2026-12-08; spec 006, 1d |
+
 Fixed rules that every map obeys (facts #22 to #25; decision 2026-11-27): every itinerary belongs to a client and an opportunity; an itinerary can't be moved to another opportunity; an opportunity stays active while any of its itineraries is in the future; clients never see opportunities.
 
 ## Names, used the same way everywhere
@@ -87,6 +113,22 @@ Fixed rules that every map obeys (facts #22 to #25; decision 2026-11-27): every 
 | Booking Agent | The agent shown on an itinerary card today | Today's label (fact #99). A different thing from Assigned Agent | |
 | Share Client Portal, Import Booking, Build New Itinerary, Edit Itinerary | Today's actions, kept word for word | Facts #86, #99 | |
 | Make this the lead | The action that changes the lead | Decision 2026-11-27 | |
+
+**2026-12-16, Version A.** Names added or changed. Each is used the same way in every revised map:
+
+| Name | Used for | Why this word | Not used |
+|---|---|---|---|
+| Lead | Unchanged in meaning. No longer "the first card": any card, told by its tag and strip | Decision 2026-12-16 | "The top card" for the lead |
+| Favorite | The top card of an opportunity's list: the itinerary the client sees first | Glossary 2026-12-16; the tag on the card | "Featured"; "the lead" for the top card |
+| Proposal | A changed copy of a confirmed itinerary that the client has not yet said yes to; a card of its own | Glossary 2026-12-16. The brief's "change proposal" is the same thing | "Branch"; "drawn under" its original |
+| Original | The confirmed itinerary a proposal was made from | Glossary 2026-12-16; the button "Go to Original" | "Parent"; "the lead" when the original is meant |
+| Option | An itinerary that is not the lead, not a proposal and not an original. The maps' word only; the page shows none (map 08, UN-27) | Maps 08 to 16 | |
+| Make This the Lead | The one action that changes the lead: in a card's menu, and on a "Client confirmed" entry in the changelog | Spec 005; spec 006, 3b | "Make this the lead" (the earlier spelling), dragging |
+| Mark as Confirmed | The menu action on a proposal that records the client's yes | Decision 2026-12-16; spec 006, section 9 | |
+| Move to Top (Favorite), Move Up, Move Down | The menu actions that move a card. Dragging by the handle does the same | Spec 006, section 8 | |
+| Go to Original | The button on a proposal that goes to its original's card | Spec 006, 4b | |
+| Proposal for, Made from, Replaced by | The words at a proposal's foot (the second when it is the lead), and the tag on a replaced original | Spec 006, 4b, 4c, 5d | "Changes from [name]" (the title row, gone from the card) |
+| Open proposal | A proposal that is not cancelled and not the lead; by the lead's judgment, also not inactive | Spec 006, 5a, 5e | |
 
 Labels the maps had to add, because no source gives one, are SAMPLE: New Opportunity, Rename, Make inactive, Make active, Delete, Make Lead, Create, Try Again, Undo, "No itineraries yet", "New copy". So is every example message written in quotes in maps 01 to 07 that has no fact number beside it, and every count in a heading such as "Current (2)". They are wording for the owner to settle, not decisions.
 
@@ -135,6 +177,42 @@ A step no source describes. Each is written out in full, with directions and a p
 
 O-25's first half (does a paid change proposal use the same control as a manual change of lead) stays open and is not mapped: change proposals are outside this project for now (decision 2026-11-27). Step 3.12 leaves room for it.
 
+**2026-12-16:** that paragraph is history. Change proposals are mapped (maps 08 to 16), and the answer is yes: a proposal becomes the lead with the same "Make This the Lead" as any card (map 03, step 3.18; map 12, step 12.11).
+
+### Unknowns changed or added on 2026-12-16 (Version A)
+
+The table above lists UN-01 to UN-26 as written on 2026-11-27. Maps 08 to 16 hold UN-27 to UN-71, each written out in its own map and not listed in this file. What Version A changed:
+
+| ID | The question | Map | State on 2026-12-16 |
+|---|---|---|---|
+| UN-12 | The order of itineraries | 02 | Settled: the designer's own order; the top card is the favorite |
+| UN-14 | What the old lead becomes | 03 | Settled: it keeps everything but the tag and strip, and stays where it is |
+| UN-15 | The lead made inactive, or cancelled | 03 | Half settled (inactive: it fades in place and stays the lead). A cancelled lead is still open; see UN-30 |
+| UN-16 | An inactive itinerary made the lead | 03 | Settled, as built: yes |
+| UN-17 | What the client sees: the favorite and the lead | 03 | Rewritten. For the client |
+| UN-27 | How each card names its kind | 08 | Revised: three more marks exist. For the owner |
+| UN-28 | What says "what's around it" before scrolling | 08 | Settled in part by the line above the list; the side menu is still open |
+| UN-29 | Which itineraries are "canceled" now | 08 | Revised: a replaced lead is no longer drawn as cancelled. For the client |
+| UN-31 | May a canceled itinerary be moved | 08 | Closed 2026-12-08: anywhere but the top |
+| UN-37 | Starting a change from something else | 10 | Settled in part: any confirmed itinerary makes a proposal. The other cases for the client |
+| UN-40 | Where the three states of a stay are shown | 11 | Revised for the foot row. For the owner |
+| UN-44 | How the designer is asked | 12 | Settled: by the "Client confirmed" entry in the changelog |
+| UN-45 | The way back to the question | 12 | Settled: the entry keeps its button |
+| UN-46 | When the replaced original becomes canceled | 12 | Rewritten. For the client |
+| UN-50 | What the new lead keeps | 12 | Settled in part |
+| UN-51 | An unconfirmed card made the lead over a confirmed one | 12 | Settled, as built: allowed |
+| UN-57 | Where the remaining proposals belong | 14 | Settled in part: with their original. What they are compared with afterwards is still open |
+| UN-60 | The order of proposals | 14 | Closed: the designer's order |
+| UN-61 | A long run of proposals | 14 | Revised. For the owner |
+| UN-70 | What may move between opportunities | 16 | One row revised: a proposal no longer moves with its original |
+| **UN-72** | A cancelled card at the top by another route | 03, step 3.30 | New. For the owner |
+| **UN-73** | Where a new proposal, or a copy, lands in the list | 10, steps 10.4, 10.16 | New. For the owner |
+| **UN-74** | "Mark as Confirmed": what it stands for, where it is offered, taking it back | 12, steps 12.23, 12.28, 12.29, 12.31 | New. For the client, then the owner |
+| **UN-75** | A proposal whose original is cancelled or set aside | 14, steps 14.18, 14.19; 11, steps 11.26, 11.27 | New. For the client |
+| **UN-76** | "Accepted", "Replaced by" and "Proposal for" where they may not fit | 12, steps 12.25 to 12.27; 14, step 14.21 | New. For the owner |
+| **UN-77** | The favorite at launch | 16, step 16.20 | New. For the client |
+| **UN-78** | A past opportunity under Version A | 03, steps 3.15, 3.28 | New. For the owner |
+
 ## Dead ends
 
 | ID | Where a person gets stuck | Way out | Map step |
@@ -150,6 +228,15 @@ O-25's first half (does a paid change proposal use the same control as a manual 
 | DE-09 | The client can't be found, or the agent may not open it | Given: a message with a way back (1.17) | 1.17 |
 | DE-10 | The designer leaves the builder without finishing | Given: nothing is created; the opportunity is as it was (2.12). If it was created empty first, see DE-04 | 2.12 |
 | DE-11 | The Assigned Agent no longer works here | Given only if anyone may reassign (UN-22). Otherwise **none** | 5.18 |
+
+**2026-12-16, Version A.** Dead ends DE-12 to DE-23 are in maps 09 to 16 and are not listed in this file. Changed or added:
+
+| ID | Where a person gets stuck | Way out | Map step |
+|---|---|---|---|
+| DE-17 | The question "make it the lead?" was left and cannot be found again | Given since spec 005: the changelog entry keeps its button until it is used | 12.6 |
+| DE-20 | Proposals never close, and now also stay when their original is cancelled | The eye only: an inactive proposal is listed but not counted as open. Open item | 14.14, 14.18 |
+| DE-24 | A proposal was marked as confirmed by mistake, and it is found after the notice has gone | **None on this page.** "Mark as Confirmed" has no opposite. Open item (UN-74) | 12.28 |
+| DE-25 | The favorite was changed by a slip and found later. Nothing records it | **Partial.** The line above the list and the star show the present favorite, and it can be moved back; nothing says what it was before or when it changed. Open item (O-127 a) | 3.31 |
 
 ## Comparable flows drawn on
 
@@ -174,6 +261,8 @@ Found with Mobbin `search_flows` (web) on 2026-11-27. Each preview is a few even
 | [Blue Apron, Setting an address as default](https://mobbin.com/flows/76c12608-5d9e-4786-9ce6-532c4b506e5f) | With one item, that item is the default | 2.18 |
 
 The research reports (`project/research/01` to `03`) were read in full and their examples are not repeated here.
+
+**2026-12-16:** the Link row above ("the default moves to the top of the list") is history: under Version A the lead stays where it is. The flows drawn on for Version A are cited in maps 03, 11 and 12; research report 04 (`project/research/04-linking-proposals-to-originals.md`) was read for the link between a proposal and its original.
 
 ## Behaviour checklist used
 

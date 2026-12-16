@@ -33,7 +33,9 @@ export type LogEntry = {
   mark: 'plain' | 'proposal' | 'lead'
   itineraryId: string
   name: string
-  /** The itinerary is a proposal today, whatever it was then. */
+  /** The itinerary is a proposal today, whatever it was then: it was made
+      from another itinerary and is not the lead. A proposal that is the lead
+      reads as the lead, on its card and here (spec 006, row 4a). */
   isProposal: boolean
   /** Made as a proposal: the name of the itinerary it was made from. */
   from?: string
@@ -75,11 +77,26 @@ function priceDifference(before: number, now: number): string {
   return `${difference > 0 ? '+' : '−'}${formatMoney(Math.abs(difference))}`
 }
 
-/** What a proposal changes from its parent, one row for each thing that
+/** What a proposal changes from its original, in a few words, for its foot
+    and for its line in its original's list (spec 006, rows 4d and 5b).
+    `nights`: "2 more nights", "1 fewer night" or "Same nights". `price`:
+    "+$7,080.00", "−$9,360.00" or "Same price". A word joiner (U+2060), which
+    is not seen, stands between the sign and the "$", so a line never breaks
+    there and leaves the sign without its amount. */
+export function changedInShort(original: Itinerary, proposal: Itinerary): { nights: string; price: string } {
+  const nights = proposal.nights - original.nights
+  const price = proposal.sellPrice - original.sellPrice
+  return {
+    nights: nights > 0 ? words.moreNights(nights) : nights < 0 ? words.fewerNights(-nights) : words.sameNights,
+    price: price === 0 ? words.samePrice : `${price > 0 ? '+' : '−'}\u2060${formatMoney(Math.abs(price))}`,
+  }
+}
+
+/** What a proposal changes from its original, one row for each thing that
     changed and only those, in the order spec 002 names them: Travelers,
     Nights, Dates, Stays (a row per stay added or removed), Sell Price with
-    the difference. For the proposal card's ChangeList, and for See Changes in
-    the changelog, so the two always agree (spec 005, section 4). */
+    the difference. For the rows a proposal's foot opens, and for See Changes
+    in the changelog, so the two always agree (spec 005, section 4). */
 export function changeRows(parent: Itinerary, proposal: Itinerary): ChangeListRow[] {
   const rows: ChangeListRow[] = []
   if (parent.travelers !== proposal.travelers) {
@@ -192,7 +209,7 @@ function entryOf(event: LogEvent, index: number, itinerary: Itinerary, opportuni
     at: event.at,
     itineraryId: itinerary.id,
     name: itinerary.name,
-    isProposal: isProposal(itinerary),
+    isProposal: isProposal(itinerary) && itinerary.id !== opportunity.leadId,
     facts: [],
     changes: [],
     rows: [],

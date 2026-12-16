@@ -260,3 +260,38 @@ From the verifier's second proof sheet and its supplement, 2026-12-14, on the bu
 The proposal's card, which now shares its table, measured the same as the last commit: 152 measurements at each of the three widths, no differences. Faded and folded was not compared.
 
 Two walk-throughs by an AI in the part of a travel agent: the first before Revision 1, the second before Revision 3. In the second, no task of the eight failed. What they left for the owner: O-111, O-116, O-118, O-120.
+
+## Revision 6, 2026-12-17
+
+R22 is the owner's (ledger F-80; audit point 1, open item O-162). **Approval:** the owner chose option A of four, "A, changelog only", on 2026-12-17 (decisions.md of that day). Asked again by the builder, the owner approved the revision for building and chose 34 px in every entry, including those where Go to is the only button, which grow 2 px: "Approve, build A" (2026-12-17; O-184, O-185). Line 1 was `built` before this revision.
+
+| # | Where | From | To |
+|---|---|---|---|
+| R22 | "Go to Itinerary" and "Go to Proposal" in an entry | Button/Text at its one size, 32 px tall, beside "See Changes" and "Make This the Lead" at 34 px (the 2 px shows only on hover) | Button/Text/Medium: 34 px tall, as the buttons beside it. Everything else as Button/Text: words 13 px at 500 in dark green, 8 px at its sides, fully round, no fill or edge at rest, a Sand 80 fill on hover, an area that answers a press at least 44 px. Only these buttons change; every other Button/Text on every page stays 32 px |
+
+**Components:** Button/Text gains a second size, Button/Text/Medium, 34 px tall (`--size-control-medium`), added by the system keeper before the build, as Button/Primary/Medium was for R19. Its side padding stays Button/Text's 8 px (decision 2026-12-17, "Keep 8 px").
+
+### Proof sheet, Revision 6 (2026-12-17)
+
+From the verifier, with the lead's look at the running page (the owner's server, port 5180) for row 7.
+
+| # | Row | Result | Evidence |
+|---|---|---|---|
+| 1 | Spec match (R22) | pass | Changelog.tsx 273–278: GoTo passes `size="medium"`, no condition; both labels; every entry |
+| 2 | 34 px, otherwise Button/Text; press area | pass, by calculation | Button.css 135–137 sets only the height (34); 8 px sides, 13 / 500, round, Sand 80 hover from the text rule; press area 44 × 44 at least |
+| 3 | Scope | pass | Changelog.tsx diff is the GoTo props only; no other Button/Text in `app/` has `size`; no token changed |
+| 4 | Type check and lint | pass | tsc exit 0; oxlint 0 warnings, 0 errors (app/src only) |
+| 5 | Docs name the source | pass | Button README, components page specimen, components README, design-system README, logs |
+| 6 | Type refuses medium on other variants | pass | compiled check: soft, outline, icon, inline refused |
+| 7 | On screen | pass in part (lead) | Every Go to measured 34 px on the open page, on the same centre line as See Changes; hovered, the Go to Proposal pill is as tall as See Changes. Not seen: Make This the Lead beside it (no entry offers it in the sample now), wrap at 368 px, focus ring at 34, 200% text |
+| 8 | Copy | pass | words.ts 263–264 unchanged |
+| 9 | Design-system drift | pass | tokens only |
+| 10 | Contrast | pass | words 13.34 : 1 on Paper, 11.36 : 1 on Sand 80; focus ring 13.34 : 1 |
+| 11 | Accessibility (from code) | pass | press area, label in name, focus order and ring unchanged |
+| 12 | Usability | findings only | the Go to hover fill starts about 4 px from See Changes (earlier work: the 8 px pull in a 12 px gap), asked of the owner (O-187) |
+| 13 | Slop Patterns | pass | no codes fired (mechanical patterns only) |
+| 14 | Feel on a phone, hover timing | not checked | needs a person and a device |
+
+The status stays `built`: the older row 7 fail of the sheet above (O-81, O-125) was not re-checked.
+
+Revision 6 (R22) accepted by the owner on 2026-12-17: "Accept both". The spec's status line stays `built` for the reason above; the acceptance is of this revision only.

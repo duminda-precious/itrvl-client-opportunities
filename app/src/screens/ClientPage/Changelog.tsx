@@ -270,7 +270,12 @@ function GoTo({ entry, onGoTo }: { entry: LogEntry } & Pick<ChangelogProps, 'onG
   const label = entry.isProposal ? words.goToProposal : words.goToItinerary
   return (
     <span className="cp-goto">
-      <Button variant="text" aria-label={words.buttonFor(label, entry.name)} onClick={() => onGoTo(entry.itineraryId)}>
+      <Button
+        variant="text"
+        size="medium"
+        aria-label={words.buttonFor(label, entry.name)}
+        onClick={() => onGoTo(entry.itineraryId)}
+      >
         <span className="cp-goto__words">
           {label}
           <Icon name="chevron-right" size="small" />

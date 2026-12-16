@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="Button/Button.css">
 <link rel="stylesheet" href="Status/Status.css">
 <link rel="stylesheet" href="Flag/Flag.css">
+<link rel="stylesheet" href="Banner/Banner.css">
 <link rel="stylesheet" href="Tag/Tag.css">
 <link rel="stylesheet" href="Label/Label.css">
 <link rel="stylesheet" href="SectionHeading/SectionHeading.css">
@@ -77,6 +78,15 @@
 .pg-form__wide { grid-column: 1 / -1; }
 .pg-scroll { display: flex; flex-direction: column; gap: var(--space-4); height: 300px; overflow-y: auto; padding: var(--space-4); border: 1px dashed var(--color-border-strong); border-radius: var(--radius-outer); background: var(--color-surface-page); }
 .pg-scroll > * { flex: none; }
+/* The frames for the ProposalFoot and ProposalList samples that stand outside a card: a white box with the card's edge, corners and padding. */
+.pg-part { box-sizing: content-box; max-width: calc(100% - 30px); padding: var(--space-3-5); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }
+.pg-parts { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.pg-parts > .sp-small { margin-top: -4px; }
+/* The frames for the Banner samples: a box as wide as a place on the page, on the page colour and on white. The banner fills it. */
+.pg-banners { display: flex; flex-direction: column; gap: 12px; }
+.pg-banners > .sp-small { margin-top: -4px; }
+.pg-banner-muted { color: var(--color-text-secondary); }
+.pg-banner-name { font-weight: var(--font-weight-medium); }
 </style>
 </head>
 <body>
@@ -113,6 +123,11 @@
   <symbol id="i-tabler-chevron-up" viewBox="0 0 24 24"><g stroke-width="2"><path d="M6 15l6 -6l6 6"/></g></symbol>
   <symbol id="i-tabler-eye" viewBox="0 0 24 24"><g stroke-width="2"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/></g></symbol>
   <symbol id="i-tabler-eye-off" viewBox="0 0 24 24"><g stroke-width="2"><path d="M10.585 10.587a2 2 0 0 0 2.829 2.828"/><path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87"/><path d="M3 3l18 18"/></g></symbol>
+  <symbol id="i-tabler-star" viewBox="0 0 24 24"><g stroke-width="2"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245"/></g></symbol>
+  <symbol id="i-tabler-arrow-up" viewBox="0 0 24 24"><g stroke-width="2"><path d="M12 5l0 14"/><path d="M18 11l-6 -6"/><path d="M6 11l6 -6"/></g></symbol>
+  <symbol id="i-tabler-arrow-down" viewBox="0 0 24 24"><g stroke-width="2"><path d="M12 5l0 14"/><path d="M18 13l-6 6"/><path d="M6 13l6 6"/></g></symbol>
+  <symbol id="i-tabler-link" viewBox="0 0 24 24"><g stroke-width="2"><path d="M9 15l6 -6"/><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"/><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/></g></symbol>
+  <symbol id="i-tabler-info-circle" viewBox="0 0 24 24"><g stroke-width="2"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></g></symbol>
 </svg>
 
 <div class="sp-wrap">
@@ -130,7 +145,7 @@
 <!-- ============================== Icon ============================== -->
 <section class="sp-component" aria-labelledby="c-icon">
   <h2 class="sp-h2" id="c-icon">Icon</h2>
-  <p class="sp-why">Line drawings on a 24-unit grid, in the colour of the words around them. Ten are copied from the kit unchanged. The other nine (the grip, the picture, the three dots, the four chevrons, since 2026-12-04 the cross that closes a notice, and since 2026-12-05 the crossed-out eye, <code>view-off</code>) are not drawn in the kit; they are made on the same grid with the same line. <code>view-off</code> is the kit's eye with one straight line across it. Three more were added on 2026-12-08 for the TopBar: <code>menu</code>, <code>masks</code> and <code>people</code>, after the icons of the client's live bar. One more was added on 2026-12-10: <code>branch</code>, a line that leaves a main line and turns to the right, for the "Changes from" heading of a proposal card. And on the same day <code>warning</code>, a triangle with an exclamation mark in it, for a stay that is not confirmed on an itinerary card (owner: "Yes, go ahead", then "B, darker amber"; spec 004, section 6). It is a plain line drawing with no colour of its own, like the rest; the card gives it its amber. It is shown here in the text colour, and under the icons in its amber at both sizes.</p>
+  <p class="sp-why">Line drawings on a 24-unit grid, in the colour of the words around them. Ten are copied from the kit unchanged. The other nine (the grip, the picture, the three dots, the four chevrons, since 2026-12-04 the cross that closes a notice, and since 2026-12-05 the crossed-out eye, <code>view-off</code>) are not drawn in the kit; they are made on the same grid with the same line. <code>view-off</code> is the kit's eye with one straight line across it. Three more were added on 2026-12-08 for the TopBar: <code>menu</code>, <code>masks</code> and <code>people</code>, after the icons of the client's live bar. One more was added on 2026-12-10: <code>branch</code>, a line that leaves a main line and turns to the right, for the "Changes from" heading of a proposal card. And on the same day <code>warning</code>, a triangle with an exclamation mark in it, for a stay that is not confirmed on an itinerary card (owner: "Yes, go ahead", then "B, darker amber"; spec 004, section 6). It is a plain line drawing with no colour of its own, like the rest; the card gives it its amber. It is shown here in the text colour, and under the icons in its amber at both sizes. Four more from Tabler were added on 2026-12-16 for the linked proposals on the itinerary card (spec 006): <code>tabler-star</code> before "Favorite" in a Tag, <code>tabler-arrow-up</code> and <code>tabler-arrow-down</code> on a button that goes to another card, and <code>tabler-link</code> before "Proposal for". They are the four tiles before the last, in Tabler's line of 2, and are drawn in place under Tag and under ItineraryCard. One more from Tabler was added on 2026-12-17 for the Banner (owner, ledger F-76; spec 006, Revision 2, row R10): <code>tabler-info-circle</code>, a circle with an "i" in it. It is the last tile, and is drawn in place under Banner.</p>
   <div class="sp-stage sp-stage--paper">
     <div class="pg-icons">
       <div class="pg-icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-grip"/></svg><span>grip<small>system</small></span></div>
@@ -163,6 +178,11 @@
       <div class="pg-icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-chevron-up"/></svg><span>tabler-chevron-up<small>Tabler</small></span></div>
       <div class="pg-icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-eye"/></svg><span>tabler-eye<small>Tabler</small></span></div>
       <div class="pg-icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-eye-off"/></svg><span>tabler-eye-off<small>Tabler</small></span></div>
+      <div class="pg-icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-star"/></svg><span>tabler-star<small>Tabler</small></span></div>
+      <div class="pg-icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-arrow-up"/></svg><span>tabler-arrow-up<small>Tabler</small></span></div>
+      <div class="pg-icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-arrow-down"/></svg><span>tabler-arrow-down<small>Tabler</small></span></div>
+      <div class="pg-icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-link"/></svg><span>tabler-link<small>Tabler</small></span></div>
+      <div class="pg-icon"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-info-circle"/></svg><span>tabler-info-circle<small>Tabler</small></span></div>
     </div>
   </div>
   <div class="sp-stage sp-stage--paper" style="margin-top:12px">
@@ -184,7 +204,7 @@
 <!-- ============================== Button ============================== -->
 <section class="sp-component" aria-labelledby="c-button">
   <h2 class="sp-h2" id="c-button">Button</h2>
-  <p class="sp-why">The kit's five buttons. Primary is the one main action: 44 px tall, fully round, and it lifts 1 px on hover. Soft, 32 px, changes something already chosen. Outline, 34 px, is a second way forward. Text, 32 px, is for small actions. Icon is round, 32 px, with no words. A button drawn smaller than 44 px still answers a press over 44 px of height. Since 2026-12-04 a Text button with a short word also answers over 44 px of width. Since 2026-12-05 a button can be a toggle (<code>aria-pressed</code>): it has no look of its own for "on", so the page changes what is in it. Since 2026-12-08 a Button/Icon shows its name as the browser's own hover tip (<code>title</code>): rest the pointer on any round button on this page. And an unavailable Button/Icon is drawn in Sand 20, lighter than an available one's #928272; the words of the other unavailable buttons did not change.</p>
+  <p class="sp-why">The kit's five buttons. Primary is the one main action: 44 px tall, fully round, and it lifts 1 px on hover. Soft, 32 px, changes something already chosen. Outline, 34 px, is a second way forward. Text, 32 px, is for small actions. Icon is round, 32 px, with no words. A button drawn smaller than 44 px still answers a press over 44 px of height. Since 2026-12-04 a Text button with a short word also answers over 44 px of width. Since 2026-12-05 a button can be a toggle (<code>aria-pressed</code>): it has no look of its own for "on", so the page changes what is in it. Since 2026-12-08 a Button/Icon shows its name as the browser's own hover tip (<code>title</code>): rest the pointer on any round button on this page. And an unavailable Button/Icon is drawn in Sand 20, lighter than an available one's #928272; the words of the other unavailable buttons did not change. Since 2026-12-16 there is a sixth, not the kit's: Button/Inline, a button inside a line of text, shown last.</p>
   <div class="sp-stage sp-stage--paper">
     <div class="sp-state"><button class="ds-button ds-button--primary" type="button"><span class="ds-button__icon" aria-hidden="true"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-add"/></svg></span><span class="ds-button__label">Build New Itinerary</span></button><span class="sp-small">Button/Primary, with an icon</span></div>
     <div class="sp-state"><button class="ds-button ds-button--primary" type="button"><span class="ds-button__label">Create</span></button><span class="sp-small">Button/Primary</span></div>
@@ -194,6 +214,7 @@
     <div class="sp-state"><button class="ds-button ds-button--text" type="button"><span class="ds-button__label">Edit</span></button><span class="sp-small">Button/Text</span></div>
     <div class="sp-state"><a class="ds-button ds-button--text" href="#c-button"><span class="ds-button__label">Client Details</span></a><span class="sp-small">Button/Text as a link</span></div>
     <div class="sp-state"><span class="pg-target"><button class="ds-button ds-button--text" type="button"><span class="ds-button__label">Edit</span></button></span><span class="sp-small">Button/Text, short word. The dashed box (this page only) is the area that answers a press: 44 by 44</span></div>
+    <div class="sp-state"><button class="ds-button ds-button--text ds-button--medium" type="button"><span class="ds-button__label">Go to Itinerary</span></button><span class="sp-small">Button/Text/Medium (<code>size="medium"</code>, since 2026-12-17): 34 px tall, the height of Button/Outline; everything else as Button/Text. For a text button beside 34 px buttons, in a changelog entry only (owner; ledger F-80; spec 005, Revision 6, row R22)</span></div>
     <div class="sp-state"><button class="ds-button ds-button--icon" type="button" aria-label="More actions for Claire Whitman Botswana" title="More actions for Claire Whitman Botswana"><span class="ds-button__icon" aria-hidden="true"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></span></button><span class="sp-small">Button/Icon</span></div>
   </div>
   <div class="sp-stage sp-stage--paper" style="margin-top:12px">
@@ -218,6 +239,19 @@
     <div class="sp-state"><button class="ds-button ds-button--text" type="button"><span class="ds-button__icon" aria-hidden="true"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg></span><span class="ds-button__label">Back to Opportunities</span></button><span class="sp-small">A back control (spec 003): Button/Text with the <code>chevron-left</code> icon. Nothing was added for it</span></div>
     <div class="sp-state"><button class="ds-button ds-button--icon" type="button" aria-label="Inactive" title="Inactive" aria-pressed="false" data-toggle><span class="ds-button__icon" aria-hidden="true"><svg class="ds-icon ds-icon--medium" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-view"/></svg></span></button><span class="sp-small">Icon, as a toggle (<code>aria-pressed</code>). Press it: the eye is crossed out while it is on. The name "Inactive" is this page's own, to show a toggle; it is not the page's wording</span></div>
   </div>
+
+  <h3 class="sp-h3">Button/Inline: a button inside a line of text (since 2026-12-16)</h3>
+  <div class="pg-parts">
+    <div class="pg-part" style="width: 656px"><p style="margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-body); line-height: var(--line-height-body); overflow-wrap: anywhere">Client sees first <span style="color: var(--color-text); font-weight: var(--font-weight-medium)">South Korea in Winter</span> &middot; Lead <span style="color: var(--color-text); font-weight: var(--font-weight-medium)"><button class="ds-button ds-button--inline" type="button"><span class="ds-button__label">Japan for Christmas</span></button></span> &middot; <span style="color: var(--color-text); font-weight: var(--font-weight-medium)">2 open proposals</span></p></div>
+    <span class="sp-small">In the line above an opportunity's cards (spec 006, row 6a): the lead's name is the button. It has the line's size (14) and the colour and weight of the names beside it, which the line gives it.</span>
+    <div class="pg-part" style="width: 220px"><p style="margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-body); line-height: var(--line-height-body); overflow-wrap: anywhere">Client sees first <span style="color: var(--color-text); font-weight: var(--font-weight-medium)">South Korea in Winter</span> &middot; Lead <span style="color: var(--color-text); font-weight: var(--font-weight-medium)"><button class="ds-button ds-button--inline" type="button"><span class="ds-button__label">Japan for Christmas, with Naoshima and two more nights in Kyoto</span></button></span> &middot; <span style="color: var(--color-text); font-weight: var(--font-weight-medium)">2 open proposals</span></p></div>
+    <span class="sp-small">220 px, a long name: the button starts on a line of its own and its words wrap inside it; it is never wider than the line.</span>
+    <div class="pg-part" style="width: 656px"><p style="margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-caption); line-height: var(--line-height-caption)">Made from <button class="ds-button ds-button--inline" type="button"><span class="ds-button__label">Japan for Christmas</span></button>, 2 more nights.</p></div>
+    <span class="sp-small">In a line at the caption size (12), muted: the button takes that size and that colour too. A sentence made for this page, to show it.</span>
+    <div class="pg-part" style="width: 656px"><p style="margin: 0; color: var(--color-text); font-size: var(--font-size-body); line-height: var(--line-height-body)">Lead <button class="ds-button ds-button--inline" type="button" aria-disabled="true"><span class="ds-button__label">Japan for Christmas</span></button></p></div>
+    <span class="sp-small">Unavailable: the words in #928272, still underlined, no fill. No spec uses it yet.</span>
+  </div>
+  <p class="sp-small pg-caption">Spec 006, Revision 1, row R3: the client page had made this button in its own stylesheet; it is a variant of Button now, with the same behaviour. No fill, no edge, no padding; the line's own font, size, weight, line height, letter-spacing and colour; an underline 2 px under the words. On hover the words take the kit's hover green, #1C454B. The focus ring is the system's, round the words, with 4 corners. The area that answers a press is at least 44 px tall and takes no room: the line is no taller with the button in it. By calculation: the text colour on Paper 20.24 : 1; the hover green on Paper 10.49 : 1 and on Page 9.75 : 1; muted words on Paper 5.32 : 1; unavailable, #928272 on Paper, 3.71 : 1 (a control that cannot be used is exempt). <span class="sp-sample">SAMPLE</span></p>
 </section>
 
 <!-- ============================== Status ============================== -->
@@ -255,10 +289,47 @@
   </div>
 </section>
 
+<!-- ============================== Banner ============================== -->
+<section class="sp-component" aria-labelledby="c-banner">
+  <h2 class="sp-h2" id="c-banner">Banner</h2>
+  <p class="sp-why">New on 2026-12-17 (owner, ledger F-76: "Let's make this into a more prominent notification container"; spec 006, row 6d and Revision 2, row R10). The kit's amber flag colours as a block: the pale amber fill inside a 1 px amber edge, 8 corners, as wide as the place it is put in. An info icon at the start, then the words, which can hold a Button/Inline. No title, no menu and no action button, by the owner's choice. It sits on the page, so it has an edge and no shadow. One tone, Banner/Amber. <span class="sp-sample">SAMPLE</span></p>
+  <div class="sp-stage sp-stage--column">
+    <div class="pg-banners">
+      <div class="ds-banner ds-banner--amber" role="note"><span class="ds-banner__icon"><svg class="ds-icon ds-icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-info-circle"/></svg></span><p class="ds-banner__content"><span class="pg-banner-muted">Client sees first</span> <span class="pg-banner-name">South Korea in Winter</span> <span class="pg-banner-muted">&middot; Lead</span> <span class="pg-banner-name"><button class="ds-button ds-button--inline" type="button"><span class="ds-button__label">Japan for Christmas</span></button></span> <span class="pg-banner-muted">&middot;</span> <span class="pg-banner-name">3 open proposals</span></p></div>
+      <span class="sp-small">Banner/Amber on the page colour, where the client page puts it: the line above an opportunity's cards (spec 006, section 6). "Client sees first" and "&middot; Lead" are in the muted text colour, the names in the text colour at the medium weight, and the lead's name is a Button/Inline: press Tab to see its focus ring on the fill. The muted colour and the weight are the line's own, set by the page; the banner gives the text colour, the body size and the regular weight.</span>
+      <div class="ds-banner ds-banner--amber" role="note"><span class="ds-banner__icon"><svg class="ds-icon ds-icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-info-circle"/></svg></span><p class="ds-banner__content"><span class="pg-banner-muted">Client sees first</span> <span class="pg-banner-name">South Korea in Winter</span></p></div>
+      <span class="sp-small">The shortest the line gets: no lead and no open proposals (spec 006, row 6b). One line of words makes the banner 49.6 px tall.</span>
+      <div style="max-width: 360px"><div class="ds-banner ds-banner--amber" role="note"><span class="ds-banner__icon"><svg class="ds-icon ds-icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-info-circle"/></svg></span><p class="ds-banner__content"><span class="pg-banner-muted">Client sees first</span> <span class="pg-banner-name">South Korea in Winter</span> <span class="pg-banner-muted">&middot; Lead</span> <span class="pg-banner-name"><button class="ds-button ds-button--inline" type="button"><span class="ds-button__label">Japan for Christmas, with Naoshima and two more nights in Kyoto</span></button></span> <span class="pg-banner-muted">&middot;</span> <span class="pg-banner-name">3 open proposals</span></p></div></div>
+      <span class="sp-small">In a narrow place (360 px), with a long name: the words wrap inside the banner and the icon stays level with the first line.</span>
+    </div>
+  </div>
+  <div class="sp-stage sp-stage--paper sp-stage--column" style="margin-top:12px">
+    <div class="pg-banners">
+      <div class="ds-banner ds-banner--amber" role="note"><span class="ds-banner__icon"><svg class="ds-icon ds-icon--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-info-circle"/></svg></span><p class="ds-banner__content"><span class="pg-banner-muted">Client sees first</span> <span class="pg-banner-name">South Korea in Winter</span> <span class="pg-banner-muted">&middot; Lead</span> <span class="pg-banner-name"><button class="ds-button ds-button--inline" type="button"><span class="ds-button__label">Japan for Christmas</span></button></span> <span class="pg-banner-muted">&middot;</span> <span class="pg-banner-name">3 open proposals</span></p></div>
+      <span class="sp-small">The same banner on white, as inside a panel or a card. No screen puts one there yet.</span>
+    </div>
+  </div>
+  <table class="sp-table" style="margin-top:12px">
+    <caption class="sp-small" style="text-align:left; margin-bottom:8px">Contrast on the fill, <code>--color-flag-amber-fill</code> #FFF3D9, worked out from the token values. Small text needs 4.5 : 1; a mark or a part needs 3 : 1.</caption>
+    <thead><tr><th>What</th><th>Token</th><th>Value</th><th class="sp-num">On the fill</th><th>Needs</th></tr></thead>
+    <tbody>
+      <tr><td>The words, and the names in them</td><td><code>--color-text</code></td><td>#070606</td><td class="sp-num">18.38 : 1</td><td>4.5, passes</td></tr>
+      <tr><td>The muted words ("Client sees first", "&middot; Lead")</td><td><code>--color-text-secondary</code></td><td>#76695C</td><td class="sp-num">4.83 : 1</td><td>4.5, passes</td></tr>
+      <tr><td>Button/Inline, its words and its underline, at rest</td><td>the colour of the words round it: <code>--color-text</code></td><td>#070606</td><td class="sp-num">18.38 : 1</td><td>4.5, passes</td></tr>
+      <tr><td>Button/Inline, its words and its underline, under the pointer</td><td><code>--color-action-hover</code></td><td>#1C454B</td><td class="sp-num">9.53 : 1</td><td>4.5, passes</td></tr>
+      <tr><td>Button/Inline's focus ring</td><td><code>--color-focus</code></td><td>#123438</td><td class="sp-num">12.12 : 1</td><td>3, passes</td></tr>
+      <tr><td>The info icon</td><td><code>--color-flag-amber-text</code></td><td>#4A3200</td><td class="sp-num">10.92 : 1</td><td>3, passes</td></tr>
+      <tr><td>The edge against the fill</td><td><code>--color-flag-amber-edge</code></td><td>#D59918</td><td class="sp-num">2.27 : 1</td><td>none: not a control</td></tr>
+      <tr><td>The edge against the page colour #F9F6F4, and against white</td><td><code>--color-flag-amber-edge</code></td><td>#D59918</td><td class="sp-num">2.32 : 1, 2.50 : 1</td><td>none: not a control</td></tr>
+      <tr><td>The fill against the page colour, and against white</td><td><code>--color-flag-amber-fill</code></td><td>#FFF3D9</td><td class="sp-num">1.02 : 1, 1.10 : 1</td><td>none: it is the edge that draws the block</td></tr>
+    </tbody>
+  </table>
+</section>
+
 <!-- ============================== Tag ============================== -->
 <section class="sp-component" aria-labelledby="c-tag">
   <h2 class="sp-h2" id="c-tag">Tag</h2>
-  <p class="sp-why">A word or two after a name that says what kind of thing this is. Three variants since 2026-12-04. Tag/Outline, the default: the kit's small white pill with dark green words, for "Proposal". Tag/Solid: the same pill filled dark green with white words, for "Lead". Tag/Label: the kit's small capitals label (10 / 500, +0.14em, muted text colour) with no pill, for the region, so it cannot be taken for something to press. The thin sand edge of Tag/Outline is TEMPORARY: the kit's tag floats on a photo and has a shadow, and on a card nothing has a shadow. <span class="sp-sample">SAMPLE</span></p>
+  <p class="sp-why">A word or two after a name that says what kind of thing this is. Three variants since 2026-12-04. Tag/Outline, the default: the kit's small white pill with dark green words, for "Proposal". Tag/Solid: the same pill filled dark green with white words, for "Lead". Tag/Label: the kit's small capitals label (10 / 500, +0.14em, muted text colour) with no pill, for the region, so it cannot be taken for something to press. The thin sand edge of Tag/Outline is TEMPORARY: the kit's tag floats on a photo and has a shadow, and on a card nothing has a shadow. A fourth variant since 2026-12-17, Tag/Favorite: the same pill filled pale orange, with an orange edge and an orange star, for "Favorite"; it is the last row here. <span class="sp-sample">SAMPLE</span></p>
   <div class="sp-stage sp-stage--paper">
     <div class="sp-state"><span class="ds-tag ds-tag--solid">Lead</span><span class="sp-small">Tag/Solid</span></div>
     <div class="sp-state"><span class="ds-tag ds-tag--label">Africa</span><span class="sp-small">Tag/Label</span></div>
@@ -274,7 +345,22 @@
     <div class="sp-state"><span class="ds-tag ds-tag--label">Africa</span><span class="sp-small">On the page colour</span></div>
     <div class="sp-state"><span class="ds-tag ds-tag--outline">Proposal</span><span class="sp-small">On the page colour</span></div>
   </div>
-  <p class="sp-small pg-caption">The order of the tags after a name is the page's. It is drawn here as "Lead" first, then the region, then "Proposal".</p>
+  <div class="sp-stage sp-stage--paper" style="margin-top:12px">
+    <div class="sp-state"><span class="ds-tag ds-tag--outline"><svg class="ds-icon ds-icon--small ds-tag__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-star"/></svg>Favorite</span><span class="sp-small">Tag/Outline with an icon (<code>icon="tabler-star"</code>), since 2026-12-16</span></div>
+    <div class="sp-state"><div class="ds-itinerary-card__title"><span class="ds-itinerary-card__name">South Korea in Winter</span><span class="ds-itinerary-card__tags"><span class="ds-tag ds-tag--outline"><svg class="ds-icon ds-icon--small ds-tag__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-star"/></svg>Favorite</span></span></div><span class="sp-small">After the name of the top card</span></div>
+    <div class="sp-state"><div class="ds-itinerary-card__title"><span class="ds-itinerary-card__name">Japan for Christmas</span><span class="ds-itinerary-card__tags"><span class="ds-tag ds-tag--outline"><svg class="ds-icon ds-icon--small ds-tag__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-star"/></svg>Favorite</span><span class="ds-tag ds-tag--solid">Lead</span></span></div><span class="sp-small">The favorite that is also the lead</span></div>
+  </div>
+  <p class="sp-small pg-caption">The order of the tags after a name is the page's. It is drawn here as "Lead" first, then the region, then "Proposal"; and "Favorite" before "Lead", which no source settles. Since 2026-12-16 (spec 006, row 2a) a tag can carry an icon before its words: the icon is Icon/Small, 15 px (the keeper's pick; the design file draws 13, a size the system does not have), in the colour of the words, with 4 px after it. A screen reader does not meet it: the word says the same. Dark green on Paper 13.34 : 1. <span class="sp-sample">SAMPLE</span></p>
+  <div class="sp-stage sp-stage--paper" style="margin-top:12px">
+    <div class="sp-state"><span class="ds-tag ds-tag--favorite"><svg class="ds-icon ds-icon--small ds-tag__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-star"/></svg>Favorite</span><span class="sp-small">Tag/Favorite (<code>variant="favorite"</code>, <code>icon="tabler-star"</code>), since 2026-12-17</span></div>
+    <div class="sp-state"><span class="ds-tag ds-tag--outline">Proposal</span><span class="sp-small">Tag/Outline, for comparison</span></div>
+    <div class="sp-state"><div class="ds-itinerary-card__title"><span class="ds-itinerary-card__name">South Korea in Winter</span><span class="ds-itinerary-card__tags"><span class="ds-tag ds-tag--favorite"><svg class="ds-icon ds-icon--small ds-tag__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-star"/></svg>Favorite</span></span></div><span class="sp-small">After the name of the top card</span></div>
+    <div class="sp-state"><div class="ds-itinerary-card__title"><span class="ds-itinerary-card__name">Japan for Christmas</span><span class="ds-itinerary-card__tags"><span class="ds-tag ds-tag--favorite"><svg class="ds-icon ds-icon--small ds-tag__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-star"/></svg>Favorite</span><span class="ds-tag ds-tag--solid">Lead</span></span></div><span class="sp-small">The favorite that is also the lead</span></div>
+  </div>
+  <div class="sp-stage" style="margin-top:12px">
+    <div class="sp-state"><span class="ds-tag ds-tag--favorite"><svg class="ds-icon ds-icon--small ds-tag__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tabler-star"/></svg>Favorite</span><span class="sp-small">On the page colour</span></div>
+  </div>
+  <p class="sp-small pg-caption"><b>Tag/Favorite</b>, since 2026-12-17 (owner, ledger F-75: "the favorite chip needs to have orange icons and be more prominent than other chips"; asked, "Pale orange fill"; spec 006, Revision 2, row R7). Tag/Outline's pill at the same size, padding, font and weight: 24 px tall, fully round, words 11.5 / 500. Three things differ: the fill is pale orange (<code>--color-orange-pale</code>, #FFF1E6), the 1 px edge is the kit's orange (<code>--color-orange</code>, #FF6E00), drawn inside the pill as Tag/Outline draws its own, and the star is the kit's orange. The words stay the tag's dark green. Since that day "Favorite" is this tag; the row above shows it as it was on 2026-12-16. <b>The pale orange's figure is the lead's judgment, not the owner's pick:</b> the kit has no pale orange; it is the kit's orange mixed 90% with white, as light as the kit's pale amber. By calculation from the token values: the words on the fill 12.06 : 1 (small text needs 4.5); the orange edge and the orange star on the fill 2.54 : 1, and the edge against the white card 2.81 : 1, <b>under the 3 : 1 a mark needs</b>: the word carries the meaning, and a screen reader does not meet the star. The fill against the white card 1.11 : 1, against the page colour 1.03 : 1. On a faded card its word is muted, 4.81 : 1 on the fill, and the fill, edge and star are unchanged: it is drawn under ItineraryCard, "Since 2026-12-17". <span class="sp-sample">SAMPLE</span></p>
 </section>
 
 <!-- ============================== Label ============================== -->
@@ -432,6 +518,80 @@
     <div style="width: 230px" data-change-rows></div>
   </div>
   <p class="sp-small pg-caption">Since 2026-12-14 (spec 005, Revision 2) the rows of a ChangeList can stand without its title and its fold, and have a form for a narrow column (<code>narrow</code>), for the changelog panel. The three columns are 298 px (what the rows have in the panel), 278 and 230. It is the same table as on the card, with its colours and weights, in the caption size (12): the names in a column of 60 px (<code>--size-change-label-narrow</code>), 8 before the change. A change too long for one line breaks before its arrow, and never inside a date or an amount; a stay's name wraps when it alone is wider than the column. At 230 the new dates do not fit beside the name, so that row goes under it, as on a card. The page shows and hides the list and gives it its name. Contrast on white: new value 20.24 : 1; name and old value 5.32 : 1; the arrow 3.71 : 1. <span class="sp-sample">SAMPLE</span></p>
+
+  <h3 class="sp-h3">Since 2026-12-16: linked proposals. The favorite, a proposal's foot, an original's list</h3>
+  <div class="pg-cards">
+    <ul class="ds-itinerary-cards" aria-label="Itineraries, with two proposals and their originals">
+      <li data-card="korea6"></li>
+      <li data-card="nao6"></li>
+      <li data-card="japan6"></li>
+      <li data-card="tokyo6"></li>
+    </ul>
+  </div>
+  <p class="sp-small pg-caption">Spec 006, Version A of the design file the client picked (board A1). Every card has a new place at its end, <code>foot</code>: the last thing on the card, under the Cost Summary, behind the same thin line (Sand 80) with 10 px under it. From the top: the <b>favorite</b>, with Tag/Outline and the star; a <b>proposal</b>, a card like any other, with <b>ItineraryCard/ProposalFoot</b> in its foot; its <b>original</b>, here the lead, with <b>ItineraryCard/ProposalList</b> in its foot, two proposals in two columns; and an original with one proposal, in one column. <b>ProposalFoot</b> is two buttons on one row. On the left, the link to the original: the link icon in the kit's orange, the page's word ("Proposal for") muted, the original's small picture (44 &times; 28, 4 corners), its name underlined, its booking reference muted, then "Go to Original" in dark green at 500 with an arrow that points to where the original is. On the right, the summary in dark green at 500, the muted words after it, and a small arrow: press it to open the before-and-after rows. Both buttons are 44 px tall; hover turns their green words to the kit's hover green; the focus ring is the system's. Since 2026-12-17 (spec 006, Revision 3, row R12) every word of the row is 12 px, the size of the Cost Summary's title row; until then 14. The icons, the picture and the 44 px are as they were, and so are the rows that open under it (14 px). <b>ProposalList</b> is a muted heading (12 / 500) and one button per proposal: its small picture (54 &times; 36), its name on one line at 12 / 500 (since 2026-12-17, row R13; until then 14 / 500), a muted line under it (12), and a dark green arrow that points to where the proposal is. A button is 50 px tall (by reckoning since the name is 12 px: the picture, the padding and the edge; never under 44), with the outlined button's Sand 40 edge and 8 corners; on hover it takes Sand 80 (the keeper's pick). On this page the buttons go nowhere. By calculation on the white card: names 20.24 : 1; muted words 5.32 : 1; dark green words, arrows and the focus ring 13.34 : 1, on hover 10.49 : 1; on a button's Sand 80 hover fill, the name 17.23 : 1, the muted line 4.53 : 1 and the arrow 11.36 : 1. Under what a part needs (3 : 1): the orange link icon, 2.81 : 1, and the Sand 40 edge of a button, 1.66 : 1; see the card's page. <span class="sp-sample">SAMPLE</span></p>
+
+  <h3 class="sp-h3">ItineraryCard/ProposalFoot: opened, "Made from", an original that is cancelled or inactive, faded, and narrow</h3>
+  <div class="pg-cards">
+    <ul class="ds-itinerary-cards" aria-label="Proposals, with their foot in each state">
+      <li data-card="niseko6"></li>
+      <li data-card="naoLead6"></li>
+      <li data-card="naoCancelled6"></li>
+      <li data-card="hakone6" data-inactive data-inactive-label="Inactive"></li>
+    </ul>
+  </div>
+  <p class="sp-small pg-caption">From the top. <b>Opened</b> (board A2): the summary's arrow points up and the rows are drawn under the row; they are ItineraryCard/ChangeRows, unchanged, starting as far in as the page's word does (24 px), 2 px under the row. Its original is above it, so the arrow after "Go to Original" points up. <b>A proposal that is the lead</b> (board A5): the page passes "Made from" in place of "Proposal for", and the card is the Lead variant with the "Lead" tag. <b>An original that is cancelled</b> (board A5): the page passes its state after the booking reference, here a Status in its pill; the link still works. <b>A proposal made inactive</b>: the card is faded, so the original's name and the summary are in the muted text colour and no heavier than regular (5.16 : 1 on the faded card); "Go to Original" is a control and stays dark green (12.94 : 1), as the card's other actions do; the link icon keeps its orange (2.72 : 1). Here the original is inactive too, and the page passes the word "Inactive". The faded foot is the keeper's pick: no board draws it.</p>
+  <div class="pg-parts">
+    <div class="pg-part" style="width: 840px" data-proposal-foot="nao"></div>
+    <span class="sp-small">840 px: one row. With these words at 14 px the link and the summary needed 813 px side by side (measured), so a card 875 px wide or wider showed one row. At 12 px (since 2026-12-17) they need less; how much has not been measured.</span>
+    <div class="pg-part" style="width: 656px" data-proposal-foot="nao"></div>
+    <span class="sp-small">656 px, the room the foot has on the client page's narrowest card (718 px): the summary goes under the link, at the left. This is also what larger text does to a wider card.</span>
+    <div class="pg-part" style="width: 480px" data-proposal-foot="nao"></div>
+    <span class="sp-small">480 px: the link's last part, the action, goes on to a second line.</span>
+    <div class="pg-part" style="width: 300px" data-proposal-foot="naoOpen"></div>
+    <span class="sp-small">300 px, opened: the link's parts go on to a second and a third line, the summary's muted words go under its first words with the arrow still at the right, and the rows break as ChangeRows do on a narrow card.</span>
+    <div class="pg-part" style="width: 150px" data-proposal-foot="nao"></div>
+    <span class="sp-small">150 px, narrower than the summary's first words (since 2026-12-16; spec 006, Revision 1, row R2): they wrap between their words and stay inside the box, with the arrow at the right end. This is what a narrow card does when the text is made twice as large.</span>
+    <div class="pg-part" style="width: 656px" data-proposal-foot="same"></div>
+    <span class="sp-small">A proposal with no rows to show: the summary is plain words in the text colour, with no arrow, and is not a button.</span>
+  </div>
+  <p class="sp-small pg-caption">The foot alone, in a white box with the card's padding. The link is as wide as its words and no wider (the keeper's pick; the design file stretches it across the row). <b>The notes under the six boxes say what each showed while the words were 14 px.</b> Since 2026-12-17 the words are 12 px (spec 006, Revision 3, row R12) and take less room, so a box may now show fewer lines than its note says: the boxes at 656, 480, 300 and 150 px have not been looked at again. <span class="sp-sample">SAMPLE</span></p>
+
+  <h3 class="sp-h3">ItineraryCard/ProposalList: two groups, four proposals, none open, faded, and narrow</h3>
+  <div class="pg-cards">
+    <ul class="ds-itinerary-cards" aria-label="Originals, with their list in each state">
+      <li data-card="japanReplaced6"></li>
+      <li data-card="japanCancelled6" data-inactive data-eye-unavailable></li>
+    </ul>
+  </div>
+  <p class="sp-small pg-caption">From the top. <b>An original whose proposal is now the lead</b> (board A5; spec 006, row 5d): the page gives it the tag "Replaced by 881221" and passes two groups, the open ones first, then "1 accepted, now the lead"; 10 px between the groups (the keeper's pick). Each group here has one proposal, so each is one column. <b>A cancelled original</b> (board A5): the card is faded, the heading is muted as on every card, and the buttons are not faded: each is a control, and the proposal it goes to is a card of its own. On the faded card: the name on its white button 20.24 : 1, the muted line 5.32 : 1, the arrow 13.34 : 1.</p>
+  <div class="pg-parts">
+    <div class="pg-part" style="width: 656px" data-proposal-list="four"></div>
+    <span class="sp-small">656 px, four proposals (board A5): two columns, two rows. Two have the same name and are told apart by the line under it.</span>
+    <div class="pg-part" style="width: 656px" data-proposal-list="three"></div>
+    <span class="sp-small">656 px, three proposals: the third keeps its column's width. One has a name too long for its line: it is cut with "&hellip;", and the whole name is the browser's hover tip.</span>
+    <div class="pg-part" style="width: 520px" data-proposal-list="four"></div>
+    <span class="sp-small">520 px: one column, because each of two would be narrower than 268 px (<code>--size-card-facts-min</code>, the keeper's pick).</span>
+    <div class="pg-part" style="width: 300px" data-proposal-list="three"></div>
+    <span class="sp-small">300 px: the muted line wraps; it is never cut.</span>
+    <div class="pg-part" style="width: 656px" data-proposal-list="none"></div>
+    <span class="sp-small">No open proposals and none accepted (spec 006, rows 5e and 5f): the page passes that heading, and still lists the cancelled one with its status in its line.</span>
+  </div>
+  <p class="sp-small pg-caption">The list alone, in a white box with the card's padding. <span class="sp-sample">SAMPLE</span></p>
+
+  <h3 class="sp-h3">Since 2026-12-17: the favorite. An orange edge on the card, and Tag/Favorite</h3>
+  <div class="pg-cards">
+    <ul class="ds-itinerary-cards" aria-label="Itineraries, the favorite first">
+      <li data-card="korea7" data-favorite></li>
+      <li data-card="tokyo7"></li>
+    </ul>
+    <ul class="ds-itinerary-cards" aria-label="A favorite that is also the lead">
+      <li data-card="japan7" data-favorite></li>
+    </ul>
+    <ul class="ds-itinerary-cards" aria-label="A favorite made inactive">
+      <li data-card="korea7" data-favorite data-inactive data-inactive-label="Inactive"></li>
+    </ul>
+  </div>
+  <p class="sp-small pg-caption">Owner, 2026-12-16, with the favorite card selected (ledger F-75): "All favorite itineraries should have an orange border, and the favorite chip needs to have orange icons and be more prominent than other chips." Asked on 2026-12-17: "Pale orange fill" and "1 px" (spec 006, Revision 2, rows R7 and R8). <b>First list:</b> the favorite, passed <code>favorite</code>, with Tag/Favorite after its name; under it a card that is not the favorite, unchanged, for comparison. The favorite's edge is the card's own 1 px line in the kit's orange (<code>--color-orange</code>) in place of grey; it is no wider, so the two cards are the same size and their words line up. Move the pointer over each, or Tab into each: the favorite's edge stays orange, the other's turns to the kit's hover green (the lead's judgment for the pointer; with the focus inside, the keeper's, as the kit's hover and focus are one rule). <b>Second list:</b> a favorite that is also the lead, with both tags. <b>Third list:</b> a favorite made inactive: its orange edge is faded by the same figure as a faded card's grey edge (60%; as painted #FEA664), at rest and under the pointer (the lead's judgment), and its Tag/Favorite keeps its fill, edge and star with its word muted, which is what the card does to every tag (not designed: on Tag's page as a known gap). By calculation from the token values: the orange edge against the white card 2.81 : 1 and against the page colour 2.61 : 1, <b>under the 3 : 1 a part needs</b>; the grey edge it replaces is 1.25 : 1 and the hover green 1.82 : 1. Faded: 1.88 : 1 against the faded card and 1.80 : 1 against the page colour. The edge is never the only sign of the favorite: the tag's word says it. Not changed: the copy of a card that follows the pointer while dragging keeps the hover green, favorite or not. The cards of 2026-12-16 above this are kept as they were drawn that day, with Tag/Outline. <span class="sp-sample">SAMPLE</span></p>
 
   <h3 class="sp-h3">Faded: the lead and its proposal</h3>
   <div class="pg-cards">
@@ -852,6 +1012,32 @@ United States</textarea></div><span class="sp-small">Field/TextArea, 3 rows</spa
     // Since 2026-12-10, third pass: the card as the client page passes it, with one stay that is not confirmed.
     // Its values are those of the `japan` sample under it (spec 002's sample), in the card's form since spec 004.
     japan4NotConfirmed: { v4: true, variant: 'lead', handle: true, name: 'Japan for Christmas', tags: [['solid', 'Lead']], dates: 'Dec 18 – Dec 30, 2027', stays: [['Aman Tokyo'], ['Hoshinoya Kyoto'], ['Benesse House Naoshima', NOT_CONFIRMED], ['Park Hyatt Niseko']], status: ['amber', '1 of 4 stays not confirmed'], ref: '881204', travelers: '2 Adults, 2 Children', nights: '12 Nights', team: 'Test agent Three, Test agent Two, Test ops One', costs: ['$48,200.00', '$9,640.00', '$57,840.00', '$14,460.00'], figure: ['Invoiced', '$14,460.00'] },
+    // Since 2026-12-16 (spec 006, Version A): the cards of its sample list (section 11) and of boards A1, A2
+    // and A5. A proposal is drawn as an Option with its handle, as the client page draws it. `foot` is what
+    // goes in the card's `foot` place: a ProposalFoot (`PARTS.foot`) or a ProposalList (`PARTS.list`).
+    // A tag written ['outline', 'Favorite', 'tabler-star'] has that icon before its word. The Supplier Cost
+    // and My Margin of the cards new to this page are worked out so that they add up to the Sell Price.
+    korea6: { v4: true, variant: 'option', handle: true, name: 'South Korea in Winter', tags: [['outline', 'Favorite', 'tabler-star']], dates: 'Dec 19 – Dec 29, 2027', stays: [['Four Seasons Seoul'], ['Park Hyatt Busan']], status: ['neutral', 'Quoted'], ref: '881215', travelers: '2 Adults, 2 Children', nights: '10 Nights', team: 'Test agent Three', costs: ['$27,400.00', '$5,480.00', '$32,880.00', '$0.00'], figure: ['Sell Price', '$32,880.00'] },
+    nao6: { v4: true, variant: 'option', handle: true, name: 'Japan for Christmas, with Naoshima', tags: [['outline', 'Proposal']], dates: 'Dec 18, 2027 – Jan 1, 2028', stays: [['Aman Tokyo'], ['Hoshinoya Kyoto'], ['Benesse House Naoshima'], ['Park Hyatt Niseko']], status: ['neutral', 'Quoted'], ref: '881221', travelers: '2 Adults, 2 Children', nights: '14 Nights', team: 'Test agent Three', costs: ['$48,200.00', '$9,640.00', '$57,840.00', '$0.00'], figure: ['Sell Price', '$57,840.00'], foot: ['foot', 'nao'] },
+    japan6: { v4: true, variant: 'lead', handle: true, name: 'Japan for Christmas', tags: [['solid', 'Lead']], dates: 'Dec 18 – Dec 30, 2027', stays: [['Aman Tokyo'], ['Hoshinoya Kyoto'], ['Park Hyatt Niseko']], status: ['green', 'Confirmed'], ref: '881204', travelers: '2 Adults, 2 Children', nights: '12 Nights', team: 'Test agent Three', costs: ['$42,300.00', '$8,460.00', '$50,760.00', '$12,690.00'], figure: ['Invoiced', '$12,690.00'], foot: ['list', 'two'] },
+    tokyo6: { v4: true, variant: 'option', handle: true, name: 'Tokyo and Kyoto in Spring', tags: [], dates: 'Mar 28 – Apr 6, 2028', stays: [['Aman Tokyo'], ['Hoshinoya Kyoto']], status: ['green', 'Confirmed'], ref: '881207', travelers: '2 Adults, 2 Children', nights: '9 Nights', team: 'Test agent Three', costs: ['$31,500.00', '$6,300.00', '$37,800.00', '$9,450.00'], figure: ['Invoiced', '$9,450.00'], foot: ['list', 'one'] },
+    niseko6: { v4: true, variant: 'option', handle: true, name: 'Japan for Christmas, without Niseko', tags: [['outline', 'Proposal']], dates: 'Dec 18 – Dec 27, 2027', stays: [['Aman Tokyo'], ['Hoshinoya Kyoto']], status: ['neutral', 'Quoted'], ref: '881229', travelers: '2 Adults, 2 Children', nights: '9 Nights', team: 'Test agent Three', costs: ['$34,500.00', '$6,900.00', '$41,400.00', '$0.00'], figure: ['Sell Price', '$41,400.00'], foot: ['foot', 'nisekoOpen'] },
+    // Board A5: the proposal was made the lead. "Made from" in place of "Proposal for"; "Lead" and not "Proposal".
+    naoLead6: { v4: true, variant: 'lead', handle: true, name: 'Japan for Christmas, with Naoshima', tags: [['solid', 'Lead']], dates: 'Dec 18, 2027 – Jan 1, 2028', stays: [['Aman Tokyo'], ['Hoshinoya Kyoto'], ['Benesse House Naoshima'], ['Park Hyatt Niseko']], status: ['green', 'Confirmed'], ref: '881221', travelers: '2 Adults, 2 Children', nights: '14 Nights', team: 'Test agent Three', costs: ['$48,200.00', '$9,640.00', '$57,840.00', '$14,460.00'], figure: ['Invoiced', '$14,460.00'], foot: ['foot', 'madeFrom'] },
+    // Board A5: the original was cancelled. Its state follows its booking reference.
+    naoCancelled6: { v4: true, variant: 'option', handle: true, name: 'Japan for Christmas, with Naoshima', tags: [['outline', 'Proposal']], dates: 'Dec 18, 2027 – Jan 1, 2028', stays: [['Aman Tokyo'], ['Hoshinoya Kyoto'], ['Benesse House Naoshima'], ['Park Hyatt Niseko']], status: ['neutral', 'Quoted'], ref: '881221', travelers: '2 Adults, 2 Children', nights: '14 Nights', team: 'Test agent Three', costs: ['$48,200.00', '$9,640.00', '$57,840.00', '$0.00'], figure: ['Sell Price', '$57,840.00'], foot: ['foot', 'cancelled'] },
+    // A proposal made inactive (the place it is drawn in fades it), of an original that is inactive too.
+    hakone6: { v4: true, variant: 'option', handle: true, name: 'Tokyo and Kyoto in Spring, with Hakone', tags: [['outline', 'Proposal']], dates: 'Mar 28 – Apr 8, 2028', stays: [['Aman Tokyo'], ['Gora Kadan Hakone'], ['Hoshinoya Kyoto']], status: ['neutral', 'Quoted'], ref: '881233', travelers: '2 Adults, 2 Children', nights: '11 Nights', team: 'Test agent Three', costs: ['$35,250.00', '$7,050.00', '$42,300.00', '$0.00'], figure: ['Sell Price', '$42,300.00'], foot: ['foot', 'inactive'] },
+    // Board A5: one of its proposals is now the lead. "Replaced by" and the proposal's booking reference; two groups.
+    japanReplaced6: { v4: true, variant: 'option', handle: true, name: 'Japan for Christmas', tags: [['outline', 'Replaced by 881221']], dates: 'Dec 18 – Dec 30, 2027', stays: [['Aman Tokyo'], ['Hoshinoya Kyoto'], ['Park Hyatt Niseko']], status: ['green', 'Confirmed'], ref: '881204', travelers: '2 Adults, 2 Children', nights: '12 Nights', team: 'Test agent Three', costs: ['$42,300.00', '$8,460.00', '$50,760.00', '$12,690.00'], figure: ['Invoiced', '$12,690.00'], foot: ['list', 'replaced'] },
+    // Board A5: the original was cancelled (the place it is drawn in fades it). Its proposal is still listed.
+    japanCancelled6: { v4: true, variant: 'option', handle: true, name: 'Japan for Christmas', tags: [], dates: 'Dec 18 – Dec 30, 2027', stays: [['Aman Tokyo'], ['Hoshinoya Kyoto'], ['Park Hyatt Niseko']], status: ['red', 'Cancelled'], ref: '881204', travelers: '2 Adults, 2 Children', nights: '12 Nights', team: 'Test agent Three', costs: ['$42,300.00', '$8,460.00', '$50,760.00', '$12,690.00'], figure: ['Invoiced', '$12,690.00'], foot: ['list', 'oneUp'] },
+    // Since 2026-12-17 (spec 006, Revision 2; ledger F-75): the favorite in orange. The values are those of
+    // `korea6`, `japan6` and `tokyo6` above; the tag is Tag/Favorite, and no foot is passed. The place a card
+    // is drawn in says whether it is the favorite (`data-favorite`), as the page passes `favorite`.
+    korea7: { v4: true, variant: 'option', handle: true, name: 'South Korea in Winter', tags: [['favorite', 'Favorite', 'tabler-star']], dates: 'Dec 19 – Dec 29, 2027', stays: [['Four Seasons Seoul'], ['Park Hyatt Busan']], status: ['neutral', 'Quoted'], ref: '881215', travelers: '2 Adults, 2 Children', nights: '10 Nights', team: 'Test agent Three', costs: ['$27,400.00', '$5,480.00', '$32,880.00', '$0.00'], figure: ['Sell Price', '$32,880.00'] },
+    japan7: { v4: true, variant: 'lead', handle: true, name: 'Japan for Christmas', tags: [['favorite', 'Favorite', 'tabler-star'], ['solid', 'Lead']], dates: 'Dec 18 – Dec 30, 2027', stays: [['Aman Tokyo'], ['Hoshinoya Kyoto'], ['Park Hyatt Niseko']], status: ['green', 'Confirmed'], ref: '881204', travelers: '2 Adults, 2 Children', nights: '12 Nights', team: 'Test agent Three', costs: ['$42,300.00', '$8,460.00', '$50,760.00', '$12,690.00'], figure: ['Invoiced', '$12,690.00'] },
+    tokyo7: { v4: true, variant: 'option', handle: true, name: 'Tokyo and Kyoto in Spring', tags: [], dates: 'Mar 28 – Apr 6, 2028', stays: [['Aman Tokyo'], ['Hoshinoya Kyoto']], status: ['green', 'Confirmed'], ref: '881207', travelers: '2 Adults, 2 Children', nights: '9 Nights', team: 'Test agent Three', costs: ['$31,500.00', '$6,300.00', '$37,800.00', '$9,450.00'], figure: ['Invoiced', '$9,450.00'] },
     japan: { variant: 'lead', handle: true, name: 'Japan for Christmas', tags: [['solid', 'Lead'], ['label', 'Rest of World']], dates: 'Dec 18 – Dec 30, 2027', stays: [['Aman Tokyo'], ['Hoshinoya Kyoto'], ['Benesse House Naoshima', NOT_CONFIRMED], ['Park Hyatt Niseko']], status: ['amber', '1 of 4 stays not confirmed'], ref: '881204', travelers: '2 Adults, 2 Children', nights: '12 Nights', team: 'Test agent Three, Test agent Two', costs: ['$48,200.00', '$9,640.00', '$57,840.00', '$14,460.00'] }
   };
   // The picture: a SAMPLE stand-in drawn for this page, not a photo and not fetched. It is a real
@@ -897,6 +1083,94 @@ United States</textarea></div><span class="sp-small">Field/TextArea, 3 rows</spa
           (row[1] === null ? difference : '') + '</span></li>';
       }).join('') + '</ul>';
   }
+  // Since 2026-12-16 (spec 006). ItineraryCard/ProposalFoot, shaped to match ProposalFoot.tsx, and
+  // ItineraryCard/ProposalList, shaped to match ProposalList.tsx. The names for a screen reader are the
+  // ones spec 006 lists under "Copy". All of it is SAMPLE content, from spec 006 and the design file.
+  function iconWith(name, size, cls) {
+    return '<svg class="ds-icon ds-icon--' + size + ' ' + cls + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-' + name + '"/></svg>';
+  }
+  var NAO_ROWS = [['Stays', null, 'added Benesse House Naoshima'], ['Nights', '12 Nights', '14 Nights'], ['Sell Price', '$50,760.00', '$57,840.00', '+$7,080.00']];
+  var NAO = { name: 'Japan for Christmas, with Naoshima', detail: 'Quoted · 881221 · 2 more nights · +$7,080.00' };
+  var NISEKO = { name: 'Japan for Christmas, without Niseko', detail: 'Quoted · 881229 · 3 fewer nights · −$9,360.00' };
+  var HIROSHIMA = { name: 'Japan for Christmas, with Hiroshima', detail: 'Quoted · 881236 · 1 more night · +$4,200.00' };
+  var PARTS = {
+    foot: {
+      nao: { relation: 'Proposal for', name: 'Japan for Christmas', ref: '881204', direction: 'down', summary: '2 more nights, +$7,080.00', note: 'on $50,760.00', rows: NAO_ROWS },
+      naoOpen: { open: true, relation: 'Proposal for', name: 'Japan for Christmas', ref: '881204', direction: 'down', summary: '2 more nights, +$7,080.00', note: 'on $50,760.00', rows: NAO_ROWS },
+      nisekoOpen: { open: true, relation: 'Proposal for', name: 'Japan for Christmas', ref: '881204', direction: 'up', summary: '3 fewer nights, −$9,360.00', note: 'on $50,760.00', rows: [['Stays', null, 'removed Park Hyatt Niseko'], ['Nights', '12 Nights', '9 Nights'], ['Sell Price', '$50,760.00', '$41,400.00', '−$9,360.00']] },
+      madeFrom: { relation: 'Made from', name: 'Japan for Christmas', ref: '881204', direction: 'down', summary: '2 more nights, +$7,080.00', note: 'on $50,760.00', rows: NAO_ROWS },
+      cancelled: { relation: 'Proposal for', name: 'Japan for Christmas', ref: '881204', status: ['red', 'Cancelled'], direction: 'down', summary: '2 more nights, +$7,080.00', note: 'on $50,760.00', rows: NAO_ROWS },
+      inactive: { relation: 'Proposal for', name: 'Tokyo and Kyoto in Spring', ref: '881207', state: 'Inactive', direction: 'up', summary: '2 more nights, +$4,500.00', note: 'on $37,800.00', rows: [['Stays', null, 'added Gora Kadan Hakone'], ['Nights', '9 Nights', '11 Nights'], ['Sell Price', '$37,800.00', '$42,300.00', '+$4,500.00']] },
+      same: { relation: 'Proposal for', name: 'Japan for Christmas', ref: '881204', direction: 'up', summary: 'Same nights, Same price', note: 'on $50,760.00', rows: [] }
+    },
+    list: {
+      two: [{ heading: '2 open proposals', items: [{ name: NAO.name, detail: NAO.detail, direction: 'up' }, { name: NISEKO.name, detail: NISEKO.detail, direction: 'down' }] }],
+      one: [{ heading: '1 open proposal', items: [{ name: 'Tokyo and Kyoto in Spring, with Hakone', detail: 'Quoted · 881233 · 2 more nights · +$4,500.00', direction: 'down' }] }],
+      oneUp: [{ heading: '1 open proposal', items: [{ name: NAO.name, detail: NAO.detail, direction: 'up' }] }],
+      replaced: [
+        { heading: '1 open proposal', items: [{ name: NISEKO.name, detail: NISEKO.detail, direction: 'down' }] },
+        { heading: '1 accepted, now the lead', items: [{ name: NAO.name, detail: 'Confirmed · 881221 · 2 more nights · +$7,080.00', direction: 'up' }] }
+      ],
+      four: [{ heading: '4 open proposals', items: [
+        { name: NAO.name, detail: NAO.detail, direction: 'up' },
+        { name: NISEKO.name, detail: NISEKO.detail, direction: 'down' },
+        { name: HIROSHIMA.name, detail: HIROSHIMA.detail, direction: 'down' },
+        { name: NAO.name, detail: 'Quoted · 881240 · 1 more night · +$5,340.00', direction: 'down' }
+      ] }],
+      // The long name is made up for this page, to show a name that is cut.
+      three: [{ heading: '3 open proposals', items: [
+        { name: 'Japan for Christmas, with Naoshima and two more nights in Kyoto for the New Year', detail: NAO.detail, direction: 'up' },
+        { name: NISEKO.name, detail: NISEKO.detail, direction: 'down' },
+        { name: HIROSHIMA.name, detail: HIROSHIMA.detail, direction: 'down' }
+      ] }],
+      none: [{ heading: 'No open proposals', items: [{ name: NISEKO.name, detail: 'Cancelled · 881229 · 3 fewer nights · −$9,360.00', direction: 'down' }] }]
+    }
+  };
+  var footCount = 0;
+  var listCount = 0;
+  function proposalFoot(f) {
+    var id = 'proposal-foot-' + (footCount += 1);
+    var hasRows = f.rows.length > 0;
+    var words = '<span class="ds-proposal-foot__summary-words" id="' + id + '-summary"><span class="ds-proposal-foot__amount">' + f.summary + '</span>' +
+      (f.note ? ' <span class="ds-proposal-foot__note">' + f.note + '</span>' : '') + '</span>';
+    return '<div class="ds-proposal-foot"><div class="ds-proposal-foot__row">' +
+      '<button class="ds-proposal-foot__link" type="button" aria-label="Go to the original, ' + f.name + ', ' + (f.direction === 'up' ? 'above' : 'below') + '">' +
+        iconWith('tabler-link', 'medium', 'ds-proposal-foot__mark') +
+        '<span class="ds-proposal-foot__relation">' + f.relation + '</span> ' +
+        '<span class="ds-proposal-foot__photo">' + PHOTO + '</span>' +
+        '<span class="ds-proposal-foot__name">' + f.name + '</span> ' +
+        '<span class="ds-proposal-foot__reference">' + f.ref + ' </span>' +
+        // The original's state: the page passes a word, or a Status holding it.
+        (f.status ? '<span class="ds-proposal-foot__state"><span class="ds-status ds-status--' + f.status[0] + ' ds-status--pill"><span class="ds-status__dot" aria-hidden="true"></span>' + f.status[1] + '</span> </span>' : '') +
+        (f.state ? '<span class="ds-proposal-foot__state">' + f.state + ' </span>' : '') +
+        '<span class="ds-proposal-foot__go">Go to Original' + icon('tabler-arrow-' + f.direction) + '</span>' +
+      '</button>' +
+      (hasRows
+        ? '<button class="ds-proposal-foot__summary" type="button" aria-expanded="' + (f.open ? 'true' : 'false') + '" aria-controls="' + id + '-rows" data-fold>' +
+          '<span class="ds-itinerary-card__unseen" data-state-words>' + (f.open ? 'Hide what changed: ' : 'Show what changed: ') + '</span>' + words +
+          '<span class="ds-proposal-foot__chevron" aria-hidden="true">' + icon('chevron-down', 'small') + '</span></button>'
+        : '<p class="ds-proposal-foot__summary ds-proposal-foot__summary--plain">' + words + '</p>') +
+      '</div>' +
+      (hasRows ? '<div class="ds-proposal-foot__rows" id="' + id + '-rows"' + (f.open ? '' : ' hidden') + '>' + changeRows(f.rows, 'aria-labelledby="' + id + '-summary"', false) + '</div>' : '') +
+      '</div>';
+  }
+  function proposalList(groups) {
+    var id = 'proposal-list-' + (listCount += 1);
+    return '<div class="ds-proposal-list">' + groups.map(function (group, index) {
+      return '<div class="ds-proposal-list__group"><p class="ds-proposal-list__heading" id="' + id + '-' + index + '">' + group.heading + '</p>' +
+        '<ul class="ds-proposal-list__items" role="list" aria-labelledby="' + id + '-' + index + '">' + group.items.map(function (item) {
+          return '<li class="ds-proposal-list__cell"><button class="ds-proposal-list__item" type="button" aria-label="Go to ' + item.name + ', ' + (item.direction === 'up' ? 'above' : 'below') + '">' +
+            '<span class="ds-proposal-list__photo">' + PHOTO + '</span>' +
+            '<span class="ds-proposal-list__words"><span class="ds-proposal-list__name" title="' + item.name + '">' + item.name + '</span>' +
+            '<span class="ds-itinerary-card__unseen">, </span><span class="ds-proposal-list__detail">' + item.detail + '</span></span>' +
+            '<span class="ds-proposal-list__arrow">' + icon('tabler-arrow-' + item.direction) + '</span>' +
+            '</button></li>';
+        }).join('') + '</ul></div>';
+    }).join('') + '</div>';
+  }
+  function footPart(which) {
+    return which[0] === 'foot' ? proposalFoot(PARTS.foot[which[1]]) : proposalList(PARTS.list[which[1]]);
+  }
   function card(c, o) {
     var hasStrip = c.variant === 'lead' || c.variant === 'option';
     var withHandle = hasStrip && c.handle && !o.noHandle;
@@ -906,7 +1180,7 @@ United States</textarea></div><span class="sp-small">Field/TextArea, 3 rows</spa
     var slim = c.variant === 'proposal' && !withPhoto && !c.dates && !c.stays && !c.travelers && !c.costs;
     // (A `v4` sample always has dates, so its Booking Team line never has to be asked about here.)
     var wrap = 'ds-itinerary-card-wrap ds-itinerary-card-wrap--' + c.variant + (slim ? ' ds-itinerary-card-wrap--slim' : '') + (o.tailContinues ? ' ds-itinerary-card-wrap--tail-continues' : '') + (o.inactive ? ' ds-itinerary-card-wrap--faded' : '');
-    var article = 'ds-itinerary-card ds-itinerary-card--' + c.variant + (slim ? ' ds-itinerary-card--slim' : '') + (o.inactive ? ' ds-itinerary-card--faded' : '');
+    var article = 'ds-itinerary-card ds-itinerary-card--' + c.variant + (slim ? ' ds-itinerary-card--slim' : '') + (o.inactive ? ' ds-itinerary-card--faded' : '') + (o.favorite ? ' ds-itinerary-card--favorite' : '');
     var landing = o.landing
       ? '<div class="ds-itinerary-card__landing ds-itinerary-card__landing--' + o.landing + '" aria-hidden="true">' + (o.landingLabel ? '<span class="ds-itinerary-card__landing-label">' + o.landingLabel + '</span>' : '') + '</div>'
       : '';
@@ -983,7 +1257,7 @@ United States</textarea></div><span class="sp-small">Field/TextArea, 3 rows</spa
               '<div class="ds-itinerary-card__top">' +
               '<div class="ds-itinerary-card__title"><h4 class="ds-itinerary-card__name">' + c.name + '</h4>' +
                 // A card with no tag at all has no tags box, as in ItineraryCard.tsx.
-                (c.tags.length > 0 || inactiveTag ? '<span class="ds-itinerary-card__tags">' + c.tags.map(function (t) { return '<span class="ds-tag ds-tag--' + t[0] + '">' + t[1] + '</span>'; }).join('') + inactiveTag + '</span>' : '') + '</div>' +
+                (c.tags.length > 0 || inactiveTag ? '<span class="ds-itinerary-card__tags">' + c.tags.map(function (t) { return '<span class="ds-tag ds-tag--' + t[0] + '">' + (t[2] ? iconWith(t[2], 'small', 'ds-tag__icon') : '') + t[1] + '</span>'; }).join('') + inactiveTag + '</span>' : '') + '</div>' +
               '<div class="ds-itinerary-card__aside">' +
                 '<span class="ds-status ds-status--' + c.status[0] + ' ds-status--pill"><span class="ds-status__dot" aria-hidden="true"></span>' + c.status[1] + '</span>' +
                 '<div class="ds-itinerary-card__actions">' + eye +
@@ -1005,6 +1279,8 @@ United States</textarea></div><span class="sp-small">Field/TextArea, 3 rows</spa
             costBlock +
           '</div>') +
           changesBlock +
+          // Since 2026-12-16: the card's `foot` place, the last thing on the card.
+          (c.foot ? '<div class="ds-itinerary-card__foot">' + footPart(c.foot) + '</div>' : '') +
         '</div>' +
       '</article>' +
       (o.landing === 'after' ? landing : '') +
@@ -1020,6 +1296,12 @@ United States</textarea></div><span class="sp-small">Field/TextArea, 3 rows</spa
       ['Sell Price', '$50,760.00', '$57,840.00', '+$7,080.00']
     ], 'aria-label="Changes from Japan for Christmas"', true);
   });
+  document.querySelectorAll('[data-proposal-foot]').forEach(function (place) {
+    place.innerHTML = proposalFoot(PARTS.foot[place.getAttribute('data-proposal-foot')]);
+  });
+  document.querySelectorAll('[data-proposal-list]').forEach(function (place) {
+    place.innerHTML = proposalList(PARTS.list[place.getAttribute('data-proposal-list')]);
+  });
   document.querySelectorAll('[data-card]').forEach(function (place) {
     place.innerHTML = card(SAMPLES[place.getAttribute('data-card')], {
       state: place.getAttribute('data-state'),
@@ -1028,6 +1310,7 @@ United States</textarea></div><span class="sp-small">Field/TextArea, 3 rows</spa
       tailContinues: place.hasAttribute('data-tail-continues'),
       inactive: place.hasAttribute('data-inactive'),
       inactiveLabel: place.getAttribute('data-inactive-label'),
+      favorite: place.hasAttribute('data-favorite'),
       noHandle: place.hasAttribute('data-no-handle'),
       eyeUnavailable: place.hasAttribute('data-eye-unavailable'),
       tile: place.hasAttribute('data-tile'),
@@ -1049,6 +1332,9 @@ document.querySelectorAll('[data-fold]').forEach(function (button) {
       cost.classList.toggle('ds-itinerary-card__cost--folded', open);
       cost.querySelectorAll('[data-folded-only]').forEach(function (part) { part.hidden = !open; });
     }
+    // A ProposalFoot's summary: the words a screen reader hears before it change with its state.
+    var stateWords = button.querySelector('[data-state-words]');
+    if (stateWords) stateWords.textContent = open ? 'Show what changed: ' : 'Hide what changed: ';
     // An older short row's fold changes its words with its state, as ItineraryRow does.
     var words = button.querySelector('[data-fold-words]');
     if (words) {

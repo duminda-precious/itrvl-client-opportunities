@@ -51,9 +51,11 @@ export type Itinerary = {
       not by its parent's (spec 002, row 11c). */
   place: Place
   /** Given, this itinerary is a proposal: a changed copy of the itinerary with
-      this id, which the client has not yet said yes to. It is an itinerary of
-      its own, with its own Booking Reference, dates, stays, travelers,
-      nights, Booking Team and costs (spec 002, rows 11a and 11e). */
+      this id (its original), which the client has not yet said yes to. It is
+      an itinerary of its own, with its own Booking Reference, dates, stays,
+      travelers, nights, Booking Team and costs (spec 002, rows 11a and 11e).
+      It keeps this link wherever the two cards stand, and when either is made
+      the lead, made inactive or cancelled (spec 006; decisions 2026-12-16). */
   parentId?: string
 }
 
@@ -62,10 +64,12 @@ export type Opportunity = {
   name: string
   group: 'current' | 'past'
   /** The id of the lead itinerary. None while the opportunity is empty.
-      It is always the first itinerary in `itineraries`, active or not. */
+      It can be any itinerary, active or not, wherever it stands in
+      `itineraries`; only "Make This the Lead" changes it (spec 006, section 3). */
   leadId: string | null
-  /** In the agent's order, active and inactive alike: the lead first, then
-      the options. A proposal comes straight after its parent. */
+  /** In the agent's order, active and inactive alike, proposals included:
+      each stands where the agent put it. The first is the favorite, the one
+      the client sees first (spec 006, sections 1 and 2). */
   itineraries: Itinerary[]
   /** The changelog: what happened to the itineraries, in the order it happened.
       Left out when nothing has been recorded yet. */
@@ -84,8 +88,8 @@ export type LogEvent = {
   /** For "created": the id of the itinerary it was made from, only when it
       was made as a proposal. A copy of any other itinerary has no connection
       to the first (decision 2026-12-14). Kept apart from the itinerary's
-      `parentId`, which a proposal loses when it becomes the lead: the
-      changelog says what it was when it was made (spec 005, sections 3 and 7). */
+      `parentId`: the changelog says what it was when it was made (spec 005,
+      sections 3 and 7). */
   fromId?: string
   /** For "lead": the id of the itinerary that was the lead before it. Left out
       when that is not known (spec 005, section 7). */

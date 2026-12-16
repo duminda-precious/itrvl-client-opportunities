@@ -33,6 +33,11 @@ export type IconName =
   | 'tabler-chevron-up'
   | 'tabler-eye'
   | 'tabler-eye-off'
+  | 'tabler-star'
+  | 'tabler-arrow-up'
+  | 'tabler-arrow-down'
+  | 'tabler-link'
+  | 'tabler-info-circle'
 
 const dot = (cx: number, cy: number) => (
   <circle className="ds-icon__dot" cx={cx} cy={cy} r={1.5} key={`${cx}-${cy}`} />
@@ -193,6 +198,49 @@ const SHAPES: Record<IconName, ReactNode> = {
       <path d="M10.585 10.587a2 2 0 0 0 2.829 2.828" />
       <path d="M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87" />
       <path d="M3 3l18 18" />
+    </>,
+  ),
+  // Tabler, four more: for the linked proposals on the itinerary card (owner,
+  // 2026-12-16; spec 006, "Components used", 1). `tabler-star` before the
+  // word "Favorite" in a Tag; `tabler-arrow-up` and `tabler-arrow-down` on a
+  // button that goes to another card, pointing to where that card is;
+  // `tabler-link` before "Proposal for". Copied unchanged from
+  // github.com/tabler/tabler-icons, v3.58.0, icons/outline/[name].svg, as the
+  // six above. The same MIT licence; its text is in README.md.
+  'tabler-star': tabler(
+    <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245" />,
+  ),
+  'tabler-arrow-up': tabler(
+    <>
+      <path d="M12 5l0 14" />
+      <path d="M18 11l-6 -6" />
+      <path d="M6 11l6 -6" />
+    </>,
+  ),
+  'tabler-arrow-down': tabler(
+    <>
+      <path d="M12 5l0 14" />
+      <path d="M18 13l-6 6" />
+      <path d="M6 13l6 6" />
+    </>,
+  ),
+  'tabler-link': tabler(
+    <>
+      <path d="M9 15l6 -6" />
+      <path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464" />
+      <path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463" />
+    </>,
+  ),
+  // Tabler, one more: the mark at the start of a Banner (owner, 2026-12-17,
+  // ledger F-76; spec 006, Revision 2, row R10). A circle with an "i" in it.
+  // Copied unchanged from github.com/tabler/tabler-icons, v3.58.0,
+  // icons/outline/info-circle.svg, as the ten above. The same MIT licence;
+  // its text is in README.md.
+  'tabler-info-circle': tabler(
+    <>
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+      <path d="M12 9h.01" />
+      <path d="M11 12h1v4h1" />
     </>,
   ),
 }

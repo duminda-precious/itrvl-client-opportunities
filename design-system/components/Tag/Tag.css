@@ -7,6 +7,14 @@
    Tag/Solid: the same pill filled dark green with white words: "Lead".
    Tag/Label: the kit's small capitals label, with no pill at all, so it
    cannot be taken for something to press: the region.
+   Since 2026-12-16 (spec 006, row 2a) a tag can carry an icon before its
+   words: the star before "Favorite".
+   Tag/Favorite, since 2026-12-17 (owner, ledger F-75: "the favorite chip
+   needs to have orange icons and be more prominent than other chips";
+   asked, "Pale orange fill"; spec 006, Revision 2, row R7): the pill of
+   Tag/Outline filled pale orange, with an orange edge and its icon in
+   orange. One new token: --color-orange-pale. The other three variants
+   are as they were.
    Tokens only. */
 
 .ds-tag {
@@ -28,11 +36,42 @@
   vertical-align: middle;
 }
 
+/* The icon before the words (`icon`; since 2026-12-16): the small icon, in
+   the colour of the words, then 4, the room the design file the client
+   picked draws there (Version A, board A1). A tag without an icon has no
+   such part, so it is exactly as it was.
+   KEEPER'S PICK, not the owner's choice: the icon is Icon/Small, 15. The
+   design file draws it at 13, a size the system does not have; 15 fits the
+   24 of the pill with 4.5 above and below it. */
+.ds-tag__icon {
+  margin-inline-end: var(--space-1);
+}
+
 /* Tag/Solid: the pill at the same size, filled. No edge: the fill is its edge. */
 .ds-tag--solid {
   background: var(--color-action);
   box-shadow: none;
   color: var(--color-on-action);
+}
+
+/* Tag/Favorite: Tag/Outline's pill at the same size, padding, font and
+   weight, with three things changed. The fill is pale orange
+   (--color-orange-pale; the lead's judgment, the kit has none). The edge
+   is the kit's orange, 1 wide, drawn as Tag/Outline draws its own: inside
+   the pill, so the tag is no larger. The icon is the kit's orange. The
+   words keep the tag's dark green (--color-tag-text): 12.06 : 1 on the
+   fill. The orange edge and star are 2.54 : 1 on the fill, under the 3 : 1
+   a mark needs: the word carries the meaning.
+   On a faded card the card turns the words to the muted text colour, as on
+   every tag (4.81 : 1 on this fill); the fill, the edge and the star are
+   not changed there. */
+.ds-tag--favorite {
+  background: var(--color-orange-pale);
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-orange);
+}
+
+.ds-tag--favorite .ds-tag__icon {
+  color: var(--color-orange);
 }
 
 /* Tag/Label: the kit's "Small caps label": 10 / 500, capitals, +0.14em, in

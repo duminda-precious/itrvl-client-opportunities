@@ -1,17 +1,22 @@
 import type { MouseEvent, ReactNode } from 'react'
 import './Button.css'
 
-export type ButtonVariant = 'primary' | 'soft' | 'outline' | 'text' | 'icon'
+export type ButtonVariant = 'primary' | 'soft' | 'outline' | 'text' | 'icon' | 'inline'
 
-/** Only Button/Primary has a second size. Left out, every button has the one size the kit gives it. */
+/** Only Button/Primary and Button/Text have a second size. Left out, every button has the one size the kit gives it. */
 type ButtonLook =
   | {
-      /** Button/Primary, Button/Soft, Button/Outline, Button/Text or Button/Icon. */
-      variant: 'primary'
-      /** Button/Primary/Medium: as tall as the outlined button, with its side padding and text size. For a main action inside a dense list, beside small buttons (owner, 2026-12-14; spec 005, row R19). Left out, the kit's main button, 44 px tall. */
+      /** Button/Primary, Button/Soft, Button/Outline, Button/Text, Button/Icon or Button/Inline.
+          Button/Inline (since 2026-12-16; spec 006, Revision 1, row R3) is a button inside a line of
+          text: no fill, no edge, the line's own type and colour, underlined. Put it in the sentence;
+          it takes no `icon`. */
+      variant: 'primary' | 'text'
+      /** The outlined button's height, 34 px, for a button that sits beside small buttons in a dense list.
+          Button/Primary/Medium: as tall as the outlined button, with its side padding and text size too. For a main action there (owner, 2026-12-14; spec 005, row R19). Left out, the kit's main button, 44 px tall.
+          Button/Text/Medium: as tall as the outlined button and nothing else of it; its side padding, words and corners are Button/Text's own. For a text button beside an Outline or a medium Primary, so its hover fill is as tall as theirs (owner, 2026-12-17; ledger F-80; spec 005, Revision 6, row R22). Left out, the kit's text button, 32 px tall. */
       size?: 'medium'
     }
-  | { variant: Exclude<ButtonVariant, 'primary'>; size?: undefined }
+  | { variant: Exclude<ButtonVariant, 'primary' | 'text'>; size?: undefined }
 
 export type ButtonProps = ButtonLook & {
   /** The label: a short verb that says what happens. For Button/Icon, the Icon itself; give `aria-label` too. */

@@ -3,6 +3,8 @@
 
    Kit: main button 44 tall, fully round, lifts 1px on hover; soft 32;
    outlined 34; text 32 with 8 corners; round icon button 32.
+   One value is not the kit's: since 2026-12-17 the text button is fully
+   round, as every other button, not 8 (owner, ledger F-79).
    A button drawn smaller than --target-min keeps that area around it: the
    ::after below answers the press. */
 
@@ -105,10 +107,11 @@
   background: var(--color-surface-fill);
 }
 
-/* Button/Text */
+/* Button/Text. Fully round since 2026-12-17 (owner, ledger F-79): it sets
+   no corner of its own, so it has the base rule's --radius-full. The kit
+   draws it with 8 corners (--radius-mid). */
 .ds-button--text {
   padding: 0 var(--space-2);
-  border-radius: var(--radius-mid);
 }
 
 .ds-button--text:hover,
@@ -120,6 +123,58 @@
    answers a press reaches out evenly on both sides to make up the rest. */
 .ds-button--text::after {
   inset-inline: min(0px, calc((100% - var(--target-min)) / 2));
+}
+
+/* Button/Text/Medium: the outlined button's height, and nothing else of it.
+   For a text button beside an Outline or a medium Primary, so that its round
+   hover fill is as tall as theirs (owner, 2026-12-17, ledger F-80; spec 005,
+   Revision 6, row R22). Side padding, words, corners and colours are
+   Button/Text's own. Not a kit size: the kit draws one text button, 32 tall.
+   The areas that answer a press, above, read --ds-button-height, so they
+   stay --target-min tall and at least that wide. */
+.ds-button--text.ds-button--medium {
+  --ds-button-height: var(--size-control-medium);
+}
+
+/* Button/Inline: a button inside a line of text, such as a name in a
+   sentence that goes somewhere on the page (spec 006, Revision 1, row R3;
+   it was `.cp-summary__go` in the client page's own stylesheet, moved here
+   with the same behaviour). It reads as part of the line: no fill, no
+   edge, no padding, and the line's own font, size, weight, line height,
+   letter-spacing and colour. An underline says it can be pressed, 2 under
+   the words, as under the original's name at a proposal's foot. Its words
+   wrap where the line does, and a long word breaks inside itself rather
+   than run out of a narrow place. It is never wider than the line. */
+.ds-button--inline {
+  display: inline-block;
+  max-width: 100%;
+  min-height: 0;
+  padding: 0;
+  border-radius: var(--radius-inner);
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: var(--space-0-5);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* The area that answers a press: at least --target-min tall, reaching out
+   evenly above and below the words. It takes no room, so the line is no
+   taller with the button in it. Where the words wrap on to two lines or
+   more and are taller than that, it is the button's own box. */
+.ds-button--inline::after {
+  inset: min(0px, calc((100% - var(--target-min)) / 2)) 0;
+}
+
+.ds-button--inline:hover,
+.ds-button--inline:active {
+  color: var(--color-action-hover);
 }
 
 /* Button/Icon: round, an icon and no words. Its name is its aria-label,
@@ -158,7 +213,10 @@
 .ds-button--text[aria-disabled='true']:active,
 .ds-button--icon[aria-disabled='true'],
 .ds-button--icon[aria-disabled='true']:hover,
-.ds-button--icon[aria-disabled='true']:active {
+.ds-button--icon[aria-disabled='true']:active,
+.ds-button--inline[aria-disabled='true'],
+.ds-button--inline[aria-disabled='true']:hover,
+.ds-button--inline[aria-disabled='true']:active {
   background: transparent;
 }
 

@@ -6,6 +6,12 @@ Something a person presses to do one thing, or a link that leaves the page. The 
 
 Files: `Button.tsx`, `Button.css`. An icon is an `Icon`.
 
+### Why Button/Inline was added (2026-12-16)
+
+- **The problem:** spec 006, row 6a, makes the lead's name, in the line of words above an opportunity's cards, a button that goes to the lead's card. The client page made that button in its own stylesheet (`.cp-summary__go`), which a page must not do; spec 006, Revision 1, row R3, asks for it as a part of the system.
+- **What almost fits:** Button/Text has no fill and no edge, but it is a box: 32 px tall, 8 px of padding at each side, its own type (13 / 500), dark green, and its words never wrap. In a sentence it stands taller than the line and pushes the words apart. ProposalFoot's link is underlined in the same way, but it is a whole row with a picture.
+- **The proposal:** a sixth variant of Button, `inline`, and not a part of its own (the keeper's call). It is still a button with one action, so it keeps Button's props, its link form, its unavailable state and its focus ring, and a page has one component to learn. Only its look differs.
+
 ### Variants
 
 | Variant | Drawn | Use when (kit's words in quotes) |
@@ -14,19 +20,21 @@ Files: `Button.tsx`, `Button.css`. An icon is an `Icon`.
 | `Button/Primary/Medium` (`size="medium"`) | As Button/Primary, but 34 px tall, 14 px at each side, words 13 / 500: the size of Button/Outline. Not a kit size. | The main action inside a dense list, beside small buttons: Make This the Lead in a changelog entry, next to Go to Itinerary. Everywhere else the main action is Button/Primary. |
 | `Button/Soft` | 32 px tall, fully round, green soft fill, dark green words 13 / 500 | "To change something already chosen": Edit Itinerary. |
 | `Button/Outline` | 34 px tall, fully round, a 1 px Sand 40 edge, dark green words | "A second way forward": Import Booking, Share Client Portal. Also the look of a menu button that has words. |
-| `Button/Text` | 32 px tall, 8 corners, no fill, dark green words | "Low-stakes actions", and links: Edit, Undo. |
+| `Button/Text` | 32 px tall, fully round since 2026-12-17 (the kit draws 8 px corners), no fill, dark green words. The round shape shows on hover, when the fill appears, and in the focus ring. | "Low-stakes actions", and links: Edit, Undo. |
+| `Button/Text/Medium` (`size="medium"`) | As Button/Text, but 34 px tall: the height of Button/Outline and Button/Primary/Medium. Everything else is Button/Text's own: 8 px at each side, words 13 / 500 in dark green, fully round, no fill and no edge at rest, a Sand 80 fill on hover. Not a kit size. Since 2026-12-17. | A text button that sits beside an Outline or a medium Primary, so that its round hover fill is as tall as theirs: Go to Itinerary and Go to Proposal in a changelog entry, next to See Changes and Make This the Lead (spec 005, Revision 6, row R22). Only there: every other text button is Button/Text, 32 px. |
+| `Button/Inline` | Not a kit button; since 2026-12-16. Part of a line of text: no fill, no edge, no padding, no height of its own. The line's own font, size, weight, line height, letter-spacing and colour. An underline 2 px under the words. Its words wrap; a long word breaks inside itself; it is never wider than the line. Focus ring with 4 corners. | A name or a few words inside a sentence that go somewhere on the same page: the lead's name in the line above an opportunity's cards (spec 006, row 6a). Not for an action that stands alone: that is Button/Text. |
 | `Button/Icon` | 32 px round, no fill, an icon in #928272 and no words | The kit: "for remove". Spec 002: the three dots that open a menu, the chevron that folds the changelog, the eye, and the cross that closes a Dialog or a Notice. Always give `aria-label`: it is the button's name, and since 2026-12-08 also its hover tip. |
 
-Each variant has one size, the kit's own. Only Button/Primary has a second one, `size="medium"`, since 2026-12-14. The word is the tokens' own: the system's control heights are `--size-control` (44), `--size-control-medium` (34) and `--size-control-small` (32), so "medium" is 34, and "small" would say 32.
+Each variant has one size, the kit's own. Two have a second one, `size="medium"`: Button/Primary since 2026-12-14 and Button/Text since 2026-12-17. For both it means 34 px tall; the medium Primary also takes the outlined button's side padding and text size, and the medium Text changes its height only. The word is the tokens' own: the system's control heights are `--size-control` (44), `--size-control-medium` (34) and `--size-control-small` (32), so "medium" is 34, and "small" would say 32.
 
 ### Props
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `'primary' \| 'soft' \| 'outline' \| 'text' \| 'icon'` | required | The look. There is no default, so each use is a choice. |
-| `size` | `'medium'` | none | Button/Primary only: 34 px tall, as Button/Outline. Left out, the button has its variant's own size. On any other variant it is a type error, so `tsc` stops it. New on 2026-12-14. |
+| `variant` | `'primary' \| 'soft' \| 'outline' \| 'text' \| 'icon' \| 'inline'` | required | The look. There is no default, so each use is a choice. |
+| `size` | `'medium'` | none | Button/Primary and Button/Text only: 34 px tall, as Button/Outline. Left out, the button has its variant's own size. On any other variant it is a type error, so `tsc` stops it. New on 2026-12-14 for Button/Primary; allowed on Button/Text since 2026-12-17. |
 | `children` | node | required | The label. For Button/Icon, the `Icon` itself. |
-| `icon` | node | none | An `Icon`, placed before the label. Not for Button/Icon. |
+| `icon` | node | none | An `Icon`, placed before the label. Not for Button/Icon, and not for Button/Inline: it has no room made for one. |
 | `unavailable` | boolean | `false` | The action cannot be used now. |
 | `href` | string | none | Given, the button is a link. |
 | `type` | `'button' \| 'submit'` | `'button'` | `submit` inside a Dialog that is a form. |
@@ -36,6 +44,12 @@ Each variant has one size, the kit's own. Only Button/Primary has a second one, 
 | `aria-expanded`, `aria-controls` | boolean, string | none | For a button that folds something open and shut. New on 2026-12-03. |
 | `aria-pressed` | boolean | none | For a button that switches something on and off: `true` while it is on. Passed to the element as it is; not passed to a link. New on 2026-12-05. |
 | `autoFocus`, `id`, `className`, `aria-describedby` | | none | Passed to the element. |
+
+Changed on 2026-12-17, second change (owner, on audit point 1, choosing option A of four: "A, changelog only"; ledger F-80; spec 005, Revision 6, row R22; decisions.md, 2026-12-17): `size="medium"` is allowed on Button/Text as well as Button/Primary. It draws Button/Text/Medium, 34 px tall (`--size-control-medium`), where Button/Text is 32. The reason: in a changelog entry Go to Itinerary and Go to Proposal sit beside See Changes (Button/Outline, 34) and Make This the Lead (Button/Primary/Medium, 34); the words lined up, but on hover the text button's round fill was 2 px shorter than its neighbours. Added as Button/Primary/Medium was on 2026-12-14. In `Button.css` one rule was added, `.ds-button--text.ds-button--medium`, and it sets the height and nothing else: the side padding stays 8 px (the owner's "Keep 8 px" of the same day), the words 13 / 500, the corners fully round, the colours, hover fill, focus ring and unavailable look Button/Text's own. In `Button.tsx` only the type changed. Nothing was removed and no token was added. A Button/Text that does not pass `size` is drawn as before, 32 px: no rule that reaches it changed. The area that answers a press, by calculation: it reads the button's height, so for 34 px it reaches 5 px above and below (for 32 px, 6 px), 44 px in all; its width is the button's own, or 44 px for a short word, as before. Checked: `tsc` passes with `<Button variant="text" size="medium">` and refuses `size` on Soft, Outline, Icon and Inline. Not seen on screen by the keeper: no preview was run, so the 34 px is by reading the rules (the words' line is 13 px tall, so the button is as tall as its least height), not by measuring. No page uses the size yet: the builder puts it in the changelog after this.
+
+Changed on 2026-12-17 (owner: "The buttons should have fully rounded corners… It has to be fully rounded corners 100%"; asked which, "All seven"; ledger F-79): Button/Text is fully round, as every other button. Its corners went from 8 px (`--radius-mid`, the kit's "text 32 with 8 corners") to `--radius-full`. In `Button.css` the corner that `.ds-button--text` set for itself was taken out, so it has the base rule's; no other rule changed. No prop changed, no token was added or changed, and its height, padding, colours, hover fill, focus ring and press area are as before. At rest the button has no fill and no edge, so nothing is seen to change; the round ends show in the Sand 80 fill on hover and in the focus ring. It changes everywhere the variant is used: Go to Itinerary and Go to Proposal (changelog), Edit (Booking Team), + Build New Itinerary (empty opportunity), + New Opportunity (empty client), Cancel (rename), Back to Opportunities (Client Details), the Notice's action, and Menu's `text` trigger (on no page today). This departs from the kit for this one value; the owner was told before choosing. Button/Inline keeps its 4 px focus corners. Not seen on screen by the keeper: no preview was run.
+
+Changed on 2026-12-16 (spec 006, Revision 1, row R3): `'inline'` added to `variant`. Nothing was removed, no token was added, and the five buttons that were there are drawn as before: the new rules name `.ds-button--inline` only. Seen on the components page: in a 14 px line the button is 19.6 px tall, as the line, and the line is 19.6 px tall with it or without it; the area that answers a press reaches 12.2 px above and below, 44 in all; in a 12 px muted line it is 12 px and muted; a long name in a 220 px box wraps inside the box.
 
 Changed on 2026-12-14 (owner: "Can we make this button similar to the 'See Changes' button in size?"; ledger F-73; spec 005, row R19): `size="medium"` added, for Button/Primary. Nothing was removed and no token was added. A button that does not pass it is drawn as before. Measured on screen: the medium Primary and an Outline button are both 34 px tall, with 14 px at each side and words at 13 px. Hover (the lift and the shadow), focus, unavailable and reduced motion are Button/Primary's own, unchanged.
 
@@ -55,12 +69,12 @@ Changed on 2026-12-03: `'icon'` added to `variant`; `aria-expanded` and `aria-co
 | State | Visual | Behavior |
 |---|---|---|
 | Default | As the variant. | |
-| Hover | Primary: Green hover #1C454B, lifts 1 px, gains the kit's button shadow (it rises off the page while the pointer is on it). Soft: Green soft hover #A0AEAF. Outline and Text: a Sand 80 fill. Icon: a Sand 80 fill and the icon turns to the text colour. | Colours change over `--duration-standard`, the lift over `--duration-quick`. With reduced motion, nothing moves. |
+| Hover | Primary: Green hover #1C454B, lifts 1 px, gains the kit's button shadow (it rises off the page while the pointer is on it). Soft: Green soft hover #A0AEAF. Outline and Text: a Sand 80 fill. Icon: a Sand 80 fill and the icon turns to the text colour. Inline: no fill; the words turn to Green hover #1C454B, whatever colour the line gives them at rest. | Colours change over `--duration-standard`, the lift over `--duration-quick`. With reduced motion, nothing moves. |
 | Pressed | The same as hover. | The kit times a "button press" at 150 ms but draws no pressed look; see known gaps. |
-| Focus | A 2 px dark green outline, 2 px out. | Keyboard focus only. |
+| Focus | A 2 px dark green outline, 2 px out. On Button/Inline it is round the words, with 4 corners; round each line's full width when the words wrap. | Keyboard focus only. |
 | Open (`aria-expanded="true"`, Icon only) | The hover look, held. | For the button of an open menu. |
 | On (`aria-pressed="true"`) | No look of its own: the button is drawn as at rest. The page shows which way it is by what it puts in the button, for example the `view` or the `view-off` icon. | A screen reader says "pressed" or "not pressed" after the name. |
-| Unavailable | A Sand 80 fill with words in #928272, no edge, no lift. Text and Icon have no fill. Icon, since 2026-12-08: the icon is Sand 20 #C5B5A5, lighter than an available one's #928272, on hover too. | Stays in the tab order; a press does nothing. Say why beside it. A Button/Icon keeps its hover tip. |
+| Unavailable | A Sand 80 fill with words in #928272, no edge, no lift. Text, Icon and Inline have no fill; Inline keeps its underline. Icon, since 2026-12-08: the icon is Sand 20 #C5B5A5, lighter than an available one's #928272, on hover too. | Stays in the tab order; a press does nothing. Say why beside it. A Button/Icon keeps its hover tip. |
 | Loading | Not built. See known gaps. | |
 
 ### Accessibility
@@ -69,8 +83,9 @@ Changed on 2026-12-03: `'icon'` added to `variant`; `aria-expanded` and `aria-co
 - **Keyboard:** Tab reaches it; Enter or Space presses a button; Enter follows a link.
 - **Screen reader:** read by its label, or by `aria-label` when the label alone does not say what it acts on ("More actions for Claire Whitman Botswana"). Unavailable is announced through `aria-disabled`, and the button can still be reached, so the reason beside it can be read. Tie the reason to the button with `aria-describedby`. For a toggle, either keep one name and set `aria-pressed` ("Inactive, pressed"), or change the name with the state and leave `aria-pressed` out ("Make Botswana Adventure active"). Both together read wrongly.
 - **Hover tip:** a Button/Icon shows its name as the browser's own tip (`title`), for a person who sees the icon and does not know it. The tip shows for a pointer only: not on a touch screen, and not when the button is reached with the keyboard. The name for a screen reader is still `aria-label`; the tip is the same words, so nothing new is said.
-- **Touch target:** the area that answers a press is at least 44 px tall for every variant, though Soft, Text and Icon are drawn 32 px, and Outline and the medium Primary 34 px. For Button/Icon it is 44 by 44. For Button/Text it is also at least 44 px wide: a short word such as "Edit" is drawn about 41 px wide, and the area reaches out evenly on both sides to make up the rest. Two small buttons stacked closer than 12 px apart would share part of that area: keep small buttons side by side, or 12 px apart.
+- **Touch target:** the area that answers a press is at least 44 px tall for every variant, though Soft, Text and Icon are drawn 32 px, and Outline, the medium Primary and the medium Text 34 px. For Button/Icon it is 44 by 44. For Button/Text it is also at least 44 px wide: a short word such as "Edit" is drawn about 41 px wide, and the area reaches out evenly on both sides to make up the rest; the medium Text is widened in the same way. Two small buttons stacked closer than 12 px apart would share part of that area: keep small buttons side by side, or 12 px apart. For Button/Inline the area is the width of the words and at least 44 px tall: it reaches out evenly above and below the line and takes no room, so it lies over the lines above and below; see known gaps.
 - **Contrast, measured:** white on dark green 13.34 : 1; white on Green hover 10.49 : 1; dark green on Green soft 9.07 : 1; dark green on Green soft hover 5.82 : 1; dark green on Paper 13.34 : 1, on Page 12.40 : 1, on Sand 80 11.36 : 1. The Icon button's icon, #928272: 3.71 : 1 on Paper, 3.45 : 1 on Page (an icon needs 3). Unavailable: #928272 on Sand 80 3.16 : 1, on Paper 3.71 : 1 (a control that cannot be used is exempt, which is why the reason is written in the text colour). Unavailable Icon button, Sand 20 #C5B5A5 (measured 2026-12-08): 1.99 : 1 on Paper, 1.85 : 1 on Page, 1.94 : 1 on a faded white card, 1.85 : 1 on a faded proposal; exempt in the same way. Against an available icon's #928272 it is 1.86 : 1, which is what tells the two apart.
+- **Button/Inline, by calculation:** it has the colour of its line, so its contrast is the line's. On the client page: the text colour on Page 18.81 : 1 (on Paper 20.24 : 1); on hover, Green hover on Page 9.75 : 1 (on Paper 10.49 : 1). In a muted line, #76695C on Paper 5.32 : 1, on Page 4.95 : 1. The focus ring, dark green: 13.34 : 1 on Paper, 12.40 : 1 on Page. It is told from the words round it by its underline, not by colour.
 - **Below the minimum:** the Outline button's edge is the kit's Sand 40: 1.66 : 1 on Paper, 1.54 : 1 on Page. An edge that is the only sign of a control needs 3. Here the button is also marked by its dark green label (13.34 : 1). Reported to the owner; see known gaps.
 
 ### Do and don't
@@ -79,8 +94,10 @@ Changed on 2026-12-03: `'icon'` added to `variant`; `aria-expanded` and `aria-co
 |---|---|
 | Use one Primary in a view. | Put two Primary buttons side by side. |
 | Use `size="medium"` for a main action inside a dense list, where the buttons beside it are small. | Use it to make room in a dialog, a page heading or a save bar: those keep the 44 px button. Or restyle a button in the page's CSS. |
+| Use `size="medium"` on a Button/Text only where it sits beside 34 px buttons: today, a changelog entry. | Use it on a text button that stands alone or beside 32 px buttons: Edit, Cancel, Back to Opportunities and the rest stay 32 px (decision of 2026-12-17: "changelog only"). |
 | Write the label as a short verb that says what happens. | Use "OK" or "Submit". |
 | Keep an unavailable button on screen and say why. | Hide a button the person expects, or leave an unavailable one unexplained. |
+| Use Button/Inline for words inside a sentence, and set the colour and weight on the line or on a span round the button. | Use it for an action that stands alone, or give it an `icon`. Or set its colour with a class on the button itself: the button takes its colour from the words round it. |
 | Give an Icon button, and two buttons with the same word, an `aria-label` that names what each acts on. | Rely on position to tell two "More" buttons apart. |
 
 ### Code example
@@ -93,12 +110,18 @@ import { Icon } from '@ds/components/Icon/Icon.tsx'
 <Button variant="primary" icon={<Icon name="add" />} onClick={build}>Build New Itinerary</Button>
 // In a changelog entry, beside small buttons.
 <Button variant="primary" size="medium" onClick={makeLead}>Make This the Lead</Button>
+// Beside it, as tall as it (spec 005, Revision 6, row R22). Everywhere else a text button takes no `size`.
+<Button variant="text" size="medium" onClick={goToItinerary}>Go to Itinerary</Button>
 <Button variant="soft" icon={<Icon name="edit" />} href={editUrl}>Edit Itinerary</Button>
 <Button variant="outline" onClick={importBooking}>Import Booking</Button>
 // The hover tip is "Show the changelog", from aria-label. No `title` is needed.
 <Button variant="icon" aria-label="Show the changelog" aria-expanded={open} aria-controls={panelId} onClick={toggle}>
   <Icon name="chevron-left" />
 </Button>
+// Inside a sentence (spec 006, row 6a). The span gives the name its colour and weight; the button takes them.
+<p className="cp-summary">
+  Lead <span className="cp-summary__name"><Button variant="inline" onClick={() => goTo(lead.id)}>{lead.name}</Button></span>
+</p>
 ```
 
 ### A back control (2026-12-08, spec 003)
@@ -114,13 +137,20 @@ Its words are dark green: 13.34 : 1 on Paper, 12.40 : 1 on the page colour. The 
 ### Known gaps
 
 - **The Outline edge fails 3 : 1** (1.66 on Paper). It is the kit's own value. Alternatives: the field edge #928272 (3.71 : 1), or dark green (13.34 : 1). Waiting on the owner; see specimen 07.
+- **Button/Text's words are 8 px from the ends of its round hover fill: settled, the owner's choice** (2026-12-17). Only the corners changed, so it keeps the side padding it had with 8 px corners; Soft has 12 and Outline 14. By calculation the words and an icon stay inside the round ends (the curve takes about 1 to 2 px at the height of the words). The owner saw the round hover on Go to Itinerary in the browser that day and, asked whether the text buttons keep 8 px or get more (open item O-178), chose "Keep 8 px" (decisions.md, 2026-12-17). No padding changed. It is no longer an open question; it stays on this list so that the tighter fit is read as chosen, not missed.
 - **Soft and Outline with a word of one or two letters could still be narrower than 44 px.** Only Button/Text was widened (2026-12-04): it is the one the audit measured, and it has the least padding (8 px a side; Soft has 12, Outline 14).
 - **The hover tip is the browser's own, not a designed one** (decision of 2026-12-08: "a designed tooltip is left for later"). Its look, its place and how long it waits are the browser's. It does not show on a touch screen or for keyboard focus. With a long name ("More actions for Botswana Adventure with Victoria Falls") the tip is long.
 - **Whether a screen reader reads the name twice** (once as the name, once as the tip) was not tested with a screen reader. The words are the same on purpose, so that nothing new would be said; it needs a check on a real one.
 - **The unavailable icon's colour, Sand 20, was named in the lead's brief of 2026-12-08, not picked by the owner in person.** The decision says "visibly lighter, from an existing token". The other existing sand step is Sand 40 #D3C7BC, lighter still. Only `--color-icon-disabled` would change.
+- **Button/Inline's press area lies over its neighbours** (2026-12-16). It reaches 12 px above and below a 14 px line, so in a paragraph of several lines a press just above or below the words still presses the button, and two inline buttons on lines one under the other would share part of their areas. On the client page the line stands alone, 16 px under a heading and 12 px above the first card.
+- **Button/Inline is an inline block, not running text.** A long name does not break in the middle of the sentence's line: the whole button goes to the next line first, and then wraps inside itself. So a line can end short before it.
+- **Button/Inline, unavailable, is drawn but no spec uses it.** Its words are #928272 with the underline kept. Whether an underline should stay on something that cannot be pressed is not chosen.
+- **Button/Inline's weight is the line's.** The client page's own button was 500 because the page said so beside it; the page still does, on a span round the button.
 - **No "on" look for a toggle.** `aria-pressed` is passed through and draws nothing; no source draws a toggle button. If a toggle must show its state without changing its icon, it needs a look; not asked for, not chosen.
 - **No pressed look.** The kit times a "button press" at 150 ms and draws nothing for it. Left to the motion phase.
 - **No loading state.** No source draws one. Until it is decided, a screen can set `unavailable` while an action runs.
-- **One size per variant, but for Primary.** The kit draws no smaller Primary; the medium one is the owner's (2026-12-14). There is no large Soft.
+- **One size per variant, but for Primary and Text.** The kit draws no smaller Primary and no taller Text; the medium ones are the owner's (2026-12-14 and 2026-12-17). There is no large Soft.
+- **Button/Text/Medium has not been seen on screen** (2026-12-17). No preview was run when it was added; its height and its press area are by reading the rules. It needs a look in the changelog once the builder has used it: the hover fill beside See Changes and Make This the Lead.
+- **Two text buttons 2 px apart in height now exist.** A page could put a 32 px and a 34 px text button side by side by mistake. The type cannot stop that; the rule is on this page: the medium one only beside 34 px buttons.
 - **Every button changed size on 2026-12-03** except Primary: Soft and Text went from 44 to 32, Outline from 44 to 34. The area that answers a press stayed 44 tall.
 - **TEMPORARY values used:** `--font-family-body` (a stand-in font), and `--duration-quick`, `--duration-standard` and `--easing-standard` (until the motion phase).

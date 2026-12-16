@@ -5,15 +5,20 @@
 // Activity" are the client's own, from today's page.
 //
 // In each opportunity the itineraries are in the agent's order, active and
-// inactive alike: the lead first, then the options. An inactive itinerary
-// keeps its place in the list, and so does a cancelled one. A proposal comes straight after the itinerary
-// it was made from (its parent), and is an itinerary of its own. The
-// `version` number is kept but never shown (decision 2026-12-03).
+// inactive alike. An inactive itinerary keeps its place in the list, and so
+// does a cancelled one. Since spec 006 (linked proposals, Version A) the top
+// one is the favorite, the lead (`leadId`) can stand anywhere, and a proposal
+// is an itinerary of its own that can stand anywhere too: it names the
+// itinerary it was made from (its original) with `parentId`. The Japan
+// opportunity shows all of that (spec 006, section 11); the other
+// opportunities keep the order they had, with the lead at the top and each
+// proposal under its original. The `version` number is kept but never shown
+// (decision 2026-12-03).
 //
 // SAMPLE agents (spec 004, section 5; decision 2026-12-10): an itinerary has
 // no Assigned Agent of its own. The client's Assigned Agent, in the client
 // header, stands for all of the client's itineraries. An itinerary keeps its
-// Booking Team. The Japan lead and its proposal have an ops person on
+// Booking Team. The Japan lead and its first proposal have an ops person on
 // theirs, "Test ops One": a made-up name, in the pattern of the client's
 // test agents. `sampleAgents` is the list the client header's Change
 // Assigned Agent window offers (row 2b). From no source.
@@ -59,57 +64,74 @@ const claireActivity: Activity[] = [
 // is showing on arrival. Then the past ones.
 const claireOpportunities: Opportunity[] = [
   {
-    // Rest of World. A confirmed lead with a proposal under it, two options,
-    // and a cancelled itinerary: every kind of itinerary in one opportunity
-    // (spec 002, row 15a).
+    // Rest of World. SAMPLE, from spec 006, section 11: the cards of the
+    // design file's board A1, in its order. The favorite at the top is not
+    // the lead; the lead stands third. Two confirmed itineraries are
+    // originals: Japan for Christmas has two open proposals, one above it
+    // and one below; Tokyo and Kyoto in Spring has one, under it. A
+    // cancelled itinerary is last (spec 002, row 15a).
     id: 'j',
     name: 'Claire Whitman Japan',
     group: 'current',
     leadId: 'j1',
-    // The changelog, oldest first. The dates and times are not from any
-    // source: examples.
+    // The changelog, oldest first, in step with the cards. The dates and
+    // times are not from any source: examples.
     log: [
       { at: '2026-11-03T16:45', what: 'created', itineraryId: 'j5' },
       { at: '2026-11-10T09:20', what: 'created', itineraryId: 'j1' },
       { at: '2026-11-12T15:05', what: 'created', itineraryId: 'j2' },
       { at: '2026-11-16T11:40', what: 'created', itineraryId: 'j3' },
-      // SAMPLE (spec 005): the lead was confirmed before its proposal was made.
+      // SAMPLE (spec 006): the spring trip is Confirmed on its card, so the
+      // client confirmed it. Before the lead was confirmed: the client's
+      // latest yes is then the lead, and the changelog has nothing to do on
+      // arrival, as on board A1.
+      { at: '2026-11-18T10:10', what: 'confirmed', itineraryId: 'j2' },
+      // SAMPLE (spec 005): the lead was confirmed before its proposals were made.
       { at: '2026-11-19T14:25', what: 'confirmed', itineraryId: 'j1' },
       { at: '2026-11-24T10:05', what: 'created', itineraryId: 'j4', fromId: 'j1' },
+      // SAMPLE (spec 006): the two proposals added with board A1, in the
+      // order of their Booking References.
+      { at: '2026-11-27T11:30', what: 'created', itineraryId: 'j7', fromId: 'j1' },
+      { at: '2026-12-02T15:40', what: 'created', itineraryId: 'j6', fromId: 'j2' },
     ],
     itineraries: [
       {
-        id: 'j1',
-        version: 1,
-        name: 'Japan for Christmas',
-        photo: samplePhoto('japan-kyoto'),
+        // The favorite: the top card, a different trip. As it was before
+        // spec 006, moved to the top.
+        id: 'j3',
+        version: 3,
+        name: 'South Korea in Winter',
+        photo: samplePhoto('korea-seoul'),
         region: 'Rest of World',
-        start: '2027-12-18',
-        end: '2027-12-30',
-        nights: 12,
-        stays: ['Aman Tokyo', 'Hoshinoya Kyoto', 'Park Hyatt Niseko'],
-        status: 'Confirmed',
-        bookingReference: '881204',
+        start: '2027-12-19',
+        end: '2027-12-29',
+        nights: 10,
+        stays: ['Four Seasons Seoul', 'Park Hyatt Busan'],
+        status: 'Quoted',
+        bookingReference: '881215',
+        // The spec gives no travelers for this itinerary: the family of the
+        // opportunity's other itineraries is used. Not from any source.
         travelers: '2 Adults, 2 Children',
-        // SAMPLE: with an ops person (spec 004, section 3).
-        bookingTeam: ['Test agent Three', 'Test agent Two', 'Test ops One'],
-        supplierCost: 42300,
-        margin: 8460,
-        sellPrice: 50760,
-        invoiced: 12690,
+        bookingTeam: ['Test agent Three'],
+        supplierCost: 27400,
+        margin: 5480,
+        sellPrice: 32880,
+        invoiced: 0,
         place: 'active',
       },
       {
-        // A proposal: its parent with the stay at Benesse House Naoshima
-        // added, which the client has not yet said yes to. It is an itinerary
-        // of its own (spec 002, rows 11a and 11e), and everything on it is
-        // SAMPLE. The spec gives its dates, nights, added stay and Sell
-        // Price. The Booking Reference is an example in the run of its
-        // opportunity's others. The Supplier Cost and My Margin are worked
-        // out at its parent's margin share (8,460 of 50,760, one sixth):
-        // 48,200 and 9,640. Travelers, agent and team are the same as its parent's,
-        // so its changes table has no row for them. Invoiced stays 0, as it
-        // was before this change: no source gives it.
+        // A proposal for Japan for Christmas (881204), which stands under
+        // it in the list: its original with the stay at Benesse House
+        // Naoshima added, which the client has not yet said yes to. It is
+        // an itinerary of its own (spec 002, rows 11a and 11e), and
+        // everything on it is SAMPLE. The spec gives its dates, nights,
+        // added stay and Sell Price. The Booking Reference is an example in
+        // the run of its opportunity's others. The Supplier Cost and My
+        // Margin are worked out at its original's margin share (8,460 of
+        // 50,760, one sixth): 48,200 and 9,640. Travelers and team are the
+        // same as its original's, so its rows of what changed have none for
+        // them. Invoiced stays 0, as it was before this change: no source
+        // gives it.
         id: 'j4',
         version: 4,
         parentId: 'j1',
@@ -132,46 +154,110 @@ const claireOpportunities: Opportunity[] = [
         place: 'active',
       },
       {
+        // The lead, in the third place: confirmed, and the original of two
+        // proposals, one above it and one below.
+        id: 'j1',
+        version: 1,
+        name: 'Japan for Christmas',
+        photo: samplePhoto('japan-kyoto'),
+        region: 'Rest of World',
+        start: '2027-12-18',
+        end: '2027-12-30',
+        nights: 12,
+        stays: ['Aman Tokyo', 'Hoshinoya Kyoto', 'Park Hyatt Niseko'],
+        status: 'Confirmed',
+        bookingReference: '881204',
+        travelers: '2 Adults, 2 Children',
+        // SAMPLE: with an ops person (spec 004, section 3).
+        bookingTeam: ['Test agent Three', 'Test agent Two', 'Test ops One'],
+        supplierCost: 42300,
+        margin: 8460,
+        sellPrice: 50760,
+        invoiced: 12690,
+        place: 'active',
+      },
+      {
+        // A second confirmed itinerary, not the lead, and the original of
+        // one proposal. SAMPLE, from spec 006, section 11: before it this
+        // was the option "Japan for Christmas, Tokyo and Kyoto", Quoted. Its
+        // stays, travelers, team, costs and Booking Reference are kept; the
+        // spec gives its name, dates, status and invoiced amount.
         id: 'j2',
         version: 2,
-        name: 'Japan for Christmas, Tokyo and Kyoto',
+        name: 'Tokyo and Kyoto in Spring',
         photo: samplePhoto('japan-tokyo'),
+        region: 'Rest of World',
+        start: '2028-03-28',
+        end: '2028-04-06',
+        nights: 9,
+        stays: ['Aman Tokyo', 'Hoshinoya Kyoto'],
+        status: 'Confirmed',
+        bookingReference: '881207',
+        travelers: '2 Adults, 2 Children',
+        bookingTeam: ['Test agent Three'],
+        supplierCost: 31500,
+        margin: 6300,
+        sellPrice: 37800,
+        invoiced: 9450,
+        place: 'active',
+      },
+      {
+        // A proposal for Tokyo and Kyoto in Spring (881207), straight under
+        // it: two nights at Gora Kadan Hakone added between Tokyo and Kyoto.
+        // SAMPLE, from spec 006, section 11, which gives its name, dates,
+        // nights, stays, Booking Reference and Sell Price. The Supplier Cost
+        // and My Margin are worked out at the share of the opportunity's
+        // others (the margin is a sixth of the Sell Price): 35,250 and
+        // 7,050. Travelers and team are its original's. Its picture is its
+        // original's, as on board A1: no file of Hakone is in the sample
+        // pictures, and no new file is added. Invoiced is 0: nothing is
+        // invoiced on a proposal.
+        id: 'j6',
+        version: 6,
+        parentId: 'j2',
+        name: 'Tokyo and Kyoto in Spring, with Hakone',
+        photo: samplePhoto('japan-tokyo'),
+        region: 'Rest of World',
+        start: '2028-03-28',
+        end: '2028-04-08',
+        nights: 11,
+        stays: ['Aman Tokyo', 'Gora Kadan Hakone', 'Hoshinoya Kyoto'],
+        status: 'Quoted',
+        bookingReference: '881233',
+        travelers: '2 Adults, 2 Children',
+        bookingTeam: ['Test agent Three'],
+        supplierCost: 35250,
+        margin: 7050,
+        sellPrice: 42300,
+        invoiced: 0,
+        place: 'active',
+      },
+      {
+        // A second proposal for Japan for Christmas (881204), which stands
+        // three places above it: the same trip without the stay at Park
+        // Hyatt Niseko. SAMPLE, from spec 006, section 11, which gives its
+        // name, dates, nights, stays, Booking Reference and Sell Price. The
+        // Supplier Cost and My Margin are worked out as above: 34,500 and
+        // 6,900. Travelers are its original's; its team is the agent alone.
+        // Its picture is one of the sample pictures of Kyoto, which the
+        // cancelled itinerary below also has: no new file is added.
+        id: 'j7',
+        version: 7,
+        parentId: 'j1',
+        name: 'Japan for Christmas, without Niseko',
+        photo: samplePhoto('japan-kyoto-garden'),
         region: 'Rest of World',
         start: '2027-12-18',
         end: '2027-12-27',
         nights: 9,
         stays: ['Aman Tokyo', 'Hoshinoya Kyoto'],
         status: 'Quoted',
-        bookingReference: '881207',
-        // From the spec's earlier sample of this itinerary.
+        bookingReference: '881229',
         travelers: '2 Adults, 2 Children',
         bookingTeam: ['Test agent Three'],
-        supplierCost: 31500,
-        margin: 6300,
-        sellPrice: 37800,
-        invoiced: 0,
-        place: 'active',
-      },
-      {
-        // A different trip, as an option.
-        id: 'j3',
-        version: 3,
-        name: 'South Korea in Winter',
-        photo: samplePhoto('korea-seoul'),
-        region: 'Rest of World',
-        start: '2027-12-19',
-        end: '2027-12-29',
-        nights: 10,
-        stays: ['Four Seasons Seoul', 'Park Hyatt Busan'],
-        status: 'Quoted',
-        bookingReference: '881215',
-        // The spec gives no travelers for this option: the family of the
-        // opportunity's other itineraries is used. Not from any source.
-        travelers: '2 Adults, 2 Children',
-        bookingTeam: ['Test agent Three'],
-        supplierCost: 27400,
-        margin: 5480,
-        sellPrice: 32880,
+        supplierCost: 34500,
+        margin: 6900,
+        sellPrice: 41400,
         invoiced: 0,
         place: 'active',
       },
@@ -184,7 +270,7 @@ const claireOpportunities: Opportunity[] = [
         // Supplier Cost and My Margin keep the share of the opportunity's
         // others (the margin is a fifth of the cost). It was made before the
         // others; the `version` numbers, which are never shown, are left as
-        // they were, so it has the next free one.
+        // they were.
         id: 'j5',
         version: 5,
         name: 'Japan for New Year',

@@ -1,5 +1,7 @@
 # 09. Add to an opportunity, or start a new one
 
+Revised 2026-12-16 for Version A (F-74; spec 006): one sentence in UN-33 only. The rest of this map was not revised.
+
 **Journey:** a returning client already has one current opportunity. The designer is about to build a new itinerary and has to put it in the right place: in that opportunity, or in a new one.
 
 **From:** the client's brief of 5 December, use case U02 (feedback note F-26): "How does the designer choose between adding to that opportunity and starting a new one?" Earlier: walkthrough U02, "Every new itinerary has to land in the right group, without slowing the designer down" (fact #40).
@@ -73,7 +75,7 @@ The default for this kind of step is a chooser: press "New", then pick an existi
 
 ### UN-33. Where the new itinerary lands (step 9.9). For the client, then the owner
 
-- In an opportunity that already has a lead: the brief's rule 1 says "The lead never changes on its own", so the new itinerary is not the lead. No source says where in the order it arrives. Duplicate Itinerary, as built, puts the copy directly after the lead as the first option; the same place would be consistent.
+- In an opportunity that already has a lead: the brief's rule 1 says "The lead never changes on its own", so the new itinerary is not the lead. No source says where in the order it arrives. Duplicate Itinerary, as built before 2026-12-16, put the copy directly after the lead, which was then the top card. Under Version A the lead has no fixed place and the top card is the favorite, so that rule no longer gives a place; where a new card lands is asked in map 10, UN-73.
 - In an empty opportunity: the page says the first itinerary "becomes the lead". That is the lead being set without the designer choosing it, which sits oddly beside rule 1, though there is nothing else to choose. The brief's own U10 sets a lead automatically at launch ("the confirmed itinerary, else the newest"). Whether the first itinerary is the lead by itself is asked in `brief-questions.md`.
 
 ### UN-34. Adding to a past opportunity (step 9.14). For the client

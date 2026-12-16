@@ -43,6 +43,18 @@
    actions are inside the name's column, on one row with the name and its
    tags (row 1), and the four lines are stacked under that row. They no
    longer drop under the stays. No new token.
+   Since 2026-12-16 (owner, "Can we integrate those [flows] and those
+   designs into our itinerary interactions"; spec 006, sections 4 and 5): a
+   place at the card's foot (`foot`), and the two parts that go in it, at
+   the end of this file: ProposalFoot, where a proposal names its original,
+   and ProposalList, where an original names its proposals. Nothing that
+   was here is changed. Four new tokens, for the two small pictures:
+   --size-thumbnail-link and --ratio-thumbnail-link, --size-thumbnail-item
+   --size-thumbnail-item and --ratio-thumbnail-item.
+   Since 2026-12-17 (owner, "All favorite itineraries should have an orange
+   border"; asked, "1 px"; ledger F-75; spec 006, Revision 2, row R8): a
+   card passed `favorite` has its edge in the kit's orange. See "The
+   favorite" under the card's own rule, and under "Faded". No new token.
    Tokens only. */
 
 /* ---- The list that holds the cards ----------------------------------- */
@@ -113,6 +125,23 @@
 .ds-itinerary-card:hover,
 .ds-itinerary-card:focus-within {
   border-color: var(--color-border-hover);
+}
+
+/* The favorite (`favorite`; since 2026-12-17, ledger F-75): the edge is the
+   kit's orange in place of the grey line, on any variant. It is still
+   --border-width, 1, so the card is no larger and nothing moves. It stays
+   orange under the pointer (the lead's judgment) and, as the kit's hover
+   and focus are one rule, with the focus inside the card too: it does not
+   turn to the hover green.
+   Orange on the white card is 2.81 : 1 and on the page colour around it
+   2.61 : 1, under the 3 : 1 a mark needs. The edge is not the only sign:
+   the page passes the Tag/Favorite, whose word says it.
+   Not changed: the copy that follows the pointer while dragging (the rule
+   under "While dragging") still takes the hover green, favorite or not. */
+.ds-itinerary-card--favorite,
+.ds-itinerary-card--favorite:hover,
+.ds-itinerary-card--favorite:focus-within {
+  border-color: var(--color-orange);
 }
 
 /* ---- The handle strip, on the left, the full height of the card ------- */
@@ -752,6 +781,18 @@
   color: var(--color-text-secondary);
 }
 
+/* A faded favorite (since 2026-12-17, ledger F-75; the lead's judgment): its
+   orange edge is faded the way the grey edge above is, by the same figure,
+   at rest, under the pointer and with the focus inside it. As painted on
+   the faded white card it is #FEA664: 1.88 : 1 against the card and
+   1.80 : 1 against the page colour. (A faded card that is not the favorite
+   still takes the hover green under the pointer, as before.) */
+.ds-itinerary-card--favorite.ds-itinerary-card--faded,
+.ds-itinerary-card--favorite.ds-itinerary-card--faded:hover,
+.ds-itinerary-card--favorite.ds-itinerary-card--faded:focus-within {
+  border-color: color-mix(in srgb, var(--color-orange) calc(var(--opacity-inactive) * 100%), transparent);
+}
+
 /* Every word in the muted text colour. Each of these sets its own colour,
    so each is named. */
 .ds-itinerary-card--faded .ds-itinerary-card__name,
@@ -1161,9 +1202,476 @@
   white-space: nowrap;
 }
 
+/* ---- The foot: the last place on the card (since 2026-12-16) ------------ */
+
+/* Owner, 2026-12-16; spec 006, sections 4 and 5. What joins a proposal and
+   its original is drawn here: on a proposal a ProposalFoot, on an original
+   a ProposalList (both further down). It is the last thing on the card, on
+   any variant: under the Cost Summary, and under `changes` if a page gives
+   both. Behind a thin line, the same one that stands above the Cost Summary
+   and above `changes`, with the same 10 under it.
+   It is a place of its own and not `changes` (the keeper's call): `changes`
+   is what a proposal changes, which an original's list of proposals is not,
+   and a ProposalFoot needs other room than a ChangeList does. */
+.ds-itinerary-card__foot {
+  min-width: 0;
+  padding-block-start: var(--space-2-5);
+  border-block-start: var(--border-width) solid var(--color-border-inner);
+}
+
+/* A ProposalFoot in that place. Its two buttons are 44 tall
+   (--target-min), so that each answers a press over 44, and its words are
+   one line in the middle of that. So it stands 4 under the line, not 10,
+   and reaches 8 into the card's own room under it, as the design file the
+   client picked draws it (Version A, board A1). The words then have about
+   as much room above and below them as the lines of the card have. */
+.ds-itinerary-card__foot > .ds-proposal-foot {
+  margin-block: calc(var(--space-1) - var(--space-2-5)) calc(-1 * var(--space-2));
+}
+
+/* ---- ItineraryCard/ProposalFoot: a proposal names its original --------- */
+
+/* Owner, 2026-12-16; spec 006, rows 4b and 4c. One row, two buttons.
+   On the left, the link to the original: a small link icon, the page's word
+   ("Proposal for", "Made from"), the original's small picture, its name
+   underlined, its booking reference, its state when it is cancelled or
+   inactive, then the action's words ("Go to Original") with an arrow.
+   On the right, the summary of what changed with a small arrow; it opens
+   the before-and-after rows (ChangeRows) under the row.
+   Every size and colour is the nearest token to what the design file draws
+   (Version A, boards A1, A2 and A5). No fill of its own: it sits on the
+   card's fill.
+   Since 2026-12-17 (owner; ledger F-78; spec 006, Revision 3, row R12) the
+   words of the row are the size of the Cost Summary's row: the caption
+   size, 12, at the caption's line height. Until then they were the body's,
+   14. Every word of the two buttons takes it from here: the page's word,
+   the name, the booking reference, the state, the action, the summary and
+   its note. Weights, colours, the icons, the picture, the gaps and the 44
+   of each button are as they were. The rows that open under the row set
+   their own type (ChangeRows, 14) and are not changed by this. */
+.ds-proposal-foot {
+  min-width: 0;
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+/* The link at the left, the summary at the right end. On a card too narrow
+   for both on one line (a narrow window, or text made larger) the summary
+   goes under the link, at the left. */
+.ds-proposal-foot__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--space-3);
+  min-height: var(--target-min);
+}
+
+/* Both buttons: no fill and no edge, the type of the row, and 44 tall so
+   that the area that answers a press is never smaller than --target-min.
+   The focus ring is the system's, round the button's own box. */
+.ds-proposal-foot__link,
+.ds-proposal-foot__summary {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--target-min);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-mid);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.ds-proposal-foot__link:focus-visible,
+.ds-proposal-foot__summary:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* The link. Its parts are 8 apart on one line. Where they do not fit on
+   one line they go on to the next, 4 under; only the original's name ever
+   breaks inside itself.
+   KEEPER'S PICK, not the owner's choice: the button is as wide as its words
+   and no wider, so a press on the empty room between the two buttons does
+   nothing. The design file stretches it across that room. */
+.ds-proposal-foot__link {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+/* The link icon: a mark, not a word, and not read out. In the kit's orange,
+   as the design file draws the mark in this place, and as the branch icon
+   before a ChangeList's title has been since 2026-12-10 (owner; ledger
+   F-60); this row takes that title's place on the card. Orange is 2.81 : 1
+   on the white card, under the 3 : 1 a mark needs: the same exception the
+   owner accepted there, because the words beside it say the same. It keeps
+   its orange on a faded card, as that icon does. */
+.ds-proposal-foot__mark {
+  color: var(--color-orange);
+}
+
+.ds-proposal-foot__relation,
+.ds-proposal-foot__reference,
+.ds-proposal-foot__state {
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+/* The original's state as a Status, where the page passes one in place of
+   the word (since 2026-12-17; spec 006, Revision 3, row R12): its word is
+   the size of the row's other words. A Status in its pill is that size
+   already (12); one with no pill would be 12.5. Only the size: the
+   Status keeps its own weight, line height, colour and pill. */
+.ds-proposal-foot__state .ds-status {
+  font-size: inherit;
+}
+
+/* The original's small picture: 44 wide, 28 tall, 4 corners, as the design
+   file draws it (--size-thumbnail-link, --ratio-thumbnail-link). The picture
+   fills it and is cropped, never stretched. The fill is seen only until the
+   picture has loaded. */
+.ds-proposal-foot__photo {
+  display: block;
+  flex: none;
+  width: var(--size-thumbnail-link);
+  aspect-ratio: var(--ratio-thumbnail-link);
+  overflow: hidden;
+  border-radius: var(--radius-inner);
+  background: var(--color-surface-fill);
+}
+
+.ds-proposal-foot__photo img,
+.ds-proposal-list__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The original's name: underlined, so it reads as where the button goes.
+   The line sits 2 under the words (the design file draws 3; the system has
+   no step of 3). A long name breaks inside itself rather than run out of a
+   narrow card. */
+.ds-proposal-foot__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: var(--space-0-5);
+}
+
+/* The action's words and their arrow: dark green, at 500, 4 apart. On hover
+   they take the kit's hover green, as a link does in the design file. */
+.ds-proposal-foot__go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-action);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  transition: color var(--duration-standard) var(--easing-standard);
+}
+
+.ds-proposal-foot__link:hover .ds-proposal-foot__go {
+  color: var(--color-action-hover);
+}
+
+/* The summary: dark green at 500, then the muted words after it at 400,
+   then the small arrow, 6 apart. On a card too narrow for both parts of
+   the words on one line the muted part goes under the first, whole, and
+   the arrow stays at the right end, in the middle.
+   Since 2026-12-16 (spec 006, Revision 1, row R2) the words never run out
+   of the card: where one part alone is still wider than the card (a narrow
+   window with the text made larger), that part wraps between its words,
+   and a word longer than the line breaks inside itself. Until then a part
+   never broke, and at 200% text on a card 347 wide the summary ran 109 to
+   117 px out of it (the verifier's sheet). Nothing changes on a card with
+   room: the row still asks for the summary on one line first, drops it
+   under the link when the two do not fit side by side, and only then lets
+   it narrow. */
+.ds-proposal-foot__summary {
+  display: inline-flex;
+  flex: 0 1 auto;
+  max-width: 100%;
+  align-items: center;
+  gap: var(--space-1-5);
+  color: var(--color-action);
+  font-weight: var(--font-weight-medium);
+  transition: color var(--duration-standard) var(--easing-standard);
+}
+
+.ds-proposal-foot__summary:hover {
+  color: var(--color-action-hover);
+}
+
+.ds-proposal-foot__summary-words {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-1-5);
+  min-width: 0;
+}
+
+.ds-proposal-foot__amount,
+.ds-proposal-foot__note {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ds-proposal-foot__note {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-regular);
+}
+
+/* The fold mark, as in FoldToggle: the arrow points down while the rows are
+   closed and up while they are open. The state is also in aria-expanded. */
+.ds-proposal-foot__chevron {
+  display: inline-flex;
+  flex: none;
+  transition: transform var(--duration-quick) var(--easing-standard);
+}
+
+.ds-proposal-foot__summary[aria-expanded='true'] .ds-proposal-foot__chevron {
+  transform: rotate(180deg);
+}
+
+/* A proposal that changes nothing the rows can show: the summary is plain
+   words in the text colour. It is not a button and has no arrow. */
+.ds-proposal-foot__summary--plain,
+.ds-proposal-foot__summary--plain:hover {
+  color: var(--color-text);
+  cursor: auto;
+}
+
+/* The before-and-after rows, under the row: ChangeRows as on a card. They
+   start as far in as the page's word does (the icon, then 8), 2 under the
+   row, with 12 under them, as the design file draws them (Version A, board
+   A2). The box has no layout of its own, so `hidden` hides it. */
+.ds-proposal-foot__rows {
+  padding: var(--space-0-5) 0 var(--space-3) calc(var(--size-icon) + var(--space-2));
+}
+
+/* On a faded card (a proposal made inactive) the foot follows the card's
+   own rules for fading, by colour: the name and the summary are in the
+   muted text colour, and neither the summary nor a value in the rows is
+   heavier than regular. The action ("Go to Original") is a control and
+   stays at full strength, as the card's other actions do; the link icon
+   keeps its orange. On hover the summary takes the text colour, as the
+   title row of a ChangeList does there. KEEPER'S PICK: no board of the
+   design file draws a faded proposal. */
+.ds-itinerary-card--faded .ds-proposal-foot,
+.ds-itinerary-card--faded .ds-proposal-foot__summary {
+  color: var(--color-text-secondary);
+}
+
+.ds-itinerary-card--faded .ds-proposal-foot__summary:hover {
+  color: var(--color-text);
+}
+
+.ds-itinerary-card--faded .ds-proposal-foot__summary,
+.ds-itinerary-card--faded .ds-proposal-foot .ds-change-list__to,
+.ds-itinerary-card--faded .ds-proposal-foot .ds-change-list__difference {
+  font-weight: var(--font-weight-regular);
+}
+
+/* ---- ItineraryCard/ProposalList: an original names its proposals ------- */
+
+/* Owner, 2026-12-16; spec 006, rows 5a to 5f. One or more groups, each a
+   heading ("2 open proposals", "1 accepted, now the lead") and one button
+   per proposal. Every size and colour is the nearest token to what the
+   design file draws (Version A, boards A1 and A5). 10 between two groups
+   (KEEPER'S PICK: no board draws two groups on one card; 10 is the room
+   between blocks inside a card).
+   Since 2026-12-17 (owner; ledger F-78; spec 006, Revision 3, row R13) every
+   word of the list is the caption size, 12, at the caption's line height,
+   as the row of a ProposalFoot. Until then the list's own size was the
+   body's, 14, which only a proposal's name took; the heading and the line
+   under a name were 12 already. Weights, colours, the picture, the arrow,
+   the gaps and the padding are as they were. */
+.ds-proposal-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+  min-width: 0;
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+.ds-proposal-list__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* The heading: the kit's label, 12 / 500, muted, as the Cost Summary's title. */
+.ds-proposal-list__heading {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-caption);
+  letter-spacing: var(--letter-spacing-control);
+}
+
+/* The buttons of one group, 8 apart. One proposal: one column, the full
+   width. Two or more: two columns of the same width. Where a column would
+   be narrower than --ds-proposal-list-column-min, one column.
+   How: each column is asked to be at least half of the width (less the gap,
+   and less one line's width so that a rounded half never fails to fit), so
+   there are never more than two; and at least the least width, so that
+   where half is less than that only one fits. A column with nothing in it
+   takes no room, so a single proposal has the full width. No width is
+   written into a query, so the least width is a token and follows the size
+   of the text: at text twice the size it is twice as wide, and the list is
+   one column on a card of any usual width (spec 006, "Text at 200%").
+   KEEPER'S PICK, not the owner's choice: the least width is
+   --size-card-facts-min (268), the narrowest a block of the card stands
+   beside another before the two stack. Spec 006 leaves the narrow case
+   open. By reckoning the list is two columns where it is 546 wide or wider
+   (a card 608 wide), so on every card of the client page at the normal
+   text size (718 at their narrowest). Seen on the components page: two
+   columns in a list 656 wide, each 324; one column in a list 520 wide.
+   At 324 a name such as "Japan for Christmas, with Naoshima" is cut: seen
+   while a name was 14. Since 2026-12-17 a name is 12 and more of it fits;
+   whether that name is still cut at 324 has not been looked at.
+   Another figure is one change, here. */
+.ds-proposal-list__items {
+  --ds-proposal-list-column-min: var(--size-card-facts-min);
+
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(
+      min(100%, max(var(--ds-proposal-list-column-min), calc((100% - var(--space-2)) / 2 - var(--border-width)))),
+      1fr
+    )
+  );
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-proposal-list__cell {
+  display: flex;
+  min-width: 0;
+}
+
+/* One proposal: a button with the outlined button's thin sand edge and 8
+   corners, white. The picture, 10, the words, 10, the arrow. 6 of room all
+   round and 10 at the arrow's side. With its two lines of words it is 50
+   tall; it is never shorter than --target-min. Since 2026-12-17 (row R13)
+   the 50 is the picture's doing: 36, the padding and the edge. The two
+   lines of words are 33.6 together and stand in the middle beside it (by
+   reckoning from the tokens, not seen). Until then the words, 36.4, were a
+   little taller than the picture.
+   KEEPER'S PICK, not the owner's choice (the design file draws no hover):
+   on hover it takes Button/Outline's hover fill, Sand 80, since it has
+   that button's edge. The other fit is the kit's row hover, the page
+   colour (--color-surface-hover).
+   On a faded card (an original that is cancelled or inactive) it is not
+   faded: it is a control, and the proposal it goes to is a card of its own. */
+.ds-proposal-list__item {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-2-5);
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--target-min);
+  margin: 0;
+  padding-block: var(--space-1-5);
+  padding-inline: var(--space-1-5) var(--space-2-5);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-mid);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--duration-standard) var(--easing-standard);
+}
+
+.ds-proposal-list__item:hover,
+.ds-proposal-list__item:active {
+  background: var(--color-surface-fill);
+}
+
+.ds-proposal-list__item:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* The proposal's small picture: 54 wide, 36 tall, 4 corners, as the design
+   file draws it (--size-thumbnail-item, --ratio-thumbnail-item). */
+.ds-proposal-list__photo {
+  display: block;
+  flex: none;
+  width: var(--size-thumbnail-item);
+  aspect-ratio: var(--ratio-thumbnail-item);
+  overflow: hidden;
+  border-radius: var(--radius-inner);
+  background: var(--color-surface-fill);
+}
+
+.ds-proposal-list__words {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* The name: one line at 500, cut with "…" where it is too long. Its size is
+   the list's: 12 since 2026-12-17 (row R13), 14 until then. */
+.ds-proposal-list__name {
+  display: block;
+  overflow: hidden;
+  font-weight: var(--font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The line under the name: the caption size, muted. It wraps; it is not cut.
+   Since 2026-12-17 the name above it is the same size; the two are told
+   apart by weight and colour. */
+.ds-proposal-list__detail {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+/* The arrow: dark green, as the design file draws it. It is a mark, not a
+   word, and is not read out. */
+.ds-proposal-list__arrow {
+  display: inline-flex;
+  flex: none;
+  color: var(--color-action);
+}
+
+/* Reduced motion: colours still change, at once; nothing turns or fades. */
 @media (prefers-reduced-motion: reduce) {
   .ds-itinerary-card,
-  .ds-itinerary-card__handle {
+  .ds-itinerary-card__handle,
+  .ds-proposal-foot__go,
+  .ds-proposal-foot__summary,
+  .ds-proposal-foot__chevron,
+  .ds-proposal-list__item {
     transition: none;
   }
 }

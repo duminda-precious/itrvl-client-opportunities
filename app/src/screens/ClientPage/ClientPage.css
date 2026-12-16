@@ -6,8 +6,8 @@
 
    The parts with no design-system component are made here from tokens, as
    the spec says: the client header, the side menu and its items, Recent
-   Activity, the page's columns, and the bar that follows the pointer while a
-   card is dragged. The changelog panel and its strip are in Changelog.css.
+   Activity, the page's columns, the line above the list of cards, and the
+   bar that follows the pointer while a card is dragged. The changelog panel and its strip are in Changelog.css.
 
    No rule in this file restyles a design-system class (ds-). The components
    carry the kit's spacing themselves. */
@@ -505,7 +505,9 @@
 
 /* ---- The itineraries of the opened opportunity ------------------------ */
 
-/* The itineraries: one list of cards, no headings (spec 002, 2026-12-05). */
+/* The itineraries: one list of cards, no headings (spec 002, 2026-12-05).
+   Since spec 006 nothing is drawn between two cards: a proposal and its
+   original name each other at their foot, inside the cards. */
 .cp-itins {
   display: flex;
   flex-direction: column;
@@ -516,78 +518,35 @@
   user-select: none;
 }
 
-/* ---- A proposal and its parent: the line outside the cards ------------- */
+/* ---- The line above the list ------------------------------------------- */
 
-/* Trial, owner 2026-12-09 (F-39); move into ItineraryCard once confirmed.
-   Spec 002, rows 18a and 18b. The page draws a proposal as the card's
-   Option variant, so it has the handle strip, the left edge and the width
-   of every other card. The two things the card's Proposal variant did for
-   it are done here instead: the small gap above it, and the line that joins
-   it to its parent.
-   The line is drawn to the left of the cards, in the gap between the side
-   menu and the cards: out of the parent's middle, down along the cards'
-   left edge, and into the middle of each proposal. It is made of pieces,
-   one or two on each joined card (the classes are put on the card's outer
-   box, which the card already places things against). The pieces take no
-   room and cannot be pressed.
-   The middle column clips what is more than --space-3 to the left of the
-   cards (see .cp-showing), so the line stays inside that. */
-.cp-itins {
-  /* How far to the left of the cards the line runs. */
-  --cp-join-out: var(--space-2);
+/* Spec 006, section 6: who the client sees first, who the lead is, and how
+   many proposals are open. Since Revision 2 (rows 6d and R11) the line
+   stands in the design system's Banner, between the opportunity's heading
+   row and the first card. The Banner draws the block, the icon, the size of
+   the words, their text colour and their wrapping; it has no room of its
+   own, so the page only places it: the same room as the plain line had,
+   closer to the cards than to the heading (12 under it, 16 above), because
+   it is about them. */
+.cp-summary {
+  margin: 0 0 var(--space-3);
 }
 
-/* A proposal sits the small gap under the card above it, not the list's own
-   gap, so it reads as attached. Both gaps are the card list's. */
-.cp-join--to {
-  margin-block-start: calc(var(--ds-itinerary-cards-gap-attached) - var(--ds-itinerary-cards-gap));
+/* The words between the names: "Client sees first", "· Lead" and the dots.
+   Muted, as they were before the Banner; nothing lighter than this passes
+   on the Banner's fill. */
+.cp-summary__quiet {
+  color: var(--color-text-secondary);
 }
 
-/* Every piece: the upright line on its left, in the colour and width of the
-   tail it replaces. */
-.cp-join::before,
-.cp-join--on::after {
-  content: '';
-  position: absolute;
-  inset-inline-start: calc(-1 * var(--cp-join-out));
-  box-sizing: border-box;
-  width: var(--cp-join-out);
-  border: 0 solid var(--color-tail);
-  border-inline-start-width: var(--border-width-strong);
-  pointer-events: none;
+/* The favorite's name, the lead's name and the count: the Banner's text
+   colour, and heavier. The lead's name is a Button/Inline, which takes its
+   weight from this span round it (spec 006, Revision 1, row R3). */
+.cp-summary__name {
+  font-weight: var(--font-weight-medium);
 }
 
-/* On the parent: a tick out of its middle, round the corner, and down past
-   its foot to the proposal under it. */
-.cp-join--from::before {
-  inset-block: calc(50% - var(--border-width-strong) / 2) calc(-1 * var(--ds-itinerary-cards-gap-attached));
-  border-block-start-width: var(--border-width-strong);
-  border-start-start-radius: var(--radius-inner);
-}
-
-/* On a proposal: down its side to its middle, and a tick into it. */
-.cp-join--to::before {
-  inset-block: 0 calc(50% - var(--border-width-strong) / 2);
-  border-block-end-width: var(--border-width-strong);
-}
-
-/* The last proposal: the line ends here, so it turns the corner as it did
-   at the top. */
-.cp-join--to:not(.cp-join--on)::before {
-  border-end-start-radius: var(--radius-inner);
-}
-
-/* Another proposal of the same parent follows: the line runs on from this
-   one's tick, past its foot, to the next. */
-.cp-join--on::after {
-  inset-block: 50% calc(-1 * var(--ds-itinerary-cards-gap-attached));
-}
-
-/* A faded proposal: its own stretch of the line is faded with it, as its
-   tail was. The stretch that runs on to the next proposal is not. */
-.cp-join--faded::before {
-  opacity: var(--opacity-inactive);
-}
+/* ---- While a card is dragged -------------------------------------------- */
 
 /* The bar that follows the pointer while a card is dragged: the card's
    name row only, slightly see-through, hanging below and to the right of
@@ -650,12 +609,12 @@
 
 /* ---- A card that was gone to ------------------------------------------- */
 
-/* Spec 005, section 5. A button in the changelog brought this card to the
-   top: it has the system's focus ring, on the card's own box, for as long as
-   it holds keyboard focus. The room above it is what the ring, at its
-   widest, and the small lift of a proposal's card need, so neither is cut
-   off; it is no more than the gap between two cards, so nothing of the card
-   above is left showing. */
+/* Spec 005, section 5; spec 006, section 7. A button in the changelog, at a
+   card's foot or in the line above the list brought this card to the top: it
+   has the system's focus ring, on the card's own box, for as long as it
+   holds keyboard focus. The room above it is what the ring, at its widest,
+   needs, so it is not cut off; it is no more than the gap between two cards,
+   so nothing of the card above is left showing. */
 [data-cp-gone] {
   outline: none;
   scroll-margin-block-start: var(--space-2-5);

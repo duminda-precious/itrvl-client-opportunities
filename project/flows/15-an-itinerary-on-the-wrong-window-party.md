@@ -1,5 +1,7 @@
 # 15. An itinerary on the wrong Window party
 
+Revised 2026-12-16 for Version A (F-74; spec 006): one clause in step 15.2 only. The rest of this map was not revised.
+
 **Journey:** Window has put an itinerary on a different party ID than its opportunity's. The itinerary stays in its opportunity and is flagged. The designer sees the flag on the client page and has to know what it means and what to do.
 
 **From:** the client's brief of 5 December, use case U09: "Window puts an itinerary on a different party ID than its opportunity's. It stays in its opportunity and is flagged. How is this flagged, and to whom?" Feedback note F-28.
@@ -38,7 +40,7 @@ flowchart TD
 | # | Step | Kind | What happens | On the page today | Source |
 |---|---|---|---|---|---|
 | 15.1 | Window puts the itinerary on a different party | Leaves page (starts outside) | Outside this page. Nothing on the client page causes it, as far as the sources say | Not on this page | Brief U09 |
-| 15.2 | It stays in its opportunity | Happy | The itinerary does not move, disappear or change kind. A lead stays the lead; a proposal stays under its lead | Exists (nothing moves) | Brief U09 |
+| 15.2 | It stays in its opportunity | Happy | The itinerary does not move, disappear or change kind. A lead stays the lead; a proposal stays a proposal, linked to its original (revised 2026-12-16 for Version A, F-74, spec 006: before, "a proposal stays under its lead") | Exists (nothing moves) | Brief U09 |
 | 15.3 | Its card carries a flag | Happy, with an unknown | The flag is on the itinerary's own card, in words, and stays for as long as the mismatch does. It is not a passing notice: the designer may open the page long after it happened. The page has two things it could be built from: the small amber flag used for "Not confirmed" beside a stay, and the notice bar. How it is drawn, and whether the opportunity and the side menu repeat it: **UN-63** | New | Brief U09; fact #57 |
 | 15.4 | What the flag says | Unknown | "Party" and "party ID" are Window's words. Whether a designer knows them, and what the mismatch means for the trip, is not in any source: **UN-62**. The flag cannot be worded until it is | Needs an answer | Brief U09 |
 | 15.5 | Who is shown it, who is told | Unknown | The brief asks "to whom". On this page the answer can only be "whoever opens this client". Whether someone is also told away from the page, and who: **UN-64** | Needs an answer | Brief U09 |

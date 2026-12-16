@@ -48,6 +48,7 @@
   --color-red-mid: #9C3939;          /* kit, the red flag's edge (errorRed.black20) */
   --color-red-ink: #270E0E;          /* kit, the red flag's text (errorRed.black80) */
   --color-orange: #FF6E00;           /* kit, Vivid orange: "Use rarely". No component uses it. */
+  --color-orange-pale: #FFF1E6;      /* added 2026-12-17 (ledger F-75: "All favorite itineraries should have an orange border, and the favorite chip needs to have orange icons and be more prominent than other chips."; the owner, asked, chose "Pale orange fill"; spec 006, Revision 2, row R7): the fill of Tag/Favorite. NOT a kit value and NOT the owner's pick of the figure: THE LEAD'S JUDGMENT, the kit has no pale orange, and the owner can overrule it. It is the kit's Vivid orange #FF6E00 mixed 90% with white, which is as light as the kit's amber flag fill, --color-amber-pale #FFF3D9 (dark green measures 12.12:1 on that one). Measured on this fill: the tag's dark green words (--color-tag-text) 12.06:1, where small text needs 4.5:1; the muted words a tag takes on a faded card (#76695C) 4.81:1; the tag's orange edge and its orange star (--color-orange) 2.54:1, under the 3:1 a mark needs, as orange is on Paper (2.81:1): the word "Favorite" carries the meaning. The fill against Paper 1.11:1: the edge and the star set the tag apart, not the fill. Only Tag reads it. */
   --color-not-available: var(--color-sand-20); /* legacy name for Sand 20 */
 
   /* ------------------------------------------------------------------
@@ -203,7 +204,7 @@
      SHAPE. Kit, Corner radius.
      ------------------------------------------------------------------ */
   --radius-inner: 0.25rem;                      /* 4: kit, "inner": small inner pieces */
-  --radius-mid: 0.5rem;                         /* 8: kit, "mid": buttons that are not round, inputs, menu items */
+  --radius-mid: 0.5rem;                         /* 8: kit, "mid": buttons that are not round, inputs, menu items. Button/Text, the kit's own button that is not round, does not read it since 2026-12-17: the owner made it fully round (ledger F-79). */
   --radius-tile: 0.625rem;                      /* 10: kit: thumbnails, the fact panel inside a card */
   --radius-card: 0.875rem;                      /* 14: kit: stay cards and list rows, the empty section */
   --radius-outer: 1rem;                         /* 16: kit, "outer": panels, menus, dialogs */
@@ -257,6 +258,10 @@
   --size-tile: 3.25rem;                         /* 52: kit, the thumbnail on a stay card */
   --size-thumbnail: 11.25rem;                   /* 180: owner, 2026-12-08, "every itinerary needs an image thumbnail, just like the existing UIs" (ledger F-32; spec 002, row 10b: "about 180 × 100 px there"). The width of the picture on an itinerary card where the card has room. The figure was read off the owner's capture of today's client page by the lead; the keeper did not measure it. Not a kit value: the kit's own thumbnail is --size-tile, 52 and square. */
   --ratio-thumbnail: 9 / 5;                     /* owner, 2026-12-08, as above (spec 002, row 10b: "wide, about 9 : 5"). The shape of that picture: 180 wide is 100 tall. It keeps this shape when a narrow card makes it smaller. */
+  --size-thumbnail-link: 2.75rem;               /* 44: added 2026-12-16 (spec 006, row 4b; the owner's request of that day to bring the design file's designs in). The width of the original's small picture in a proposal's foot row (ItineraryCard/ProposalFoot). The figure is the design file's, Version A, board A1 (44 x 28). No existing size fits: the kit's thumbnail is 52 and square (--size-tile), the card's own is 180 (--size-thumbnail). Not a kit value; the owner has not looked at this figure on its own. */
+  --ratio-thumbnail-link: 11 / 7;               /* added 2026-12-16, as above. The shape of that picture: 44 wide is 28 tall, as the design file draws it. The card's own picture is 9 : 5 (--ratio-thumbnail), which would make it 24.4 tall. */
+  --size-thumbnail-item: 3.375rem;              /* 54: added 2026-12-16 (spec 006, row 5b), as above. The width of a proposal's small picture in the list at its original's foot (ItineraryCard/ProposalList). The figure is the design file's, Version A, board A1 (54 x 36). Not a kit value. */
+  --ratio-thumbnail-item: 3 / 2;                /* added 2026-12-16, as above. The shape of that picture: 54 wide is 36 tall, as the design file draws it. */
   --size-top-bar: 4rem;                         /* TEMPORARY, 64: owner, 2026-12-08: today's top bar, placeholder (spec 002, row 12a: "about 64 px high"). The height of the top bar; the page below it is shorter by this much (row 12e). The figure is the lead's reading of the owner's capture, which is larger than life; the keeper did not measure it. Not a kit value. */
   --size-handle: var(--size-control-small);     /* TEMPORARY, 32: the width of the handle strip on an itinerary card. No kit value; the kit's small control size stands in. */
   --size-proposal-indent: var(--size-handle);   /* 32: owner, 2026-12-05, "reduce the gap on the left side and move the edge of the child card more towards the left". A proposal is set in by the width of its parent's handle strip and no more, so its left edge is the inner edge of that strip and its words start where its parent's do. Was 70 (2026-12-04), and 40 before that. It follows --size-handle, which is still TEMPORARY. */

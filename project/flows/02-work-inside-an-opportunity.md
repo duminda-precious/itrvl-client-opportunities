@@ -1,5 +1,7 @@
 # 02. Work inside an opportunity
 
+Revised 2026-12-16 for Version A (F-74; spec 006): steps 2.3, 2.4 and 2.16, and UN-12, only. The rest of this map is as written on 2026-11-27 and still describes round 1 in places (open item O-76).
+
 **Journey:** the designer opens one opportunity, sees its lead itinerary and the other versions, and uses the actions that used to sit on the client: Assigned Agent, Share Client Portal, Import Booking and Build New Itinerary.
 
 **From:** brief flow 2 (fact #15); meeting decision "client-level actions move to the opportunity level" (facts #125, #151); facts #11, #12 (lead, active, inactive).
@@ -19,7 +21,7 @@ flowchart TD
   q1 -->|"nothing"| s2_17(["MICRO 2.17 No itineraries yet"])
   q1 -->|"one itinerary"| s2_18(["MICRO 2.18 One itinerary:<br/>it is the lead"])
   q1 -->|"only inactive ones"| s2_19(["MICRO 2.19 No lead<br/>(UNKNOWN, UN-15)"])
-  q1 -->|"several"| s2_3["2.3 The lead, first,<br/>with the word Lead"]
+  q1 -->|"several"| s2_3["2.3 The lead: the word Lead<br/>and its strip, wherever it sits"]
   s2_3 --> s2_4["2.4 The other active itineraries<br/>(UNKNOWN order, UN-12)"]
   s2_4 --> s2_5["2.5 Inactive itineraries,<br/>kept apart"]
   s2_3 --> s2_6["2.6 What each itinerary shows<br/>(UNKNOWN statuses, UN-13)"]
@@ -54,8 +56,8 @@ flowchart TD
 |---|---|---|---|---|
 | 2.1 | Open the opportunity | Happy | From a row in the list (1.6). How it opens is a wireframe direction | Fact #39 |
 | 2.2 | The opportunity's heading | Happy, with an unknown | Shows the opportunity's name, its Assigned Agent, and the three actions that moved here: Build New Itinerary, Import Booking, Share Client Portal. A menu holds what is used less: Rename and Delete (2.26). The client header keeps the client's name and email. Whether it keeps anything about agents is open: **UN-07** | Facts #15, #86, #125, #151 |
-| 2.3 | The lead, first | Happy | The lead itinerary is the first thing inside the opportunity and carries the word "Lead". It replaces today's "Featured Itinerary" label | Facts #11, #98; decision 2026-11-27 |
-| 2.4 | The other active itineraries | Happy, with an unknown order | Listed after the lead, each with the word "Active". The order is open, and today's cards carry a drag handle whose purpose no source explains: **UN-12** | Fact #12; production screen 3 |
+| 2.3 | The lead (was "The lead, first") | Happy | **Changed 2026-12-16.** The lead carries the word "Lead" and the dark strip, wherever it sits in the list. It is no longer the first thing by rule: the first card is the favorite, the itinerary the client sees first, and the lead can be any card (map 03; map 08, steps 8.5, 8.17). Before: the lead itinerary was the first thing inside the opportunity, and the word "Lead" replaced today's "Featured Itinerary" label. Under Version A it is the favorite, not the lead, that takes over what "featured" did ("The first one is the featured or the favorite itinerary", F-66) | Facts #11, #98; decisions 2026-11-27, 2026-12-16 |
+| 2.4 | The other active itineraries | Happy, with an unknown order | **Changed 2026-12-16:** listed in the designer's order, above or below the lead (before: "listed after the lead"); UN-12 is settled. As written on 2026-11-27: each with the word "Active". The order is open, and today's cards carry a drag handle whose purpose no source explains: **UN-12** | Fact #12; production screen 3 |
 | 2.5 | Inactive itineraries, kept apart | Happy | Itineraries set aside by hand or cancelled sit after the active ones, folded to one line with a count ("Inactive (3)"). Each carries the word "Inactive"; a cancelled one also carries its booking status | Fact #12; folding is the flow designer's judgment |
 | 2.6 | What each itinerary shows | Happy, with an unknown | What today's card shows stays available here: name, dates, the line of stays, booking status, Booking Reference, Travelers, Nights, Booking Agent and the Cost Summary (Supplier Cost, My Margin, Sell Price, Invoiced). How much of it shows before the itinerary is opened is a wireframe matter. The list of booking statuses, and what today's status button does when pressed, are open: **UN-13** | Facts #99, #100 |
 | 2.7 | Edit Itinerary | Leaves page | The existing page, outside this project. Its "Client Details" link brings the designer back (1.20) | Facts #99, #111 |
@@ -67,7 +69,7 @@ flowchart TD
 | 2.13 | Import Booking | Unknown | No source shows what Import Booking opens today: **UN-09**. Whatever it is, the imported booking lands in this opportunity and follows 2.12 | Facts #86, #125 |
 | 2.14 | Share Client Portal | Unknown | No source shows what the action does today, and "clients never see opportunities" (fact #25) makes its meaning inside one opportunity unclear: **UN-08** | Facts #25, #86, #125 |
 | 2.15 | Assigned Agent | Happy | Shown on the opportunity, as a name with the label. Changing it is map 05, step 5.9 | Facts #21, #125 |
-| 2.16 | Room for what comes next | Out | "Change proposals show next to the lead, and the page will summarise what changed between versions" (fact #20). The wireframes leave a place beside or under the lead. Nothing is mapped | Fact #20; decision 2026-11-27 |
+| 2.16 | Room for what comes next | Out | "Change proposals show next to the lead, and the page will summarise what changed between versions" (fact #20). The wireframes leave a place beside or under the lead. Nothing is mapped. **History since 2026-12-08:** change proposals are mapped in maps 08 to 16. Since 2026-12-16 (Version A) a proposal is a card of its own anywhere in the list, linked to its original by name; it is not placed beside or under the lead (map 11, step 11.1) | Fact #20; decisions 2026-11-27, 2026-12-16 |
 | 2.17 | No itineraries yet | Micro (empty state) | A new opportunity, or one whose builder visit was abandoned. It says it has no itineraries yet and offers Build New Itinerary and Import Booking. There is no lead and no inactive group. Share Client Portal follows UN-08 | Flow designer's judgment |
 | 2.18 | One itinerary | Micro | The single itinerary is the lead and carries the word. There is no "other versions" heading, no inactive group and no "Make this the lead" anywhere. The opportunity should not look like a group built around one item | Flow designer's judgment; Blue Apron flow in `00-overview.md` |
 | 2.19 | Only inactive itineraries | Micro, with an unknown | Every itinerary has been set aside or cancelled. Whether an opportunity may have no lead, and what it then shows, is **UN-15** | Fact #11 |
@@ -126,6 +128,8 @@ On the name: the status word is "Inactive" (fact #12), so the action is "Make in
 **I would pick A.** A question goes to the client: does the client stop seeing an itinerary when it is made inactive? The owner decides.
 
 ### UN-12. The order of itineraries inside an opportunity (step 2.4; open item O-25)
+
+**Settled, as direction C.** The order is the designer's own, set by the handle (decision 2026-12-03) and, since 2026-12-16, also by "Move Up", "Move Down" and "Move to Top (Favorite)" in each card's menu. Under Version A the order has one meaning: the top card is the favorite, the itinerary the client sees first. It no longer says which card is the lead (map 03, part B). The text below is as written on 2026-11-27.
 
 Today's cards each carry a drag handle (production screen 3), and the featured itinerary is first. No source says what the drag order is used for. The decision of 2026-11-27 leaves dragging out of the wireframe.
 

@@ -11,7 +11,18 @@ import { sampleAgents } from '../../data/sample.ts'
 import type { Client, Itinerary, Opportunity } from '../../data/types.ts'
 import { Changelog } from './Changelog.tsx'
 import { changelogOf, toDoCountOf } from './changelog.ts'
-import { activeCountOf, duplicate, inactiveCountOf, isInactive, leadOf, moveTo, setInactive } from './changes.ts'
+import {
+  activeCountOf,
+  duplicate,
+  favoriteOf,
+  inactiveCountOf,
+  isInactive,
+  leadOf,
+  makeLead,
+  markConfirmed,
+  moveTo,
+  setInactive,
+} from './changes.ts'
 import { ChangeAgentDialog, NewOpportunityDialog } from './Dialogs.tsx'
 import {
   cardControlIds,
@@ -90,7 +101,7 @@ function firstShowing(opportunities: Opportunity[]): string | null {
 }
 
 /** What counts as a control when a press lands on the page (row 16a). A card
-    the changelog went to can hold focus, but it is not a control. */
+    the page went to can hold focus, but it is not a control. */
 const COVERABLE_CONTROLS = 'a[href], button, input, select, textarea, [tabindex]:not([data-cp-gone])'
 
 /** The two columns an open changelog can lie over: the side menu, which it
@@ -104,10 +115,11 @@ const COVERABLE_COLUMNS = '.cp-list, [data-cp-scroll]'
 const liesOver = (panel: Element) => getComputedStyle(panel).position === 'absolute'
 
 /** The line under an opportunity's title in the side menu (UX round 1,
-    2026-12-08, row 2b). The active lead and options are counted first:
+    2026-12-08, row 2b). The active itineraries are counted first:
     "3 itineraries". When some are inactive they follow: "3 itineraries ·
     1 inactive". When none is active only they are named: "1 inactive".
-    Proposals are not counted, and a cancelled itinerary is not an inactive one. */
+    Proposals are counted too, since each is a card of its own (spec 006,
+    section 10). A cancelled itinerary is not an inactive one. */
 function countLine(opportunity: Opportunity): string {
   if (opportunity.itineraries.length === 0) return words.noItineraries
   const active = activeCountOf(opportunity)
@@ -231,7 +243,9 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
     run()
   })
 
-  // The card a button in the changelog went to. It has the ring for as long as
+  // The card the page went to: from a button in the changelog, from "Go to
+  // Original", from an original's list of proposals, or from the lead's name
+  // above the list (spec 006, section 7). It has the ring for as long as
   // it holds keyboard focus, so a slow reader does not miss it and focus is
   // never without a mark (spec 005, section 5). When focus moves on, the card
   // can no longer hold it. Going to another window is not moving on: the card
@@ -323,23 +337,26 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
 
   // ---- Itinerary actions --------------------------------------------
 
-  /** A card was moved, by dragging its handle, by the arrow keys or by "Make
-      this the lead". Whatever stands at the top is the lead: when the move
-      changes the lead it is said, with Undo. A move among the options only
-      changes their order, and nothing is said. */
+  /** A card was moved: by dragging its handle, by the arrow keys on it, or
+      from its menu. Only the order changes; the lead stays the lead (spec
+      006, row 1c). Whatever stands at the top is the favorite: when another
+      card takes the top place it is said, with Undo, which puts the order
+      back as it was (row 2c). Any other move only changes the order, and
+      nothing is said. Focus stays with the card that was moved. */
   const onItineraryMove = (opportunity: Opportunity, itinerary: Itinerary, toIndex: number) => {
-    const at = nowStamp()
-    const after = withOpportunity(opportunity.id, (o) => moveTo(o, itinerary.id, toIndex, at))
-    const moved = after.opportunities.find((o) => o.id === opportunity.id)
-    const newLead = moved ? leadOf(moved) : undefined
-    if (newLead && newLead.id !== opportunity.leadId) {
+    const moved = moveTo(opportunity, itinerary.id, toIndex)
+    // The move was not made (row 1d): nothing changes.
+    if (moved === opportunity) return
+    const after = withOpportunity(opportunity.id, () => moved)
+    const favorite = favoriteOf(moved)
+    if (favorite && favorite.id !== favoriteOf(opportunity)?.id) {
       applyWithUndo(
         after,
         <>
-          <strong>{newLead.name}</strong>
-          {words.nowLead}
+          <strong>{favorite.name}</strong>
+          {words.nowFavorite}
         </>,
-        cardControlIds(newLead.id),
+        cardControlIds(itinerary.id),
       )
       return
     }
@@ -361,6 +378,38 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
             {inactive ? words.nowInactive : words.nowActive}
           </>,
           [eyeId(itinerary.id)],
+        )
+        break
+      }
+      case 'make-lead': {
+        // Make This the Lead: the lead changes and the card stays where it
+        // is; so does the favorite (spec 006, row 3b).
+        const changed = makeLead(opportunity, itinerary.id, nowStamp())
+        if (changed === opportunity) break
+        applyWithUndo(
+          withOpportunity(opportunity.id, () => changed),
+          <>
+            <strong>{itinerary.name}</strong>
+            {words.nowLead}
+          </>,
+          cardControlIds(itinerary.id),
+        )
+        break
+      }
+      case 'mark-confirmed': {
+        // Mark as Confirmed: the proposal's status changes and the changelog
+        // writes "Client confirmed", where it then offers Make This the Lead.
+        // No notice asks for it (spec 006, section 9). Undo puts the status
+        // back and takes the changelog's entry away.
+        const changed = markConfirmed(opportunity, itinerary.id, nowStamp())
+        if (changed === opportunity) break
+        applyWithUndo(
+          withOpportunity(opportunity.id, () => changed),
+          <>
+            <strong>{itinerary.name}</strong>
+            {words.markedConfirmed}
+          </>,
+          cardControlIds(itinerary.id),
         )
         break
       }
@@ -393,13 +442,16 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
     }
   }
 
-  // ---- From the changelog (spec 005) ---------------------------------
+  // ---- Going to a card (spec 005, section 5; spec 006, section 7) ------
 
-  /** Go to Itinerary, Go to Proposal: the card comes to the top of the middle
-      column with a ring round it, and takes keyboard focus. It waits for the
-      next drawing of the page, so a card that has just moved is found where
-      it now stands. A panel that lies over the cards folds out of the way;
-      the designer did not fold it, so it may open by itself again. */
+  /** Go to Itinerary and Go to Proposal in the changelog; Go to Original at a
+      proposal's foot; a proposal in its original's list; the lead's name
+      above the list. One way for all of them: the card comes to the top of
+      the middle column with a ring round it, and takes keyboard focus. It
+      waits for the next drawing of the page, so a card that has just moved
+      is found where it now stands. A panel that lies over the cards folds
+      out of the way; the designer did not fold it, so it may open by itself
+      again. */
   const goTo = (itineraryId: string) => {
     const panel = document.getElementById(CHANGELOG_PANEL_ID)
     if (panel && liesOver(panel)) setChangelogState((before) => ({ ...before, byHand: false, byItselfFor: null }))
@@ -408,11 +460,12 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
   }
 
   /** Make This the Lead in the changelog: the same change as in a card's
-      menu, with its notice and its Undo, then to the card. */
+      menu, with its notice and its Undo, then to the card, which stays
+      where it is in the list (spec 006, row 3b). */
   const makeLeadFromLog = (opportunity: Opportunity, itineraryId: string) => {
     const itinerary = opportunity.itineraries.find((one) => one.id === itineraryId)
     if (!itinerary) return
-    onItineraryMove(opportunity, itinerary, 0)
+    onItineraryAction(opportunity, itinerary, 'make-lead')
     goTo(itineraryId)
   }
 
@@ -526,7 +579,7 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
               ) : null}
             </span>
           </span>
-          {/* The active lead and options, then those made inactive; proposals are not counted. */}
+          {/* The active itineraries, then those made inactive; proposals are counted too. */}
           <span className="cp-menu__meta">{countLine(opportunity)}</span>
         </button>
         {/* A placeholder: the menu behind it is not designed (decision 2026-12-03). */}
@@ -667,6 +720,7 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
                     onDelete={() => deleteOpportunity(opportunity)}
                     onItineraryAction={(itinerary, action) => onItineraryAction(opportunity, itinerary, action)}
                     onItineraryMove={(itinerary, toIndex) => onItineraryMove(opportunity, itinerary, toIndex)}
+                    onGoTo={goTo}
                     goneTo={goneTo}
                     onLeave={leave}
                   />

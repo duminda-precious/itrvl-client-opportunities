@@ -5,10 +5,12 @@
 /** A card's handle. Only drawn when the card can be moved. */
 export const handleId = (itineraryId: string) => `cp-handle-${itineraryId}`
 
-/** A card's eye. On every card: lead, option and proposal. */
+/** A card's eye. On every card. */
 export const eyeId = (itineraryId: string) => `cp-eye-${itineraryId}`
 
-/** A card itself: where "Go to Itinerary" in the changelog lands (spec 005, section 5). */
+/** A card itself: where the page goes to a card. From the changelog ("Go to
+    Itinerary", spec 005, section 5); from "Go to Original", an original's
+    list of proposals and the lead's name above the list (spec 006, section 7). */
 export const cardId = (itineraryId: string) => `cp-card-${itineraryId}`
 
 /** The strip that opens the changelog, the panel, and the arrow that folds it. */
@@ -36,7 +38,7 @@ function restartRing(card: HTMLElement): void {
 }
 
 /** Brings a card to the top of the middle column and gives it keyboard focus,
-    so Tab goes on from there (spec 005, section 5). It moves smoothly, or at
+    so Tab goes on from there (spec 005, section 5; spec 006, section 7). It moves smoothly, or at
     once when the device asks for less motion. A card that still holds focus
     from the last time has its ring already, so the ring is started again. */
 export function goToCard(itineraryId: string): void {

@@ -34,6 +34,8 @@ Changed on 2026-12-10, third pass, for two decisions of the owner that day (ledg
 
 Changed on 2026-12-14, for the owner's decision of that day (ledger F-71; spec 005, Revision 2): **the rows of a ChangeList can be used on their own**, as `ChangeRows`, without the title and the fold, and have a form for a narrow column. ChangeList draws its rows with it, so the card and the changelog share one table. The card looks and works as it did. The list is under "Changed on 2026-12-14" below.
 
+Changed on 2026-12-17, for the owner's decision of that day (ledger F-75; spec 006, Revision 2, row R8): "All favorite itineraries should have an orange border"; asked how wide, "1 px". **A card passed `favorite` has its 1 px edge in the kit's orange** in place of the grey line, at rest, under the pointer and with the focus inside it. One prop was added; nothing else on the card changed, and a card that does not pass it is exactly as it was. No new token. See "The favorite's orange edge" below.
+
 Files: `ItineraryCard.tsx` (`ItineraryCard`, `ItineraryCardHandle`, `ItineraryCards`), `ChangeList.tsx` (`ChangeList`), `ChangeRows.tsx` (`ChangeRows`, since 2026-12-14), `ItineraryCard.css` (the styles of all three). It uses Icon, Facts and, since 2026-12-10, FoldToggle; ChangeList uses FoldToggle and, since 2026-12-10, Icon. The page passes in Tag, Status, Button, Menu and, on a proposal, a ChangeList. (Until 2026-12-10 it also passed a Flag after a stay that is not confirmed.)
 
 What a card holds, from the top:
@@ -126,6 +128,208 @@ Where steps 2 and 3 begin depends on how wide the status is. Measured: a Lead wi
 
 In words: on a wide card the picture is 180 × 118 and ends with the last line. On a narrower card it is taller than it is wide, up to 180 × 266 on these samples. In two bands of card width it is a tall narrow strip, as narrow as 91 px. Alone on its line, with no column beside it, it is 9 : 5 again. **The strip is a knock-on of the narrowing rule the keeper picked on 2026-12-08; it was not changed in this pass and is the owner's choice.** See "Known gaps".
 
+### Linked proposals: the `foot` place, ProposalFoot and ProposalList (2026-12-16)
+
+Added for spec 006 ("linked proposals", Version A of the design file the client picked), on the owner's go-ahead of that day: "Can we integrate those [flows] and those designs into our itinerary interactions and change the design and the flows accordingly?" Everything here was added; nothing that was on the card before looks or works differently, and a card that passes no `foot` has the same markup as before.
+
+#### Why they were added
+
+- **The problem.** Since Version A a proposal is a card of its own that can sit anywhere in the list, above or below its original, so the tail that joined a proposal to the card above it no longer says which card it belongs to. A proposal has to name its original, an original has to name its proposals, and each has to take the agent to the other.
+- **What almost fits.**
+  - `changes` with a `ChangeList`: it shows what a proposal changes and folds. Its title is words only: it cannot hold the original's picture, name and booking reference, and it is one button, so it cannot also go to the original. An original's list of proposals is not "what changed" at all.
+  - `ChangeRows`: the before-and-after rows. It fits and is used, unchanged, inside ProposalFoot.
+  - `Button/Outline`: the right edge for one proposal in the list, but one line of words only; no picture and no second line.
+  - `FoldToggle`: a heading that folds. It sets its words in its heading's type; the summary here has two parts in two colours.
+- **The proposal.** One place on the card and two parts to put in it:
+  - **`foot`**, a place at the very end of the card, on any variant.
+  - **`ItineraryCard/ProposalFoot`**, for a proposal: who its original is and a way to it, and what changed.
+  - **`ItineraryCard/ProposalList`**, for an original: its proposals, each a way to that card.
+
+**Two things were decided by the keeper, as the brief left them open:**
+
+- **A place of its own, not `changes`.** `changes` means "what a proposal changes", which an original's list is not; and a ProposalFoot needs other room than a ChangeList (its buttons are 44 px tall, so it stands 4 px under the line, not 10, and reaches 8 px into the card's bottom room). `changes` is untouched; a page can still pass it, and `foot` is then drawn under it.
+- **The outline on a card that was gone to stays in the page; it was not added here.** The client page already draws it (`[data-cp-gone]` in `app/src/screens/ClientPage/ClientPage.css`): the system's focus ring, from tokens, held and then let go over `--duration-slow`, and switched off for less motion. Spec 006, row 7a, says to reuse it. A second copy here would be a component nobody asked for. The design file draws a different outline (3 px, a lighter green, #5F7F83); that is a question for the owner, not a change made.
+
+#### `foot`
+
+The last thing on the card: under the Cost Summary, and under `changes` if a page passes both. Behind the same thin line as the Cost Summary (Sand 80, `--color-border-inner`) with 10 px under the line. Empty, nothing is drawn and no room is kept. It is drawn on every variant and is not faded as a block: what is inside follows the faded card's rules itself.
+
+#### ItineraryCard/ProposalFoot
+
+**Use it** in the `foot` of a proposal, or of a lead that was made from another itinerary. **Do not use it** on an original (that is ProposalList) or anywhere outside a card.
+
+One row, two buttons. The page passes every word.
+
+| Part | Drawn |
+|---|---|
+| The link to the original (left; one button) | The link icon (`tabler-link`, 16 px) in the kit's orange; the page's word ("Proposal for", "Made from"), muted; the original's small picture, 44 × 28 with 4 corners; its name, underlined, in the text colour; its booking reference, muted; its state when there is one ("Cancelled", "Inactive", or a Status holding the word), muted; then the action's words ("Go to Original") in dark green at 500 with an arrow, up or down, 4 px after them. 8 px between parts. The button is as wide as its words and 44 px tall. Every word is 12 px at the caption's line height (`--font-size-caption`, `--line-height-caption`) since 2026-12-17; 14 px until then. The icon and the arrow are still 16 px, the picture still 44 × 28. |
+| The summary (right; one button) | The summary in dark green at 500 ("2 more nights, +$7,080.00"); the muted words after it at 400 ("on $50,760.00"); the system's small `chevron-down`, which turns to point up while the rows are open. 6 px between parts. 44 px tall. Both parts of the words are 12 px since 2026-12-17, as the link's; the arrow is still Icon/Small, 15 px. |
+| The rows | `ChangeRows`, unchanged, under the row: 2 px under it, 12 px under them, starting as far in as the page's word (24 px). Hidden until the summary is pressed. They set their own type, 14 px, and did not become smaller with the row on 2026-12-17. |
+
+| State | Visual | Behaviour |
+|---|---|---|
+| Closed (the start) | The row only; the small arrow points down. | Press the summary, or Enter or Space on it, to open. |
+| Open | The rows under the row; the arrow points up. | Press again to close. The part keeps this state itself; each card has its own. |
+| Opened from outside | As open. | Each new value of `openRequest` opens it (spec 006, row 7b: a press on an item of the original's list opens the proposal's rows). A value present when the part is first drawn opens it too. It never closes from outside. |
+| Hover | The link: "Go to Original" and its arrow turn to the kit's hover green. The summary: its green words turn to the hover green. | |
+| Focus | The system's focus ring round the button's own box, 2 px dark green, 2 px off. | |
+| No rows | The summary is plain words in the text colour, with no arrow. | It is a paragraph, not a button: there is nothing to open. |
+| The original cancelled or inactive | Its state follows its booking reference. | The link still works. |
+| On a faded card (the proposal made inactive) | The original's name and the summary are muted and no heavier than regular; so are the values in the rows. "Go to Original" stays dark green, as the card's other actions do. The link icon keeps its orange. | Everything still works. |
+| Narrow, or larger text | The summary goes under the link, at the left; then the link's parts go on to a second and a third line, 4 px apart. In the summary, the muted part goes under the first, whole; where one part alone is still wider than the card it wraps between its words, and the small arrow stays at the right end, in the middle (since 2026-12-16, spec 006, Revision 1, row R2: until then a part never broke and ran out of a narrow card). | With the sample words the two buttons needed 813 px side by side, so a card under 875 px wide had two rows; with the text twice as large on a card 347 px wide the summary was inside the card, on five lines. **Both were measured while the words were 14 px. At 12 px the two buttons need less room and stay on one row on narrower cards; how much less has not been measured.** |
+| Loading, error, empty | None of its own. | The card's own loading is Skeleton. |
+
+#### ItineraryCard/ProposalList
+
+**Use it** in the `foot` of an original. **Do not use it** as a menu, or for anything but going to another card of the same list.
+
+One or more groups. Each group is a heading and one button per proposal.
+
+| Part | Drawn |
+|---|---|
+| The heading | The kit's label, 12 / 500, muted, as the Cost Summary's title: "2 open proposals", "1 accepted, now the lead", "No open proposals". 8 px under it. It was this size before 2026-12-17 and is as it was. |
+| One proposal (a button) | White, with the outlined button's Sand 40 edge and 8 corners. The small picture, 54 × 36 with 4 corners; the name on one line at 12 / 500 (14 / 500 until 2026-12-17), cut with "…" where it is too long; under it a muted line at 12 that wraps and is never cut; a dark green arrow, up or down, still 16 px. 50 px tall with two lines of words; never under 44. Since 2026-12-17 the picture sets the 50 (36, the padding and the edge) and the two lines of words, 33.6 px together, stand in the middle beside it: by reckoning from the tokens, not seen. |
+| The columns | One proposal: one column, the full width. Two or more: two columns of the same width, 8 px apart. Where each of two would be narrower than 268 px (`--size-card-facts-min`), one column. |
+| Two groups | 10 px between them. |
+
+| State | Visual | Behaviour |
+|---|---|---|
+| Default | As above. | Press, or Enter or Space, calls `onGoTo` with the item's `id`. The page does the going: it scrolls to the card, puts the focus on it and draws its outline. |
+| Hover and pressed | The fill turns to Sand 80. | |
+| Focus | The system's focus ring. | |
+| On a faded card (the original cancelled or inactive) | Not faded. The heading is muted, as on every card. | Each button is a control, and the proposal it goes to is a card of its own. |
+| A long name | Cut with "…". | The whole name is the button's hover tip (`title`), and in its name for a screen reader. |
+| Empty | A group with a heading and no items draws its heading alone ("No open proposals"). With no groups the part draws nothing, but the card would still draw the `foot` place's line: for an itinerary with no proposals, pass no `foot` at all. | |
+
+#### Accessibility of the two parts
+
+- **Role:** every pressable thing is a real `button`. The list is a `ul` named by its heading, so a screen reader says the count.
+- **Keyboard:** Tab reaches the link, then the summary; or each proposal in turn. Enter and Space press. In the tab order they come last on the card, after the Cost Summary's row, which is the order they are seen in.
+- **Touch target:** every button is at least 44 px tall (`--target-min`).
+- **State in words:** the summary has `aria-expanded` and names the rows it opens (`aria-controls`). The rows are named by the summary's words, or by `rowsLabel`.
+- **Names:** `goToLabel` and an item's `label` replace what is read for that button; `showLabel` and `hideLabel` are unseen words read before the summary, so it is heard as "Show what changed: 2 more nights, +$7,080.00 on $50,760.00". Left out, each button is read by the words that are seen.
+- **Not by a mark alone:** the link icon, the arrows and the pictures are hidden from a screen reader; the words beside them say the same. The page gives each `img` an empty `alt`. An arrow's direction is in the words only if the page puts it in the name ("above", "below").
+- **Less motion:** the colour changes and the small arrow's turn happen at once (`prefers-reduced-motion`).
+- **Contrast, by calculation from the token values:**
+
+| Pair | On the white card | On a faded card (#FDFBFB) | Needs |
+|---|---|---|---|
+| Names, text #070606 | 20.24 : 1 | 19.63 : 1 | 4.5 |
+| Muted words #76695C (the page's word, the reference, the state, the note, the heading, an item's second line) | 5.32 : 1 | 5.16 : 1 | 4.5 |
+| Dark green #123438 ("Go to Original", the summary, the arrows, the focus ring) | 13.34 : 1 | 12.94 : 1 | 4.5 for words, 3 for marks |
+| The same on hover, #1C454B | 10.49 : 1 | 10.17 : 1 | 4.5 |
+| **The orange link icon #FF6E00** | **2.81 : 1** | **2.72 : 1** | **3: below** |
+| **The Sand 40 edge of an item #D3C7BC** | **1.66 : 1** | **1.61 : 1** | **3: below** |
+
+  On an item's hover fill, Sand 80: the name 17.23 : 1, the muted line 4.53 : 1, the arrow 11.36 : 1. Sand 80 against the white it replaces is 1.17 : 1: the hover is not told by the fill alone to everyone; the pointer also changes.
+
+  The two figures below the minimum. **The orange link icon:** the same exception the owner accepted for the orange branch icon before a ChangeList's title (2026-12-10, ledger F-60), and the design file draws this mark in orange; the words beside it say the same, so nothing is lost if it is not seen. The other colours it could take: the icon colour #928272, 3.71 : 1, or dark green, 13.34 : 1. **The item's edge:** the same edge as Button/Outline; the item is also told by its picture, its words and its arrow.
+
+#### The keeper's picks
+
+Spec 006 and the design file leave these open, or the system has no value for what the file draws. Each is a pick the owner can overrule; none is a choice the owner made.
+
+| What | Picked | The other ways |
+|---|---|---|
+| Where the list falls to one column | A column under 268 px (`--size-card-facts-min`): two columns in a list 546 px wide or wider. Measured: two columns of 324 px on the client page's narrowest card, where "Japan for Christmas, with Naoshima" was cut to "Japan for Christmas, with N…" while a name was 14 px. At 12 px (since 2026-12-17) more of a name fits; whether that one is still cut has not been looked at. | A wider least column, so that such a card shows one column and whole names. The design file always draws two columns, even for one proposal. |
+| One proposal | One column, the full width (spec 006, row 5c). | Half the width, as the design file draws it. |
+| The link button's width | As wide as its words. | Stretched across the row, as the design file draws it: a press on the empty room would then go to the original. |
+| The link icon's colour | The kit's orange, as the file draws it and as the branch icon has been since F-60. 2.81 : 1. | The icon colour (3.71 : 1) or dark green (13.34 : 1). |
+| The underline's distance | 2 px (`--space-0-5`). | The file draws 3; the system has no step of 3. |
+| An item's hover | Sand 80, Button/Outline's hover. The file draws none. | The page colour, the kit's row hover. |
+| Between two groups | 10 px. No board draws two groups on one card. | |
+| The faded foot and the list on a faded card | As described under "States". No board draws either. | |
+| The original's state "Inactive" | Muted words, as the reference. Board A5 draws "Cancelled" as a Status pill, which the page can pass in the same place. | A Tag/Outline, as the card's own "Inactive". |
+| The small arrow on the summary | The system's `chevron-down`, as every fold on the card. | |
+| What a screen reader hears on the summary | The unseen words, then the summary. | An `aria-label` that replaces the summary: the amounts would then not be heard. |
+| A cut name | The whole name as the hover tip. | |
+
+#### Known gaps of the two parts
+
+- **Seen on the components page only, as hand-shaped markup.** The two React parts were type-checked and linted; they were not drawn by React in a browser by their maker. The page's markup was written to match them, class for class.
+- **"Go to Original" does not wrap** (found 2026-12-16, not changed: Revision 1 names the summary only). With the text twice as large on a card 347 px wide the words and their arrow are 237 px and the foot has 225: they reach 11 px into the card's own padding. They stay inside the card's edge, by 18 px. Letting them wrap is one line. These figures are from while the words were 14 px; at 12 px the words are narrower, and it has not been measured whether they still reach out.
+- **The sign can part from its amount.** In an item's muted line, "−$9,360.00" broke after the "−" on a narrow column. The part cannot prevent it: the line is one string. The page can, by putting a word joiner (U+2060) between the sign and the "$".
+- **Names that differ only at their end are cut alike** in two columns on a narrow card. The muted line, with the booking reference, still tells them apart.
+- **Two proposals with the same name** (board A5) have the same screen-reader name if the page names them by name and direction only. A name that includes the booking reference tells them apart.
+- **A name that replaces the seen words** (`goToLabel`, an item's `label`) should still contain them: a person who speaks to their computer says what they see ("Go to Original").
+- **The Tabler link icon and arrows sit beside the system's own chevron** in one row: two lines of 2 beside one of 1.8. See Icon's page.
+- **Four new tokens hold figures taken from the design file,** not from the kit: `--size-thumbnail-link` (44), `--ratio-thumbnail-link` (11 / 7), `--size-thumbnail-item` (54), `--ratio-thumbnail-item` (3 / 2). No existing size fits: the kit's tile is 52 and square, the card's own picture 180. The owner has not looked at them one by one.
+- **The foot's arrows do not move by themselves.** `direction` is the page's: when a card is dragged past its original, the page passes the other direction.
+- **Not seen:** on a phone, at 200% text in a browser's zoom, in a screen reader, with real pictures.
+- **TEMPORARY values used:** the stand-in body font; `--duration-standard`, `--duration-quick` and `--easing-standard` (the colour changes and the small arrow's turn). The four new tokens are not tagged: their figures are the design file's, which the owner asked to bring in.
+
+#### Changed on 2026-12-17: the words of the foot row and of the list at 12 px
+
+For the owner's words of that day, with a proposal's foot selected (ledger F-78): "Can we make the font sizes smaller, match the cost summary, sale price, and collapsible, so we can put more information in this row?" Asked, the owner chose "Same sizes as that row" and "Also the original's list" (decisions.md, 2026-12-17; spec 006, Revision 3, rows R12 and R13).
+
+| Row | Where | What | From | To |
+|---|---|---|---|---|
+| R12 | ProposalFoot, the row (`.ds-proposal-foot`) | The size of every word in the two buttons: the page's word, the name, the booking reference, the state, "Go to Original", the summary and its note | 14 px (`--font-size-body`) | 12 px (`--font-size-caption`), the size of the Cost Summary's title row |
+| R12 | the same | Their line height | `--line-height-body` (1.4: a line 19.6 px tall) | `--line-height-caption` (1.4: a line 16.8 px tall) |
+| R12 | ProposalFoot, a Status passed as the original's state (`.ds-proposal-foot__state .ds-status`) | Its word's size | Status's own: 12 px in its pill, 12.5 px with no pill | the row's, 12 px. A new rule; for a Status in its pill nothing changes. |
+| R13 | ProposalList (`.ds-proposal-list`) | The list's own size, which a proposal's name takes | 14 px (`--font-size-body`) | 12 px (`--font-size-caption`) |
+| R13 | the same | Its line height | `--line-height-body` (1.4) | `--line-height-caption` (1.4) |
+
+- **As they were:** every weight and every colour; the heading and the muted line of the list, which were 12 px already; the opened list of changes under the foot (ChangeRows sets its own 14 px); the two small pictures; the link icon and the arrows (16 px); the summary's small arrow (Icon/Small, 15 px); every gap and padding; the 44 px of each button; how the summary wraps. No token was added and none moved. No prop was added, removed or changed.
+- **Letter spacing was not changed.** The Cost Summary's title is spaced at +0.04em (`--letter-spacing-control`), the kit's label. The foot row and the list keep +0.02em (`--letter-spacing-body`): the request was for the size. At 12 px the foot's words are therefore the same size as "Cost Summary" but a little tighter, and at their own weights and colours.
+- **Nothing was tied to the old size.** The row and its two buttons are 44 px tall by `--target-min`, not by the words, so the row is as tall as before and the smaller words stand in the middle of it. An item of the list was 50.4 px by its words (19.6 and 16.8 in a box with 6 px of room and a 1 px edge) and is now 50 by its picture: no odd room, and nothing else was touched to keep it tidy. All by reckoning from the tokens.
+- **In the list a name and the line under it are now the same size.** They are told apart by weight (500 against 400) and colour (the text colour against the muted one) alone. This is what the owner's choice gives; it is noted, not changed.
+- **The 16 px icons now stand beside 12 px words.** The link icon and the arrow after "Go to Original" are a third taller than the words' size (they were a seventh taller). The brief left the icons as they are.
+- **Contrast: no figure changed,** as no colour did, and 12 px text needs the same 4.5 : 1 as 14 px. By calculation from the token values, as in the table above: names 20.24 : 1 on the white card; muted words 5.32 : 1, and 5.16 : 1 on a faded card; dark green words 13.34 : 1, on hover 10.49 : 1; on an item's Sand 80 hover fill the name 17.23 : 1 and the muted line 4.53 : 1. All pass at 12 px.
+- **Not seen.** The page was not opened for this change: no browser was started. Not looked at: the row and the list at 12 px anywhere; the widths at which the foot goes from one row to two, and the link to a second line (the figures on this page and on the components page are from 14 px); whether a name of the list is still cut in a 324 px column; text at 200%.
+- **What uses these files today:** one screen, the client page (`app/src/screens/ClientPage/ItineraryList.tsx`), which draws a ProposalFoot on every proposal and a ProposalList on every original. It restyles neither, so both become smaller there with no change in `app/`. It passes the original's state as a word, which takes the row's size.
+
+### The favorite's orange edge: `favorite` (2026-12-17)
+
+Added for the owner's words of 2026-12-16, with the favorite card selected (ledger F-75): "All favorite itineraries should have an orange border, and the favorite chip needs to have orange icons and be more prominent than other chips." Asked on 2026-12-17, the owner chose "1 px" for the edge (decisions.md, 2026-12-17; spec 006, Revision 2, row R8). The tag's half of that sentence is Tag/Favorite, on Tag's page.
+
+#### Why it was added
+
+- **The problem.** The favorite, the top card of an opportunity's list, was told from the other cards only by its place and by the small tag after its name. The owner wants the whole card marked.
+- **What almost fits.**
+  - The card's own edge, `--color-border`: the right line in the right place, in grey, and it turns green under the pointer.
+  - The Lead's dark green strip: a mark on the card's side, but it means the lead, which since 2026-12-16 is not the same card as the favorite.
+  - The system's focus ring, which the client page draws round a card that was gone to: it is 2 px, outside the card, and it means "you are here".
+- **The proposal.** One optional prop, `favorite`. The card's own edge takes the kit's orange, `--color-orange` #FF6E00. Nothing is drawn that was not there: the same line, in another colour.
+
+#### What it draws
+
+| When | The edge |
+|---|---|
+| `favorite`, at rest | 1 px, the kit's orange. The same width as the grey line, so the card is no larger and nothing moves. |
+| `favorite`, under the pointer or with the focus inside | Still orange. It does not turn to the hover green (green at 30%). |
+| `favorite` and `inactive` (faded) | The orange faded the way the grey edge of a faded card is: drawn at 60% strength (`--opacity-inactive`), so the faded card's fill shows through it. As painted, #FEA664. The same at rest, under the pointer and with the focus inside. |
+| `favorite` on the copy that follows the pointer (`state="lifted"`) | **Not changed:** the hover green and the raised shadow, as on any lifted card. See "Known gaps". |
+
+It works on every variant. The card draws no word and no star for it: the page passes the Tag/Favorite in `tags`, and sets `favorite` on the same card.
+
+#### Tokens used
+
+- Colour: `--color-orange` (the kit's Vivid orange). On a faded card, mixed by `--opacity-inactive` (`TEMPORARY`), as the grey edge is.
+- Size: `--border-width` (1), unchanged.
+- Motion: the edge's colour change already runs over `--duration-standard` and `--easing-standard` (both `TEMPORARY`); a favorite's edge has nothing to change to under the pointer, so nothing moves there.
+
+#### Three things that are the lead's judgment, not the owner's words
+
+The owner said "orange border" and "1 px". The spec (Revision 2, "Lead's judgments") adds: the edge stays orange under the pointer; an inactive favorite fades its orange edge as any edge fades. And one thing follows from how the card is built, picked by the keeper: the kit's hover and "focus inside" are one rule, so the edge stays orange with the focus inside the card too. The owner can overrule each.
+
+#### Accessibility
+
+- **Not colour alone.** The orange edge is never the only sign of the favorite: the page passes the Tag/Favorite, whose word "Favorite" is seen and read out. The edge itself is not announced; a screen reader hears the word in the tag.
+- **Nothing a keyboard meets changed.** The prop adds no control, no focus stop and no markup: one class on the card.
+- **Contrast, measured from the token values (2026-12-17).** A mark or a part needs 3 : 1.
+  - The orange edge against the white card inside it: **2.81 : 1**. Against the page colour outside it: **2.61 : 1**. Both under 3. It is the same orange, with the same figure, as the branch mark and the link icon on this card, which the owner accepted on 2026-12-10 (ledger F-60) because words beside them carry the meaning. The owner has not been asked about the edge by its figure.
+  - For comparison: the grey edge it replaces is 1.25 : 1 against the white card, and the hover green 1.82 : 1. The orange edge is the strongest edge a card has.
+  - Faded: the orange edge as painted on a faded white card (#FEA664 on #FDFBFB) **1.88 : 1**; against the page colour 1.80 : 1. The faded grey edge it replaces is 1.14 : 1.
+
+#### Known gaps
+
+- **The copy that follows the pointer while dragging is not orange.** Its rule ("While dragging") sets the hover green on every lifted card and was not named in the brief, so it was left. If the page passes `favorite` to the lifted copy of the favorite, the copy still has the green edge. Whether a favorite being dragged should keep its orange edge is the owner's.
+- **A faded card that is not the favorite still turns its edge to the hover green under the pointer,** as before. A faded favorite does not: its edge stays the faded orange. The two now differ; nothing was changed for the first.
+- **The orange edge is under 3 : 1** against the card and the page (figures above).
+- **Two orange things can now be on one card:** the edge, and the branch mark or link icon of a proposal that is the favorite. Not looked at together.
+- **Not seen in a browser.** The rules were read and the figures calculated from the token values; the page with the samples was not opened.
+
 ### Variants
 
 | Variant | Drawn | Use when |
@@ -137,6 +341,8 @@ In words: on a wide card the picture is 180 × 118 and ends with the last line. 
 | `ItineraryCard/ChangeList` | A part, passed as a proposal's `changes` and drawn at the foot of the card. A title in the kit's label style (12 / 500) in the text colour; since 2026-12-08, third pass, the title row is a FoldToggle with its arrow at the right end, and the rows start folded away. Since 2026-12-10 the title can have an icon before it (`icon`): the small icon (15 px), 6 px before the words, in the kit's orange (`--color-orange`) since the fourth pass of 2026-12-10 (it was in the icon colour); a proposal passes `branch`. Under it, when open, one row per thing that changed: the name of what changed, in the muted text colour, 136 px wide (the name column of Facts) and 16 after it, so every old value starts at the same place; then the change, as one piece: the old value in the muted text colour, an arrow in the icon colour, the new value in the text colour at weight 500, and directly after it, 8 px on, the difference at weight 600. Every value is on one line. A row with no old value shows its name and its new value. When a row does not fit on one line, it stacks: its name, and under it the whole change. Since 2026-12-05 the rows are not one table of columns, so the arrows of two rows do not line up. 6 px between the title and the rows, 4 px between rows. No fill of its own, no lines between rows. | What a proposal changes from its parent. |
 | `ItineraryCard/ChangeRows` | The rows of a ChangeList alone: no title, no fold. Same markup, colours and weights. | Where the page has its own words and its own button above the rows. On a card, use ChangeList. |
 | `ItineraryCard/ChangeRows/Narrow` (`narrow`) | Everything in the caption size (12), not 14. The names in a column 60 px wide, 8 before the change, so the values line up; a name longer than that makes its own room. When a change does not fit beside its name on one line, the old value has the first line, and the arrow, the new value and the difference follow on the second. The arrow never leaves its new value. A date or an amount never breaks. A stay added or removed wraps when its name is wider than the column. 8 px between the parts of a change and 4 px between rows, as on a card. | A column about 230 to 400 px wide: the changelog panel, where the rows have 298 px. |
+| `ItineraryCard/ProposalFoot` | A part, passed as a proposal's `foot` (since 2026-12-16). One row: at the left a button that names the original and goes to it; at the right a button with the summary of what changed, which opens the ChangeRows under the row. See "Linked proposals" above. | A proposal, or a lead that was made from another itinerary. |
+| `ItineraryCard/ProposalList` | A part, passed as an original's `foot` (since 2026-12-16). One or more groups, each a muted heading and one outlined button per proposal: small picture, name, a muted line, an arrow. Two columns where there is room for two or more. See "Linked proposals" above. | An original: a confirmed itinerary that has, or had, proposals. |
 | `ItineraryCard/Inactive` | **No longer used by the page since 2026-12-05;** kept so nothing that names it breaks. No handle, but an empty strip of the handle's width on the left, in the page colour, so the words line up with the active cards above. The card is the page colour, its two panels are white, and its name is in the muted text colour. | Before 2026-12-05: an itinerary made inactive, inside the Inactive group. Now: pass `inactive` to the card in its own variant; see "Faded" below. |
 
 Faded, set by the page on any variant:
@@ -177,7 +383,9 @@ Looks while dragging, set by the page:
 | `handle` | node | none | An `ItineraryCardHandle`. Shown on Lead and Option only; left out, a Lead or Option card still has its strip, empty. |
 | `inactive` | boolean | `false` | The itinerary was made inactive: the card is faded where it stands, by colour, and its picture to 60%. Works on every variant, a proposal included. New on 2026-12-05. |
 | `inactiveLabel` | string | none | With `inactive`: the word drawn after the name as a Tag/Outline, for example "Inactive". The page passes the word. Ignored without `inactive`. New on 2026-12-05, third pass. |
+| `favorite` | boolean | `false` | The card is the favorite, the top card of its list: its 1 px edge is the kit's orange in place of the grey line, at rest, under the pointer and with the focus inside it. No wider, so nothing moves. With `inactive`, the orange edge is faded as the grey one is. On any variant. The card draws no word for it: pass the Tag/Favorite in `tags`. Left out, the card is exactly as before. New on 2026-12-17 (ledger F-75). |
 | `changes` | node | none | What a proposal changes: a `ChangeList`, or one line of words. Since 2026-12-08 it is drawn at the foot of the card, under the facts and costs and under a line, on any variant (it was directly under the name). On the slim proposal it is directly under the top line, as before. |
+| `foot` | node | none | The last thing on the card, under the Cost Summary (and under `changes`, if both are passed), behind a thin line: a `ProposalFoot` on a proposal, a `ProposalList` on an original. On any variant. Left out, nothing is drawn and the card is as before. New on 2026-12-16. |
 | `facts` | `Fact[]` | none | The facts, on a panel at the left under the line. A fact can carry an `action`. **Left out or empty, no facts box is drawn and no room is kept for it:** the Cost Summary is alone and takes the full width. Since the decision of 2026-12-10 ("A, remove it") the client page passes none: the Booking Team has its own line (`bookingTeam`) and the Assigned Agent is not on the card. Optional since 2026-12-05. |
 | `costTitle` | string | none | "Cost Summary". |
 | `costs` | `Fact[]` | none | The cost lines, in two columns. Left out or empty, there is no cost block. |
@@ -222,6 +430,48 @@ Since 2026-12-08, third pass, it has two states, folded and open, and keeps them
 | `className` | string | none | Goes on the list. |
 
 It is a list only: no title, no fold, no state. The caller shows and hides it, by putting it in a plain box with `hidden`; the list has a layout of its own and would not obey `hidden` itself. The type `ChangeListRow` is here now, and `ChangeList.tsx` still exports it, so nothing that takes it from there has to change.
+
+`ProposalFoot`, from `@ds/components/ItineraryCard/ProposalFoot.tsx` (since 2026-12-16)
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `relation` | string | required | The page's word before the original: "Proposal for", or "Made from" on a proposal that is now the lead. |
+| `originalPhoto` | node | none | The original's picture: an `img` with an empty `alt`. The part sizes, rounds and crops it. Left out, there is no picture. |
+| `originalName` | string | required | The original's name. Drawn underlined. |
+| `originalReference` | string | none | The original's booking reference. |
+| `originalState` | node | none | The original's state when it is cancelled or inactive: the word, or a Status holding it. |
+| `goToWords` | string | required | The action's words: "Go to Original". |
+| `direction` | `'up' \| 'down'` | required | Where the original is in the list from this card; sets the arrow. The page works it out, and passes it again when the order changes. |
+| `onGoTo` | `() => void` | required | Called when the link is pressed. The page scrolls to the original, puts the focus on it and draws its outline. |
+| `goToLabel` | string | none | The link's name for a screen reader, in place of the words that are seen. |
+| `summary` | string | required | What changed, in a few words: "2 more nights, +$7,080.00". |
+| `summaryNote` | string | none | The muted words after it: "on $50,760.00". |
+| `showLabel` | string | none | Unseen words read before the summary while the rows are closed: "Show what changed". The part adds ": ". |
+| `hideLabel` | string | none | The same while the rows are open: "Hide what changed". |
+| `rows` | `ChangeListRow[]` | required | The before-and-after rows, as on ChangeList. With none, the summary is plain words and nothing opens. |
+| `wasWord` | string | required | As on ChangeList ("was"). |
+| `nowWord` | string | required | As on ChangeList ("now"). |
+| `rowsLabel` | string | none | The rows' name for a screen reader. Left out, the summary's words name them. |
+| `openRequest` | number or string | none | Opens the rows from outside: each new value opens them. A value present at the first draw opens them too. Left out, the rows start closed. |
+| `className` | string | none | Goes on the outer box. |
+
+It keeps its open state itself, as ChangeList does.
+
+`ProposalList`, from `@ds/components/ItineraryCard/ProposalList.tsx` (since 2026-12-16)
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `groups` | `ProposalListGroup[]`: `{ heading: string; items: ProposalListItem[] }[]` | required | The groups, in the order to draw them. With none, nothing is drawn. |
+| `onGoTo` | `(id: string) => void` | required | Called with the item's `id` when its button is pressed. The page does the going. |
+| `className` | string | none | Goes on the outer box. |
+
+A `ProposalListItem` is `{ id: string; photo?: node; name: string; detail?: string; direction: 'up' \| 'down'; label?: string }`. `id`: what `onGoTo` is called with. `photo`: an `img` with an empty `alt`. `name`: the proposal's name, on one line. `detail`: the muted line under it, already written out ("Quoted · 881221 · 2 more nights · +$7,080.00"). `direction`: where the proposal is from this card. `label`: the button's name for a screen reader, in place of the name and the line. The file also exports the types `ProposalListItem`, `ProposalListGroup` and `ProposalListProps`.
+
+Changed on 2026-12-17 (owner; ledger F-78; spec 006, Revision 3, rows R12 and R13). No prop of ProposalFoot or ProposalList was added, removed, renamed or changed: only the size of their words, in the style file. See "Changed on 2026-12-17: the words of the foot row and of the list at 12 px" above.
+
+Changed on 2026-12-17 (owner; ledger F-75; spec 006, Revision 2, row R8). One prop was added, `favorite`. No prop was removed, renamed or changed, and no token was added for the card (Tag/Favorite, on Tag's page, has one). ProposalFoot, ProposalList, ChangeList and ChangeRows were not touched. `npx tsc -b` and `npm run lint`, from `app/`, are both clean. What uses these files today: one screen, the client page; it does not pass `favorite` yet, so it draws as before.
+
+Changed on 2026-12-16 (owner; spec 006). Added: the card's `foot` prop, and the two parts above. No prop of the card, of ChangeList or of ChangeRows was removed, renamed or changed, and ChangeList and ChangeRows were not touched. Four tokens were added (the two small pictures' widths and shapes). `npx tsc -b` and `oxlint`, from `app/`, are both clean. What uses these files today: one screen, the client page; it passes no `foot` yet, so it draws as before.
 
 Changed on 2026-12-14 (owner; ledger F-71; spec 005, Revision 2). One part was added, `ChangeRows`. No prop of the card or of ChangeList was added, removed or renamed. One token was added, `--size-change-label-narrow` (60). `npx tsc -b` and `oxlint`, from `app/`, are both clean. What uses these files: one screen, the client page (`ItineraryList.tsx` draws the card and the ChangeList; `changelog.ts` and `Changelog.tsx` take the type `ChangeListRow`).
 
@@ -365,11 +615,14 @@ Changed on 2026-12-03, all by adding: `variant`, `tags`, `photo`, `status`, `han
 |---|---|---|
 | Default | Lead and Option: white, 1 px line, no shadow. Proposal (full or slim), since 2026-12-08, third pass: the same as an Option. Inactive: the page colour, 1 px line, no shadow. | |
 | Hover, or focus inside | The edge turns green at 30%. No shadow. | |
+| Favorite (`favorite`; since 2026-12-17) | The 1 px edge in the kit's orange, in place of the grey line. Everything else as the variant draws it. | Not a control. Set by the page on the top card of a list. |
+| Favorite, hover or focus inside | The edge stays orange; it does not turn green. | |
 | Handle hover | Option: the strip turns Sand 20 and the grip to the text colour. Lead: the strip turns to the kit's Green hover (#1C454B); the grip stays white. | The pointer shows a grabbing hand. |
 | Handle focus | Option: a 2 px dark green outline at the inside edge of the strip. Lead: a 2 px white outline, 2 px inside the strip's edge so the green shows all round it. | Keyboard focus only. |
 | No handle (Lead, Option) | The strip in its own colour, with no grip. | Not a control: it cannot be pressed or reached, and a screen reader does not meet it. |
 | Faded (`inactive`) | By colour: every word muted, values at 400, quiet strip, grip and tags. The status dot keeps its tone's colour, with no ring (2026-12-08). The actions at full strength. | Every control still answers a press. Nothing is taken out of the tab order. |
 | Faded, with `inactiveLabel` | A Tag/Outline after the name's tags, its word muted. | |
+| Faded and favorite | The orange edge faded by the same figure as a faded card's grey edge (60%); as painted, #FEA664. It stays so under the pointer and with the focus inside. A Tag/Favorite on it keeps its fill, its edge and its orange star; its word is muted, as every tag's is. | |
 | Faded, handle hover | Lead: the strip turns the kit's hover of Green soft (#A0AEAF), the grip the text colour. Option: Sand 20, the grip the text colour. | |
 | Faded, handle focus | Lead and Option alike: a 2 px dark green ring at the strip's inside edge (the white ring of an active Lead would not show on Green soft). | Keyboard focus only. |
 | Faded, hover or focus on an action | As on a card that is not faded: the action was never faded. | |
@@ -466,6 +719,7 @@ Changed on 2026-12-03, all by adding: `variant`, `tags`, `photo`, `status`, `han
   - **Below 3, as decoration:** the Lead's quiet strip against the card 1.43 : 1, an Option's 1.14 : 1; the tag pills against the card 1.03 : 1 (proposal 1.08); the neutral status dot in its pill 1.70 : 1. The dot is never the only sign: the word is there. The tail is still faded by opacity, 1.97 : 1, as before.
   - **The status dot in its own tone (2026-12-08), by calculation, against its Sand 80 pill:** red 4.15 : 1, green 2.47 : 1, amber 2.13 : 1, neutral 1.70 : 1. These are the figures of the same dots on a card that is not faded: the pill is not faded. The pill against the faded white card is 1.14 : 1. Green, amber and neutral are below 3; the dot is never the only sign, the word beside it says the status (4.53 : 1).
   - The fact's "Edit" action stays dark green, 12.40 : 1.
+- **The favorite's orange edge (2026-12-17):** not announced, and never the only sign: the Tag/Favorite the page passes says "Favorite". Measured from the token values: 2.81 : 1 against the white card, 2.61 : 1 against the page colour, both under the 3 : 1 a part needs; faded, 1.88 : 1 and 1.80 : 1. See "The favorite's orange edge" above.
 - **A strip with no handle, measured:** the same fills as with a handle. Lead 13.34 : 1 against the card, 12.40 : 1 against the page. Option 1.66 : 1 and 1.54 : 1, decoration as before.
 - **Contrast, measured (2026-12-04):**
   - Lead and Option, on Paper: name and values 20.24 : 1; on the page-coloured panel 18.81 : 1. Fact names and the Cost Summary heading, #76695C on the panel 4.95 : 1. The dates and stays icons, #928272 on Paper 3.71 : 1.
@@ -496,10 +750,17 @@ Changed on 2026-12-03, all by adding: `variant`, `tags`, `photo`, `status`, `han
 | Put the Sell Price's difference in `difference`, with its sign. | Rely on the heavier weight to say it is a difference: write the sign. |
 | Pass only the lists that have something in them. | Pass an empty `facts` list and expect a panel: the block is left out. Or count on the slim form in new work. |
 | Put a Tag/Solid "Lead" in the lead's `tags`. | Leave the dark green strip as the only sign of the lead. |
+| Set `favorite` on the top card of a list, and put a Tag/Favorite ("Favorite", with the star) in its `tags`. | Leave the orange edge as the only sign of the favorite, or set `favorite` on more than one card of a list. Or draw the orange edge in the page's CSS. |
 | Put a proposal straight after its parent, and set `tailContinues` on all but the last proposal of that parent. | Show a proposal without its parent above it: the tail would join it to the wrong card. |
 | Pass only facts that have a value. | Show an empty fact, or put the status among the facts. |
 | Mark a stay that is not confirmed with `notConfirmed`, and give it the words a screen reader should hear ("not confirmed"). Say the count in the card's Status too ("1 of 4 stays not confirmed"). | Pass a Flag on a stay in new work, or both a Flag and `notConfirmed`. Or colour the name or draw the icon in the page: the card does both. Or leave the icon as the only place the count can be learned. |
 | Say in words where a dragged card lands. | Rely on the landing line or the dimmed card alone. |
+| Pass a proposal a `ProposalFoot` as its `foot`, and its original a `ProposalList` as its `foot`. | Pass a ProposalFoot as `changes`, or pass a proposal both a ChangeList and a ProposalFoot: what changed would be on the card twice. |
+| Work out `direction` from where the two cards are in the list, and pass it again when the order changes. | Leave an arrow pointing the wrong way after a drag. |
+| Pass `openRequest` a value that changes each time the page goes to that proposal from its original's list (a count will do). | Hold the foot's open state in the page, or try to close it from outside: it has no way to. |
+| Give the two buttons names that hold the words that are seen and the booking reference. | Name two proposals with the same name alike. |
+| Pass no `foot` to an itinerary with no proposals and no original. | Pass a ProposalList with no groups: the place's line would still be drawn. |
+| Draw the outline of the card that was gone to in the page, as the client page does (`data-cp-gone`). | Add a second outline in the page's CSS for these parts, or restyle `ds-proposal-foot` or `ds-proposal-list` there. |
 
 ### Code example
 
@@ -616,7 +877,72 @@ import { ChangeRows } from '@ds/components/ItineraryCard/ChangeRows.tsx'
 </div>
 ```
 
+A proposal and its original, each naming the other at its foot (since 2026-12-16). SAMPLE wording, from spec 006:
+
+```tsx
+import { ProposalFoot } from '@ds/components/ItineraryCard/ProposalFoot.tsx'
+import { ProposalList } from '@ds/components/ItineraryCard/ProposalList.tsx'
+
+// The proposal. It is above its original here, so the arrow points down.
+<ItineraryCard
+  variant="option"
+  level={3}
+  name="Japan for Christmas, with Naoshima"
+  tags={<Tag>Proposal</Tag>}
+  foot={
+    <ProposalFoot
+      relation="Proposal for"
+      originalPhoto={<img src={originalPictureUrl} alt="" />}
+      originalName="Japan for Christmas"
+      originalReference="881204"
+      goToWords="Go to Original"
+      direction="down"
+      onGoTo={() => goTo(originalId)}
+      summary="2 more nights, +$7,080.00"
+      summaryNote="on $50,760.00"
+      showLabel="Show what changed"
+      hideLabel="Hide what changed"
+      rows={rows}
+      wasWord="was"
+      nowWord="now"
+      openRequest={timesGoneToFromItsOriginal || undefined}
+    />
+  }
+  ...
+/>
+
+// The original. Its proposals can be anywhere in the list.
+<ItineraryCard
+  variant="lead"
+  level={3}
+  name="Japan for Christmas"
+  tags={<Tag variant="solid">Lead</Tag>}
+  foot={
+    <ProposalList
+      groups={[
+        {
+          heading: '2 open proposals',
+          items: [
+            { id: 'nao', photo: <img src={naoPictureUrl} alt="" />, name: 'Japan for Christmas, with Naoshima', detail: 'Quoted · 881221 · 2 more nights · +$7,080.00', direction: 'up' },
+            { id: 'niseko', photo: <img src={nisekoPictureUrl} alt="" />, name: 'Japan for Christmas, without Niseko', detail: 'Quoted · 881229 · 3 fewer nights · −$9,360.00', direction: 'down' },
+          ],
+        },
+      ]}
+      onGoTo={(id) => goTo(id)}
+    />
+  }
+  ...
+/>
+
+// The favorite (since 2026-12-17): the orange edge (`favorite`) and the Tag/Favorite with its star.
+<ItineraryCard favorite name="South Korea in Winter" tags={<Tag variant="favorite" icon="tabler-star">Favorite</Tag>} ... />
+```
+
 ### Known gaps
+
+Added on 2026-12-17 (`favorite`): see "Known gaps" under "The favorite's orange edge" above.
+
+Added on 2026-12-16 (`foot`, `ProposalFoot`, `ProposalList`): see "Known gaps of the two parts" under "Linked proposals" above.
 
 Added on 2026-12-14 (`ChangeRows`):
 
