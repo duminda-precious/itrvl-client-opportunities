@@ -8,12 +8,23 @@ For a word that says where something stands (Current, Past), use Label. For some
 
 Files: `Status.tsx`, `Status.css`.
 
+### Changed on 2026-12-17: Status/Pill is 24 px tall
+
+Spec 007, row C6 (the consistency pass; audit point 6, open item O-167; ledger F-81; `project/decisions.md`, 2026-12-17). **The lead's judgment, not the owner's pick:** the owner said "Continue all without asking. Use your best judgment", and can overrule it.
+
+- **What changed:** the pill is 24 px tall, the height of the tags beside it on a card's top row ("Lead", "Proposal", "Favorite"). It was 26 px. The token `--size-status-pill` now follows `--size-tag`; no rule in `Status.css` changed, and no prop.
+- **This departs from the kit,** which draws the status pill 26 px tall ("status.pill { height: 26px").
+- **As it was:** the words (12 / 500, +0.04em), the 12 px at each side, the Sand 80 fill, the dot (7 px) and its ring (3 px), the gap of 8 px between the dot and the word, and Status/Plain.
+- **The dot and its ring are still centred, by calculation, not seen on screen.** The pill lines its contents up on its middle (`align-items: center`). The dot with its ring is 13 px across, so it has 5.5 px above and below it in a 24 px pill (6.5 in the 26 px one). At the start, the ring is 9 px from the pill's edge, and the pill's round end (12 px radius) is never nearer to the ring than that 5.5 px above and below. The word's line is 12 px tall, so the pill is as tall as its least height, 24.
+- **On an itinerary card** the status stands centred in the 32 px group it shares with the action buttons, so the pill now starts and ends level with the name's row and its tags (both 24 px): 4 px inside the group above and below, where it was 3. Nothing moves: the group is 32 px tall either way.
+- **What uses it:** every Status in its pill. On the client page that is one place, `app/src/screens/ClientPage/StatusWord.tsx`: the status at the right of each itinerary card's top row, and on the copy of a card that follows the pointer while dragging. The dot in the side menu is Status/Plain and does not change. No page restyles the pill, so it changes with no change in `app/`.
+
 ### Variants
 
 | Variant | Drawn | Use when |
 |---|---|---|
 | `Status/Plain` | The dot and the word, 12.5 / 500 | The kit: "bare on photos and dense cards". |
-| `Status/Pill` | The same in a Sand 80 pill, 26 px tall, 12 / 500 | The kit: "in a sand pill in lists". Spec 002: at the right of a card's top line. `pill`. |
+| `Status/Pill` | The same in a Sand 80 pill, 24 px tall since 2026-12-17 (the kit's is 26), 12 / 500 | The kit: "in a sand pill in lists". Spec 002: at the right of a card's top line. `pill`. |
 
 Four tones. The page says which tone a word gets; spec 002's five words are shown here.
 
@@ -66,6 +77,8 @@ import { Status } from '@ds/components/Status/Status.tsx'
 
 ### Known gaps
 
+- **The pill's 24 px is not the kit's 26,** and is the lead's judgment (2026-12-17; spec 007, row C6), not the owner's pick. Only `--size-status-pill` would change to put it back.
+- **The 24 px pill has not been seen on screen** (2026-12-17). No preview was run; the centring of the dot and its ring is by calculation, as written above.
 - **The red ring has no kit value.** The kit draws rings for green and amber only. `--color-status-red-ring` is the red at the same 18% and is tagged `TEMPORARY` (specimen 07).
 - **The red dot is not in the kit.** The kit draws three statuses: Available (green), On request (amber) and Not available (sand). Spec 002 sets Cancelled to a red tone; the dot uses the kit's Danger red #C34747, which the kit describes as for "errors and destructive actions only". Reported so the owner knows the kit's rule and the spec differ here.
 - **Which tone each word gets is spec 002's choice,** not the kit's. The kit's words are Available, On request and Not available.

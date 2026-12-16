@@ -29,7 +29,11 @@ export function SaveBar({ message, cancelLabel, saveLabel, onCancel, onSave }: S
         <Button variant="outline" onClick={onCancel}>
           {cancelLabel}
         </Button>
-        <Button variant="primary" onClick={onSave}>
+        {/* Button/Primary/Medium, 34 px, as tall as the outlined Cancel beside
+            it. Since 2026-12-17 (spec 007, row C2; ledger F-81): a main button
+            that stands beside an outlined button takes the medium size. The
+            lead's judgment, not the owner's pick. Was Button/Primary, 44 px. */}
+        <Button variant="primary" size="medium" onClick={onSave}>
           {saveLabel}
         </Button>
       </div>

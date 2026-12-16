@@ -1,22 +1,27 @@
 import type { MouseEvent, ReactNode } from 'react'
 import './Button.css'
 
+/** Button/Primary, Button/Soft, Button/Outline, Button/Text, Button/Icon or Button/Inline.
+    Button/Inline (since 2026-12-16; spec 006, Revision 1, row R3) is a button inside a line of
+    text: no fill, no edge, the line's own type and colour, underlined. Put it in the sentence;
+    it takes no `icon`. */
 export type ButtonVariant = 'primary' | 'soft' | 'outline' | 'text' | 'icon' | 'inline'
 
 /** Only Button/Primary and Button/Text have a second size. Left out, every button has the one size the kit gives it. */
 type ButtonLook =
   | {
-      /** Button/Primary, Button/Soft, Button/Outline, Button/Text, Button/Icon or Button/Inline.
-          Button/Inline (since 2026-12-16; spec 006, Revision 1, row R3) is a button inside a line of
-          text: no fill, no edge, the line's own type and colour, underlined. Put it in the sentence;
-          it takes no `icon`. */
+      /** Button/Primary or Button/Text: the two variants that can take `size`. */
       variant: 'primary' | 'text'
-      /** The outlined button's height, 34 px, for a button that sits beside small buttons in a dense list.
-          Button/Primary/Medium: as tall as the outlined button, with its side padding and text size too. For a main action there (owner, 2026-12-14; spec 005, row R19). Left out, the kit's main button, 44 px tall.
+      /** The outlined button's height, 34 px, for a button that sits beside 34 px buttons.
+          Button/Primary/Medium: as tall as the outlined button, with its side padding and text size too. For a main action in a dense list (owner, 2026-12-14; spec 005, row R19) and, since 2026-12-17, for any main button that stands beside an outlined one: a dialog's pair, the save bar (the lead's judgment; spec 007, row C2; ledger F-81). Left out, the kit's main button, 44 px tall: for a main button that stands alone.
           Button/Text/Medium: as tall as the outlined button and nothing else of it; its side padding, words and corners are Button/Text's own. For a text button beside an Outline or a medium Primary, so its hover fill is as tall as theirs (owner, 2026-12-17; ledger F-80; spec 005, Revision 6, row R22). Left out, the kit's text button, 32 px tall. */
       size?: 'medium'
     }
-  | { variant: Exclude<ButtonVariant, 'primary' | 'text'>; size?: undefined }
+  | {
+      /** Button/Soft, Button/Outline, Button/Icon or Button/Inline: one size each, so no `size`. */
+      variant: Exclude<ButtonVariant, 'primary' | 'text'>
+      size?: undefined
+    }
 
 export type ButtonProps = ButtonLook & {
   /** The label: a short verb that says what happens. For Button/Icon, the Icon itself; give `aria-label` too. */

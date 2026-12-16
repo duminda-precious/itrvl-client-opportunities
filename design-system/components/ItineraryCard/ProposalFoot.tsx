@@ -28,9 +28,9 @@ export type ProposalFootProps = {
   summary: string
   /** The words after the summary, drawn muted: "on $50,760.00". */
   summaryNote?: string
-  /** Words a screen reader hears before the summary while the rows are closed, for example "Show what changed". They are not seen. */
+  /** Words a screen reader hears before the summary while the rows are closed, for example "See Changes". They are not seen. */
   showLabel?: string
-  /** The same while the rows are open, for example "Hide what changed". */
+  /** The same while the rows are open, for example "Hide Changes". */
   hideLabel?: string
   /** One row per thing that changed, as for ChangeRows. With none, the summary is plain words and opens nothing. */
   rows: ChangeListRow[]

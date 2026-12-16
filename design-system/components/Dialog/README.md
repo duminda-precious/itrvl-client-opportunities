@@ -8,6 +8,8 @@ Since 2026-12-03 it takes the kit's look through the tokens: paper, 16 corners (
 
 Changed on 2026-12-08 (spec 002, "UX round 1 of 2026-12-08", row 7): the close control at the top right is a round Button/Icon with the cross (Icon `close`), where it was a Button/Text with the word "Close". `closeLabel` is still required: it is now the button's name for a screen reader and its hover tip, and is no longer drawn. Every Dialog changes, in all four variants; the only one on the client page is New Opportunity. Where focus goes, Esc and `onClose` are as before. No prop changed and no style rule changed.
 
+Changed on 2026-12-17, this page only (spec 007, the consistency pass, row C2; ledger F-81; `project/decisions.md`, 2026-12-17; **the lead's judgment, not the owner's pick**): a dialog's main button is `Button/Primary/Medium`, 34 px, so it is as tall as the outlined Cancel or Keep Editing beside it. It was `Button/Primary`, 44 px. The rule is Button's: a main button that stands beside an outlined button takes the medium size. `Dialog.tsx` and `Dialog.css` did not change: the page passes the buttons in `actions`, and the builder changes them in `app/`. Here the code example, the touch target line and the samples on the components page were brought in line.
+
 `ChoiceList` is a part of the Dialog: a list to pick one from, used by Dialog/ChooseLead.
 
 Files: `Dialog.tsx`, `ChoiceList.tsx`, `Dialog.css`. The close control is a Button with an Icon. The body uses Facts, Field and Button.
@@ -52,7 +54,7 @@ Files: `Dialog.tsx`, `ChoiceList.tsx`, `Dialog.css`. The close control is a Butt
 - **Keyboard:** focus stays inside while it is open. Tab moves through its controls. Esc asks to close (the same as Cancel). Enter in a field submits a dialog that is a form. When it closes, focus goes back to what opened it.
 - **Screen reader:** the title is read on opening. The close button is read by `closeLabel` ("Close, button"); its cross is hidden from a screen reader. The failed message has `role="alert"` and is read as soon as it appears. In a ChoiceList the radios are grouped under the legend; Up and Down move between them.
 - **Not colour alone:** the failed message says in words what happened; the Danger edge only marks it.
-- **Touch target:** every choice is at least 44 px tall. The buttons are drawn 44 px (Primary), 34 px (Outline) and 32 px round (the close button), and each answers a press over 44 px of height; the close button over 44 by 44.
+- **Touch target:** every choice is at least 44 px tall. The buttons are drawn 34 px (the main button, Primary/Medium, since 2026-12-17; 44 px until then), 34 px (Outline) and 32 px round (the close button), and each answers a press over 44 px of height; the close button over 44 by 44.
 - **Contrast, measured:** text on Paper 20.24 : 1; the Danger edge against Paper 4.87 : 1; the dialog (Paper) against the shaded page 2.94 : 1. The close button's cross, #928272 on Paper, 3.71 : 1 (a part needs 3); on hover the cross is the text colour on Sand 80, 17.23 : 1; its focus ring, dark green against Paper, 13.34 : 1.
 
 ### Do and don't
@@ -80,7 +82,7 @@ import { Facts } from '@ds/components/Facts/Facts.tsx'
   error={failed ? <><b>The lead was not changed.</b> Nothing on the page has changed.</> : undefined}
   actions={<>
     <Button variant="outline" onClick={cancel}>Cancel</Button>
-    <Button variant="primary" autoFocus onClick={makeLead}>{failed ? 'Try Again' : 'Make Lead'}</Button>
+    <Button variant="primary" size="medium" autoFocus onClick={makeLead}>{failed ? 'Try Again' : 'Make Lead'}</Button>
   </>}
 >
   <Facts layout="table" items={[
@@ -102,4 +104,5 @@ import { Facts } from '@ds/components/Facts/Facts.tsx'
 - **Dialog/Confirm is not used by spec 002:** the lead now changes without a question, with Undo in a Notice. The variant is kept.
 - **The kit draws no dialog.** It gives the corner (16), and a time for dialogs (320 ms). The rest is as chosen on 2026-11-27.
 - **Which secondary look Cancel uses** (Outline here) is the page's choice.
+- **The size of the main button is the page's too:** the Dialog draws what `actions` holds and cannot stop a 44 px Primary beside a 34 px Cancel. The rule since 2026-12-17 is the medium size (spec 007, row C2).
 - **TEMPORARY values used:** the two stand-in fonts, and the Button's durations and easing.

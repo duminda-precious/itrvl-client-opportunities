@@ -42,7 +42,12 @@
   box-shadow: 0 0 0 var(--size-status-ring) var(--color-status-red-ring);
 }
 
-/* Status/Pill: in a list, the status sits in a sand pill. */
+/* Status/Pill: in a list, the status sits in a sand pill. 24 tall since
+   2026-12-17, the height of the tags beside it on a card's top row
+   (--size-status-pill follows --size-tag); the kit draws it 26. The lead's
+   judgment, not the owner's pick (spec 007, row C6; ledger F-81). The dot
+   with its ring is 13 across (7 and 3 each side) and stands centred in the
+   pill: 5.5 above and below. */
 .ds-status--pill {
   box-sizing: border-box;
   min-height: var(--size-status-pill);

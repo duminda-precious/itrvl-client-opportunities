@@ -381,7 +381,7 @@ export function ClientDetails({ client, saved, onSave, onLeave, ref }: ClientDet
             <Button variant="outline" autoFocus onClick={() => setAsking(false)}>
               {words.keepEditing}
             </Button>
-            <Button variant="primary" onClick={discard}>
+            <Button variant="primary" size="medium" onClick={discard}>
               {words.discardChanges}
             </Button>
           </>

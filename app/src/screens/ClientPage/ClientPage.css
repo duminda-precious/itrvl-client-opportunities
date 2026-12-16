@@ -503,6 +503,18 @@
   min-width: 0;
 }
 
+/* Cancel and Save, the dialogs' pair, both 34 tall (spec 007, row C3). They
+   stand centred on the field's own box, which is --target-min tall: the
+   push down is half of what the box is taller by. The form sets its
+   children at the top, so the error line under the field moves neither. */
+.cp-rename__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: calc((var(--target-min) - var(--size-control-medium)) / 2);
+}
+
 /* ---- The itineraries of the opened opportunity ------------------------ */
 
 /* The itineraries: one list of cards, no headings (spec 002, 2026-12-05).

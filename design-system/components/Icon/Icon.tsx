@@ -43,10 +43,13 @@ const dot = (cx: number, cy: number) => (
   <circle className="ds-icon__dot" cx={cx} cy={cy} r={1.5} key={`${cx}-${cy}`} />
 )
 
-// A drawing from Tabler, with Tabler's own line of 2 on the grid in place of
-// the kit's 1.8 (--icon-stroke). The 2 is part of the drawing, in grid units
-// like its paths, so it stands here and is not a token.
-const tabler = (drawing: ReactNode) => <g strokeWidth={2}>{drawing}</g>
+// A drawing from Tabler. Since 2026-12-17 it is drawn with the system's line,
+// --icon-stroke (1.8), as every other icon: nothing is set here, so the rule
+// on .ds-icon applies. Until then this wrapper set Tabler's own line of 2 on
+// the grid. The lead's judgment, not the owner's pick (spec 007, row C10;
+// ledger F-81; decision 2026-12-17). The paths, which the owner chose, are
+// unchanged. The wrapper stays so a drawing still says where it is from.
+const tabler = (drawing: ReactNode) => drawing
 
 // "Kit" marks a drawing copied from the ROW components kit, unchanged.
 // "System" marks one the kit does not draw: made on the same grid, with the

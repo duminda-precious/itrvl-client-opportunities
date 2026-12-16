@@ -110,12 +110,16 @@ export function OpportunityPanel({
                 autoFocus
               />
             </div>
-            <Button variant="soft" type="submit" unavailable={nameIsEmpty}>
-              {words.save}
-            </Button>
-            <Button variant="text" onClick={() => setDraftName(null)}>
-              {words.cancel}
-            </Button>
+            {/* The dialogs' pair, Cancel then Save (spec 007, row C3). Save is
+                the form's one submit button, so Enter in the field still saves. */}
+            <div className="cp-rename__actions">
+              <Button variant="outline" onClick={() => setDraftName(null)}>
+                {words.cancel}
+              </Button>
+              <Button variant="primary" size="medium" type="submit" unavailable={nameIsEmpty}>
+                {words.save}
+              </Button>
+            </div>
           </form>
         )}
         <div className="cp-opp__actions">
@@ -145,7 +149,7 @@ export function OpportunityPanel({
           level={3}
           title={words.noItineraries}
           actions={
-            <Button variant="text" icon={<Icon name="add" />} onClick={() => onLeave('build-new-itinerary')}>
+            <Button variant="outline" icon={<Icon name="add" />} onClick={() => onLeave('build-new-itinerary')}>
               {words.buildNewItinerary}
             </Button>
           }

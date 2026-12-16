@@ -32,7 +32,7 @@ export function NewOpportunityDialog({ name, clientName, onChange, onCancel, onC
           <Button variant="outline" onClick={onCancel}>
             {words.cancel}
           </Button>
-          <Button variant="primary" type="submit" unavailable={nameIsEmpty}>
+          <Button variant="primary" size="medium" type="submit" unavailable={nameIsEmpty}>
             {words.create}
           </Button>
         </>
@@ -86,7 +86,7 @@ export function ChangeAgentDialog({ picked, current, agents, onChange, onCancel,
           <Button variant="outline" onClick={onCancel}>
             {words.cancel}
           </Button>
-          <Button variant="primary" type="submit" unavailable={picked === current}>
+          <Button variant="primary" size="medium" type="submit" unavailable={picked === current}>
             {words.save}
           </Button>
         </>

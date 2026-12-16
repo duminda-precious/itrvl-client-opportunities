@@ -10,9 +10,20 @@ Added 2026-12-03 for spec 002.
 
 ### Description
 
-A line drawing on a 24-unit grid with a 1.8 line and round ends, as the kit draws its icons (`svg.ic`). It takes the colour of the text it sits in.
+A line drawing on a 24-unit grid with a 1.8 line and round ends, as the kit draws its icons (`svg.ic`). It takes the colour of the text it sits in. Since 2026-12-17 every icon has that one line, the eleven from Tabler too.
 
 Files: `Icon.tsx`, `Icon.css`.
+
+### Changed on 2026-12-17: one line for every icon
+
+Spec 007, row C10 (the consistency pass; audit point 10, open item O-171; ledger F-81; `project/decisions.md`, 2026-12-17). **The lead's judgment, not the owner's pick:** the owner said "Continue all without asking. Use your best judgment", and can overrule it.
+
+- **What changed:** the eleven `tabler-` icons are drawn with the system's line, `--icon-stroke`, 1.8 on the 24 grid, where they had Tabler's own 2. Every icon now has one weight. At Icon/Small, 15 px, the line is 1.125 px where it was 1.25; at Icon/Medium, 16 px, 1.2 px where it was 1.33.
+- **The drawings are unchanged.** Every path is still Tabler's, copied from v3.58.0; `git-branch` and `plus` are the owner's choice (F-72), the others spec 005's, spec 006's and the Banner's. Only the thickness of the line differs from Tabler's own, which the MIT licence allows; its text is at the foot of this page.
+- **In `Icon.tsx`** the `tabler` wrapper no longer sets a line: it set `strokeWidth={2}` on a group round the paths, and now returns the paths as they are, so the rule on `.ds-icon` in `Icon.css` applies. No name, no prop and no token changed; `--icon-stroke` is still 1.8.
+- **What this settles:** the known gap "Two sets meet in one row" (a ProposalFoot's Tabler link and arrow beside the system's fold chevron). It named two ways out and this is the first: the Tabler drawings in the kit's 1.8 line. The four of 2026-12-16 now also have the line the design file draws its own star and arrows in.
+- **What uses the eleven:** on the client page, the changelog's round marks (`changelog.ts`: git-branch, plus, check, chevron-up, eye, eye-off), the star in the Favorite tag (`ItineraryList.tsx`), and through the system's own parts the link and the arrows of a ProposalFoot and a ProposalList and the info icon of the Banner. No page sets an icon's line, so all change with no change in `app/`.
+- **Not seen on screen.** No preview was run. The line's thickness is by calculation from the grid.
 
 ### Variants
 
@@ -23,11 +34,11 @@ Files: `Icon.tsx`, `Icon.css`.
 
 The names it can draw:
 
-| From the kit, unchanged | Made for this system, in the kit's line | From Tabler, unchanged, in Tabler's line |
+| From the kit, unchanged | Made for this system, in the kit's line | From Tabler: the paths unchanged, in the kit's line since 2026-12-17 (Tabler's own is 2) |
 |---|---|---|
 | `calendar`, `place`, `add`, `edit`, `delete`, `check`, `search`, `view`, `refresh`, `bed` | `grip`, `picture`, `more`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `close`, `view-off`, `menu`, `masks`, `people`, `branch`, `warning` | `tabler-git-branch`, `tabler-plus`, `tabler-check`, `tabler-chevron-up`, `tabler-eye`, `tabler-eye-off`; since 2026-12-16 `tabler-star`, `tabler-arrow-up`, `tabler-arrow-down`, `tabler-link`; since 2026-12-17 `tabler-info-circle` |
 
-**Which set to use.** The first two columns are the system's own set: use them everywhere. The first six from Tabler are for the round marks in the changelog only. The four of 2026-12-16 are for the linked proposals on the itinerary card only (see below). The one of 2026-12-17, `tabler-info-circle`, is for the Banner only, which draws it itself. One list never mixes the two sets; the one place where they meet is written under "Known gaps".
+**Which set to use.** The first two columns are the system's own set: use them everywhere. The first six from Tabler are for the round marks in the changelog only. The four of 2026-12-16 are for the linked proposals on the itinerary card only (see below). The one of 2026-12-17, `tabler-info-circle`, is for the Banner only, which draws it itself. One list never mixes the two sets; the one place where they meet is written under "Known gaps". Since 2026-12-17 the two sets have the same line, so where they meet they differ in their shapes only.
 
 `close`, a cross, was added on 2026-12-04 for the close button of a Notice. The kit draws no cross.
 
@@ -44,16 +55,16 @@ The names it can draw:
 | Name | In the changelog | Nearest in the system's own set |
 |---|---|---|
 | `tabler-git-branch` | Proposal created | `branch` |
-| `tabler-plus` | Itinerary created | `add` (the same shape, in a lighter line) |
+| `tabler-plus` | Itinerary created | `add` (the same shape; in a lighter line until 2026-12-17, in the same line since) |
 | `tabler-check` | Client confirmed | `check` |
-| `tabler-chevron-up` | Made the lead | `chevron-up` (the same shape, in a lighter line) |
+| `tabler-chevron-up` | Made the lead | `chevron-up` (the same shape; in a lighter line until 2026-12-17, in the same line since) |
 | `tabler-eye` | Made active | `view` |
 | `tabler-eye-off` | Made inactive | `view-off` |
 
 - **Whose choice:** the owner chose `git-branch` and `plus`. The other four come from the same set so that one list does not mix two styles; that is the lead's judgment.
 - **Source:** github.com/tabler/tabler-icons, v3.58.0, `icons/outline/[name].svg`, copied path by path. No package is installed. The licence is at the foot of this page.
 - **Names:** "tabler-", then Tabler's own name. `check` and `chevron-up` exist in both sets, so a name must say which set it is from; and with Tabler's own name after it, the drawing can be found at its source.
-- **The line:** Tabler draws with a line of 2 on the 24 grid, round ends; the system's own icons have 1.8. At Icon/Small, 15 px, that is 1.25 px against 1.125 px. The six keep their 2, as in the drawing the owner chose from. It is part of the drawing, so there is no token for it; `--icon-stroke` is unchanged and still sets every other icon.
+- **The line:** Tabler draws with a line of 2 on the 24 grid, round ends; the system's own icons have 1.8. At Icon/Small, 15 px, that is 1.25 px against 1.125 px. **Until 2026-12-17 the six kept their 2,** as in the drawing the owner chose from. **Since then they are drawn in the system's 1.8** (`--icon-stroke`), as every icon: the lead's judgment under ledger F-81 (spec 007, row C10), not the owner's pick. The shapes are still the ones the owner chose from.
 
 **Four more from Tabler** were added on 2026-12-16 (owner, that day: "Can we integrate those [flows] and those designs into our itinerary interactions and change the design and the flows accordingly?"; spec 006, which names the four and says "Tabler, MIT").
 
@@ -64,8 +75,8 @@ The names it can draw:
 | `tabler-arrow-down` | The same, when that card is below. | none (`chevron-down`) |
 | `tabler-link` | Before "Proposal for" or "Made from" in a ProposalFoot, in the kit's orange. | none (`branch` is the nearest in meaning) |
 
-- **Source, names and line:** as the six above. github.com/tabler/tabler-icons, v3.58.0, `icons/outline/[name].svg`, copied path by path on 2026-12-16; "tabler-" then Tabler's own name; Tabler's line of 2.
-- **Whose choice:** spec 006 names the four. The design file the client picked draws its star and arrows in a line of 1.8, the kit's, and draws a branch, not a link, before "Proposal for". Which to keep is a question for the owner; see "Known gaps".
+- **Source, names and line:** as the six above. github.com/tabler/tabler-icons, v3.58.0, `icons/outline/[name].svg`, copied path by path on 2026-12-16; "tabler-" then Tabler's own name; Tabler's line of 2 until 2026-12-17, the system's 1.8 since (spec 007, row C10).
+- **Whose choice:** spec 006 names the four. The design file the client picked draws its star and arrows in a line of 1.8, the kit's, and draws a branch, not a link, before "Proposal for". Since 2026-12-17 the four have that 1.8 line too (the lead's judgment; spec 007, row C10). The link in place of the file's branch is still as spec 006 names it; see "Known gaps".
 
 **One more from Tabler** was added on 2026-12-17: `tabler-info-circle`, a circle with an "i" in it (owner, that day, ledger F-76: "Let's make this into a more prominent notification container. Something similar in this design, attached PNG."; spec 006, Revision 2, row R10, which names the icon and says "Tabler, MIT, as the others").
 
@@ -73,7 +84,7 @@ The names it can draw:
 |---|---|---|
 | `tabler-info-circle` | At the start of a Banner, before its words. The Banner draws it itself, at Icon/Small. | none |
 
-- **Source, name and line:** as the ten above. github.com/tabler/tabler-icons, v3.58.0, `icons/outline/info-circle.svg`, opened on 2026-12-17 and copied path by path (three paths: the circle, the dot, the stem); "tabler-" then Tabler's own name; Tabler's line of 2.
+- **Source, name and line:** as the ten above. github.com/tabler/tabler-icons, v3.58.0, `icons/outline/info-circle.svg`, opened on 2026-12-17 and copied path by path (three paths: the circle, the dot, the stem); "tabler-" then Tabler's own name; added in Tabler's line of 2 and, later the same day, drawn in the system's 1.8 with the other ten (spec 007, row C10).
 - **Its colour is set by the Banner,** not by the words round it: `--color-flag-amber-text`, #4A3200, the kit's colour for what is written on the amber flag's fill. That is the keeper's pick, as the lead's brief asked ("your pick, measured"), not the owner's; the other colours it could take are on Banner's page.
 - **Whose choice:** the owner's picture has an info icon at that place, and spec 006 names Tabler's. The picture's own drawing is 12 px across and was not compared line by line with Tabler's.
 
@@ -107,7 +118,8 @@ An icon is not a control. It has one state. Its colour follows the control it is
 |---|---|
 | Put an icon before the word it goes with. | Use an icon in place of a word, except on Button/Icon with an `aria-label`. |
 | Let the icon take the colour of its text. | Colour an icon to carry a meaning. One exception, the owner's (2026-12-10): `warning` after a stay that is not confirmed is amber, and the itinerary card sets that, not the screen. |
-| Use the `tabler-` icons in the changelog's round marks, all from that set. | Put a `tabler-` icon beside the system's own in one list, or use it to replace `branch`, `add`, `check`, `chevron-up`, `view` or `view-off` elsewhere. |
+| Use the `tabler-` icons in the changelog's round marks, all from that set. | Put a `tabler-` icon beside the system's own in one list, or use it to replace `branch`, `add`, `check`, `chevron-up`, `view` or `view-off` elsewhere. The two sets share a line since 2026-12-17, but six things are still drawn in two shapes. |
+| Let `--icon-stroke` set the line of every icon. | Set a line of its own on one icon or one set, in a component or on a screen. |
 | Use `tabler-star` through Tag's `icon`, and let ProposalFoot and ProposalList draw `tabler-link` and the two arrows themselves. | Use an arrow as a fold mark (that is a chevron), or the star for anything but the favorite. |
 | Let the Banner draw `tabler-info-circle` itself. | Put `tabler-info-circle` beside a word on a screen, or on a button. No spec asks for that. |
 | Ask for a new name when a spec needs one. | Paste a drawing from somewhere else into a screen. |
@@ -123,12 +135,14 @@ import { Icon } from '@ds/components/Icon/Icon.tsx'
 
 ### Known gaps
 
-- **`tabler-info-circle` was seen in a headless browser** (2026-12-17), in the Banner samples of the components page, at 15 px on a screen at 100% and enlarged three times: the circle, the dot and the stem are each clear. Not seen at 125%, not on a phone, and not at Icon/Medium other than as its tile among the icons.
+- **The eleven Tabler icons have not been seen in the 1.8 line** (2026-12-17, spec 007, row C10). No preview was run. Every note on this page that says a Tabler icon was seen on screen describes it in a line of 2. A line 0.125 px thinner at 15 px may not show at all on a screen at 100%, where a browser draws either as about one screen dot; it needs a look at 100% and on a sharper screen.
+- **The owner chose `git-branch` and `plus` from a drawing in Tabler's line of 2** (F-72). The thinner line is the lead's judgment, away from that drawing by 0.2 on the grid.
+- **`tabler-info-circle` was seen in a headless browser** (2026-12-17), in the Banner samples of the components page, at 15 px on a screen at 100% and enlarged three times: the circle, the dot and the stem are each clear. That was in a line of 2. Not seen at 125%, not on a phone, and not at Icon/Medium other than as its tile among the icons.
 - **Three colours are now given to an icon by the part that draws it:** the amber of `warning` (ItineraryCard), the kit's orange of `tabler-link` and of the star in a Tag/Favorite, and since 2026-12-17 the amber ink of `tabler-info-circle` (Banner). Each is set by a component, never by a screen. The line below, "The amber is the only colour an icon is given", was written on 2026-12-10 and is no longer true.
-- **Two sets meet in one row** (2026-12-16). In a ProposalFoot the link icon and the arrow are Tabler's, in a line of 2, and the small fold arrow at the right end is the system's `chevron-down`, in 1.8, as on every other fold of the card. The rule above, "one list never mixes the two sets", is bent there. The two ways out: draw the four in the kit's 1.8 line (as the design file does), or take Tabler's chevron for that one fold. A question for the owner.
-- **The four of 2026-12-16 are not the design file's drawings.** The file draws a star and arrows of its own in a line of 1.8, at 13 px in the tag, and a branch before "Proposal for". Spec 006 asks for Tabler's star, arrows and link, and those were built. The system has no 13 px icon: in the tag the star is Icon/Small, 15 px.
+- **Two sets meet in one row** (2026-12-16). In a ProposalFoot the link icon and the arrow are Tabler's and the small fold arrow at the right end is the system's `chevron-down`, as on every other fold of the card. Until 2026-12-17 the first two were in a line of 2 and the chevron in 1.8, and two ways out were written here for the owner: draw the four in the kit's 1.8 line (as the design file does), or take Tabler's chevron for that one fold. **Settled 2026-12-17 by the first, on the lead's judgment** (spec 007, row C10; ledger F-81): all three are in 1.8 now. The owner can overrule it.
+- **The four of 2026-12-16 are not the design file's drawings.** The file draws a star and arrows of its own in a line of 1.8, at 13 px in the tag, and a branch before "Proposal for". Spec 006 asks for Tabler's star, arrows and link, and those were built; since 2026-12-17 in the file's 1.8 line. The system has no 13 px icon: in the tag the star is Icon/Small, 15 px.
 - **The four were seen on the components page at 15 and 16 px on a screen at 100%;** not at 125%, not on a phone.
-- **Six things are drawn twice, once in each set** (2026-12-14). The owner did not ask for the icons outside the changelog to change, so a proposal's branch looks one way on its card and another in the changelog.
+- **Six things are drawn twice, once in each set** (2026-12-14). The owner did not ask for the icons outside the changelog to change, so a proposal's branch looks one way on its card and another in the changelog. Spec 007 gave the two sets one line; it did not change which shape is used where.
 - **Nine icons are not the kit's drawings.** The kit draws no grip, picture, three dots, chevron, cross or crossed-out eye. Spec 002 names Material outlined icons for the first seven, and the cross follows Material's "close"; those eight follow those shapes, drawn on the kit's grid with the kit's line. The ninth, `view-off`, is the kit's own eye with a line added. No icon font is loaded. Whether the client's own icons should replace them is a question for the owner.
 - **`view-off` was not looked at on screen.** The line is drawn straight over the eye, from 4,4 to 20,20 on the 24 grid, with no gap cut where it crosses the eye's outline and its centre. At 16 px the crossing may look crowded; the other way to draw it is to cut the eye's line on each side of the stroke. It follows no drawing of today's client page: the capture of that page was not used to trace from.
 - **`branch` was looked at only as a rough test drawing, not in a browser.** Its maker drew the same lines with a small script at 16 px and 15 px beside `chevron-right`, `check` and `edit`; the component itself and the components page were not opened. At 16 px its two arrowheads are about 2 px each and sit close together. A plainer drawing, with the arrowhead on the branch only and the main line left bare, was tried and is easier to read at that size, but is further from "fork_right"; which of the two to keep is a question for the owner. The Material drawing itself was not opened; the shape was taken from memory of it.

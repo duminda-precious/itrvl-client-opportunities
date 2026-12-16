@@ -13,7 +13,10 @@
 
 /* In the look of the kit's side panel: white, a 1px line, 16 corners, no
    shadow (but see "The open changelog in a narrower window" below). Its
-   heading holds still and everything under it scrolls together. */
+   heading holds still and everything under it scrolls together. Its padding
+   is 14, as Recent Activity, the Panel component and a card (spec 007, row
+   C8; it was 18). The scrolling area and the content below repeat the
+   value, so the three change together. */
 .cp-changelog {
   display: flex;
   flex-direction: column;
@@ -21,7 +24,7 @@
   box-sizing: border-box;
   min-width: 0;
   min-height: 0;
-  padding: var(--space-4-5);
+  padding: var(--space-3-5);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-outer);
   background: var(--color-surface);
@@ -49,13 +52,14 @@
    padding on the other sides, taken back by the margin, keeps the focus
    rings from being cut off. Words kept for a screen reader are placed from
    here: placed from the page, those below the fold would make the page
-   itself taller. */
+   itself taller. The pull to the right is the panel's padding (spec 007,
+   row C8). */
 .cp-changelog__scroll {
   position: relative;
   flex: 1 1 0;
   min-height: 0;
   margin-block: calc(-1 * var(--space-1));
-  margin-inline: calc(-1 * var(--space-1)) calc(-1 * var(--space-4-5));
+  margin-inline: calc(-1 * var(--space-1)) calc(-1 * var(--space-3-5));
   padding-block: var(--space-1);
   padding-inline-start: var(--space-1);
   overflow-y: auto;
@@ -63,12 +67,13 @@
   scrollbar-color: var(--color-sand-40) transparent;
 }
 
-/* As wide as the heading row above it, with a scroll bar or without. */
+/* As wide as the heading row above it, with a scroll bar or without: the
+   panel less its padding and its line on both sides (spec 007, row C8). */
 .cp-changelog__content {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
-  max-width: calc(var(--layout-changelog-panel) - 2 * (var(--space-4-5) + var(--border-width)));
+  max-width: calc(var(--layout-changelog-panel) - 2 * (var(--space-3-5) + var(--border-width)));
 }
 
 .cp-unbroken {
@@ -179,11 +184,13 @@
   padding-block-start: calc((var(--size-tag) - var(--font-size-body) * var(--line-height-body)) / 2);
 }
 
-/* The one heavy line of an entry. */
+/* An entry's title, at 500, the weight of every other title on the page
+   (spec 007, row C15; it was 600, which the kit keeps for counts and
+   totals). */
 .cp-entry__what {
   flex: none;
   margin: 0;
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-medium);
 }
 
 .cp-entry__name {

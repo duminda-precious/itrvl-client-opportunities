@@ -729,7 +729,7 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
                 <EmptyState
                   title={words.noOpportunities}
                   actions={
-                    <Button variant="text" icon={<Icon name="add" />} onClick={openNewOpportunity}>
+                    <Button variant="outline" icon={<Icon name="add" />} onClick={openNewOpportunity}>
                       {words.newOpportunity}
                     </Button>
                   }

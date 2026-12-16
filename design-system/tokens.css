@@ -210,7 +210,7 @@
   --radius-outer: 1rem;                         /* 16: kit, "outer": panels, menus, dialogs */
   --radius-full: 128px;                         /* kit, "Full": main buttons, chips, pills, flags */
   --radius-small: var(--radius-mid);            /* legacy name for 8 */
-  --radius-medium: 0.75rem;                     /* legacy, 12: not a step of the kit. Only the older components use it (ItineraryRow, OpportunityRow, Skeleton, EmptyState before round 2, FailedState, KeptRoom). */
+  --radius-medium: var(--radius-card);          /* legacy name. 14 since 2026-12-17: it follows --radius-card, the kit's corner for a card and a list row, so the older components that read it (ItineraryRow, OpportunityRow, Skeleton, FailedState, KeptRoom) have a kit corner. Was 0.75rem, 12, which is not a step of the kit. THE LEAD'S JUDGMENT, not the owner's pick (spec 007, row C9; ledger F-81; decision 2026-12-17); the owner can overrule it. None of the five is on a built screen today. The frames of the specimen pages and of the components page (.sp-stage in specimens/specimen.css) read it too. */
   --radius-large: var(--radius-outer);          /* legacy name for 16 */
 
   --border-width: 1px;                          /* kit: the 1px line */
@@ -245,16 +245,16 @@
      ------------------------------------------------------------------ */
   --target-min: 2.75rem;                        /* 44: the smallest area that answers a press. Not a brand value. A control drawn smaller keeps this area around it. */
   --size-control: 2.75rem;                      /* 44: kit, the main button */
-  --size-control-medium: 2.125rem;              /* 34: kit, the outlined button */
+  --size-control-medium: 2.125rem;              /* 34: kit, the outlined button. Also the height of Button/Primary/Medium (owner, 2026-12-14; spec 005, row R19) and of Button/Text/Medium (owner, 2026-12-17; ledger F-80; spec 005, Revision 6, row R22); neither is a kit size. */
   --size-control-small: 2rem;                   /* 32: kit, the soft button, the text button, the round icon button, a choice in the segmented control */
-  --size-status-pill: 1.625rem;                 /* 26: kit, the status pill */
+  --size-status-pill: var(--size-tag);          /* 24 since 2026-12-17: the status pill is as tall as the tags beside it on a card's top row (it follows --size-tag). NOT the kit's value: the kit draws the status pill 26 tall ("status.pill { height: 26px"); this was 1.625rem, 26. THE LEAD'S JUDGMENT, not the owner's pick (spec 007, row C6; ledger F-81; decision 2026-12-17); the owner can overrule it. Its words stay 12 px. Only Status reads it. */
   --size-tag: 1.5rem;                           /* 24: kit, the tag */
   --size-count: 1.25rem;                        /* 20: kit, the count badge. No component uses it yet. */
   --size-status-dot: 7px;                       /* kit: the status dot */
   --size-status-ring: 3px;                      /* kit: the soft ring around it */
   --size-icon: 1rem;                            /* 16: kit, an icon */
   --size-icon-small: 0.9375rem;                 /* 15: kit, an icon at the start of a fact line */
-  --icon-stroke: 1.8;                           /* kit: the line of an icon, on its 24-unit grid */
+  --icon-stroke: 1.8;                           /* kit: the line of an icon, on its 24-unit grid. Since 2026-12-17 the eleven drawings from Tabler are drawn with it too, where they had Tabler's own 2 (the lead's judgment; spec 007, row C10; ledger F-81): every icon has this one line. */
   --size-tile: 3.25rem;                         /* 52: kit, the thumbnail on a stay card */
   --size-thumbnail: 11.25rem;                   /* 180: owner, 2026-12-08, "every itinerary needs an image thumbnail, just like the existing UIs" (ledger F-32; spec 002, row 10b: "about 180 × 100 px there"). The width of the picture on an itinerary card where the card has room. The figure was read off the owner's capture of today's client page by the lead; the keeper did not measure it. Not a kit value: the kit's own thumbnail is --size-tile, 52 and square. */
   --ratio-thumbnail: 9 / 5;                     /* owner, 2026-12-08, as above (spec 002, row 10b: "wide, about 9 : 5"). The shape of that picture: 180 wide is 100 tall. It keeps this shape when a narrow card makes it smaller. */

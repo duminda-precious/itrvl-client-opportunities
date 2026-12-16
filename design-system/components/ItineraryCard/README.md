@@ -207,7 +207,7 @@ One or more groups. Each group is a heading and one button per proposal.
 - **Keyboard:** Tab reaches the link, then the summary; or each proposal in turn. Enter and Space press. In the tab order they come last on the card, after the Cost Summary's row, which is the order they are seen in.
 - **Touch target:** every button is at least 44 px tall (`--target-min`).
 - **State in words:** the summary has `aria-expanded` and names the rows it opens (`aria-controls`). The rows are named by the summary's words, or by `rowsLabel`.
-- **Names:** `goToLabel` and an item's `label` replace what is read for that button; `showLabel` and `hideLabel` are unseen words read before the summary, so it is heard as "Show what changed: 2 more nights, +$7,080.00 on $50,760.00". Left out, each button is read by the words that are seen.
+- **Names:** `goToLabel` and an item's `label` replace what is read for that button; `showLabel` and `hideLabel` are unseen words read before the summary, so it is heard as "See Changes: 2 more nights, +$7,080.00 on $50,760.00" (the words until 2026-12-17 were "Show what changed"; spec 007, row C13). Left out, each button is read by the words that are seen.
 - **Not by a mark alone:** the link icon, the arrows and the pictures are hidden from a screen reader; the words beside them say the same. The page gives each `img` an empty `alt`. An arrow's direction is in the words only if the page puts it in the name ("above", "below").
 - **Less motion:** the colour changes and the small arrow's turn happen at once (`prefers-reduced-motion`).
 - **Contrast, by calculation from the token values:**
@@ -446,8 +446,8 @@ It is a list only: no title, no fold, no state. The caller shows and hides it, b
 | `goToLabel` | string | none | The link's name for a screen reader, in place of the words that are seen. |
 | `summary` | string | required | What changed, in a few words: "2 more nights, +$7,080.00". |
 | `summaryNote` | string | none | The muted words after it: "on $50,760.00". |
-| `showLabel` | string | none | Unseen words read before the summary while the rows are closed: "Show what changed". The part adds ": ". |
-| `hideLabel` | string | none | The same while the rows are open: "Hide what changed". |
+| `showLabel` | string | none | Unseen words read before the summary while the rows are closed: "See Changes" (the client page's words since 2026-12-17, spec 007, row C13; "Show what changed" until then). The part adds ": ". |
+| `hideLabel` | string | none | The same while the rows are open: "Hide Changes" ("Hide what changed" until 2026-12-17). |
 | `rows` | `ChangeListRow[]` | required | The before-and-after rows, as on ChangeList. With none, the summary is plain words and nothing opens. |
 | `wasWord` | string | required | As on ChangeList ("was"). |
 | `nowWord` | string | required | As on ChangeList ("now"). |
@@ -900,8 +900,8 @@ import { ProposalList } from '@ds/components/ItineraryCard/ProposalList.tsx'
       onGoTo={() => goTo(originalId)}
       summary="2 more nights, +$7,080.00"
       summaryNote="on $50,760.00"
-      showLabel="Show what changed"
-      hideLabel="Hide what changed"
+      showLabel="See Changes"
+      hideLabel="Hide Changes"
       rows={rows}
       wasWord="was"
       nowWord="now"
@@ -963,7 +963,7 @@ Added on 2026-12-10, sixth pass (row 1: the status and actions on the name's row
 - **A card whose name wraps is taller than its neighbours:** 252.6 px against 209 on the "Confirmed" sample (two lines), up to 274.1 on the "Provisional hold" sample at 690 px (three lines). A list at one width can so hold cards of different heights, by the length of their names and statuses.
 - **The remaining tall strip.** The picture still gives up width before the name's column goes under it, as picked on 2026-12-08, and still keeps the column's height: 179 down to 90 px wide and 288.5 to 357.5 px tall on the samples, on a card from 461 down to 372 px wide. By the client page's stylesheet that is a window under about 915 px wide. It no longer happens at any wider card. The ways out are the same as in the gap of the fifth pass below (A leave it, B the picture never narrows, C a greatest height); B would now only move where the column goes under the picture (to a card about 462 px wide, from 372).
 - **Just above that the picture is tall, at its full width:** 180 wide and up to 357.5 px tall on a card 462 to about 500 px wide, because the column beside it is narrow and holds the status and actions as well as the lines. It follows the owner's decision that the picture is as tall as the words (F-63); a greatest height would be a new value.
-- **The foot of an action button is level with the top of the dates line** (measured: 0 px), and the status pill ends 3 px above it. The button's 44 px press area reaches 6 px into the dates line; the dates are not a control, so nothing is pressed by mistake. The room between row 1 and the dates was not changed (4 px under the name's row).
+- **The foot of an action button is level with the top of the dates line** (measured: 0 px), and the status pill ends 3 px above it (4 px since 2026-12-17, by calculation: the pill is 24 px tall, not 26, centred in the same 32 px group; spec 007, row C6). The button's 44 px press area reaches 6 px into the dates line; the dates are not a control, so nothing is pressed by mistake. The room between row 1 and the dates was not changed (4 px under the name's row).
 - **The dragged bar of an itinerary with a short name draws its status under the name.** Measured as the page builds the bar (a box as wide as its content): "Japan for New Year" with "Quoted" is 307.3 × 90 px, the status under the name. **It was the same before this pass** (the same figures on the page as it was): the bar is only as wide as the name and the status, which leaves the name less than the least width it asks for. Not changed: it is outside this task. Longer names were measured too and keep one row, the same before and after.
 - **Gaps of earlier passes that this pass closes.** "Where the status and actions have dropped under the lines, the Booking Team's action is too close to them" and "Focus goes to the Booking Team's action before the eye, Edit and More" (second pass): the group is no longer under the lines, and it now comes before the lines in the markup. "On a card between about 700 and 823 px wide the dates line can break before nights" (first pass): the lines have the whole column now; on the samples the dates line stays whole down to a card 508 px wide (measured). The first gap of the fifth pass (the tall strip) is narrowed to the one band above.
 - **Figures further down this page for where the thumbnail narrows and where the status and actions drop describe the card before this pass.**

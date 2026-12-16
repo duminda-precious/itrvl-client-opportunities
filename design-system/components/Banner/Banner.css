@@ -7,10 +7,15 @@
    after the picture project/sources/2026-12-17-F-76-banner-reference.png.
    No title, no menu, no action button: an icon and the words only.
 
-   The sizes are the system's nearest to the picture's (measured on it):
-   corner 8 (the picture's is about 6), 14 inside the edge all round (the
+   The sizes are the system's nearest to the picture's (measured on it),
+   but for the corner: 14 since 2026-12-17, the corner of the cards the
+   banner stands above (--radius-card), where the picture's is about 6 and
+   this was 8 (--radius-mid). That corner is THE LEAD'S JUDGMENT, not the
+   owner's pick, and departs from the owner's picture (spec 007, row C7;
+   ledger F-81; decision 2026-12-17). 14 inside the edge all round (the
    picture's is 13 above and below, 15 at the start), the icon at 15 (the
-   picture's drawing is 12 across; at 15 this one's is 12.5), 4 between the
+   picture's drawing is 12 across; at 15 this one's is 12.4 in the system's
+   1.8 line, 12.5 in Tabler's 2 until spec 007, row C10), 4 between the
    icon and the words (the picture's is 4).
    Tokens only. */
 
@@ -21,7 +26,7 @@
   box-sizing: border-box;
   padding: var(--space-3-5);
   border: var(--border-width) solid var(--color-flag-amber-edge);
-  border-radius: var(--radius-mid);
+  border-radius: var(--radius-card);
   background: var(--color-flag-amber-fill);
   color: var(--color-text);
   font-family: var(--font-family-body);

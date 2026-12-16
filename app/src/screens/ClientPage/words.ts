@@ -187,8 +187,8 @@ export const words = {
   /** After them, muted: "on $50,760.00", the original's Sell Price. */
   onPrice: (price: string) => `on ${price}`,
   /** Unseen, read before the summary by a screen reader. The lead's judgment. */
-  showChanged: 'Show what changed',
-  hideChanged: 'Hide what changed',
+  showChanged: 'See Changes',
+  hideChanged: 'Hide Changes',
   /** The headings at an original's foot (rows 5a, 5d, 5d2 and 5f). */
   openProposals: (count: number) => `${count} open ${count === 1 ? 'proposal' : 'proposals'}`,
   noOpenProposals: 'No open proposals',
@@ -224,7 +224,7 @@ export const words = {
 
   // ---- The New Opportunity window. Spec 002. ----------------------------
   newOpportunityTitle: 'New Opportunity',
-  opportunityName: 'Opportunity name',
+  opportunityName: 'Opportunity Name',
   nameNeeded: 'Enter a name for this opportunity.',
   client: 'Client',
   create: 'Create',
