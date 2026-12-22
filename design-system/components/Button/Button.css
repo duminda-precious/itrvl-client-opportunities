@@ -5,6 +5,8 @@
    outlined 34; text 32 with 8 corners; round icon button 32.
    One value is not the kit's: since 2026-12-17 the text button is fully
    round, as every other button, not 8 (owner, ledger F-79).
+   One button is not the kit's: since 2026-12-23, Button/Destructive/Medium,
+   a main button in the kit's Danger red (spec 009).
    A button drawn smaller than --target-min keeps that area around it: the
    ::after below answers the press. */
 
@@ -78,6 +80,34 @@
    Not a kit size: the kit draws one main button, 44 tall. Named after
    --size-control-medium. */
 .ds-button--primary.ds-button--medium {
+  --ds-button-height: var(--size-control-medium);
+
+  padding: 0 var(--space-3-5);
+  font-size: var(--font-size-control);
+}
+
+/* Button/Destructive/Medium: the main button of a confirm that cannot be
+   taken back (spec 009, "The confirm window"; approved by the owner on
+   2026-12-23). The kit draws no red button; it gives the red, Danger, "for
+   errors and destructive actions only". Everything but the two colours is
+   Button/Primary/Medium's own: the height, the side padding, the words, the
+   round ends, the lift and the kit's button shadow on hover, the focus ring
+   and the unavailable look, which is the shared rule below. It has one
+   size, the medium one, and Button.tsx asks for it by name, so that
+   "medium" stays 34 everywhere. No 44 px red button is drawn. */
+.ds-button--destructive {
+  background: var(--color-action-destructive);
+  color: var(--color-on-action);
+}
+
+.ds-button--destructive:hover,
+.ds-button--destructive:active {
+  background: var(--color-action-destructive-hover);
+  box-shadow: var(--shadow-button-hover);
+  transform: translateY(var(--lift-hover));
+}
+
+.ds-button--destructive.ds-button--medium {
   --ds-button-height: var(--size-control-medium);
 
   padding: 0 var(--space-3-5);
@@ -237,7 +267,9 @@
   }
 
   .ds-button--primary:hover,
-  .ds-button--primary:active {
+  .ds-button--primary:active,
+  .ds-button--destructive:hover,
+  .ds-button--destructive:active {
     transform: none;
   }
 }

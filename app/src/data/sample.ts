@@ -32,6 +32,17 @@
 // below is made up so the Client Details subpage reads as real. The passport,
 // the insurance policy, the address, the phone numbers and the health notes
 // belong to no real person. Only the name and the email are from spec 002.
+//
+// SAMPLE changelog (spec 008, section 8): the payments, the one edit, who did
+// what, and the double booking on Japan. Each is marked where it stands. The
+// owner: "these entries don't have to be accurate... you can add placeholders
+// or fake data." "Sarah Lee" is a made-up colleague; an event with no name is
+// the person using the prototype, and reads "You".
+//
+// SAMPLE cancellation fees (spec 009, section 5): Japan for Christmas costs
+// $1,250.00 to cancel and no other itinerary costs anything. No source gives
+// a fee. The page shows a fee only in the window that asks before cancelling
+// and in the changelog's entry afterwards; nothing on screen marks it SAMPLE.
 
 import type { Activity, ClientDetails, Opportunity, SampleClient } from './types.ts'
 
@@ -67,9 +78,14 @@ const claireOpportunities: Opportunity[] = [
     // Rest of World. SAMPLE, from spec 006, section 11: the cards of the
     // design file's board A1, in its order. The favorite at the top is not
     // the lead; the lead stands third. Two confirmed itineraries are
-    // originals: Japan for Christmas has two open proposals, one above it
-    // and one below; Tokyo and Kyoto in Spring has one, under it. A
-    // cancelled itinerary is last (spec 002, row 15a).
+    // originals: Japan for Christmas has two proposals, one above it and one
+    // below; Tokyo and Kyoto in Spring has one, under it. A cancelled
+    // itinerary is last (spec 002, row 15a).
+    // Since spec 008 (section 8) the client has said yes to the proposal
+    // above the lead, "Japan for Christmas, with Naoshima", so it and its
+    // original are both Confirmed for the same days: a double booking. The
+    // changelog has something to do on arrival, and opens by itself (spec
+    // 005, section 1).
     id: 'j',
     name: 'Claire Whitman Japan',
     group: 'current',
@@ -77,22 +93,42 @@ const claireOpportunities: Opportunity[] = [
     // The changelog, oldest first, in step with the cards. The dates and
     // times are not from any source: examples.
     log: [
-      { at: '2026-11-03T16:45', what: 'created', itineraryId: 'j5' },
+      // SAMPLE (spec 008): made by a colleague.
+      { at: '2026-11-03T16:45', what: 'created', itineraryId: 'j5', by: 'Sarah Lee' },
       { at: '2026-11-10T09:20', what: 'created', itineraryId: 'j1' },
       { at: '2026-11-12T15:05', what: 'created', itineraryId: 'j2' },
       { at: '2026-11-16T11:40', what: 'created', itineraryId: 'j3' },
       // SAMPLE (spec 006): the spring trip is Confirmed on its card, so the
-      // client confirmed it. Before the lead was confirmed: the client's
-      // latest yes is then the lead, and the changelog has nothing to do on
-      // arrival, as on board A1.
+      // client confirmed it. Before the lead was confirmed, and on other
+      // days than any other confirmed itinerary: its own entry asks for
+      // nothing. It is listed under "Also confirmed, no clash" in the double
+      // booking below (spec 008, section 8).
       { at: '2026-11-18T10:10', what: 'confirmed', itineraryId: 'j2' },
       // SAMPLE (spec 005): the lead was confirmed before its proposals were made.
       { at: '2026-11-19T14:25', what: 'confirmed', itineraryId: 'j1' },
+      // SAMPLE (spec 008, section 8): the client paid the amount its card
+      // shows as invoiced.
+      { at: '2026-11-20T14:40', what: 'payment', itineraryId: 'j1', amount: 12690 },
       { at: '2026-11-24T10:05', what: 'created', itineraryId: 'j4', fromId: 'j1' },
       // SAMPLE (spec 006): the two proposals added with board A1, in the
-      // order of their Booking References.
-      { at: '2026-11-27T11:30', what: 'created', itineraryId: 'j7', fromId: 'j1' },
+      // order of their Booking References. The first by a colleague (spec 008).
+      { at: '2026-11-27T11:30', what: 'created', itineraryId: 'j7', fromId: 'j1', by: 'Sarah Lee' },
       { at: '2026-12-02T15:40', what: 'created', itineraryId: 'j6', fromId: 'j2' },
+      // SAMPLE (spec 008, section 8): a colleague made the Korea trip one
+      // night longer, for $1,800.00 more. What it was before is made up to
+      // give that difference: it ended a day earlier.
+      {
+        at: '2026-12-08T11:02',
+        what: 'edited',
+        itineraryId: 'j3',
+        by: 'Sarah Lee',
+        before: { end: '2027-12-28', nights: 9, sellPrice: 31080 },
+      },
+      // SAMPLE (spec 008, section 8): the client said yes to the proposal
+      // with Naoshima while its original, the lead, is still Confirmed for
+      // the same days. The double booking: this opportunity has something
+      // to do on arrival.
+      { at: '2026-12-21T16:10', what: 'confirmed', itineraryId: 'j4' },
     ],
     itineraries: [
       {
@@ -122,7 +158,8 @@ const claireOpportunities: Opportunity[] = [
       {
         // A proposal for Japan for Christmas (881204), which stands under
         // it in the list: its original with the stay at Benesse House
-        // Naoshima added, which the client has not yet said yes to. It is
+        // Naoshima added. Since spec 008 (section 8) the client has said yes
+        // to it: it is Confirmed, and so is its original. It is
         // an itinerary of its own (spec 002, rows 11a and 11e), and
         // everything on it is SAMPLE. The spec gives its dates, nights,
         // added stay and Sell Price. The Booking Reference is an example in
@@ -142,7 +179,8 @@ const claireOpportunities: Opportunity[] = [
         end: '2028-01-01',
         nights: 14,
         stays: ['Aman Tokyo', 'Hoshinoya Kyoto', 'Benesse House Naoshima', 'Park Hyatt Niseko'],
-        status: 'Quoted',
+        // SAMPLE (spec 008, section 8): it was Quoted.
+        status: 'Confirmed',
         bookingReference: '881221',
         travelers: '2 Adults, 2 Children',
         // SAMPLE: with an ops person (spec 004, section 3).
@@ -152,6 +190,9 @@ const claireOpportunities: Opportunity[] = [
         sellPrice: 57840,
         invoiced: 0,
         place: 'active',
+        // SAMPLE (spec 009, section 5): cancelling it costs nothing, so it
+        // has no `cancellationFee`. The same goes for every other itinerary
+        // of the sample: only Japan for Christmas has a fee.
       },
       {
         // The lead, in the third place: confirmed, and the original of two
@@ -175,6 +216,9 @@ const claireOpportunities: Opportunity[] = [
         sellPrice: 50760,
         invoiced: 12690,
         place: 'active',
+        // SAMPLE (spec 009, section 5): what cancelling it costs. The amount
+        // is the spec's example and from no source.
+        cancellationFee: 1250,
       },
       {
         // A second confirmed itinerary, not the lead, and the original of
@@ -303,6 +347,9 @@ const claireOpportunities: Opportunity[] = [
       { at: '2026-10-27T14:30', what: 'created', itineraryId: 'i1' },
       // SAMPLE (spec 005).
       { at: '2026-11-05T11:15', what: 'confirmed', itineraryId: 'i1' },
+      // SAMPLE (spec 008, section 8): the client paid the amount its card
+      // shows as invoiced. The day and time are from no source: an example.
+      { at: '2026-11-09T09:45', what: 'payment', itineraryId: 'i1', amount: 11670 },
     ],
     itineraries: [
       {
@@ -336,7 +383,8 @@ const claireOpportunities: Opportunity[] = [
     // The changelog, oldest first. The dates and times are the lead's brief (2026-11-28).
     log: [
       { at: '2026-10-03T10:12', what: 'created', itineraryId: 'a4' },
-      { at: '2026-10-06T14:40', what: 'created', itineraryId: 'a3' },
+      // SAMPLE (spec 008): made by a colleague.
+      { at: '2026-10-06T14:40', what: 'created', itineraryId: 'a3', by: 'Sarah Lee' },
       { at: '2026-10-06T14:41', what: 'inactive', itineraryId: 'a4' },
       { at: '2026-10-09T11:05', what: 'created', itineraryId: 'a2' },
       { at: '2026-10-14T16:18', what: 'created', itineraryId: 'a1' },
@@ -442,7 +490,11 @@ const claireOpportunities: Opportunity[] = [
       { at: '2026-10-20T13:15', what: 'created', itineraryId: 'b1' },
       // SAMPLE (spec 005): the lead was confirmed before its proposals were made.
       { at: '2026-11-02T16:50', what: 'confirmed', itineraryId: 'b1' },
-      { at: '2026-11-18T10:30', what: 'created', itineraryId: 'b2', fromId: 'b1' },
+      // SAMPLE (spec 008, section 8): the client paid the amount its card
+      // shows as invoiced. The day and time are from no source: an example.
+      { at: '2026-11-05T13:20', what: 'payment', itineraryId: 'b1', amount: 18725 },
+      // SAMPLE (spec 008): made by a colleague.
+      { at: '2026-11-18T10:30', what: 'created', itineraryId: 'b2', fromId: 'b1', by: 'Sarah Lee' },
       { at: '2026-11-26T15:10', what: 'created', itineraryId: 'b3', fromId: 'b1' },
     ],
     itineraries: [
@@ -713,6 +765,7 @@ export const sampleClient: SampleClient = {
   id: 'claire',
   client: {
     name: 'Claire Whitman',
+    firstName: 'Claire',
     email: 'claire.whitman@example.com',
     assignedAgent: 'Test agent Two',
   },
@@ -727,6 +780,7 @@ export const emptyClient: SampleClient = {
   id: 'empty',
   client: {
     name: 'James Okafor',
+    firstName: 'James',
     email: 'james.okafor@example.com',
     assignedAgent: 'Test agent Four',
   },

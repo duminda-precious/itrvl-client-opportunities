@@ -38,6 +38,8 @@ export type IconName =
   | 'tabler-arrow-down'
   | 'tabler-link'
   | 'tabler-info-circle'
+  | 'tabler-pencil'
+  | 'tabler-credit-card'
 
 const dot = (cx: number, cy: number) => (
   <circle className="ds-icon__dot" cx={cx} cy={cy} r={1.5} key={`${cx}-${cy}`} />
@@ -244,6 +246,27 @@ const SHAPES: Record<IconName, ReactNode> = {
       <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
       <path d="M12 9h.01" />
       <path d="M11 12h1v4h1" />
+    </>,
+  ),
+  // Tabler, two more: for the round marks of two new kinds of changelog entry
+  // (owner, 2026-12-22, by approving spec 008; its section 3 and "Components
+  // used"). `tabler-pencil` for "Itinerary edited", `tabler-credit-card` for
+  // "Client made payment". Copied unchanged from
+  // github.com/tabler/tabler-icons, v3.58.0, icons/outline/pencil.svg and
+  // icons/outline/credit-card.svg, as the eleven above, and drawn in the
+  // system's line as they are. The same MIT licence; its text is in README.md.
+  'tabler-pencil': tabler(
+    <>
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+    </>,
+  ),
+  'tabler-credit-card': tabler(
+    <>
+      <path d="M3 8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -8" />
+      <path d="M3 10l18 0" />
+      <path d="M7 15l.01 0" />
+      <path d="M11 15l2 0" />
     </>,
   ),
 }

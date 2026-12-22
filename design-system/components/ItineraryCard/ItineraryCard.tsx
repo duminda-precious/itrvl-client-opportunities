@@ -71,7 +71,7 @@ export type ItineraryCardProps = {
   level: 3 | 4
   /** The itinerary's name. */
   name: string
-  /** The Tags after the name: a Tag/Solid "Lead", a Tag/Label for the region ("Africa", "Rest of World"), a Tag/Outline "Proposal", a Tag/Favorite "Favorite". */
+  /** The Tags after the name: a Tag/Solid "Lead", a Tag/Label for the region ("Africa", "Rest of World"), a Tag/Outline "Proposal" or "Replaced by ...", a Tag/Favorite "Favorite". On an inactive card the card adds its own Tag/Grey after them (`inactiveLabel`). */
   tags?: ReactNode
   /** Older: something drawn before the name. New work uses `tags`. */
   label?: ReactNode
@@ -79,7 +79,7 @@ export type ItineraryCardProps = {
   tile?: boolean
   /** The picture: an img with an empty `alt` (the name is beside it). Given, the card draws the wide thumbnail at the left of its top part, before the name, on every variant. The picture fills the thumbnail and is cropped, never stretched. Since 2026-12-10, fifth pass (owner, ledger F-63), the thumbnail is as tall as the name's column beside it and never shorter than its 9 : 5 shape, so the picture is cropped to whatever shape that makes. Left out, there is no thumbnail and the name starts at the card's content edge. */
   photo?: ReactNode
-  /** PROVISIONAL (spec 004, row 1b; open item O-99: the look waits for the client's screenshot). The chip on the top right corner of the picture: a Tag/Outline holding the Booking Reference. Drawn only on a card that has a `photo`. On a faded card the picture fades and the chip does not: its word turns to the muted text colour, as every Tag on a faded card. Since 2026-12-10. */
+  /** PROVISIONAL (spec 004, row 1b; open item O-99: the look waits for the client's screenshot). The chip on the top right corner of the picture: a Tag/Outline holding the Booking Reference, which since 2026-12-23 is the Sand chip (owner: "All sand"; spec 010). Drawn only on a card that has a `photo`. On a faded card the picture fades and the chip does not: since 2026-12-23 it keeps its full colours there, words included, as every chip on a faded card. Since 2026-12-10. */
   photoChip?: ReactNode
   /** With `photoChip`: the words a screen reader hears before the chip, for example "Booking Reference". Not seen. */
   photoChipLabel?: string
@@ -91,18 +91,20 @@ export type ItineraryCardProps = {
   stays?: string | Stay[]
   /** The Booking Team, on a line of its own under the stays line, set as the dates and travelers lines are: its label, then its names, then an optional action ("Edit"). With no names it draws `noneWords` ("None yet"), muted. Left out, or given with no names, no `noneWords` and no action, there is no Booking Team line. Since 2026-12-10 (spec 004, section 5; owner: "A, remove it"). */
   bookingTeam?: BookingTeam
-  /** The Status, at the right of the name's row (row 1): a Status in its pill. Since 2026-12-10, sixth pass (owner, ledger F-65), it is on one row with the name and the tags, above the dates, travelers, stays and Booking Team lines; it never goes under them. On a card too narrow for the name and the status and actions side by side, they go under the name, still inside row 1. */
+  /** The Status, at the right of the name's row (row 1): a Status in its pill, which since 2026-12-23 has no dot and is coloured by its tone (spec 010). Since 2026-12-10, sixth pass (owner, ledger F-65), it is on one row with the name and the tags, above the dates, travelers, stays and Booking Team lines; it never goes under them. On a card too narrow for the name and the status and actions side by side, they go under the name, still inside row 1. */
   status?: ReactNode
   /** The actions, after the status, on the same row: the eye, a Button for Edit Itinerary and the More Menu. */
   actions?: ReactNode
   /** The handle: an ItineraryCardHandle. Drawn on Lead and Option only. Left out, a Lead or Option card still has its strip, in its own colour, empty: it is not a control and cannot be reached. So a lead always shows its dark green strip, and the words line up from card to card. */
   handle?: ReactNode
-  /** The itinerary was made inactive. On any variant: the whole card is faded where it stands, by colour (every word in the muted text colour). Nothing moves, the handle stays, and every control can still be pressed. */
+  /** The itinerary was made inactive. On any variant: the whole card is faded where it stands, by colour (every word in the muted text colour). Since 2026-12-23 the chips are not faded: the status in its pill and the tags keep their full colours, words included (owner: "Chips keep full colour"; spec 010, section 4). Nothing moves, the handle stays, and every control can still be pressed. */
   inactive?: boolean
-  /** With `inactive`: a word or two drawn after the name as a Tag/Outline, for example "Inactive". Ignored when the card is not inactive. */
+  /** With `inactive`: a word or two drawn after the name as a Tag/Grey, the grey chip, for example "Inactive" (a Tag/Outline until 2026-12-23; owner: "Inactive, darker words"; spec 010). Ignored when the card is not inactive. */
   inactiveLabel?: string
   /** The card is the favorite: the top card of its list. Its 1 px edge is the kit's orange in place of the grey line, at rest, under the pointer and with the focus inside it; it does not turn to the hover green. The edge is no wider, so nothing moves. On an `inactive` card the orange edge is faded as the grey one is. On any variant. The card draws no word for it: the page passes the Tag/Favorite in `tags`. Left out, the card is exactly as it was. Since 2026-12-17 (owner, ledger F-75; spec 006, Revision 2, row R8). */
   favorite?: boolean
+  /** The itinerary is in conflict: confirmed for the same dates as another confirmed one. The value is the words a screen reader hears for it, written by the page: "Confirmed for the same dates as Japan for Christmas". Given, the card has a 2 px edge in the kit's amber (`--color-flag-amber-edge`) in place of its 1 px line, at rest, under the pointer and with the focus inside it, and the words are read out after the card's name and tags; they are not seen. One prop for both, so the edge is never drawn without words. The second px is drawn round the outside of the card and takes no room: the card is no larger and nothing in it or beside it moves. With `favorite`, the amber takes the orange's place. On an `inactive` card the amber is faded as the favorite's orange is. On any variant. Left out, or empty, the card is exactly as it was. Since 2026-12-23 (owner, ledger F-89; spec 008, section 10). */
+  conflict?: string
   /** What a proposal changes from its parent: a ChangeList (the table of changes, in ChangeList.tsx beside this file), or one line of words. Drawn at the foot of the card, under the facts and costs, on any variant. */
   changes?: ReactNode
   /** The card's foot: the last thing on the card, under the Cost Summary (and under `changes`, if both are given), behind a thin line. For what joins a proposal and its original: on a proposal a ProposalFoot (ProposalFoot.tsx beside this file), on an original a ProposalList (ProposalList.tsx). On any variant. Left out, the card is as it was. Since 2026-12-16 (owner; spec 006, sections 4 and 5). */
@@ -150,6 +152,7 @@ export function ItineraryCard({
   inactive = false,
   inactiveLabel,
   favorite = false,
+  conflict,
   changes,
   foot,
   facts,
@@ -206,8 +209,8 @@ export function ItineraryCard({
   // proposal changes; an original's list of its proposals is not that, and a ProposalFoot needs
   // other room above and below it than a ChangeList does (see "The foot" in ItineraryCard.css).
   const footBlock = foot ? <div className="ds-itinerary-card__foot">{foot}</div> : null
-  // The word "Inactive" (from the page) after the name, as a Tag/Outline, on an inactive card only.
-  const inactiveTag = inactive && inactiveLabel ? <Tag variant="outline">{inactiveLabel}</Tag> : null
+  // The word "Inactive" (from the page) after the name, as a Tag/Grey, on an inactive card only.
+  const inactiveTag = inactive && inactiveLabel ? <Tag variant="grey">{inactiveLabel}</Tag> : null
 
   const cardClasses = [
     'ds-itinerary-card',
@@ -215,6 +218,7 @@ export function ItineraryCard({
     slim ? 'ds-itinerary-card--slim' : null,
     inactive ? 'ds-itinerary-card--faded' : null,
     favorite ? 'ds-itinerary-card--favorite' : null,
+    conflict ? 'ds-itinerary-card--conflict' : null,
   ]
     .filter(Boolean)
     .join(' ')
@@ -278,6 +282,9 @@ export function ItineraryCard({
                       {inactiveTag}
                     </span>
                   ) : null}
+                  {/* In conflict (since 2026-12-23): the page's words for it, for a screen reader,
+                      after the name and its tags. Not seen, and they take no room. */}
+                  {conflict ? <span className="ds-itinerary-card__unseen">{`, ${conflict}`}</span> : null}
                 </div>
                 {status || actions ? (
                   <div className="ds-itinerary-card__aside">

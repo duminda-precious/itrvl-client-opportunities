@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import './Status.css'
 
-/** The four tones of the dot. */
+/** The four tones: the colour of the dot in Status/Plain, and of the whole pill in Status/Pill. */
 export type StatusToneName = 'neutral' | 'amber' | 'green' | 'red'
 
 /** The four tones, and the four names they had before round 2, which still work. */
@@ -21,9 +21,9 @@ const TONES: Record<StatusTone, StatusToneName> = {
 
 export type StatusProps = {
   tone: StatusTone
-  /** The word. It is always shown beside the dot. */
+  /** The word. It is always shown: beside the dot in Status/Plain, alone in Status/Pill. */
   children: ReactNode
-  /** Status/Pill: in the sand pill, for a list or the top line of a card. */
+  /** Status/Pill: the word in a pill of its tone's colour, with no dot, for a list or the top row of a card (owner, 2026-12-23; ledger F-94; spec 010). Neutral is sand, green is green, amber is yellow, red is red. Left out, it is Status/Plain: the dot and the word. */
   pill?: boolean
   className?: string
 }
@@ -34,7 +34,8 @@ export function Status({ tone, children, pill = false, className }: StatusProps)
     .join(' ')
   return (
     <span className={classes}>
-      <span className="ds-status__dot" aria-hidden="true" />
+      {/* The dot is Status/Plain's. A pill draws none: its own colour shows the status. */}
+      {pill ? null : <span className="ds-status__dot" aria-hidden="true" />}
       {children}
     </span>
   )

@@ -17,7 +17,7 @@ import { Menu } from '@ds/components/Menu/Menu.tsx'
 import type { MenuItem } from '@ds/components/Menu/Menu.tsx'
 import { Tag } from '@ds/components/Tag/Tag.tsx'
 import type { Itinerary, Opportunity } from '../../data/types.ts'
-import { changedInShort, changeRows } from './changelog.ts'
+import { changedInShort, changeRows, conflictsOf, doubleBookingsOf } from './changelog.ts'
 import {
   canLead,
   canMarkConfirmed,
@@ -30,15 +30,15 @@ import {
   originalOf,
   proposalsOf,
 } from './changes.ts'
-import { cardControlIds, cardId, eyeId, focusFirst, handleId } from './focus.ts'
+import { cardControlIds, cardId, CHANGELOG_PANEL_ID, eyeId, focusFirst, handleId } from './focus.ts'
 import { formatDates, formatMoney, formatNightCount } from './format.ts'
 import { StatusWord } from './StatusWord.tsx'
 import { words } from './words.ts'
 import type { LeaveTarget } from './words.ts'
 
 /** What a card's own controls ask the page to do. The eye switches an
-    itinerary between active and inactive; Duplicate makes a copy; Make This
-    the Lead and Mark as Confirmed are in its menu (spec 006, section 8). */
+    itinerary between active and inactive; Duplicate makes a copy; Promote to
+    Lead and Mark as Confirmed are in its menu (spec 006, section 8). */
 export type ItineraryAction = 'toggle-inactive' | 'duplicate' | 'make-lead' | 'mark-confirmed'
 
 /** The card the page went to: from the changelog, from "Go to Original",
@@ -56,6 +56,9 @@ export type ItineraryListProps = {
   /** Go to a card of this list: the page scrolls to it, outlines it and
       gives it keyboard focus (spec 006, section 7). */
   onGoTo: (itineraryId: string) => void
+  /** Go to an entry of the changelog, by its place in the log: the one that
+      asks about a double booking (spec 009, 6b). */
+  onGoToEntry: (eventIndex: number) => void
   /** The card the page went to, if any. */
   goneTo: GoneTo | null
   onLeave: (target: LeaveTarget) => void
@@ -105,15 +108,16 @@ type Drag = {
     order, proposals included (spec 006, linked proposals, Version A).
     The top card is the favorite, the one the client sees first. The lead can
     be any card: it has the Lead tag and the dark green strip wherever it
-    stands, and only Make This the Lead changes it. A proposal is a card like
+    stands, and only Promote to Lead changes it. A proposal is a card like
     any other and stands where the agent put it; it and its original name
     each other at their foot, and each foot goes to the other card.
-    A line above the cards names the favorite, the lead and the open proposals.
+    A line above the cards names the favorite, the lead and the open proposals,
+    and a double booking that waits to be settled.
     An inactive itinerary is faded where it stands.
     In a current opportunity with two or more itineraries every card can be
     moved, alone: by dragging its handle, by the arrow keys on the handle, or
     from its menu. A move changes the order and nothing else. */
-export function ItineraryList({ opportunity, onAction, onMove, onGoTo, goneTo, onLeave }: ItineraryListProps) {
+export function ItineraryList({ opportunity, onAction, onMove, onGoTo, onGoToEntry, goneTo, onLeave }: ItineraryListProps) {
   const [drag, setDrag] = useState<Drag | null>(null)
   // What a screen reader is told after a card has moved.
   const [moved, setMoved] = useState('')
@@ -138,6 +142,18 @@ export function ItineraryList({ opportunity, onAction, onMove, onGoTo, goneTo, o
 
   const lead = leadOf(opportunity)
   const openProposalCount = openProposalCountOf(opportunity)
+  // The itineraries confirmed for the same dates as another confirmed one,
+  // each with the ones it clashes with (spec 008, section 10).
+  const conflicts = conflictsOf(opportunity)
+  // The double bookings that wait to be settled, the newest first, as the
+  // changelog's to-do has them (spec 009, 6c), and what the line above the
+  // list says of them: one is named by its card's own title; two or more
+  // separate ones are counted (6d).
+  const doubleBookings = doubleBookingsOf(opportunity)
+  const conflictWords =
+    doubleBookings.length === 1
+      ? words.logSameDates(doubleBookings[0].count)
+      : words.dateConflicts(doubleBookings.length)
 
   // ---- Measuring -------------------------------------------------------
 
@@ -329,7 +345,7 @@ export function ItineraryList({ opportunity, onAction, onMove, onGoTo, goneTo, o
   /** A card's three dots: in this order, only the items that apply to the
       card (spec 006, section 8).
       Mark as Confirmed is for a proposal that is not Confirmed or Cancelled.
-      Make This the Lead is for any card that is not the lead and not
+      Promote to Lead is for any card that is not the lead and not
       cancelled, a proposal included; not in a past opportunity, as before
       (spec 002, "Menus now").
       The three move items are for a current opportunity, and each is there
@@ -475,7 +491,7 @@ export function ItineraryList({ opportunity, onAction, onMove, onGoTo, goneTo, o
       // reader hears them before the reference.
       // PROVISIONAL: the chip's look waits for the client's screenshot of the
       // builder's card (open item O-99). Until then it is the design system's
-      // Tag/Outline, unchanged.
+      // Tag/Outline, which since 2026-12-23 is the Sand chip (owner; spec 010).
       photoChip: itinerary.bookingReference ? <Tag variant="outline">{itinerary.bookingReference}</Tag> : undefined,
       photoChipLabel: itinerary.bookingReference ? words.bookingReference : undefined,
       // The dates, then the nights on the same line (spec 004, row 1c).
@@ -554,6 +570,13 @@ export function ItineraryList({ opportunity, onAction, onMove, onGoTo, goneTo, o
     return tags.length > 0 ? tags : undefined
   }
 
+  /** The words for a card in conflict: "Confirmed for the same dates as
+      Japan for Christmas". None for a card that is not. */
+  const conflictWordsOf = (itinerary: Itinerary) => {
+    const clashing = conflicts.get(itinerary.id)
+    return clashing ? words.conflictWith(clashing.map((one) => one.name)) : undefined
+  }
+
   /** A small picture in a foot. Decorative: the itinerary's name is beside it. */
   const smallPhotoOf = (itinerary: Itinerary) => (itinerary.photo ? <img src={itinerary.photo} alt="" /> : undefined)
 
@@ -600,7 +623,8 @@ export function ItineraryList({ opportunity, onAction, onMove, onGoTo, goneTo, o
       and under it its status, Booking Reference, nights and price against
       the original, then an arrow to where it stands. A proposal made
       inactive reads "Inactive" where its status would be, so the line says
-      why it is not counted as open (row 5e). */
+      why it is not counted as open (row 5e); one the client has confirmed
+      reads "Confirmed", which says the same (spec 008, 11d). */
   const listedProposal = (proposal: Itinerary, original: Itinerary, index: number): ProposalListItem => {
     const where = whereFrom(index, proposal)
     const changed = changedInShort(original, proposal)
@@ -621,8 +645,8 @@ export function ItineraryList({ opportunity, onAction, onMove, onGoTo, goneTo, o
   /** An original's foot (spec 006, rows 5a to 5f): its proposals, each a
       button that goes to that card, in the order they stand in the list.
       First the ones that are not the lead, under the count of the open ones:
-      "2 open proposals", or "No open proposals" when every one is cancelled
-      or inactive. Then the one that is the lead, under a heading of its own:
+      "2 open proposals", or "No open proposals" when every one is confirmed,
+      cancelled or inactive. Then the one that is the lead, under a heading of its own:
       "1 accepted, now the lead" when it is Confirmed, "Now the lead" when it
       is not. An itinerary with no proposals has no foot. */
   const originalFoot = (original: Itinerary, index: number) => {
@@ -659,6 +683,12 @@ export function ItineraryList({ opportunity, onAction, onMove, onGoTo, goneTo, o
       proposal included, is the Option variant. The top card is the favorite
       and has the favorite's orange edge; it goes by place, so it follows
       whichever card stands there after a move (row 2a; Revision 2, row R9).
+      A card in conflict, confirmed for the same dates as another confirmed
+      itinerary, has the yellow edge, which on the favorite takes the
+      orange one's place; a screen reader hears which itineraries it clashes
+      with after its name (spec 008, section 10). The bar that follows the
+      pointer while a card is dragged is not given it: the card draws no
+      yellow edge there, and nothing in that bar is read out.
       In a current opportunity with more than one card each has its handle
       and moves alone (row 1b). */
   const card = (itinerary: Itinerary, index: number) => (
@@ -666,6 +696,7 @@ export function ItineraryList({ opportunity, onAction, onMove, onGoTo, goneTo, o
       {...shownOf(itinerary)}
       variant={itinerary.id === opportunity.leadId ? 'lead' : 'option'}
       favorite={index === 0}
+      conflict={conflictWordsOf(itinerary)}
       tags={tagsOf(itinerary, index)}
       handle={canMove ? handleOf(itinerary, index) : undefined}
       foot={footOf(itinerary, index)}
@@ -713,7 +744,14 @@ export function ItineraryList({ opportunity, onAction, onMove, onGoTo, goneTo, o
           lead's name is a Button/Inline that goes to the lead's card; the
           span round it gives it the weight of the other names (Revision 1,
           row R3). With no lead, or no open proposals, that part is left out.
-          An empty opportunity has no list and so no banner. */}
+          An empty opportunity has no list and so no banner.
+          While a double booking waits to be settled the line ends with one
+          more part (spec 009, section 6): the words of that card's title in
+          the changelog, or, with two or more separate ones, how many there
+          are. It is a Button/Inline too, in a span of the same weight; a
+          press shows that card in the changelog, the newest of several. A
+          screen reader hears the words that are seen and then what a press
+          does, and that it works the changelog panel. */}
       {cards.length > 0 ? (
         <Banner className="cp-summary">
           <span className="cp-summary__quiet">{words.seesFirst}</span>{' '}
@@ -735,6 +773,22 @@ export function ItineraryList({ opportunity, onAction, onMove, onGoTo, goneTo, o
             <>
               <span className="cp-summary__quiet">{words.summaryJoin}</span>
               <span className="cp-summary__name">{words.openProposals(openProposalCount)}</span>
+            </>
+          ) : null}
+          {doubleBookings.length > 0 ? (
+            <>
+              <span className="cp-summary__quiet">{words.summaryJoin}</span>
+              <span className="cp-summary__name">
+                <Button
+                  variant="inline"
+                  className="cp-summary__conflict"
+                  aria-label={words.conflictInChangelog(conflictWords)}
+                  aria-controls={CHANGELOG_PANEL_ID}
+                  onClick={() => onGoToEntry(doubleBookings[0].eventIndex)}
+                >
+                  {conflictWords}
+                </Button>
+              </span>
             </>
           ) : null}
         </Banner>

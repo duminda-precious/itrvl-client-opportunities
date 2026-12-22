@@ -18,6 +18,19 @@ export const SHOW_CHANGELOG_ID = 'cp-changelog-show'
 export const CHANGELOG_PANEL_ID = 'cp-changelog-panel'
 export const HIDE_CHANGELOG_ID = 'cp-changelog-hide'
 
+/** In the changelog, the card of the entry at one place in the log. Focus
+    goes to it when an itinerary was cancelled from it (spec 009, 3h), and
+    when the banner above the list names its double booking and is pressed
+    (6b). */
+export const logEntryId = (eventIndex: number) => `cp-log-entry-${eventIndex}`
+
+/** In the changelog, the Keep Both button of the entry at one place in the
+    log, and a row of that entry's confirmed list (spec 008, 4b). Undo of Keep
+    Both brings the button back and focus goes to it; while the double
+    booking is settled, the entry's first row stands for it. */
+export const keepBothId = (eventIndex: number) => `cp-log-keep-both-${eventIndex}`
+export const confirmedRowId = (eventIndex: number, itineraryId: string) => `cp-log-confirmed-${eventIndex}-${itineraryId}`
+
 /** An opportunity's item in the side menu. */
 export const menuItemId = (opportunityId: string) => `cp-menu-item-${opportunityId}`
 

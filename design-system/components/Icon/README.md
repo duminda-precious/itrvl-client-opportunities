@@ -10,9 +10,26 @@ Added 2026-12-03 for spec 002.
 
 ### Description
 
-A line drawing on a 24-unit grid with a 1.8 line and round ends, as the kit draws its icons (`svg.ic`). It takes the colour of the text it sits in. Since 2026-12-17 every icon has that one line, the eleven from Tabler too.
+A line drawing on a 24-unit grid with a 1.8 line and round ends, as the kit draws its icons (`svg.ic`). It takes the colour of the text it sits in. Since 2026-12-17 every icon has that one line, the ones from Tabler too (eleven then; thirteen since 2026-12-22).
 
 Files: `Icon.tsx`, `Icon.css`.
+
+### Added on 2026-12-22: two more from Tabler, for the changelog
+
+For spec 008, section 3 and "Components used" (the owner agreed to them that day by approving spec 008; which two drawings is the lead's judgment, as the spec marks it).
+
+| Name | In the changelog | Nearest in the system's own set |
+|---|---|---|
+| `tabler-pencil` | Itinerary edited | `edit`, the kit's pencil on "Edit rooms": a plainer pencil with no line across its top |
+| `tabler-credit-card` | Client made payment | none |
+
+- **By adding only.** Two names in `IconName` and two drawings in `Icon.tsx`. No name, prop, token or existing drawing changed; `Icon.css` was not touched. 37 names now.
+- **Source:** github.com/tabler/tabler-icons, v3.58.0, `icons/outline/pencil.svg` and `icons/outline/credit-card.svg`, each opened on 2026-12-22 at that tag and copied path by path: two paths for the pencil (its body, and the line across its top), four for the card (its outline, the stripe, a dot and a short line). The same version as the other eleven. Nothing was drawn from memory. No package is installed. The licence is at the foot of this page.
+- **Names:** "tabler-", then Tabler's own name, as the others.
+- **The line:** the system's 1.8 (`--icon-stroke`), as every icon since 2026-12-17; Tabler's own is 2. The `tabler` wrapper in `Icon.tsx` sets nothing, so the two take the rule on `.ds-icon`. The shapes are unchanged.
+- **Where they are for:** the round marks at the start of a changelog entry, with the six of 2026-12-14, and nowhere else. The client page draws the round mark and passes the icon; the builder places them.
+- **Contrast, by calculation:** in the plain round mark the icon is the muted text colour #76695C on Sand 80 #F0ECE9, **4.53 : 1** (a mark needs 3), as `tabler-plus`, `tabler-check`, `tabler-eye` and `tabler-eye-off` are there. If the page ever draws one of the two on the pale amber of an entry with something to do, the muted colour on #FFF3D9 is 4.83 : 1. Neither carries a meaning alone: the entry's title says what happened.
+- **Seen in a headless browser** (2026-12-22): on the components page at 16 px as tiles and at 15 px in round marks, and enlarged. The pencil's body and the line across its top are clear at 15 px; on the card the stripe is clear and the dot and short line under it are small but apart. Not seen in the client page, not at 125%, not on a phone.
 
 ### Changed on 2026-12-17: one line for every icon
 
@@ -36,9 +53,9 @@ The names it can draw:
 
 | From the kit, unchanged | Made for this system, in the kit's line | From Tabler: the paths unchanged, in the kit's line since 2026-12-17 (Tabler's own is 2) |
 |---|---|---|
-| `calendar`, `place`, `add`, `edit`, `delete`, `check`, `search`, `view`, `refresh`, `bed` | `grip`, `picture`, `more`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `close`, `view-off`, `menu`, `masks`, `people`, `branch`, `warning` | `tabler-git-branch`, `tabler-plus`, `tabler-check`, `tabler-chevron-up`, `tabler-eye`, `tabler-eye-off`; since 2026-12-16 `tabler-star`, `tabler-arrow-up`, `tabler-arrow-down`, `tabler-link`; since 2026-12-17 `tabler-info-circle` |
+| `calendar`, `place`, `add`, `edit`, `delete`, `check`, `search`, `view`, `refresh`, `bed` | `grip`, `picture`, `more`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `close`, `view-off`, `menu`, `masks`, `people`, `branch`, `warning` | `tabler-git-branch`, `tabler-plus`, `tabler-check`, `tabler-chevron-up`, `tabler-eye`, `tabler-eye-off`; since 2026-12-16 `tabler-star`, `tabler-arrow-up`, `tabler-arrow-down`, `tabler-link`; since 2026-12-17 `tabler-info-circle`; since 2026-12-22 `tabler-pencil`, `tabler-credit-card` |
 
-**Which set to use.** The first two columns are the system's own set: use them everywhere. The first six from Tabler are for the round marks in the changelog only. The four of 2026-12-16 are for the linked proposals on the itinerary card only (see below). The one of 2026-12-17, `tabler-info-circle`, is for the Banner only, which draws it itself. One list never mixes the two sets; the one place where they meet is written under "Known gaps". Since 2026-12-17 the two sets have the same line, so where they meet they differ in their shapes only.
+**Which set to use.** The first two columns are the system's own set: use them everywhere. The first six from Tabler are for the round marks in the changelog only. The four of 2026-12-16 are for the linked proposals on the itinerary card only (see below). The one of 2026-12-17, `tabler-info-circle`, is for the Banner only, which draws it itself. The two of 2026-12-22, `tabler-pencil` and `tabler-credit-card`, are for the changelog's round marks only, with the first six. One list never mixes the two sets; the one place where they meet is written under "Known gaps". Since 2026-12-17 the two sets have the same line, so where they meet they differ in their shapes only.
 
 `close`, a cross, was added on 2026-12-04 for the close button of a Notice. The kit draws no cross.
 
@@ -92,7 +109,7 @@ The names it can draw:
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `name` | one of the 35 names above | required | Which drawing. |
+| `name` | one of the 37 names above | required | Which drawing. |
 | `size` | `'small' \| 'medium'` | `'medium'` | Icon/Small or Icon/Medium. |
 | `label` | string | none | Given, a screen reader reads the icon by this name. Left out, the icon is hidden from it. |
 | `className` | string | none | |
@@ -118,7 +135,7 @@ An icon is not a control. It has one state. Its colour follows the control it is
 |---|---|
 | Put an icon before the word it goes with. | Use an icon in place of a word, except on Button/Icon with an `aria-label`. |
 | Let the icon take the colour of its text. | Colour an icon to carry a meaning. One exception, the owner's (2026-12-10): `warning` after a stay that is not confirmed is amber, and the itinerary card sets that, not the screen. |
-| Use the `tabler-` icons in the changelog's round marks, all from that set. | Put a `tabler-` icon beside the system's own in one list, or use it to replace `branch`, `add`, `check`, `chevron-up`, `view` or `view-off` elsewhere. The two sets share a line since 2026-12-17, but six things are still drawn in two shapes. |
+| Use the `tabler-` icons in the changelog's round marks, all from that set: the six of 2026-12-14 and, since 2026-12-22, `tabler-pencil` and `tabler-credit-card`. | Put a `tabler-` icon beside the system's own in one list, or use it to replace `branch`, `add`, `check`, `chevron-up`, `view` or `view-off` elsewhere. The two sets share a line since 2026-12-17, but six things are still drawn in two shapes. |
 | Let `--icon-stroke` set the line of every icon. | Set a line of its own on one icon or one set, in a component or on a screen. |
 | Use `tabler-star` through Tag's `icon`, and let ProposalFoot and ProposalList draw `tabler-link` and the two arrows themselves. | Use an arrow as a fold mark (that is a chevron), or the star for anything but the favorite. |
 | Let the Banner draw `tabler-info-circle` itself. | Put `tabler-info-circle` beside a word on a screen, or on a button. No spec asks for that. |
@@ -135,6 +152,8 @@ import { Icon } from '@ds/components/Icon/Icon.tsx'
 
 ### Known gaps
 
+- **A seventh thing is drawn twice** (2026-12-22): a pencil is `edit` in the system's own set (the kit's, on Edit Itinerary) and `tabler-pencil` in the changelog's marks. As with the six of 2026-12-14, the two never stand in one list.
+- **`tabler-pencil` and `tabler-credit-card` are used by no screen yet** (2026-12-22). The builder places them in the changelog for spec 008.
 - **The eleven Tabler icons have not been seen in the 1.8 line** (2026-12-17, spec 007, row C10). No preview was run. Every note on this page that says a Tabler icon was seen on screen describes it in a line of 2. A line 0.125 px thinner at 15 px may not show at all on a screen at 100%, where a browser draws either as about one screen dot; it needs a look at 100% and on a sharper screen.
 - **The owner chose `git-branch` and `plus` from a drawing in Tabler's line of 2** (F-72). The thinner line is the lead's judgment, away from that drawing by 0.2 on the grid.
 - **`tabler-info-circle` was seen in a headless browser** (2026-12-17), in the Banner samples of the components page, at 15 px on a screen at 100% and enlarged three times: the circle, the dot and the stem are each clear. That was in a line of 2. Not seen at 125%, not on a phone, and not at Icon/Medium other than as its tile among the icons.
@@ -156,7 +175,7 @@ import { Icon } from '@ds/components/Icon/Icon.tsx'
 
 ### Licence of the Tabler drawings
 
-For the eleven `tabler-` icons (six of 2026-12-14, four of 2026-12-16, one of 2026-12-17), from github.com/tabler/tabler-icons:
+For the thirteen `tabler-` icons (six of 2026-12-14, four of 2026-12-16, one of 2026-12-17, two of 2026-12-22), from github.com/tabler/tabler-icons:
 
 ```text
 MIT License

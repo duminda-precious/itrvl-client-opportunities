@@ -36,6 +36,10 @@ Changed on 2026-12-14, for the owner's decision of that day (ledger F-71; spec 0
 
 Changed on 2026-12-17, for the owner's decision of that day (ledger F-75; spec 006, Revision 2, row R8): "All favorite itineraries should have an orange border"; asked how wide, "1 px". **A card passed `favorite` has its 1 px edge in the kit's orange** in place of the grey line, at rest, under the pointer and with the focus inside it. One prop was added; nothing else on the card changed, and a card that does not pass it is exactly as it was. No new token. See "The favorite's orange edge" below.
 
+Changed on 2026-12-23, for the owner's words of that day (ledger F-89; spec 008, section 10): "When two itineraries are showing as confirmed, then we need to add a border around those itinerary items so the travel agents can visually identify those easily. Only when there's a conflict. Probably a yellow border." **A card passed `conflict` has a 2 px edge in the kit's amber** in place of its 1 px line, and the words passed in it are read out after the card's name. By adding only: a card not passed `conflict` is exactly as it was. See "In conflict" below.
+
+Changed on 2026-12-23, second change of that day, for the owner's words (ledger F-94, with a picture of six chips; spec 010): "Can we update the chips component to this color and this design?" **The chips on a card (the status in its pill and the tags) have new colours, the status has no dot, and on a faded card the chips are no longer faded.** The colours are Status's and Tag's own and are on their pages. On the card itself two things changed: the card's own "Inactive" tag is the new grey chip, Tag/Grey, and the rules that muted the chips on a faded card are gone. No prop was added, removed or renamed. The list is under "The chips on a card" below. **Every older entry on this page that speaks of a status dot in the pill, a white tag, a tag's muted word on a faded card or "Lead" turning white there describes the card before this change.**
+
 Files: `ItineraryCard.tsx` (`ItineraryCard`, `ItineraryCardHandle`, `ItineraryCards`), `ChangeList.tsx` (`ChangeList`), `ChangeRows.tsx` (`ChangeRows`, since 2026-12-14), `ItineraryCard.css` (the styles of all three). It uses Icon, Facts and, since 2026-12-10, FoldToggle; ChangeList uses FoldToggle and, since 2026-12-10, Icon. The page passes in Tag, Status, Button, Menu and, on a proposal, a ChangeList. (Until 2026-12-10 it also passed a Flag after a stay that is not confirmed.)
 
 What a card holds, from the top:
@@ -60,7 +64,7 @@ On the slim proposal (a proposal given no picture, dates, travelers, stays, Book
 - **the comma** after the stay follows the icon, in the text colour;
 - **no words that are seen.** The words are in the markup for a screen reader, after the name: "Benesse House Naoshima, not confirmed". The card's Status still says in words how many stays are not confirmed; that is the page's doing.
 
-**On a faded card** every name is already in the muted colour, so the name no longer stands apart and the icon alone marks the stay. The icon keeps its amber there, as a status dot keeps its tone: 3.22 : 1 on the faded fill. That it keeps its amber is the keeper's pick, not the owner's; see "Known gaps".
+**On a faded card** every name is already in the muted colour, so the name no longer stands apart and the icon alone marks the stay. The icon keeps its amber there, as the status keeps its own colour: 3.22 : 1 on the faded fill. That it keeps its amber is the keeper's pick, not the owner's; see "Known gaps".
 
 **The Booking Team line** (`bookingTeam`; since 2026-12-10, second pass; spec 004, section 5). The fourth line under the name, after the dates, the travelers and the stays, and built as they are: a small icon in the icon colour, 6 px, then the words at 14 / 400. The words run as one sentence, so a long team wraps like text:
 
@@ -77,7 +81,7 @@ The line is drawn when there is something to put after the label: names, `noneWo
 
 While it is folded the row can carry **one figure** at its right, before the arrow (`costFigure`): a name and an amount, for example "Sell Price $57,840.00" or "Invoiced $12,690.00". The page picks which (spec 004: Sell Price until there is an invoiced amount, then Invoiced) and passes none when there is no figure to show. **Since 2026-12-10, fifth pass (owner: "don't make it prominent when collapsed"; ledger F-64), it is set exactly as the title beside it:** its name and its amount are both in the kit's label style, 12 / 500, in the muted text colour #76695C, with the title's line height and letter spacing. The amount is no heavier and no darker than its name or the words "Cost Summary". It keeps figures of one width and never wraps. (Until then it was set as a cost line: 14 px, its name muted at weight 400, its amount in the text colour at 500.) The opened summary is unchanged. On a panel too narrow for the title and the figure side by side, the figure goes under the title, at the right. **LEAD'S JUDGMENT, not the owner's choice:** the figure is drawn while folded only; when the summary is open the same line is among the four under it. To keep the figure in the row when open too, set `COST_FIGURE_WHEN_OPEN` to `true` at the top of `ItineraryCard.tsx`; nothing else changes. The heading row is one line of body text tall (19.6 px) with the figure or without, so the title does not move when the figure comes and goes (measured, 2026-12-10).
 
-**The chip on the picture** (`photoChip`; since 2026-12-10, spec 004 row 1b). **PROVISIONAL: open item O-99.** A place on the top right corner of the thumbnail, 6 px in from its top and its right (`--space-1-5`). The page passes what goes there: for now the existing `Tag/Outline` holding the Booking Reference, unchanged. Only the place is settled; the chip's final look waits for the client's screenshot of the builder's card. It is drawn only on a card that has a `photo`. It is never wider than the picture less 6 px on each side, and the thumbnail clips anything longer. On a thumbnail that a narrow card has made smaller it keeps its own size and its 6 px. **On a faded card it is not see-through:** only the picture is at 60%; the chip is a Tag and fades as every Tag on a faded card does, by colour (its pill stays white, its word turns to the muted text colour). This replaces the page's stand-in, which passed a Tag inside `photo` and placed it with the page's own CSS; that stand-in still draws exactly as it did until the builder takes it out (it is inside the picture's box, so it still fades with the picture).
+**The chip on the picture** (`photoChip`; since 2026-12-10, spec 004 row 1b). **PROVISIONAL: open item O-99.** A place on the top right corner of the thumbnail, 6 px in from its top and its right (`--space-1-5`). The page passes what goes there: for now the existing `Tag/Outline` holding the Booking Reference, which since 2026-12-23 is the Sand chip (owner: "All sand"; spec 010; white until then). The client's screenshot of the builder's card has still not come. It is drawn only on a card that has a `photo`. It is never wider than the picture less 6 px on each side, and the thumbnail clips anything longer. On a thumbnail that a narrow card has made smaller it keeps its own size and its 6 px. **On a faded card it is not see-through:** only the picture is at 60%; the chip is a Tag, and since 2026-12-23 it is not faded at all: it keeps its full colours, as every chip on a faded card does (until then its word turned to the muted text colour). This replaces the page's stand-in, which passed a Tag inside `photo` and placed it with the page's own CSS; that stand-in still draws exactly as it did until the builder takes it out (it is inside the picture's box, so it still fades with the picture).
 
 **Row 1 and the picture on a narrowing card** (since 2026-12-10, sixth pass; measured that day in a headless browser on the components page, in 1 px steps of card width). Two things share the top line now, the thumbnail and the name's column; the status and actions are inside the column, in row 1. As the card narrows:
 
@@ -239,7 +243,7 @@ Spec 006 and the design file leave these open, or the system has no value for wh
 | An item's hover | Sand 80, Button/Outline's hover. The file draws none. | The page colour, the kit's row hover. |
 | Between two groups | 10 px. No board draws two groups on one card. | |
 | The faded foot and the list on a faded card | As described under "States". No board draws either. | |
-| The original's state "Inactive" | Muted words, as the reference. Board A5 draws "Cancelled" as a Status pill, which the page can pass in the same place. | A Tag/Outline, as the card's own "Inactive". |
+| The original's state "Inactive" | Muted words, as the reference. Board A5 draws "Cancelled" as a Status pill, which the page can pass in the same place. | A Tag, as the card's own "Inactive" (a Tag/Outline then; a Tag/Grey since 2026-12-23). |
 | The small arrow on the summary | The system's `chevron-down`, as every fold on the card. | |
 | What a screen reader hears on the summary | The unseen words, then the summary. | An `aria-label` that replaces the summary: the amounts would then not be heard. |
 | A cut name | The whole name as the hover tip. | |
@@ -330,6 +334,185 @@ The owner said "orange border" and "1 px". The spec (Revision 2, "Lead's judgmen
 - **Two orange things can now be on one card:** the edge, and the branch mark or link icon of a proposal that is the favorite. Not looked at together.
 - **Not seen in a browser.** The rules were read and the figures calculated from the token values; the page with the samples was not opened.
 
+### In conflict: a 2 px amber edge, `conflict` (2026-12-23)
+
+Added for the owner's words of 2026-12-23 (ledger F-89), quoted above, and spec 008, section 10, which the lead wrote from them. The colour, the width and what happens beside the favorite are the lead's judgment in that spec (10b, 10c, 10e, 10f), not the owner's words: the owner said "a border", "only when there's a conflict" and "probably a yellow border".
+
+#### Why it was added
+
+- **The problem.** Two itineraries of one opportunity can both be confirmed for the same dates (the glossary's "double booking"). The changelog says so on a card of its own; in the list of itineraries nothing marked the two cards, and the owner wants the agent to find them at a glance.
+- **What almost fits:**
+  - `favorite`: an edge in another colour, on any variant. But it is 1 px and orange, it means the favorite, and a favorite can be in conflict too.
+  - The Status in its pill: it says "Confirmed" on both cards, which is the reason for the conflict, not the sign of it.
+  - A Tag in `tags` or a Flag: a word after the name. Not what was asked for ("a border"), and the page can still add one.
+  - The Banner above the list: says something about the list, not which cards.
+- **The proposal.** One optional prop, `conflict`, a string. Given, the card's edge is 2 px in the kit's amber, `--color-flag-amber-edge` #D59918, the edge of the changelog's card for the same thing; and the string is read out, unseen, after the card's name and tags.
+
+#### One prop for the edge and the words
+
+`conflict` is the words a screen reader hears: "Confirmed for the same dates as Japan for Christmas". Words given means in conflict; left out or empty means not. The keeper chose one prop over two (`conflict` and a label) so that the edge can never be drawn without words: colour would then be the only sign. The words are the page's; the card writes none, only a comma and a space before them so they do not run into the tag before.
+
+#### What it draws
+
+| | The edge |
+|---|---|
+| `conflict`, at rest | 2 px, the kit's amber, on any variant (lead, option, proposal). |
+| `conflict`, under the pointer or with the focus inside | Still amber. It does not turn to the hover green. |
+| `conflict` and `favorite` | Amber: it takes the orange's place (spec 008, 10c). The Tag/Favorite the page passes still says "Favorite". |
+| `conflict` and `inactive` (faded) | Both px of the amber faded as the favorite's orange is: drawn at 60% strength (`--opacity-inactive`). As painted, #E5C070 on the faded card (since the tint was made lighter; #E5BF6E on the first tint, #E5C073 on the white card before it) and #E3BE70 outside it. The same at rest, under the pointer and with the focus inside. |
+| `conflict` on the copy that follows the pointer (`state="lifted"`) | **Not changed:** the hover green and the raised shadow, as on any lifted card and as the favorite. The card dimmed where it was (`state="dragging"`) keeps its amber, dimmed with it. |
+
+**How it is 2 px and moves nothing.** The card's own 1 px line takes the amber. The second px is a line drawn round the outside of the card, which takes no room. So the card is no larger; nothing in it moves, and nothing beside it; the strip and the picture sit inside the edge exactly as they did, and the card's corners are the same 14. The outer px lies over 1 px of the gap round the card (10 px between two cards). Measured on the components page in a headless Chrome: 462 boxes in and round five cards, with and without the edge, none moved or resized; on a Proposal variant card, 113 boxes, none. On the client page in the preview: 2,704 boxes in the list, none.
+
+That outer line is written as a `box-shadow` with no blur and no offset. It is a line, not a shadow: nothing is lifted. Tag draws its edge the same way.
+
+#### Its fill: a very light yellow (later on 2026-12-23)
+
+Added for the owner's words of 2026-12-23 (ledger F-92): "Can we add a slight yellow tint for the conflicting cards? Very light yellow tint that's almost white." Spec 008, row 10g. The first value was halfway between white and the kit's amber flag fill, #FFF9EC. **Made lighter the same day:** the owner looked at the built card and asked "Can you make the background color lighter?" (ledger F-93). It is now three parts white to one part the amber flag fill: #FFFCF6 by the sum (its blue comes to 245.5 of 255; Chrome paints #FFFCF5). **The share is the lead's figure, not the owner's pick;** the owner has not seen this one. Only the token's value changed: no rule, no prop, nothing beside it.
+
+- **What changed:** a card passed `conflict` is filled with `--color-surface-conflict` where it was white. **No prop was added:** the fill comes and goes with the edge.
+- **How:** the card already took its fill from one name of its own (`--ds-itinerary-card-fill`). The rule for a card in conflict now gives that name the tint, and nothing else was written, so the tint goes wherever the fill went: every variant (lead, option, proposal, the slim one, the older Inactive one), a favorite in conflict, at rest, under the pointer and with the focus inside, and the copy that follows the pointer while dragging. On a faded card the rule that fades the white fill fades this one the same way: 60% of it over the page colour, #FDFAF5.
+- **What keeps its own colour:** the strip and its grip, the picture, the two page-colour panels (the facts and the Cost Summary), the status pill, the tags, and the buttons to a proposal at an original's foot (white, with their Sand 40 edge). A white proposal button shows as white on the tint; on a white card it is told by its edge alone. (Until the chips changed, later that day, the tags were white too; see "The chips on a card".)
+- **Nothing moves:** it is a colour. Checked on the components page: 8,556 boxes with the tint and with white forced back, none moved or resized.
+- **A card not in conflict does not change.** Checked on the components page: the other 45 white cards are still `rgb(255, 255, 255)` and the 9 faded ones still #FDFBFB. On the client page: of 19 cards, the two Christmas cards of Japan are the tint, 14 are white and 3 are faded as before. Both checked again with the lighter value: the same counts, and the same 8,598 boxes in the same places as with the first value.
+
+**Can it be told from what is round it?** Less than the first value could, which is what was asked. In light and dark: against a white card it is **1.02 : 1** (the first value 1.05), and against the page colour #F9F6F4 round the card **1.05 : 1** (the first value 1.03; a white card is 1.08). So it now sits between white and the page colour, nearer white. As a measure of difference in colour (CIEDE2000, where about 2 is what a careful eye just sees side by side): the tint against a white card **3.3** (the first value 6.1), against the page colour **2.5** (the first value 5.0); for comparison a white card against the page colour is 2.3, and the full amber flag fill against the page colour 9.6. In plain words: beside a white card it is a faint warm difference, a little over what a careful eye just sees; against the page it stands out about as much as a white card does. The amber edge is what marks the card; the tint supports it. Faded, it is weaker: the faded tint #FDFAF5 against a faded white card 2.0 and 1.01 : 1, against the page colour 1.6 and 1.03 : 1, which is at the limit of what is seen. Seen on the components page and in the preview (Chrome): the two cards in conflict read as a faint warm off-white beside the white card under them; on the faded card I could not tell the tint by eye. On a screen with a warm night setting, or a poor one, a difference that is only yellow can go; not tried.
+
+**Measured on the tint, from the token values** (the same pair on a white card in brackets). Text needs 4.5 : 1, a mark or a part 3 : 1.
+
+| On the tint #FFFCF6 | Figure | |
+|---|---|---|
+| Text #070606 (names, values) | 19.76 : 1 (20.24) | |
+| Muted text #76695C | 5.20 : 1 (5.32) | |
+| Dark green #123438 (a button's words, the lead's strip, the focus ring) | 13.02 : 1 (13.34) | |
+| An icon, #928272 | 3.62 : 1 (3.71) | |
+| The warning icon, `--color-icon-warning` #B78415 | **3.24 : 1** (3.32) | passes by 0.24 |
+| The amber edge, its inner px, #D59918 | **2.44 : 1** (2.50) | **under 3**, as before |
+| The amber edge, its outer px, against the page colour outside it | **2.32 : 1** | **under 3**, not changed |
+| The orange of a proposal's mark and of the favorite's star, #FF6E00 | 2.74 : 1 (2.81) | under 3; the owner's accepted exception of 2026-12-10, a little lower |
+| The page-colour panels (facts, Cost Summary) | **1.05 : 1** (1.08) | they have no edge: see known gaps |
+| An option's Sand 40 strip; a proposal button's Sand 40 edge | 1.62 : 1 (1.66) | a tag's edge was Sand 40 too until the chips changed |
+| The Sand chip's fill, Sand 80 ("Quoted", "Proposal") | 1.15 : 1 (1.17) | the other chips on the tint are under "The chips on a card" |
+| An unavailable icon, Sand 20 | 1.95 : 1 (1.99) | exempt |
+| Faded: muted text on the faded tint #FDFAF5 | 5.10 : 1 (5.17 on a faded white card) | |
+| Faded: an icon #928272; the warning icon | 3.55 : 1; 3.18 : 1 | |
+| Faded: the inner px of the edge, #E5C070, against the faded tint | 1.67 : 1 (1.68) | |
+| Faded: the outer px, #E3BE70, against the page colour | 1.64 : 1 | not changed |
+
+Every word still passes. Nothing that passed now fails. The two things that were under 3 are a little lower than on white, and a little higher than on the first, stronger tint (the figures then: text 19.29, muted text 5.07, an icon 3.54, the warning icon 3.16, the edge's inner px 2.38).
+
+#### Tokens used
+
+- `--color-flag-amber-edge`: the edge. Existing; the kit's amber, also the amber Flag's edge and the edge of the changelog's "something to do" card.
+- `--border-width-strong`, 2, and `--border-width`, 1: the outer line is the one less the other.
+- `--opacity-inactive` (`TEMPORARY`): how much the edge is faded on a faded card, as the favorite's.
+- `--color-surface-conflict`: the fill, since later on 2026-12-23. **New.** Made in `tokens.css` from two kit colours, three parts Paper to one part the amber flag fill (half each at first; made lighter the same day, ledger F-93); no new colour is written. The share is the lead's figure.
+- No other new token. No motion of its own: the inner line's colour changes over the card's `--duration-standard` (`TEMPORARY`), as any edge; the outer line comes and goes at once.
+
+#### Accessibility
+
+- **Not colour alone.** The edge is twice as wide as every other edge of a card, and the page's words are read out after the card's name and tags: "Japan for Christmas, Lead, Confirmed for the same dates as Japan for Christmas, with Naoshima". The words are not seen. The card's own name for a screen reader (`aria-label`, the itinerary's name) is not changed.
+- **The focus ring round a card gone to** (the client page draws it, 2 px dark green, 2 px out from the card's box) starts 1 px beyond the amber where it starts 2 px beyond a 1 px edge. Dark green against amber is 5.34 : 1. Seen in the preview: plain.
+- **Measured, from the token values.** A part of a control or a mark needs 3 : 1.
+
+  | The amber edge #D59918 against | Figure | |
+  |---|---|---|
+  | the page colour #F9F6F4, which is round the card | **2.32 : 1** | **under 3** |
+  | the card inside it: the tint #FFFCF6, since later that day (the white card until then: 2.50 : 1; the first, stronger tint: 2.38 : 1) | **2.44 : 1** | **under 3** |
+  | the grey line it replaces (#E6E6E6 as painted) | 1.99 : 1 | |
+  | the favorite's orange #FF6E00 | **1.12 : 1** | the two differ by hue and by width, hardly by lightness |
+  | the hover green (#B8C2C3 as painted) | 1.38 : 1 | |
+  | an option's Sand 40 strip, which it runs beside | 1.51 : 1 | |
+  | a lead's dark green strip; the focus ring | 5.34 : 1 | |
+  | Faded: the inner px, #E5C070 on the faded tint, against that faded card inside it | 1.67 : 1 | |
+  | Faded: the outer px, #E3BE70, against the page colour outside it | 1.64 : 1 | |
+
+  **A correction (2026-12-23, with the tint).** The two faded rows as first written gave four figures, and two of them were on the wrong row: on the faded white card the inner px #E5C073 was 1.68 : 1 against the card and 1.61 : 1 against the page colour, and the outer px #E3BE70 was 1.71 : 1 against the card and 1.64 : 1 against the page colour. Each line only meets one of the two: the inner the card, the outer the page.
+
+  **The edge is under 3 : 1 against what is round it,** as the favorite's orange is (2.61 and 2.81). Ways out, the owner's to choose; no token was swapped:
+  - Leave it: the kit's amber, the same as the changelog's card, which is what spec 008, 10b asks for. This is what is built.
+  - `--color-icon-warning` #B78415, the darker amber the owner picked on 2026-12-10 for the warning icon: 3.09 : 1 on the page colour and 3.24 : 1 on the tinted card (3.32 on a white one), so it passes. It is 1.33 : 1 from the kit's amber, so the card's edge and the changelog card's edge would no longer be one colour unless that one moved too.
+  - A visible word as well, which the page can pass today with no change here: a Tag after the name.
+
+#### Known gaps
+
+- **The edge is under 3 : 1,** above.
+- **Amber and orange are close.** 1.12 : 1 in lightness. A favorite and a card in conflict next to each other are told apart by hue (orange, mustard yellow) and by width (1 px, 2 px). Not tried with a colour-blindness filter.
+- **No word is seen.** The words are for a screen reader only (spec 008, 10f). A sighted agent has the edge, and the changelog's card.
+- **The copy that follows the pointer while dragging is not amber,** as the favorite's is not orange.
+- **The outer px is outside the card's box.** Anything that cuts off what is outside a card at exactly its edge would cut that px off. The client page's list has room beside the cards (it keeps room for the focus ring).
+- **The two px are not painted over the same thing** on a faded card: the inner on the faded card, the outer on the page colour. As painted they are #E5C070 and #E3BE70: not told apart by eye.
+- **The tint's share is the lead's figure** (spec 008, row 10g; ledger F-92 and F-93): three parts white to one part the amber flag fill. The owner asked for "very light", "almost white", saw the first value (half and half) and asked for it lighter; the owner has not seen this one. Only `--color-surface-conflict` would change: the share of amber in it. Less amber still, and it can no longer be told from a white card: at one part in eight (#FFFEFA) it is 1.7 from white on the scale above, under what a careful eye sees. More amber reads more plainly yellow and takes more from the figures above; the full flag fill #FFF3D9 would put the warning icon at 3.02 : 1 and the muted text at 4.83 : 1.
+- **Beside a white card the tint is a faint difference** (1.02 : 1 in light and dark; 3.3 on the scale above, where about 2 is just seen). The amber edge is what marks the card. Against the page colour it is 1.05 : 1. Figures above.
+- **The page-colour panels are closer to the tint than to white** in light and dark (1.05 : 1, where they are 1.08 : 1 on white; 1.03 on the first, stronger tint, where they nearly merged). They have no edge. They are still told by colour (cream on faint yellow), and nothing in them is harder to read: their words are on the panel's own colour. Whether the panels should take a colour of their own on a card in conflict is the owner's; spec 008, row 10g says they keep theirs.
+- **White things show a little on the card:** a tag and the buttons to a proposal at an original's foot are white and stand on the tint (white against it is 1.02 : 1; on the first tint 1.05, where they showed plainly). Row 10g names the chips as keeping their colour. Seen in the preview on Japan for Christmas, which lists two proposals at its foot.
+- **On a faded card the tint is at the limit of what is seen** (2.0 from a faded white card and 1.6 from the page colour on the scale above, where the live one is 3.3 and 2.5). There the edge alone marks the card. A faded card in conflict is not on the client page: spec 008, 10e keeps the edge to a current opportunity; it is on the components page.
+- **The fill changes at once** when a conflict comes or goes; the card has no transition on its fill. The inner px of the edge changes over 220 ms. One for the motion phase.
+- **The outer line comes and goes at once** while the inner line's colour changes over 220 ms. One for the motion phase.
+- **What it was looked at in** (2026-12-23): the components page in a headless Chrome, and the client page in the preview the owner had running (Chrome, 125%), where the class was added to three cards in that tab only, since the builder has not passed the prop yet. Not looked at: Firefox, Safari, a phone, a screen reader, a card being dragged.
+- **What uses the card:** the client page, `app/src/screens/ClientPage/ItineraryList.tsx` (two places). When the edge was added neither passed `conflict`, so nothing on a built screen changed. By the time of the tint, later that day, the first passes it (line 686), so the tint did change a built screen, as it was asked to: the two Christmas cards of Claire Whitman Japan. No other card on the page takes the class.
+
+### The chips on a card (2026-12-23)
+
+For the owner's words of 2026-12-23 (ledger F-94), with a picture of six chips: "Can we update the chips component to this color and this design? Ask me questions to clarify." The owner then answered eight questions; the answers are in `project/decisions.md` of that day and in spec 010 (`project/specs/010-chip-colours.md`). "Chips" is the glossary's word: the status in its pill and the tags on a card, not the changelog's filter buttons.
+
+#### What changed on the card
+
+| Chip on the card | Until 2026-12-23 | Now | Whose |
+|---|---|---|---|
+| The status, "Quoted" | Sand 80 pill, no edge, a sand dot | The Sand chip, no dot | owner |
+| The status, "Confirmed" | Sand 80 pill, a green dot | The Green chip, no dot | owner |
+| The status, "1 of 4 stays not confirmed" | Sand 80 pill, an amber dot | The Yellow chip, no dot | owner |
+| The status, "Cancelled" | Sand 80 pill, a red dot | The Red chip, no dot | owner |
+| "Lead" (Tag/Solid) | Dark green, white words | The Dark chip: dark green, words in Green soft | owner |
+| "Proposal", "Replaced by ..." (Tag/Outline) | White, Sand 40 edge, dark green words | The Sand chip | owner: "All sand" |
+| The booking reference on the picture (`photoChip`, a Tag/Outline) | White, Sand 40 edge, dark green words | The Sand chip | owner: "All sand" |
+| "Inactive" (`inactiveLabel`, drawn by the card) | A Tag/Outline | **A Tag/Grey, the Grey chip** | owner: "Inactive, darker words" |
+| "Favorite" (Tag/Favorite) | #FFF1E6, edge and star in the kit's orange, dark green words | The Orange chip: #FFE2CC, edge #CC5800, words #331600; the star keeps the kit's orange | owner: "Same recipe: #FFE2CC" |
+| The region (Tag/Label) | Small capitals, muted, no pill | The same: it is not a chip | |
+
+- **In the card's own files, three things:** `ItineraryCard.tsx` draws `inactiveLabel` as `<Tag variant="grey">` where it was `variant="outline"`. In `ItineraryCard.css`, under "Faded", the rule that turns words to the muted colour no longer names a Status in its pill or a Tag, and the rule that gave Tag/Solid a white pill on a faded card was removed. Everything else is in `Status/`, `Tag/` and `tokens.css`.
+- **No size changed** (owner: "No need to change sizes. Keep the size in the current system."). Every chip is 24 px tall. The edge is drawn inside the pill, so no chip is taller or wider for it. **One width did change, as spec 010 says:** the status is narrower by its dot (7 px) and the gap after it (8 px), 15 px in all, so the name beside it in row 1 has 15 px more room.
+- **No prop was added, removed or renamed,** and no word changed. A page that passes what it passed before gets the new look with no edit.
+- **The card reads no chip colour itself.** The 21 new names (`--color-chip-*`) are read by `Status.css` and `Tag.css` only.
+
+#### On a faded card
+
+The owner: "Chips keep full colour" (spec 010, section 4). On a card passed `inactive` the status in its pill and every tag keep their fill, their edge and their words, "Lead" among them. Until then each chip's word turned to the muted colour and "Lead" turned to a white pill with a thin edge.
+
+- **Why the muted words could not stay:** measured on the new fills, the muted colour #76695C is 4.39 : 1 on the green chip, 4.02 on the red, 3.53 on the grey, 4.31 on the orange and 2.51 on the dark one. Small text needs 4.5. (On sand it is 4.53 and on yellow 4.83.)
+- **What is still faded on that card, as before:** the fill and the edge of the card, every other word (the name, the lines, the Cost Summary, a ChangeList, a Flag), the strip and its grip, the picture and a proposal's tail. The region, a Tag/Label, is in the muted colour on every card, faded or not.
+- **A Status with no pill** (the dot and the word) on a faded card is faded as before: its word muted, its dot in its own tone without its ring. The page puts none on a card today; the rule is kept for one that might.
+- **The chip on the picture** keeps its full colours too. The picture under it is still at 60%.
+
+#### Accessibility
+
+- **Not colour alone.** The word is in every chip. With the dot gone this still holds: "Confirmed", "Quoted", "Cancelled" and "1 of 4 stays not confirmed" are read where they stand, and the colour only helps the eye.
+- **Measured, from the token values** (small text needs 4.5 : 1; a part needs 3 : 1). The word on its fill does not depend on the card. The edge and the fill are given against what is round the chip.
+
+| Chip | Word on its fill | Edge on its fill | Edge: white card / faded card #FDFBFB / card in conflict #FFFCF6 | Fill: white card / faded card / card in conflict |
+|---|---|---|---|---|
+| Sand | 17.23 : 1 | **1.25 : 1** | **1.47** / **1.43** / **1.44** | 1.17 / 1.14 / 1.15 |
+| Green | 13.75 : 1 | 3.58 : 1 | 4.34 / 4.21 / 4.24 | 1.21 / 1.18 / 1.18 |
+| Yellow | 10.92 : 1 | **2.27 : 1** | **2.50** / **2.43** / **2.44** | 1.10 / 1.07 / 1.08 |
+| Red | 7.42 : 1 | 5.18 : 1 | 6.87 / 6.66 / 6.71 | 1.32 / 1.28 / 1.29 |
+| Grey | 5.65 : 1 | **1.26 : 1** | **1.89** / **1.84** / **1.85** | 1.51 / 1.46 / 1.47 |
+| Dark | 9.07 : 1 | none: the edge is the fill's colour | 13.34 / 12.94 / 13.03 | 13.34 / 12.94 / 13.03 |
+| Orange | 13.54 : 1 | 3.43 : 1 | 4.23 / 4.10 / 4.13 | 1.24 / 1.20 / 1.21 |
+
+- **Under 3 : 1, in bold above:** the edges of the Sand, Yellow and Grey chips. Each is the owner's settled look. No edge is the only sign of anything: the word is in the chip, and the Grey chip's fill is the strongest of the pale ones against the card.
+- **The orange star in "Favorite"** keeps the kit's orange, #FF6E00: **2.27 : 1** on its new fill, under 3 (it was 2.54 on the old one). The owner settled it; the word carries the meaning.
+- **The chip on the picture:** its word 17.23 : 1 on its sand fill. The pill against the picture cannot be given: it depends on the picture. Against the Sand 80 seen while a picture loads, or when it does not load, the fill is the same colour, 1.00 : 1, and only the edge (1.25 : 1) tells the chip from it.
+
+#### Known gaps
+
+- **Not seen on the client page.** No preview was started for this change. The colours and the sizes were read from a scratch page with only the stylesheets, in a headless Chrome: each chip's fill, edge and words came out as the table in spec 010 says, live and inside a faded card; every chip was 24 px tall; and a status in its pill was exactly 15 px narrower than the same pill with a dot.
+- **Every card width measured on this page for where the name wraps, where the thumbnail gets smaller and where the status and actions drop was measured with the dot in the pill.** The status is now 15 px narrower, so each of those happens on a card about 15 px narrower than written. None was measured again.
+- **"Quoted" and "Proposal" are the same chip** apart from the word, its size (12 and 11.5) and the room at its sides (12 and 10). The owner was told and chose it (spec 010, "States and edge cases").
+- **The Yellow chip is the kit's amber flag, colour for colour,** and is a fully round pill as a Flag is. A status that says "1 of 4 stays not confirmed" now looks as a Flag/Amber would, apart from its size. The client page draws no Flag today.
+- **On a faded card the chips are as strong as on a live one.** The fade is now carried by the card's fill, its other words, its picture and the grey "Inactive" chip. The owner chose it.
+- **The booking reference on the picture is still PROVISIONAL** (open item O-99): the client's screenshot has not come. Sand on the Sand 80 of a picture that has not loaded is told by its edge alone, as written above.
+
 ### Variants
 
 | Variant | Drawn | Use when |
@@ -349,8 +532,8 @@ Faded, set by the page on any variant:
 
 | Look | Drawn | Set with |
 |---|---|---|
-| Faded | Since the second audit of 2026-12-05 it fades **by colour**, not opacity. The card stays where it is, with its layout, its strip and its handle. Its fill is its own fill mixed 60% with the page colour, solid (`--opacity-inactive`); its edge is fainter. **Every word** is in the muted text colour #76695C, and values are at weight 400, not 500 or 600 (the name, dates, stays, facts, costs, the ChangeList, the status word, the tags, a Flag's words). The warning icon after a stay that is not confirmed keeps its amber (2026-12-10). Quiet colours: the Lead's strip goes from dark green to Green soft (#D0D6D7), an Option's from Sand 40 to Sand 80; the grip on both is #76695C; a Tag/Solid "Lead" turns into the white pill with a thin edge. **The status dot keeps the colour of its own tone** since 2026-12-08 (red for Cancelled, green, amber; a neutral one is sand as on any card), so a cancelled card still reads as cancelled; it has no ring, as before. The thumbnail (and the older tile) and a proposal's tail fade by opacity, to 60% (`--opacity-inactive`): a picture and a line, not words. The picture is the only thing on the card that is see-through; the card's faded fill shows through it. **The actions are not faded:** the eye, Edit Itinerary and More are as strong as on any card, and so is a fact's action (Edit after the Booking Team) and the action on the Booking Team line. Every control can still be pressed. | `inactive` |
-| "Inactive" tag | With `inactive`, the card draws `inactiveLabel` as a Tag/Outline after the page's own tags: "Japan for Christmas [Lead] [Inactive]". Ignored on a card that is not inactive. | `inactiveLabel` |
+| Faded | Since the second audit of 2026-12-05 it fades **by colour**, not opacity. The card stays where it is, with its layout, its strip and its handle. Its fill is its own fill mixed 60% with the page colour, solid (`--opacity-inactive`); its edge is fainter. **Every word** is in the muted text colour #76695C, and values are at weight 400, not 500 or 600 (the name, dates, stays, facts, costs, the ChangeList, a Flag's words). **Not the chips, since 2026-12-23** (owner: "Chips keep full colour"; spec 010): the status in its pill and the tags keep their fill, their edge and their words; until then their words were muted too. The warning icon after a stay that is not confirmed keeps its amber (2026-12-10). Quiet colours: the Lead's strip goes from dark green to Green soft (#D0D6D7), an Option's from Sand 40 to Sand 80; the grip on both is #76695C. A Tag/Solid "Lead" stays dark green (until 2026-12-23 it turned into a white pill with a thin edge). **The status keeps the colour of its tone:** since 2026-12-23 the whole chip (red for Cancelled, green, yellow, sand), so a cancelled card still reads as cancelled; from 2026-12-08 until then, only its dot, without its ring. The thumbnail (and the older tile) and a proposal's tail fade by opacity, to 60% (`--opacity-inactive`): a picture and a line, not words. The picture is the only thing on the card that is see-through; the card's faded fill shows through it. **The actions are not faded:** the eye, Edit Itinerary and More are as strong as on any card, and so is a fact's action (Edit after the Booking Team) and the action on the Booking Team line. Every control can still be pressed. | `inactive` |
+| "Inactive" tag | With `inactive`, the card draws `inactiveLabel` as a Tag/Grey, the grey chip (a Tag/Outline until 2026-12-23), after the page's own tags: "Japan for Christmas [Lead] [Inactive]". Ignored on a card that is not inactive. | `inactiveLabel` |
 
 Looks while dragging, set by the page:
 
@@ -369,21 +552,22 @@ Looks while dragging, set by the page:
 | `variant` | `'lead' \| 'option' \| 'proposal' \| 'inactive'` | `'option'` | Which card. |
 | `level` | `3 \| 4` | required | The level of the name in the page outline. The cost heading is one level down. |
 | `name` | string | required | The itinerary's name. |
-| `tags` | node | none | The Tags after the name: a Tag/Solid "Lead", a Tag/Label for the region, a Tag/Outline "Proposal". |
+| `tags` | node | none | The Tags after the name: a Tag/Solid "Lead", a Tag/Label for the region, a Tag/Outline "Proposal" or "Replaced by ...", a Tag/Favorite "Favorite". |
 | `photo` | node | none | The picture: an `img` with an empty `alt`, for example `<img src={url} alt="" />`. Given, the card draws the thumbnail before the name, on every variant. The card sizes, rounds and crops it; the page adds no CSS. Since 2026-12-10, fifth pass, the thumbnail is as tall as the name's column, so the picture is cropped to whatever shape that makes. Left out, there is no thumbnail. Until 2026-12-08 it was drawn in the 52 px tile. |
 | `tile` | boolean | `false` | Older: draws the 52 px square tile with the picture icon. Ignored when `photo` is given. New work passes `photo`. |
-| `photoChip` | node | none | **PROVISIONAL (O-99).** The chip on the top right corner of the picture: a `Tag/Outline` holding the Booking Reference. Drawn only with a `photo`. Not faded by opacity on a faded card. New on 2026-12-10. |
+| `photoChip` | node | none | **PROVISIONAL (O-99).** The chip on the top right corner of the picture: a `Tag/Outline` holding the Booking Reference (the Sand chip since 2026-12-23). Drawn only with a `photo`. Not faded on a faded card. New on 2026-12-10. |
 | `photoChipLabel` | string | none | With `photoChip`: the words a screen reader hears before the chip, for example "Booking Reference". Not seen. New on 2026-12-10. |
 | `dates` | string | none | The travel dates, already written out. Left out, there is no dates line. Optional since 2026-12-05. Since spec 004 the page adds the nights to the same string. |
 | `travelers` | string | none | The travelers, already written out, for example "2 Adults, 2 Children". Drawn on a line of its own under the dates, with the people icon. Left out, there is no travelers line. New on 2026-12-10. |
 | `stays` | `string \| { name: string; notConfirmed?: string; flag?: node }[]` | none | The stays. In a list, a stay given `notConfirmed` is drawn as not confirmed: its name muted, then the small amber warning icon; the string is what a screen reader hears after the name ("not confirmed") and is not seen. New on 2026-12-10, third pass. `flag` is older: a Flag after the name, still drawn when passed, not for new work. The card puts the commas between stays. A string is shown as one line. |
 | `bookingTeam` | `BookingTeam`: `{ label: string; names?: string; noneWords?: string; action?: node }` | none | The Booking Team line, under the stays line. `label`: the words before the names ("Booking Team"). `names`: the names, already written out. `noneWords`: with no names, the words drawn in their place, muted ("None yet"); ignored when there are names. `action`: a Button/Text drawn last ("Edit"). Left out, or given with no names, no `noneWords` and no action, there is no line. New on 2026-12-10, second pass. |
-| `status` | node | none | A Status in its pill. At the right of row 1, on the name's row (since 2026-12-10, sixth pass); on a narrow card, under the name, never under the lines. |
+| `status` | node | none | A Status in its pill: since 2026-12-23 a chip in the colour of its tone, with no dot. At the right of row 1, on the name's row (since 2026-12-10, sixth pass); on a narrow card, under the name, never under the lines. |
 | `actions` | node | none | The Edit Itinerary button and the More menu. After the status, in row 1. |
 | `handle` | node | none | An `ItineraryCardHandle`. Shown on Lead and Option only; left out, a Lead or Option card still has its strip, empty. |
 | `inactive` | boolean | `false` | The itinerary was made inactive: the card is faded where it stands, by colour, and its picture to 60%. Works on every variant, a proposal included. New on 2026-12-05. |
-| `inactiveLabel` | string | none | With `inactive`: the word drawn after the name as a Tag/Outline, for example "Inactive". The page passes the word. Ignored without `inactive`. New on 2026-12-05, third pass. |
+| `inactiveLabel` | string | none | With `inactive`: the word drawn after the name as a Tag/Grey (a Tag/Outline until 2026-12-23), for example "Inactive". The page passes the word. Ignored without `inactive`. New on 2026-12-05, third pass. |
 | `favorite` | boolean | `false` | The card is the favorite, the top card of its list: its 1 px edge is the kit's orange in place of the grey line, at rest, under the pointer and with the focus inside it. No wider, so nothing moves. With `inactive`, the orange edge is faded as the grey one is. On any variant. The card draws no word for it: pass the Tag/Favorite in `tags`. Left out, the card is exactly as before. New on 2026-12-17 (ledger F-75). |
+| `conflict` | string | none | The itinerary is in conflict: confirmed for the same dates as another confirmed one. The value is the words a screen reader hears, written by the page: "Confirmed for the same dates as Japan for Christmas". Given, the card has a 2 px amber edge (`--color-flag-amber-edge`) in place of its 1 px line, at rest, under the pointer and with the focus inside, and the words are read out, unseen, after the name and tags. The card is no larger and nothing moves. With `favorite` the amber takes the orange's place; with `inactive` it is faded as the orange is. On any variant. Left out or empty, the card is as it was. Since 2026-12-23 (owner, ledger F-89; spec 008, section 10). |
 | `changes` | node | none | What a proposal changes: a `ChangeList`, or one line of words. Since 2026-12-08 it is drawn at the foot of the card, under the facts and costs and under a line, on any variant (it was directly under the name). On the slim proposal it is directly under the top line, as before. |
 | `foot` | node | none | The last thing on the card, under the Cost Summary (and under `changes`, if both are passed), behind a thin line: a `ProposalFoot` on a proposal, a `ProposalList` on an original. On any variant. Left out, nothing is drawn and the card is as before. New on 2026-12-16. |
 | `facts` | `Fact[]` | none | The facts, on a panel at the left under the line. A fact can carry an `action`. **Left out or empty, no facts box is drawn and no room is kept for it:** the Cost Summary is alone and takes the full width. Since the decision of 2026-12-10 ("A, remove it") the client page passes none: the Booking Team has its own line (`bookingTeam`) and the Assigned Agent is not on the card. Optional since 2026-12-05. |
@@ -467,9 +651,13 @@ It keeps its open state itself, as ChangeList does.
 
 A `ProposalListItem` is `{ id: string; photo?: node; name: string; detail?: string; direction: 'up' \| 'down'; label?: string }`. `id`: what `onGoTo` is called with. `photo`: an `img` with an empty `alt`. `name`: the proposal's name, on one line. `detail`: the muted line under it, already written out ("Quoted · 881221 · 2 more nights · +$7,080.00"). `direction`: where the proposal is from this card. `label`: the button's name for a screen reader, in place of the name and the line. The file also exports the types `ProposalListItem`, `ProposalListGroup` and `ProposalListProps`.
 
+Changed on 2026-12-23, second change of that day (owner; ledger F-94; spec 010). No prop was added, removed, renamed or changed. `inactiveLabel` is drawn as a Tag/Grey where it was a Tag/Outline. Tag has one more value for `variant`, `'grey'`; the values that were there (`outline`, `solid`, `label`, `favorite`) and Status's `tone` and `pill` work as before, with the new colours. The type check passes with no change in `app/` (`npx tsc -p tsconfig.app.json --noEmit`, from `app/`).
+
 Changed on 2026-12-17 (owner; ledger F-78; spec 006, Revision 3, rows R12 and R13). No prop of ProposalFoot or ProposalList was added, removed, renamed or changed: only the size of their words, in the style file. See "Changed on 2026-12-17: the words of the foot row and of the list at 12 px" above.
 
 Changed on 2026-12-17 (owner; ledger F-75; spec 006, Revision 2, row R8). One prop was added, `favorite`. No prop was removed, renamed or changed, and no token was added for the card (Tag/Favorite, on Tag's page, has one). ProposalFoot, ProposalList, ChangeList and ChangeRows were not touched. `npx tsc -b` and `npm run lint`, from `app/`, are both clean. What uses these files today: one screen, the client page; it does not pass `favorite` yet, so it draws as before.
+
+Changed on 2026-12-23 (owner; ledger F-89; spec 008, section 10). One prop was added, `conflict`. No prop was removed, renamed or changed, and no token was added.
 
 Changed on 2026-12-16 (owner; spec 006). Added: the card's `foot` prop, and the two parts above. No prop of the card, of ChangeList or of ChangeRows was removed, renamed or changed, and ChangeList and ChangeRows were not touched. Four tokens were added (the two small pictures' widths and shapes). `npx tsc -b` and `oxlint`, from `app/`, are both clean. What uses these files today: one screen, the client page; it passes no `foot` yet, so it draws as before.
 
@@ -617,12 +805,16 @@ Changed on 2026-12-03, all by adding: `variant`, `tags`, `photo`, `status`, `han
 | Hover, or focus inside | The edge turns green at 30%. No shadow. | |
 | Favorite (`favorite`; since 2026-12-17) | The 1 px edge in the kit's orange, in place of the grey line. Everything else as the variant draws it. | Not a control. Set by the page on the top card of a list. |
 | Favorite, hover or focus inside | The edge stays orange; it does not turn green. | |
+| In conflict (`conflict`; since 2026-12-23) | A 2 px edge in the kit's amber, in place of the 1 px line: the card's own line and 1 px round the outside of it. Everything else as the variant draws it; nothing moves. | Not a control. Set by the page on each of the cards confirmed for the same dates. Its words are read out after the name and tags. |
+| In conflict, hover or focus inside | The edge stays amber; it does not turn green. | |
+| In conflict and favorite | Amber, not orange. | |
 | Handle hover | Option: the strip turns Sand 20 and the grip to the text colour. Lead: the strip turns to the kit's Green hover (#1C454B); the grip stays white. | The pointer shows a grabbing hand. |
 | Handle focus | Option: a 2 px dark green outline at the inside edge of the strip. Lead: a 2 px white outline, 2 px inside the strip's edge so the green shows all round it. | Keyboard focus only. |
 | No handle (Lead, Option) | The strip in its own colour, with no grip. | Not a control: it cannot be pressed or reached, and a screen reader does not meet it. |
-| Faded (`inactive`) | By colour: every word muted, values at 400, quiet strip, grip and tags. The status dot keeps its tone's colour, with no ring (2026-12-08). The actions at full strength. | Every control still answers a press. Nothing is taken out of the tab order. |
-| Faded, with `inactiveLabel` | A Tag/Outline after the name's tags, its word muted. | |
-| Faded and favorite | The orange edge faded by the same figure as a faded card's grey edge (60%); as painted, #FEA664. It stays so under the pointer and with the focus inside. A Tag/Favorite on it keeps its fill, its edge and its orange star; its word is muted, as every tag's is. | |
+| Faded (`inactive`) | By colour: every word muted, values at 400, quiet strip and grip. The chips are not faded since 2026-12-23: the status in its pill and the tags keep their full colours. The actions at full strength. | Every control still answers a press. Nothing is taken out of the tab order. |
+| Faded, with `inactiveLabel` | A Tag/Grey, the grey chip, after the name's tags, at full colour. | |
+| Faded and favorite | The orange edge faded by the same figure as a faded card's grey edge (60%); as painted, #FEA664. It stays so under the pointer and with the focus inside. A Tag/Favorite on it keeps its fill, its edge, its orange star and, since 2026-12-23, its words, as every chip does. | |
+| Faded and in conflict | Both px of the amber edge faded by the same figure (60%); as painted, #E5C070 and #E3BE70. The fill is the faded tint, #FDFAF5. It stays so under the pointer and with the focus inside. | |
 | Faded, handle hover | Lead: the strip turns the kit's hover of Green soft (#A0AEAF), the grip the text colour. Option: Sand 20, the grip the text colour. | |
 | Faded, handle focus | Lead and Option alike: a 2 px dark green ring at the strip's inside edge (the white ring of an active Lead would not show on Green soft). | Keyboard focus only. |
 | Faded, hover or focus on an action | As on a card that is not faded: the action was never faded. | |
@@ -631,7 +823,7 @@ Changed on 2026-12-03, all by adding: `variant`, `tags`, `photo`, `status`, `han
 | Slim proposal | Name, tags, what it changes (a ChangeList), status, actions. | Takes the form by itself when given no picture, dates, stays, facts or costs; there is no prop for it. Kept, not for new work. |
 | With a picture (`photo`) | The thumbnail before the name, 180 px wide and as tall as the name's column beside it (180 × 118.4 with the four lines; since 2026-12-10, fifth pass), never shorter than 9 : 5 (180 × 100); 10 corners; the picture cropped to fill it. | Not a control: it cannot be pressed or reached. |
 | With a picture, narrower card | Since 2026-12-10, sixth pass: the name wraps beside the status and actions, down to 156 px; then the status and actions go under the name, at the right, above the dates. The thumbnail stays 180 wide and is as tall as the column all the while. On a card from 461 down to 372 px it narrows, down to 90 px, still as tall as the column (a tall strip); under 372 px the column goes under the thumbnail, which is then 180 × 100. | Follows the card's own width, how wide its status and actions are, and how many lines the words take. |
-| With a picture, faded | The picture at 60%. A chip on it (`photoChip`) is not see-through: its pill stays white and its word is muted. | |
+| With a picture, faded | The picture at 60%. A chip on it (`photoChip`) is not see-through and, since 2026-12-23, not faded: it keeps its sand fill, its edge and its words. | |
 | With a chip (`photoChip`), PROVISIONAL | The page's Tag/Outline on the top right corner of the picture, 6 px in. | Not a control: it cannot be pressed or reached. Not drawn on a card with no `photo`. |
 | With `travelers` | A line under the dates: the people icon, then the words. | Not a control. |
 | A stay that is not confirmed (`notConfirmed`) | Its name in the muted text colour; 6 px on, the small warning icon in amber; then the comma. | Not a control: it cannot be pressed or reached, and nothing shows on hover. A screen reader hears the page's words after the name. |
@@ -699,12 +891,12 @@ Changed on 2026-12-03, all by adding: `variant`, `tags`, `photo`, `status`, `han
 - **Contrast of what is new on 2026-12-10, by calculation from the token values.** Text needs 4.5 : 1; a mark or a part needs 3 : 1.
   - **The folding Cost Summary, on its panel (the page colour #F9F6F4):** the title and the figure, its name and its amount, #76695C, 4.95 : 1 (text needs 4.5; since the fifth pass of 2026-12-10 the amount is in this colour too, at 12 / 500; until then it was #070606, 18.81 : 1, at 14 / 500); the arrow, #76695C, 4.95 : 1; on hover all of them #070606, 18.81 : 1; the dark green focus ring 12.40 : 1.
   - **The travelers line:** its words on the white card 20.24 : 1; the people icon, #928272, 3.71 : 1.
-  - **The chip (Tag/Outline, unchanged):** its word, dark green on its white pill, 13.34 : 1. Its edge, Sand 40 against the pill, 1.66 : 1, decoration. The pill against the picture cannot be given: it depends on the picture.
+  - **The chip (Tag/Outline; the Sand chip since 2026-12-23):** its word on its sand pill, 17.23 : 1. Its edge against the pill, 1.25 : 1, decoration. The pill against the picture cannot be given: it depends on the picture. (Until 2026-12-23: dark green on a white pill, 13.34 : 1, with a Sand 40 edge, 1.66 : 1.)
   - **The branch mark,** #928272 on the white card: 3.71 : 1. (Until the fourth pass of that day. It is now orange, 2.81 : 1: the accepted exception above.)
-  - **On a faded card** (fill #FDFBFB, panels #F9F6F4): the travelers words, #76695C, 5.16 : 1; the people icon, #928272, 3.60 : 1 (the branch mark was the same until the fourth pass of that day; it is now orange, 2.72 : 1: the accepted exception above); the title, the figure (name and amount) and the arrow on the panel 4.95 : 1; the chip's word, #76695C on its white pill, 5.32 : 1; the focus ring on the panel 12.40 : 1.
+  - **On a faded card** (fill #FDFBFB, panels #F9F6F4): the travelers words, #76695C, 5.16 : 1; the people icon, #928272, 3.60 : 1 (the branch mark was the same until the fourth pass of that day; it is now orange, 2.72 : 1: the accepted exception above); the title, the figure (name and amount) and the arrow on the panel 4.95 : 1; the chip's word, #070606 on its sand pill #F0ECE9, 17.23 : 1 (since 2026-12-23 the chip is the Sand chip and keeps its full colours on a faded card; until then #76695C on its white pill, 5.32 : 1); the focus ring on the panel 12.40 : 1.
 - **Screen reader:** the grip, the calendar, the place pin, the people icon, the warning icon and the picture icon are hidden. The landing-place line is hidden too: the page must say where the card will land, or has landed, in words (a live message).
 - **ChangeList, the fold (2026-12-08, third pass):** the title row is a real `button` (FoldToggle) with `aria-expanded` and `aria-controls`; the id it names is made per ChangeList (`useId`), so two cards never share one. Tab reaches it; Enter or Space opens and folds. Folded, the rows are `hidden`. It answers a press over 44 px of height: about 14 px above and below the 17 px row, which stays inside the card when folded and reaches about 8 px over the first row (not a control) when open. The title is a `p`, as it was, not a heading.
-- **Contrast of a proposal since 2026-12-08, third pass, by calculation from the token values.** They are an Option's figures. On the white card: the text colour #070606 (the name, the ChangeList's title and its arrow, new values) 20.24 : 1; the muted #76695C (names, old values) 5.32 : 1; the icon colour #928272 (the arrow between two values) 3.71 : 1; the dark green focus ring around the title row 13.34 : 1. On its panels, the page colour: text 18.81 : 1, fact names 4.95 : 1. Faded, on #FDFBFB: every word #76695C 5.16 : 1, the focus ring 12.94 : 1. The line above the title, Sand 80 on white, 1.17 : 1, and the panels against the card 1.08 : 1, as decoration. The figures further down "on a proposal's page colour" and "on a faded proposal" are from before this pass.
+- **Contrast of a proposal since 2026-12-08, third pass, by calculation from the token values.** They are an Option's figures. On the white card: the text colour #070606 (the name, the ChangeList's title and its arrow, new values) 20.24 : 1; the muted #76695C (names, old values) 5.32 : 1; the icon colour #928272 (the arrow between two values) 3.71 : 1; the dark green focus ring around the title row 13.34 : 1. On its panels, the page colour: text 18.81 : 1, fact names 4.95 : 1. Faded, on #FDFBFB: every word #76695C 5.16 : 1, the focus ring 12.94 : 1. (Since 2026-12-23 the chips' words are excepted: the status in its pill and the tags keep their own colours on a faded card; their figures are under "The chips on a card".) The line above the title, Sand 80 on white, 1.17 : 1, and the panels against the card 1.08 : 1, as decoration. The figures further down "on a proposal's page colour" and "on a faded proposal" are from before this pass.
 - **ChangeList:** a list named by its title, so a screen reader says the title and the count of changes. Nothing in it takes focus but its title row. The arrow is hidden from a screen reader. Each row is read as one sentence: "Sell Price: was $50,760.00, now $57,840.00, +$7,080.00"; a row with no old value as "Stays: added Benesse House Naoshima". The words "was" and "now" come from the page (`wasWord`, `nowWord`); they and the colon and commas are in the markup and are not seen. An old and a new value are told apart by their place and by those words, not by colour or weight alone.
 - **Not colour alone:** the lead is told by where it is (first) and by the "Lead" tag the page puts after its name, not only by its green strip. A proposal is told by its "Proposal" tag and its place, not only by the indent or its fill. A status is always a word.
 - **Faded is not the only sign of inactive.** With `inactiveLabel` the card shows and reads the word after the name. Without it the card does not say "inactive" to a screen reader, and a fade cannot be heard. Either way, the page must say it on the control that switches it: the eye's name ("Make Botswana Adventure active"), or `aria-pressed` on a button with a name that does not change. Use one of the two, not both: a name that changes and a pressed state together read as "Make … active, pressed".
@@ -714,12 +906,13 @@ Changed on 2026-12-03, all by adding: `variant`, `tags`, `photo`, `status`, `han
 - **Contrast of a ChangeList, measured (2026-12-05),** on a proposal's page colour: the title and the new value, and the difference, 18.81 : 1. The name of what changed and the old value, #76695C, 4.95 : 1 (needs 4.5). The arrow, #928272, 3.45 : 1 (a mark, needs 3). On a white card they would be 20.24, 5.32 and 3.71.
 - **Contrast of the actions on a faded card, measured (2026-12-05, second pass).** They are at full strength; what is behind them is the faded card. The eye and the three dots, #928272: 3.61 : 1 on a faded white card, 3.45 : 1 on a faded proposal, 3.16 : 1 on their own hover fill (a part needs 3; faded they were 2.01). The words "Edit Itinerary", dark green on Green soft: 9.07 : 1, and 5.82 : 1 on hover (faded they were 3.12). The focus ring, dark green: 12.96 : 1 against a faded white card, 12.40 : 1 against a faded proposal. As decoration: the fill of Edit Itinerary against the faded card 1.43 : 1.
 - **Contrast of a faded card, measured on screen (2026-12-05, third pass), by colour.** Read from the rendered page and the components page; no opacity on any word. The faded white card's fill is #FDFBFB (white mixed 60% with the page colour); a faded proposal's is the page colour #F9F6F4.
-  - **Every word, #76695C:** on a faded Lead or Option card (the name, the region label, the dates, the stays) 5.17 : 1; on its facts and Cost Summary panel (fact names, values, the Cost Summary heading) 4.95 : 1; on a faded proposal (the name, the ChangeList's title, names, old values, new values and differences) 4.95 : 1; in a tag's white pill ("Lead", "Proposal", "Inactive") 5.32 : 1; the status word in its Sand 80 pill 4.53 : 1, the lowest. All pass 4.5. A Flag's words on the amber fill 4.83 : 1, by calculation (no flag on a faded card was on screen).
+  - **Every word, #76695C:** on a faded Lead or Option card (the name, the region label, the dates, the stays) 5.17 : 1; on its facts and Cost Summary panel (fact names, values, the Cost Summary heading) 4.95 : 1; on a faded proposal (the name, the ChangeList's title, names, old values, new values and differences) 4.95 : 1. All pass 4.5. Since 2026-12-23 the chips' words are not among them: they keep their own colours (figures under "The chips on a card"). Until then: in a tag's white pill ("Lead", "Proposal", "Inactive") 5.32 : 1, and the status word in its Sand 80 pill 4.53 : 1, the lowest. A Flag's words on the amber fill 4.83 : 1, by calculation (no flag on a faded card was on screen).
   - **Parts (need 3):** the grip on the Lead's Green soft strip 3.62 : 1, on an Option's Sand 80 strip 4.53 : 1; on hover the text colour on #A0AEAF 8.83 : 1. The dark green focus ring on Green soft 9.07 : 1, on its hover 5.82 : 1, against the faded card 12.96 : 1. The dates and stays icons, #928272 on the faded card, 3.61 : 1. The ChangeList's arrow 3.45 : 1. The eye and the three dots 3.61 : 1 (white card), 3.45 : 1 (proposal), as before.
-  - **Below 3, as decoration:** the Lead's quiet strip against the card 1.43 : 1, an Option's 1.14 : 1; the tag pills against the card 1.03 : 1 (proposal 1.08); the neutral status dot in its pill 1.70 : 1. The dot is never the only sign: the word is there. The tail is still faded by opacity, 1.97 : 1, as before.
-  - **The status dot in its own tone (2026-12-08), by calculation, against its Sand 80 pill:** red 4.15 : 1, green 2.47 : 1, amber 2.13 : 1, neutral 1.70 : 1. These are the figures of the same dots on a card that is not faded: the pill is not faded. The pill against the faded white card is 1.14 : 1. Green, amber and neutral are below 3; the dot is never the only sign, the word beside it says the status (4.53 : 1).
+  - **Below 3, as decoration:** the Lead's quiet strip against the card 1.43 : 1, an Option's 1.14 : 1; the pale chips' fills against the faded card, 1.07 to 1.46 : 1 (figures under "The chips on a card"; until 2026-12-23, white tag pills at 1.03 and a neutral status dot at 1.70 in its pill). The tail is still faded by opacity, 1.97 : 1, as before.
+  - **Until 2026-12-23, when the dot left the pill** (the status is now a chip in its tone's colour; see "The chips on a card"). **The status dot in its own tone (2026-12-08), by calculation, against its Sand 80 pill:** red 4.15 : 1, green 2.47 : 1, amber 2.13 : 1, neutral 1.70 : 1. These are the figures of the same dots on a card that is not faded: the pill is not faded. The pill against the faded white card is 1.14 : 1. Green, amber and neutral are below 3; the dot is never the only sign, the word beside it says the status (4.53 : 1).
   - The fact's "Edit" action stays dark green, 12.40 : 1.
 - **The favorite's orange edge (2026-12-17):** not announced, and never the only sign: the Tag/Favorite the page passes says "Favorite". Measured from the token values: 2.81 : 1 against the white card, 2.61 : 1 against the page colour, both under the 3 : 1 a part needs; faded, 1.88 : 1 and 1.80 : 1. See "The favorite's orange edge" above.
+- **The amber edge of a card in conflict (2026-12-23):** never the only sign: it is twice as wide as any other edge, and the page's words are read out after the card's name and tags. Measured from the token values: 2.32 : 1 against the page colour, 2.44 : 1 against the card's own fill, which since later that day is a very light yellow (2.50 : 1 against the white card before it), both under the 3 : 1 a mark needs; 1.12 : 1 against the favorite's orange. On that fill text is 19.76 : 1 and muted text 5.20 : 1. The full tables and the ways out are under "In conflict" above.
 - **A strip with no handle, measured:** the same fills as with a handle. Lead 13.34 : 1 against the card, 12.40 : 1 against the page. Option 1.66 : 1 and 1.54 : 1, decoration as before.
 - **Contrast, measured (2026-12-04):**
   - Lead and Option, on Paper: name and values 20.24 : 1; on the page-coloured panel 18.81 : 1. Fact names and the Cost Summary heading, #76695C on the panel 4.95 : 1. The dates and stays icons, #928272 on Paper 3.71 : 1.
@@ -728,7 +921,7 @@ Changed on 2026-12-03, all by adding: `variant`, `tags`, `photo`, `status`, `han
   - The Option grip, #76695C on Sand 40 3.21 : 1 (a grip is not text and needs 3); on hover, the text colour on Sand 20 10.14 : 1. Its dark green focus ring on Sand 40 8.05 : 1, on Sand 20 6.69 : 1.
   - The tail, #928272 on Page 3.45 : 1 (a line needs 3).
   - The picture icon, #928272 on Sand 80 3.16 : 1. White on the landing pill 13.34 : 1.
-- **Below the minimum, as decoration:** the Option strip against the card 1.66 : 1 and against the page 1.54 : 1 (it was 1.17 and 1.09); the hover of a strip against the strip at rest, 1.27 : 1 for the Lead and 1.20 : 1 for an Option, where the pointer also turns to a grabbing hand; the card's 1 px line against the page colour 1.26 : 1, which is all that marks the edge of a Proposal or an Inactive card; the hover edge (green at 30%) 1.82 : 1 on Paper, 1.80 : 1 on Page; a panel against its card 1.08 : 1 either way round; the picture tile and the status pill (Sand 80) against the page colour 1.09 : 1. None of these is the only sign of anything, as the line above says.
+- **Below the minimum, as decoration:** the Option strip against the card 1.66 : 1 and against the page 1.54 : 1 (it was 1.17 and 1.09); the hover of a strip against the strip at rest, 1.27 : 1 for the Lead and 1.20 : 1 for an Option, where the pointer also turns to a grabbing hand; the card's 1 px line against the page colour 1.26 : 1, which is all that marks the edge of a Proposal or an Inactive card; the hover edge (green at 30%) 1.82 : 1 on Paper, 1.80 : 1 on Page; a panel against its card 1.08 : 1 either way round; the picture tile (Sand 80) against the page colour 1.09 : 1; and the status pill's fill against the page colour, which since 2026-12-23 depends on the status: "Quoted" (Sand 80) 1.09 : 1, "Confirmed" 1.13 : 1, "1 of 4 stays not confirmed" 1.02 : 1, "Cancelled" 1.23 : 1. None of these is the only sign of anything, as the line above says.
 
 ### Do and don't
 
@@ -751,6 +944,7 @@ Changed on 2026-12-03, all by adding: `variant`, `tags`, `photo`, `status`, `han
 | Pass only the lists that have something in them. | Pass an empty `facts` list and expect a panel: the block is left out. Or count on the slim form in new work. |
 | Put a Tag/Solid "Lead" in the lead's `tags`. | Leave the dark green strip as the only sign of the lead. |
 | Set `favorite` on the top card of a list, and put a Tag/Favorite ("Favorite", with the star) in its `tags`. | Leave the orange edge as the only sign of the favorite, or set `favorite` on more than one card of a list. Or draw the orange edge in the page's CSS. |
+| Pass `conflict`, with words that name the other itinerary, to every card that is confirmed for the same dates as another confirmed one, and only to those. | Draw the amber edge in the page's own styles, pass `conflict` with words that do not say what the conflict is, or use the amber edge for anything else that needs attention. |
 | Put a proposal straight after its parent, and set `tailContinues` on all but the last proposal of that parent. | Show a proposal without its parent above it: the tail would join it to the wrong card. |
 | Pass only facts that have a value. | Show an empty fact, or put the status among the facts. |
 | Mark a stay that is not confirmed with `notConfirmed`, and give it the words a screen reader should hear ("not confirmed"). Say the count in the card's Status too ("1 of 4 stays not confirmed"). | Pass a Flag on a stay in new work, or both a Flag and `notConfirmed`. Or colour the name or draw the icon in the page: the card does both. Or leave the icon as the only place the count can be learned. |
@@ -936,11 +1130,19 @@ import { ProposalList } from '@ds/components/ItineraryCard/ProposalList.tsx'
 
 // The favorite (since 2026-12-17): the orange edge (`favorite`) and the Tag/Favorite with its star.
 <ItineraryCard favorite name="South Korea in Winter" tags={<Tag variant="favorite" icon="tabler-star">Favorite</Tag>} ... />
+
+// In conflict (since 2026-12-23): the 2 px amber edge, and the words a screen reader hears.
+// SAMPLE wording: the page writes it.
+<ItineraryCard conflict="Confirmed for the same dates as Japan for Christmas, with Naoshima" variant="lead" name="Japan for Christmas" ... />
 ```
 
 ### Known gaps
 
+Added on 2026-12-23 (the chips' colours, no dot, unfaded chips): see "Known gaps" under "The chips on a card" above.
+
 Added on 2026-12-17 (`favorite`): see "Known gaps" under "The favorite's orange edge" above.
+
+Added on 2026-12-23 (`conflict`): see "Known gaps" under "In conflict" above.
 
 Added on 2026-12-16 (`foot`, `ProposalFoot`, `ProposalList`): see "Known gaps of the two parts" under "Linked proposals" above.
 
@@ -993,7 +1195,7 @@ Added on 2026-12-10, fifth pass (the taller picture, the quieter figure):
 Added on 2026-12-10, third pass (a stay that is not confirmed):
 
 - **On a faded card the icon is the only thing that marks the stay,** because every name there is already in the muted colour. A still lighter name would fail as text (#928272 is 3.60 : 1 there). Not changed.
-- **The icon keeps its amber on a faded card: the keeper's pick, not the owner's.** The decision names no faded look. It follows the status dot, which keeps its tone on a faded card (owner, 2026-12-08). The other way, the icon in the muted colour with every other mark, is one rule.
+- **The icon keeps its amber on a faded card: the keeper's pick, not the owner's.** The decision names no faded look. It follows the status, which keeps its tone's colour on a faded card (owner, 2026-12-08, for the dot; 2026-12-23, for the whole chip). The other way, the icon in the muted colour with every other mark, is one rule.
 - **The lighter name is the same colour as a label.** `--color-text-secondary` is also the colour of the Booking Team's label, of "None yet" and of a fact's name. It is the only existing text colour lighter than the text colour that passes 4.5 : 1, and the lead's brief names it. On the stays line nothing else is in it, so there it reads as "this one is different"; the icon says how.
 - **6 px between the name and the icon** is the room a Flag had after a name (the gap already in the rule). Not chosen by the owner for the icon.
 - **Nothing seen says the words "not confirmed",** and there is no hover tip: the owner's decision. Someone who does not know the triangle learns the meaning from the Status at the top.
@@ -1021,7 +1223,7 @@ Added on 2026-12-10, second pass (the Booking Team line, no facts box):
 
 Added on 2026-12-10 (the travelers line, the folding Cost Summary, the chip, the branch mark, the polish):
 
-- **The chip is PROVISIONAL (open item O-99).** Only its place is built. Its look is the existing Tag/Outline, as the lead's brief says, until the client's screenshot arrives. One thing the kit's own file shows, for when the look is chosen: the kit draws its tag on a photo as a white pill at 92% with a soft shadow and no edge, 12 px in from the photo's top left corner; this project's Tag has a thin edge in the shadow's place because it was made for a card, where nothing has a shadow (Tag's page; `--color-tag-edge` is `TEMPORARY`). Which of the two a chip on a picture should have is the owner's choice. Not changed.
+- **The chip is PROVISIONAL (open item O-99).** Only its place is built. Its look is the existing Tag/Outline, as the lead's brief says, until the client's screenshot arrives; since 2026-12-23 that tag is the Sand chip (owner: "All sand"; spec 010). One thing the kit's own file shows, for when the look is chosen: the kit draws its tag on a photo as a white pill at 92% with a soft shadow and no edge, 12 px in from the photo's top left corner; this project's Tag has a thin edge in the shadow's place because it was made for a card, where nothing has a shadow (Tag's page; until 2026-12-23 that edge was `--color-tag-edge`, `TEMPORARY`; it is now the Sand chip's own edge, the owner's). Whether a chip on a picture should have the kit's shadow is the owner's choice. Not changed.
 - **The chip's 6 px from the corner was not chosen by the owner.** It is what the builder's stand-in used; the kit's own tag on a photo is 12 px in. One token in one rule.
 - **A card with no picture shows no chip,** so no Booking Reference at all, now that the reference has left the facts. Every itinerary is meant to have a picture (owner, 2026-12-08), and what a card with none shows is still not decided (the gap of 2026-12-08 below). A question for the owner.
 - **A long reference is clipped** by the thumbnail's edge. Six characters measure 62 to 65 px of a picture 180 px wide, and fit on the smallest thumbnail (90 px). Nothing longer was tried.
@@ -1037,7 +1239,7 @@ Added on 2026-12-10 (the travelers line, the folding Cost Summary, the chip, the
 - **On a card between about 700 and 823 px wide the dates line can break before "nights".** There the name's column is at its narrowest (208 to about 240 px) while the thumbnail keeps its full 180, as it has since 2026-12-08, and the dates line is longer now that the page adds the nights. Seen at 772 px (the client page at 1440 with the changelog open): "Mar 12 – Mar 25, 2027 · 13" then "nights". How the top line shares its room is the open question of 2026-12-08 below; a no-break space between the number and "nights" in the page's string would keep the two together. Not changed here.
 - **The older figures on this page for where the thumbnail narrows and where the status and actions drop were not measured again.** The polish does not change any width, but the page now passes a round Edit button, not "Edit Itinerary" with words, so the group is narrower than when those were measured.
 - **Seen in a headless browser on the components page only** (Chrome, 1440 wide, the drawn stand-in picture, 2026-12-10): the three samples, the open and no-figure samples, the faded sample, and the card at 772 and 360 px. Not seen: the client page, a real photo under the chip, a screen at 125%, a phone, hover and focus, the real component running (the samples are hand-shaped markup with the real style files). Not heard in a screen reader: the fold's name, the chip's hidden words.
-- **TEMPORARY values these parts read:** `--color-tag-edge` (through the chip's Tag), `--opacity-inactive`, the two stand-in fonts, and through FoldToggle `--duration-quick` and `--easing-standard`.
+- **TEMPORARY values these parts read:** `--opacity-inactive`, the two stand-in fonts, and through FoldToggle `--duration-quick` and `--easing-standard`.
 
 Added on 2026-12-08, third pass (a proposal's colours and the folding changes):
 
@@ -1064,7 +1266,7 @@ Added on 2026-12-08, second pass (the thumbnail and the full proposal). The card
 - **The stand-in picture on the components page is drawn, not a photo.** Its three colours (Sand 40, Sand 20, Paper) are written out in that page's script, because a picture cannot read the tokens. It is the page's own, not part of the system.
 - **The slim proposal is kept but has no user once the builder passes the full values.** It can be taken out then; not done, because the page still uses it today.
 
-- **A faded card's status dot has its colour but not its ring** (2026-12-08). The change list says "status dot colour: turns sand, keeps its own tone" and names nothing else, so the ring is still taken off, as on every faded card since 2026-12-05. To bring the ring back, the one rule left under "The status dot keeps the colour of its own tone" in `ItineraryCard.css` is removed. A question for the owner.
+- **Settled for the card on 2026-12-23: a Status in its pill has no dot.** What follows is true only of a Status with no pill, which the page puts on no card. **A faded card's status dot has its colour but not its ring** (2026-12-08). The change list says "status dot colour: turns sand, keeps its own tone" and names nothing else, so the ring is still taken off, as on every faded card since 2026-12-05. To bring the ring back, the one rule left under "The status dot keeps the colour of its own tone" in `ItineraryCard.css` is removed. A question for the owner.
 
 - **Values with no kit source, tagged `TEMPORARY`:** the width of the handle strip (32, the kit's small control size); the width of the Cost Summary block (464 since 2026-12-05, measured to hold "Supplier Cost" and "$100,000.00" per column; 420 before); the width of the facts' name column (136); the landing line's colour (dark green); the dimming of a dragged card (50%).
 - **Set by the decision of 2026-12-04 on the lead's judgment, not by the owner in person:** the two strips' fills and hovers, the proposal's fill and tail colour, the Inactive look, and where the two blocks stack. The owner can overrule any of them. Specimen 07 still shows the values from before for the tail, the indent and the Option strip's hover. The proposal's indent is the owner's since 2026-12-05 (32, the handle strip).
@@ -1075,10 +1277,10 @@ Added on 2026-12-08, second pass (the thumbnail and the full proposal). The card
 - **A ChangeList was not heard in a screen reader.** The sentence is in the markup; some screen readers may pause between its parts, because each part is its own column.
 - **The words of a proposal and its parent line up when both have a picture or neither has,** and both thumbnails are at the same size (see the 2026-12-08 gaps above for when they are not). With a `photo` on one only, the names start 192 px apart; with the older `tile` on one only, 64.
 - **The hover of a handle strip is faint:** 1.27 : 1 on the Lead, 1.20 : 1 on an Option. The kit's Green hover is used for the Lead because it is the kit's own hover for solid dark green. The pointer changes too. If the hover must be seen by itself, it needs another sign; not chosen.
-- **The quiet colours of a faded card were picked by the keeper, not the owner** (2026-12-05, third pass; the brief said "their quiet colours" and named none): the Lead's strip Green soft, an Option's Sand 80, the grip #76695C, Tag/Solid as the outlined pill, the status dot the neutral sand with no ring (the sand was undone on 2026-12-08 by the owner's decision: the dot keeps its tone; "no ring" is still the keeper's), values at 400. Each is an existing token. The fill is still the 60% mix (`--opacity-inactive`, `TEMPORARY`), now solid.
+- **The quiet colours of a faded card were picked by the keeper, not the owner** (2026-12-05, third pass; the brief said "their quiet colours" and named none): the Lead's strip Green soft, an Option's Sand 80, the grip #76695C, Tag/Solid as the outlined pill (undone on 2026-12-23 by the owner's decision: the chips keep their full colours), the status dot the neutral sand with no ring (the sand was undone on 2026-12-08 by the owner's decision: the dot keeps its tone; "no ring" is still the keeper's, and since 2026-12-23 is for a Status with no pill only), values at 400. Each is an existing token. The fill is still the 60% mix (`--opacity-inactive`, `TEMPORARY`), now solid.
 - **Where "Inactive" sits:** after the page's own tags, not straight after the name. Picked by the keeper; the other way round is a one-line change.
 - **A red Flag on a faded card would fail:** #76695C on the red flag's fill measures 4.10 : 1. The page puts only amber flags on cards (4.83 : 1). Not changed: no red flag is used there.
-- **The status word in its pill is the closest to the line,** 4.53 : 1 (#76695C on Sand 80), as on any card.
+- **Until 2026-12-23 the status word in its pill was the closest to the line,** 4.53 : 1 (#76695C on Sand 80). The chips now keep their own words; the lowest figure measured on a faded card is the muted text on its panels, 4.95 : 1.
 - **The tail of a faded proposal still fades by opacity** (1.97 : 1, a part needs 3). Not in the brief; not changed.
 - **On a faded card the three live controls no longer fall below the minimum.** Since the second pass of 2026-12-05 the eye, Edit Itinerary and More are at full strength.
 - **ChangeList: the arrows of two rows no longer line up.** The old values start at one place on every row, but the arrows and new values follow each old value. Keeping them in columns and still letting a row stack would need a fixed break width (a container query cannot read a token), which would break or overflow when a value is longer than planned. The owner may prefer the columns back with a fixed break; not done.

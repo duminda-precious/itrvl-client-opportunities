@@ -48,7 +48,7 @@
   --color-red-mid: #9C3939;          /* kit, the red flag's edge (errorRed.black20) */
   --color-red-ink: #270E0E;          /* kit, the red flag's text (errorRed.black80) */
   --color-orange: #FF6E00;           /* kit, Vivid orange: "Use rarely". No component uses it. */
-  --color-orange-pale: #FFF1E6;      /* added 2026-12-17 (ledger F-75: "All favorite itineraries should have an orange border, and the favorite chip needs to have orange icons and be more prominent than other chips."; the owner, asked, chose "Pale orange fill"; spec 006, Revision 2, row R7): the fill of Tag/Favorite. NOT a kit value and NOT the owner's pick of the figure: THE LEAD'S JUDGMENT, the kit has no pale orange, and the owner can overrule it. It is the kit's Vivid orange #FF6E00 mixed 90% with white, which is as light as the kit's amber flag fill, --color-amber-pale #FFF3D9 (dark green measures 12.12:1 on that one). Measured on this fill: the tag's dark green words (--color-tag-text) 12.06:1, where small text needs 4.5:1; the muted words a tag takes on a faded card (#76695C) 4.81:1; the tag's orange edge and its orange star (--color-orange) 2.54:1, under the 3:1 a mark needs, as orange is on Paper (2.81:1): the word "Favorite" carries the meaning. The fill against Paper 1.11:1: the edge and the star set the tag apart, not the fill. Only Tag reads it. */
+  --color-orange-pale: #FFF1E6;      /* added 2026-12-17 (ledger F-75: "All favorite itineraries should have an orange border, and the favorite chip needs to have orange icons and be more prominent than other chips."; the owner, asked, chose "Pale orange fill"; spec 006, Revision 2, row R7): the fill of Tag/Favorite. NOT a kit value and NOT the owner's pick of the figure: THE LEAD'S JUDGMENT, the kit has no pale orange, and the owner can overrule it. It is the kit's Vivid orange #FF6E00 mixed 90% with white, which is as light as the kit's amber flag fill, --color-amber-pale #FFF3D9 (dark green measures 12.12:1 on that one). Measured on this fill: the tag's dark green words (--color-tag-text) 12.06:1, where small text needs 4.5:1; the muted words a tag takes on a faded card (#76695C) 4.81:1; the tag's orange edge and its orange star (--color-orange) 2.54:1, under the 3:1 a mark needs, as orange is on Paper (2.81:1): the word "Favorite" carries the meaning. The fill against Paper 1.11:1: the edge and the star set the tag apart, not the fill. NO COMPONENT READS IT since 2026-12-23 (spec 010; decision of that day: the Favorite tag's fill is #FFE2CC, --color-chip-orange-fill). Until then only Tag read it, and the figures above are of that tag as it was. Kept, not removed; whether it goes is the owner's. */
   --color-not-available: var(--color-sand-20); /* legacy name for Sand 20 */
 
   /* ------------------------------------------------------------------
@@ -57,8 +57,9 @@
   --color-surface-page: var(--color-page);        /* kit, Page */
   --color-surface: var(--color-paper);            /* kit, Paper: panels, cards */
   --color-surface-raised: var(--color-paper);     /* kit, Paper: menus, dialogs; the notice */
-  --color-surface-fill: var(--color-sand-80);     /* kit, Sand 80: status pills, the hover of an icon button and a text button, the picture tile */
+  --color-surface-fill: var(--color-sand-80);     /* kit, Sand 80: the hover of an icon button and a text button, the picture tile. Until 2026-12-23 the status pill read it too; it now reads --color-chip-sand-fill, which is the same Sand 80 (spec 010). */
   --color-surface-panel: var(--color-page);       /* kit: the fact panel inside a card is the page colour */
+  --color-surface-conflict: color-mix(in srgb, var(--color-paper) 75%, var(--color-amber-pale)); /* added 2026-12-23 (owner: "Can we add a slight yellow tint for the conflicting cards? Very light yellow tint that's almost white."; ledger F-92; spec 008, row 10g): the fill of an itinerary card in conflict, in place of white. Made lighter later that day (owner, on seeing the built card: "Can you make the background color lighter?"; ledger F-93): three parts of the kit's Paper to one part of the kit's amber flag fill, #FFFCF6 by the sum (its blue comes to 245.5 of 255; Chrome paints #FFFCF5); it was half and half, #FFF9EC. Made from the two, no new colour is written. THE SHARE IS THE LEAD'S FIGURE, not the owner's pick: the owner asked for "lighter" and has not seen this one. Against the page colour round the card 1.05:1, against a white card 1.02:1: beside a white card it is a faint difference. Text on it 19.76:1, muted text 5.20:1. */
   --color-surface-hover: var(--color-page);       /* kit: a row and a menu item tint with the page colour on hover */
   --color-surface-selected: var(--color-sand-80); /* chosen 2026-11-27 (choice 6): the fill of the opportunity that is showing. The kit names none. */
   --color-surface-disabled: var(--color-sand-80); /* chosen 2026-11-27 (choice 10): the fill of an unavailable control. The kit draws none. */
@@ -90,6 +91,8 @@
   --color-action-soft: var(--color-green-soft);   /* kit, Green soft */
   --color-action-soft-hover: var(--color-green-soft-hover); /* kit: "Hover is white60" */
   --color-on-action: #FFFFFF;                     /* kit: white words on dark green */
+  --color-action-destructive: var(--color-danger);        /* added 2026-12-23 (spec 009, "Components used"; decision 2026-12-23, the owner approving spec 009 "including the new red button in the design system"): the fill of Button/Destructive/Medium, the main button of a confirm that cannot be taken back. A new name for the kit's Danger ("Errors and destructive actions only"), no new colour. The button's white words (--color-on-action) are 4.87:1 on it; the fill is 4.87:1 against Paper, 4.53:1 against the page colour. */
+  --color-action-destructive-hover: var(--color-red-mid); /* TEMPORARY: added 2026-12-23 (spec 009): that button on hover and while pressed. The owner approved the red button, not this red. A new name for the kit's errorRed.black20 #9C3939, which the kit gives as the red flag's edge; the kit draws no red button, so the kit gives no hover for one. Which red is the lead's brief and the keeper's pick, not the owner's. White words are 6.87:1 on it; 6.87:1 against Paper. */
   --color-selected: var(--color-green);           /* kit: dark green for the current state */
   --color-focus: var(--color-green);              /* kit: outline 2px solid dark green, 2px out */
   --color-error: var(--color-danger);             /* kit, Danger */
@@ -116,10 +119,52 @@
   --color-flag-red-edge: var(--color-red-mid);       /* kit */
   --color-flag-red-text: var(--color-red-ink);       /* kit. 14.00:1 on the fill */
 
-  /* Tag (kit, Tags): a white pill with dark green words. Tag/Solid and Tag/Label (2026-12-04) read --color-action, --color-on-action and --color-text-secondary. */
+  /* Tag (kit, Tags): a white pill with dark green words. NO COMPONENT READS THESE THREE since 2026-12-23 (spec 010): every tag that is a pill reads the chip names below, and Tag/Label reads --color-text-secondary. Until then Tag/Outline read all three, Tag/Favorite the words, and a faded card the fill and the edge. Kept with their values, not removed; whether they go is the owner's. */
   --color-tag-fill: var(--color-paper);           /* kit: the tag is white */
   --color-tag-text: var(--color-green);           /* kit */
-  --color-tag-edge: var(--color-sand-40);         /* TEMPORARY: the kit's tag floats on a photo and has a shadow. On a card nothing has a shadow, so the edge of the kit's chip stands in. Options on specimens/07-round-2-open-choices.html. */
+  --color-tag-edge: var(--color-sand-40);         /* TEMPORARY: the kit's tag floats on a photo and has a shadow. On a card nothing has a shadow, so the edge of the kit's chip stands in. Options on specimens/07-round-2-open-choices.html. Not read since 2026-12-23: the tag's edge is the owner's, --color-chip-sand-edge. */
+
+  /* Chip: the status in its pill and the tags on a card (glossary, "chips"; not the changelog's FilterChip).
+     Added 2026-12-23 (owner, with a picture of six chips: "Can we update the chips component to this color and this design?"; ledger F-94; spec 010, table 1; decisions of that day).
+     A look is three names: the fill, a 1px edge drawn inside the pill, and the words. Seven looks. The values are read off the owner's picture and are the client's palette mixed with white or black; each mix below was worked out again and gives the figure written.
+     (O) is the owner's pick of the figure. (LJ) is THE LEAD'S JUDGMENT on the figure, where the owner chose the look and not the number; the owner can overrule it. None is TEMPORARY: each look is in project/decisions.md.
+     A name points to an existing one where the value is the same, so the two move together. NOT kit values, except where a name points to one.
+     Contrast is measured from these values (WCAG 2; small text needs 4.5:1, a mark or a part 3:1). The edge is measured against the fill inside it and against the white card outside it. No edge is the only sign of anything: the word is always in the chip. */
+
+  /* Sand: Quoted; "Proposal", "Replaced by ...", the booking reference on the picture. Words 17.23:1. Edge 1.25:1 on the fill, 1.47:1 on Paper, 1.37:1 on Page: under 3:1. Fill against Paper 1.17:1. */
+  --color-chip-sand-fill: var(--color-sand-80);       /* #F0ECE9: kit, Sand 80, as the status pill was */
+  --color-chip-sand-edge: #D8D4D2;                    /* Sand 80 mixed 10% with black */
+  --color-chip-sand-text: var(--color-ink);           /* #070606: kit, Text */
+
+  /* Green: Confirmed. Words 13.75:1. Edge 3.58:1 on the fill, 4.34:1 on Paper. Fill against Paper 1.21:1. */
+  --color-chip-green-fill: #DBEEE0;                   /* the kit's Good #4DAA62 (--color-available) mixed 80% with white */
+  --color-chip-green-edge: #3E884E;                   /* the same, mixed 20% with black */
+  --color-chip-green-text: #0F2214;                   /* the same, mixed 80% with black */
+
+  /* Yellow: "1 of 4 stays not confirmed". The kit's amber flag, as it is. Words 10.92:1. Edge 2.27:1 on the fill, 2.50:1 on Paper: UNDER 3:1, as the same amber is on the Flag and on the card in conflict. Fill against Paper 1.10:1. */
+  --color-chip-yellow-fill: var(--color-amber-pale);  /* #FFF3D9: kit, the amber flag's fill */
+  --color-chip-yellow-edge: var(--color-on-request);  /* #D59918: kit, the amber flag's edge */
+  --color-chip-yellow-text: var(--color-amber-ink);   /* #4A3200: kit, the amber flag's text */
+
+  /* Red: Cancelled. Words 7.42:1. Edge 5.18:1 on the fill, 6.87:1 on Paper. Fill against Paper 1.32:1. */
+  --color-chip-red-fill: #F3DADA;                     /* the kit's Danger #C34747 (--color-danger) mixed 80% with white. NOT --color-red-pale, the red flag's fill, which the kit writes #FCDADA. */
+  --color-chip-red-edge: var(--color-red-mid);        /* #9C3939: kit, the red flag's edge; Danger mixed 20% with black */
+  --color-chip-red-text: #752B2B;                     /* Danger mixed 40% with black */
+
+  /* Grey: "Inactive". Words 5.65:1. Edge 1.26:1 on the fill, 1.89:1 on Paper: under 3:1. Fill against Paper 1.51:1. */
+  --color-chip-grey-fill: #D3D2D2;                    /* the kit's Brown #221F20 (--color-brown) mixed 80% with white */
+  --color-chip-grey-edge: #BDBCBC;                    /* the same, mixed 70% with white */
+  --color-chip-grey-text: #4E4C4D;                    /* (LJ) the same, mixed 20% with white. The picture's words are #A7A5A6, 1.62:1 on the fill; the owner chose "Inactive, darker words". */
+
+  /* Dark: "Lead". Words 9.07:1 (they were white, 13.34:1). The edge is the fill's own colour, so none is seen. Fill against Paper 13.34:1. */
+  --color-chip-dark-fill: var(--color-green);         /* #123438: kit, Dark green */
+  --color-chip-dark-edge: var(--color-green);         /* #123438: as the fill */
+  --color-chip-dark-text: var(--color-green-soft);    /* #D0D6D7: kit, Green soft */
+
+  /* Orange: "Favorite". Words 13.54:1. Edge 3.43:1 on the fill, 4.23:1 on Paper. Fill against Paper 1.24:1. The star in it keeps the kit's orange, --color-orange #FF6E00: 2.27:1 on this fill, UNDER 3:1 (it was 2.54:1 on the fill of 2026-12-17). */
+  --color-chip-orange-fill: #FFE2CC;                  /* (O) the kit's Vivid orange #FF6E00 (--color-orange) mixed 80% with white: "Same recipe: #FFE2CC" */
+  --color-chip-orange-edge: #CC5800;                  /* (O) the same, mixed 20% with black */
+  --color-chip-orange-text: #331600;                  /* (LJ) the same, mixed 80% with black */
 
   /* Itinerary card: the parts the kit does not draw. */
   --color-tail: var(--color-ink-muted);           /* lead's brief 2026-12-04: the line that joins a proposal to its parent is #928272, the colour that passes for things that are not text. 3.45:1 on Page. Was Sand 40 (1.54:1). No kit value. */
@@ -249,7 +294,7 @@
   --size-control-small: 2rem;                   /* 32: kit, the soft button, the text button, the round icon button, a choice in the segmented control */
   --size-status-pill: var(--size-tag);          /* 24 since 2026-12-17: the status pill is as tall as the tags beside it on a card's top row (it follows --size-tag). NOT the kit's value: the kit draws the status pill 26 tall ("status.pill { height: 26px"); this was 1.625rem, 26. THE LEAD'S JUDGMENT, not the owner's pick (spec 007, row C6; ledger F-81; decision 2026-12-17); the owner can overrule it. Its words stay 12 px. Only Status reads it. */
   --size-tag: 1.5rem;                           /* 24: kit, the tag */
-  --size-count: 1.25rem;                        /* 20: kit, the count badge. No component uses it yet. */
+  --size-count: 1.25rem;                        /* 20: kit, the count badge. Since 2026-12-22 the number on a FilterChip reads it (spec 008); no component used it before. */
   --size-status-dot: 7px;                       /* kit: the status dot */
   --size-status-ring: 3px;                      /* kit: the soft ring around it */
   --size-icon: 1rem;                            /* 16: kit, an icon */

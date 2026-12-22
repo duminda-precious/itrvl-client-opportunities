@@ -1,8 +1,8 @@
-/* The changelog (spec 005): the panel, the days and entries in it, and its
-   folded strip. Tokens only; the one exception is the page's width in the
-   container query near the end, which says why. No rule here restyles a
-   design-system class (ds-). The heading and the count are the page's shared
-   small parts, in ClientPage.css. */
+/* The changelog (spec 005, as spec 008 changed it): the panel, its filter
+   chips, the days and the cards in them, and its folded strip. Tokens only;
+   the one exception is the page's width in the container query near the end,
+   which says why. No rule here restyles a design-system class (ds-). The
+   heading and the count are the page's shared small parts, in ClientPage.css. */
 
 /* The cell that holds the changelog, folded or open. */
 .cp-log {
@@ -13,10 +13,13 @@
 
 /* In the look of the kit's side panel: white, a 1px line, 16 corners, no
    shadow (but see "The open changelog in a narrower window" below). Its
-   heading holds still and everything under it scrolls together. Its padding
-   is 14, as Recent Activity, the Panel component and a card (spec 007, row
-   C8; it was 18). The scrolling area and the content below repeat the
-   value, so the three change together. */
+   heading and its chips hold still and everything under them scrolls
+   together. Its padding is 14, as Recent Activity, the Panel component and a
+   card (spec 007, row C8; it was 18). The scrolling area and the content
+   below repeat the value, so the three change together. The 14 between its
+   parts is also the room the chips' press areas need: they reach 6 above
+   and 6 below the row of chips, and the fold arrow in the heading row
+   reaches 6 down. */
 .cp-changelog {
   display: flex;
   flex-direction: column;
@@ -47,6 +50,18 @@
   margin-inline-start: auto;
 }
 
+/* The filter chips (spec 008, section 6): the design system's row, one line
+   that scrolls sideways (6d) and sets its own gaps and its own fade. Here it
+   keeps its height when the panel is short, so the chips hold still while
+   the history scrolls; and it is told how far it is to the panel's right
+   edge, the panel's own padding, so the row runs out to that edge and a chip
+   that is cut off is cut there. The row keeps inside itself the room its
+   chips' focus rings and press areas need, so nothing of them is cut. */
+.cp-changelog__chips {
+  flex: none;
+  --ds-filter-chips-run-end: var(--space-3-5);
+}
+
 /* The scrolling area reaches to the panel's right edge, so the scroll bar
    stands in the panel's own padding and takes no width from the words. The
    padding on the other sides, taken back by the margin, keeps the focus
@@ -72,37 +87,71 @@
 .cp-changelog__content {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-5);
   max-width: calc(var(--layout-changelog-panel) - 2 * (var(--space-3-5) + var(--border-width)));
 }
 
-.cp-unbroken {
-  white-space: nowrap;
-}
+/* ---- The days and their cards ------------------------------------------- */
 
-/* What happened, and the time at the right on the same line. The words keep
-   their line; a time too long for what is left goes on to a second one. */
-.cp-entry__first {
+.cp-day {
   display: flex;
-  align-items: baseline;
+  flex-direction: column;
   gap: var(--space-2);
 }
 
-.cp-entry__time {
-  flex: 1 1 0;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-caption);
-  line-height: var(--line-height-caption);
-  font-variant-numeric: tabular-nums;
-  text-align: end;
-}
-
-.cp-entry__detail {
+.cp-day__heading {
   margin: 0;
   color: var(--color-text-secondary);
   font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
   line-height: var(--line-height-caption);
-  overflow-wrap: anywhere;
+}
+
+.cp-day__entries {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One entry, a card of its own (spec 008, 1a): Paper, a 1px line, the corner
+   of a card. No line joins one to the next (decision 2026-11-28). Its parts
+   stand one under the other at the card's own edge, the mark included, so a
+   sentence and a row of the confirmed list have the card's whole width. The
+   room between two parts is each part's own, below.
+   Focus is sent to the card when an itinerary was cancelled from it (spec
+   009, 3h): it then shows the kit's focus ring, as any part that holds
+   focus does. It is no stop for the Tab key. */
+.cp-entry {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+/* Something to do (1b): the pale amber fill and the amber edge of the banner
+   above the list. The only tinted card. */
+.cp-entry[data-to-do] {
+  border-color: var(--color-flag-amber-edge);
+  background: var(--color-flag-amber-fill);
+}
+
+.cp-entry:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* The mark, then what happened and the time. */
+.cp-entry__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
 }
 
 .cp-mark {
@@ -128,6 +177,100 @@
   color: var(--color-on-handle-lead);
 }
 
+/* What happened, and the time at the right on the same line, level with the
+   middle of the mark. With large text a title that fills the line wraps
+   inside itself, and the time goes on to a line of its own, still at the
+   right. */
+.cp-entry__first {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-1-5);
+  min-width: 0;
+  padding-block-start: calc((var(--size-tag) - var(--font-size-body) * var(--line-height-body)) / 2);
+}
+
+/* An entry's title, at 500, the weight of every other title on the page
+   (spec 007, row C15; it was 600, which the kit keeps for counts and
+   totals). */
+.cp-entry__what {
+  min-width: 0;
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+/* Made the lead, Made inactive, Made active: quieter (1d). The same card,
+   with its title in the muted text colour. */
+.cp-entry[data-quiet] .cp-entry__what {
+  color: var(--color-text-secondary);
+}
+
+.cp-entry__time {
+  margin-inline-start: auto;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-unbroken {
+  white-space: nowrap;
+}
+
+/* The one sentence (2a): who did what, to which itinerary. The itinerary's
+   name is the heavier part. A long name wraps inside the sentence and is
+   never cut. */
+.cp-entry__says {
+  margin: var(--space-1-5) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.cp-entry__says strong {
+  font-weight: var(--font-weight-medium);
+}
+
+/* What changed (2b): the quiet line. */
+.cp-entry__detail {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  overflow-wrap: anywhere;
+}
+
+/* "Next:" and one short step (2c): small, in the text colour, so it is read
+   after the sentence and before the buttons. The word itself is heavier. */
+.cp-entry__next {
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  overflow-wrap: anywhere;
+}
+
+.cp-entry__next-word {
+  font-weight: var(--font-weight-medium);
+}
+
+/* The buttons (2d). The gap keeps the areas that answer a press apart when
+   the buttons are on two lines. */
+.cp-entry__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-start: var(--space-2-5);
+}
+
+/* "Go to ..." alone: words with no edge and no fill, in a button as tall as
+   the others. The empty room inside that height is the room above the words,
+   and below them it is taken back from the card's own padding, so the card
+   ends as far under its last words as any other. */
+.cp-entry__actions[data-words-only] {
+  margin-block: 0 calc(-1 * var(--space-1-5));
+}
+
 /* A text button's words stand a little in from its edge. The pull sets them
    under the words above, whether the button follows another or is alone. */
 .cp-goto {
@@ -146,94 +289,288 @@
   align-self: flex-start;
 }
 
-/* ---- The days and their entries ------------------------------------------ */
-
-.cp-day {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2-5);
+/* The rows that See Changes opens, under the buttons. */
+.cp-entry__rows {
+  margin-block-start: var(--space-3);
 }
 
-.cp-day__heading {
+/* ---- The confirmed list (spec 008, 4b; spec 009, section 4) ------------- */
+
+/* Confirmed itineraries that belong together: a small white panel in the
+   card, so it reads as one thing on the amber card and on a white one alike.
+   One panel holds one clash, or the itineraries left of a clash that was
+   resolved, or the ones that clash with nothing; never two of these. Its
+   corner is the kit's for a panel inside a card. The rows fill it from edge
+   to edge; what reaches past its corners is cut, and the rows' focus ring is
+   drawn inside them for that reason. */
+.cp-confirmed {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--space-2-5);
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-tile);
+  background: var(--color-surface);
+}
+
+/* What else is confirmed (spec 009, section 4): a section of its own below
+   the card's buttons, so it is not taken for part of the card's clash. It
+   stands further from the buttons than the card's parts stand from each
+   other. "Also confirmed, no clash" is a small muted heading on the card
+   itself, and its itineraries are in a panel of their own under it. */
+.cp-also {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--space-1-5);
+}
+
+.cp-also__part {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--space-2-5);
+}
+
+.cp-also__heading {
   margin: 0;
   color: var(--color-text-secondary);
   font-size: var(--font-size-caption);
-  font-weight: var(--font-weight-medium);
   line-height: var(--line-height-caption);
+  overflow-wrap: anywhere;
 }
 
-.cp-day__entries {
+/* The heading names the panel under it, so the two stand close. */
+.cp-also__part .cp-confirmed {
+  margin-block-start: var(--space-1-5);
+}
+
+/* The line over a clash: the warning icon and "Same dates:" with the days,
+   heavier, in the text colour. */
+.cp-confirmed__heading {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1-5);
+  margin: 0;
+  padding: var(--space-1-5) var(--space-2-5);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  overflow-wrap: anywhere;
+}
+
+.cp-confirmed__group[data-clash] .cp-confirmed__heading {
+  color: var(--color-text);
+}
+
+.cp-confirmed__group[data-clash='open'] .cp-confirmed__heading {
+  font-weight: var(--font-weight-medium);
+}
+
+/* A clash that another entry asks about: it is named here in muted words. */
+.cp-confirmed__group[data-clash='quiet'] .cp-confirmed__heading {
+  color: var(--color-text-secondary);
+}
+
+/* The warning icon stands in a box as tall as one line of the words, so it
+   is level with the first line. In the warning colour while the clash is
+   still to settle; once it is settled, in the quiet colour of an icon. */
+.cp-confirmed__warning {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: calc(var(--font-size-caption) * var(--line-height-caption));
+  color: var(--color-icon);
+}
+
+.cp-confirmed__group[data-clash='open'] .cp-confirmed__warning {
+  color: var(--color-icon-warning);
+}
+
+.cp-confirmed__rows {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.cp-entry {
+/* One itinerary of a panel, under a line of its own: the row that goes to
+   its card and, in a clash that is still to settle, its Cancel Itinerary
+   under the row. The first thing in a panel needs no line above it. */
+.cp-confirmed__item {
+  border-block-start: var(--border-width) solid var(--color-border-inner);
+}
+
+.cp-confirmed__rows:first-child > .cp-confirmed__item:first-child {
+  border-block-start: 0;
+}
+
+/* The row: a button the width of the panel that goes to the itinerary's
+   card. The words, then a small arrow. Never shorter than the least area
+   that answers a press. On hover it tints with the page colour, as a row of
+   the kit does. The rows and the lines over them are set close, 6 above and
+   below their words. */
+.cp-confirmed__row {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-2);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--target-min);
+  margin: 0;
+  padding: var(--space-1-5) var(--space-2-5);
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--duration-standard) var(--easing-standard);
 }
 
-/* What happened is level with the middle of the mark. */
-.cp-entry__body {
+.cp-confirmed__row:hover,
+.cp-confirmed__row:active {
+  background: var(--color-surface-hover);
+}
+
+.cp-confirmed__row:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+.cp-confirmed__words {
+  display: flex;
   flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-0-5);
   min-width: 0;
-  padding-block-start: calc((var(--size-tag) - var(--font-size-body) * var(--line-height-body)) / 2);
 }
 
-/* An entry's title, at 500, the weight of every other title on the page
-   (spec 007, row C15; it was 600, which the kit keeps for counts and
-   totals). */
-.cp-entry__what {
-  flex: none;
-  margin: 0;
-  font-weight: var(--font-weight-medium);
-}
-
-.cp-entry__name {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-/* Made the lead: the old lead quiet, the new one heavier, and the arrow in
-   the icon colour, as the old and the new value under See Changes. The old
-   lead has its own line, so the arrow always starts one. */
-.cp-entry__before {
-  display: block;
-  color: var(--color-text-secondary);
-}
-
-.cp-entry__arrow {
-  color: var(--color-icon);
-}
-
-.cp-entry__now {
-  font-weight: var(--font-weight-medium);
-}
-
-.cp-entry__name + .cp-entry__detail {
-  margin-block-start: var(--space-0-5);
-}
-
-/* The gap keeps the areas that answer a press apart when the buttons are on
-   two lines. */
-.cp-entry__actions {
+/* The name in full: it wraps and is never cut, so two names that begin with
+   the same words can be told apart. "Lead" follows it, on the same line
+   where there is room. Heavier in the clash, and where it is what is left
+   of a clash that was resolved; in "Also confirmed, no clash" at the weight
+   of the words around it, which is what makes that part quieter. */
+.cp-confirmed__name {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3);
-  margin-block-start: var(--space-2);
+  gap: var(--space-1) var(--space-1-5);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-.cp-entry__actions[data-words-only] {
-  margin-block-start: 0;
+.cp-confirmed__group[data-clash] .cp-confirmed__name,
+.cp-confirmed[data-left] .cp-confirmed__name {
+  font-weight: var(--font-weight-medium);
 }
 
-.cp-entry__actions + div {
-  margin-block-start: var(--space-3);
+/* Its own dates, nights and Booking Reference, with a dot between two.
+   Every fact keeps a place of 10 before its words, and the dot stands in
+   that place. The line of facts starts 10 before the row's words, and what
+   lies before the words is kept out of sight: so the dot of the first fact
+   of each line is never seen, and a fact that goes on to a second line
+   leaves no dot at the end of the line above. Nothing of a fact itself is
+   cut: one too long for a line wraps inside itself, and its words start at
+   the same edge on every line. */
+.cp-confirmed__facts {
+  overflow-x: clip;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+.cp-confirmed__fact-line {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline-start: calc(-1 * var(--space-2-5));
+}
+
+.cp-confirmed__fact {
+  position: relative;
+  min-width: 0;
+  padding-inline-start: var(--space-2-5);
+  overflow-wrap: anywhere;
+}
+
+.cp-confirmed__fact::before {
+  position: absolute;
+  inset-inline-start: 0;
+  width: var(--space-2-5);
+  content: attr(data-join);
+  text-align: center;
+}
+
+/* The arrow takes the colour the kit gives an icon. */
+.cp-confirmed__arrow {
+  display: inline-flex;
+  flex: none;
+  color: var(--color-icon);
+}
+
+/* Cancel Itinerary (spec 009, 1a): the kit's outlined button, under the
+   itinerary's facts and starting at the edge of its words, so it is read as
+   that itinerary's own. It is a control beside the row, not in it. The room
+   above and below it is also what keeps the areas that answer a press
+   apart: the button's area reaches a little above and below its edge, and
+   must meet neither the row above nor the row of the next itinerary. */
+.cp-confirmed__cancel {
+  display: flex;
+  padding: var(--space-1-5) var(--space-2-5) var(--space-3);
+}
+
+/* ---- The confirm window (spec 009, section 2) --------------------------- */
+
+/* The body of "Cancel this itinerary?", inside the kit's Dialog, which sets
+   the room between its parts. From the top: which itinerary; what it costs;
+   what happens next. */
+
+/* The itinerary, as on the row that was pressed: its name heavier, then its
+   dates, nights and Booking Reference, muted and smaller. A long name wraps. */
+.cp-cancel__itinerary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.cp-cancel__name {
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.cp-cancel__facts {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+/* The fee: the one line of the window that is a sum, set between two lines
+   as a sum is on a bill, with the amount at the far end and heavier. It is
+   what has to be seen before the red button is pressed. Where the two do not
+   fit on a line the amount goes under its label. "No fee" stands alone. */
+.cp-cancel__fee {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-3);
+  border-block: var(--border-width) solid var(--color-border-inner);
+}
+
+.cp-cancel__amount {
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* What happens to the one that is left, and under it that there is no way
+   back: two short lines that are read together. */
+.cp-cancel__after {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  overflow-wrap: anywhere;
 }
 
 /* ---- The folded strip ---------------------------------------------------- */
@@ -327,7 +664,8 @@
 /* ---- Reduced motion ---------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .cp-logstrip {
+  .cp-logstrip,
+  .cp-confirmed__row {
     transition: none;
   }
 }

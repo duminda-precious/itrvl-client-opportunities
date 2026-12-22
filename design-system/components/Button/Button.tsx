@@ -1,13 +1,17 @@
 import type { MouseEvent, ReactNode } from 'react'
 import './Button.css'
 
-/** Button/Primary, Button/Soft, Button/Outline, Button/Text, Button/Icon or Button/Inline.
+/** Button/Primary, Button/Soft, Button/Outline, Button/Text, Button/Icon, Button/Inline or Button/Destructive.
     Button/Inline (since 2026-12-16; spec 006, Revision 1, row R3) is a button inside a line of
     text: no fill, no edge, the line's own type and colour, underlined. Put it in the sentence;
-    it takes no `icon`. */
-export type ButtonVariant = 'primary' | 'soft' | 'outline' | 'text' | 'icon' | 'inline'
+    it takes no `icon`.
+    Button/Destructive (since 2026-12-23; spec 009, "The confirm window") is a main button in the
+    kit's Danger red, for the last button of a confirm that cannot be taken back. It has one size,
+    so it is always written with `size="medium"`. */
+export type ButtonVariant = 'primary' | 'soft' | 'outline' | 'text' | 'icon' | 'inline' | 'destructive'
 
-/** Only Button/Primary and Button/Text have a second size. Left out, every button has the one size the kit gives it. */
+/** Only Button/Primary and Button/Text have a second size. Left out, every button has the one size the kit gives it.
+    Button/Destructive has the medium size only, and must name it. */
 type ButtonLook =
   | {
       /** Button/Primary or Button/Text: the two variants that can take `size`. */
@@ -18,8 +22,14 @@ type ButtonLook =
       size?: 'medium'
     }
   | {
+      /** Button/Destructive/Medium: a main button in the kit's Danger red with white words, for an action that cannot be taken back. The last button of a confirm window, beside an outlined one that backs out (spec 009; approved by the owner, 2026-12-23). Only there. */
+      variant: 'destructive'
+      /** Always given: 34 px tall, the height, side padding and text size of Button/Primary/Medium and of the outlined button beside it. There is no 44 px red button, so leaving it out is a type error. */
+      size: 'medium'
+    }
+  | {
       /** Button/Soft, Button/Outline, Button/Icon or Button/Inline: one size each, so no `size`. */
-      variant: Exclude<ButtonVariant, 'primary' | 'text'>
+      variant: Exclude<ButtonVariant, 'primary' | 'text' | 'destructive'>
       size?: undefined
     }
 

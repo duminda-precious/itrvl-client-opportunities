@@ -3,6 +3,9 @@
    has the kit's raised shadow and the 16 corners of the kit's floating
    things. Notice/Window is fixed to the bottom left of the window;
    Notice/Column sits at the foot of the column that holds it, centred.
+   Since 2026-12-23 (owner: "Yes, drop them below"; spec 008, row 11e) the
+   buttons go under the words, at the end side, when the two do not fit
+   side by side. See "The words and the buttons" below.
    Tokens only. */
 
 .ds-notice {
@@ -11,6 +14,7 @@
   inset-inline-start: var(--space-7);
   z-index: var(--layer-notice);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
   box-sizing: border-box;
@@ -46,18 +50,53 @@
   max-width: 100%;
 }
 
+/* ---- The words and the buttons ---------------------------------------- */
+
+/* Side by side while they fit; the buttons under the words when they do
+   not (owner, 2026-12-23; spec 008, row 11e). "Fit" is: the longest word of
+   the message, the space between, and the buttons, in the room the notice
+   has. Until then the words wrap beside the buttons, as they always did.
+
+   How: the notice may put its two parts on two lines (flex-wrap, above).
+   The message asks for no more room than its longest word (the basis,
+   min-content) and then takes all the room that is left, so it does not
+   send the buttons down while its words can still wrap. A message that
+   fits on one line is as wide as its words and a short notice is as wide
+   as it was: the notice's own width is still its words and its buttons.
+
+   When even the longest word is wider than the notice, the message is the
+   notice's width and that word breaks inside it (overflow-wrap), so no
+   word leaves the notice and none is cut off. The words used to lie on the
+   buttons instead.
+
+   Under the words, the buttons are --space-3 below them: the same step
+   that keeps them apart side by side. */
 .ds-notice__message {
+  flex: 1 1 min-content;
   min-width: 0;
+  overflow-wrap: break-word;
 }
 
 /* The action and the close button, kept together at the end. The space
    between them is wider than the close button's press area reaches, so a
-   press on one button never lands on the other. */
+   press on one button never lands on the other. The two stay side by side
+   when they go under the words, so that still holds.
+   The margin puts them at the end side when they are on a line of their
+   own. Beside the words it does nothing: the message has taken the room.
+   Only when the two buttons together are wider than the notice (large
+   text in a narrow place) does the close button go under the action, both
+   at the end side. They are then --space-3 apart: each button's press area
+   reaches (--target-min less its height) / 2 beyond it, 6 and 6, so the
+   two areas meet and do not overlap. Beside the words the two never part:
+   they are on the words' line only when all three fit. */
 .ds-notice__controls {
   display: inline-flex;
-  flex: none;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  justify-content: flex-end;
+  gap: var(--space-3) var(--space-2);
+  margin-inline-start: auto;
 }
 
 .ds-notice__message strong,

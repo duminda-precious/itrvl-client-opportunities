@@ -400,7 +400,8 @@
 }
 
 /* The box round the notice only listens for the pointer and focus. It draws
-   nothing, so the notice is placed against the middle column's frame. */
+   nothing, so the notice is placed against the middle column's frame.
+   (But see "The notice beside the open changelog" near the end.) */
 .cp-notice {
   display: contents;
 }
@@ -558,6 +559,18 @@
   font-weight: var(--font-weight-medium);
 }
 
+/* The double booking at the end of the line (spec 009, section 6): a
+   Button/Inline in a span of that weight, as the lead's name is. The area
+   that answers a press is as tall as the lead's (--target-min), but it
+   reaches down only, where the lead's reaches evenly up and down. When the
+   line wraps, the lead's name can stand on the line above this part, and an
+   area that reached up would lie over the lower half of that name. This
+   part is the last thing in the banner, so under it there is only the
+   banner's own room and the gap before the first card. */
+.cp-summary .cp-summary__conflict::after {
+  inset-block: 0 min(0px, calc(100% - var(--target-min)));
+}
+
 /* ---- While a card is dragged -------------------------------------------- */
 
 /* The bar that follows the pointer while a card is dragged: the card's
@@ -616,6 +629,53 @@
 @container cp-page (width < 87rem) {
   .cp-columns--log-open {
     grid-template-columns: var(--cp-side) minmax(0, 1fr) var(--size-tile);
+  }
+
+  /* The notice beside the open changelog (spec 008, 11e). The open panel
+     lies over the right side of the middle column here, and the notice,
+     centred in the whole column, would lie over the panel's buttons. So the
+     box round the notice becomes the notice's frame, and the frame always
+     ends where the panel begins: the panel reaches left of its own column by
+     its width less that column's and the gap between the columns
+     (--cp-covered).
+
+     Where the frame begins depends on how much of the column the panel
+     leaves. While it leaves at least as much as it covers, the frame is that
+     part alone, and the notice stands in it as it stands in the whole
+     column: centred, with its own margin (28) between it and the panel, and
+     its words wrap when the part is narrow.
+
+     With larger text, or in a narrow window, the panel covers more of the
+     column than it leaves: the columns grow with the text and the window
+     does not, until nothing of the column is left. That part cannot hold a
+     notice. The frame then reaches left over the gap and the side menu to
+     the window's edge (--cp-reach), so the notice has all the room there is
+     to the left of the panel and never lies on it. Its own margin keeps it
+     28 from the window's edge, where Notice/Window stands.
+
+     The frame begins at one place or the other, never between. The second
+     figure below is how much more the panel leaves than it covers, times a
+     large number, so it is far below nothing or far above it, and the two
+     ends hold it: all the way left, or not at all. The number is a switch,
+     not a size.
+
+     The frame has no height and stands on the column's foot, so the notice
+     is as far from the foot as before and the frame covers no card and no
+     row of the side menu. With the panel folded, and in a wider window, none
+     of this applies. */
+  .cp-columns--log-open .cp-notice {
+    --cp-covered: calc(var(--layout-changelog-panel) - var(--size-tile) - var(--space-12));
+    --cp-reach: calc(var(--space-12) + var(--cp-side) + var(--space-6));
+
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: clamp(
+      calc(-1 * var(--cp-reach)),
+      calc((100% - 2 * var(--cp-covered)) * 9999),
+      0px
+    );
+    inset-inline-end: var(--cp-covered);
+    display: block;
   }
 }
 

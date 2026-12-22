@@ -13,6 +13,20 @@
 // "States and edge cases" section, of project/specs/004-client-page-round-4.md.
 // "Spec 006" marks words taken word for word from project/specs/006-linked-proposals.md
 // (linked proposals, Version A): its "Copy" section, or the section named.
+// "Spec 008" marks words taken word for word from sections 3 to 6 of
+// project/specs/008-changelog-cards-and-filters.md.
+// "Spec 009" marks words taken word for word from
+// project/specs/009-cancel-from-the-changelog.md.
+
+/** A sentence of the changelog, in its parts: plain words, and the itinerary
+    names that are set heavier in it (spec 008, 2a). */
+export type Sentence = (string | { name: string })[]
+
+const heavier = (name: string) => ({ name })
+
+/** Names joined in plain English: "A", "A and B", "A, B and C". */
+const listed = (names: string[]) =>
+  names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
 
 export const words = {
   // ---- Shared. As now. ------------------------------------------------
@@ -83,10 +97,24 @@ export const words = {
   // ---- The line above the list. Spec 006, section 6. ---------------------
   // "Client sees first [favorite] · Lead [lead] · [N] open proposals". The
   // word before the lead's name is `tagLead`; the count is `openProposals`.
+  // Since spec 009, section 6, a double booking that waits to be settled is
+  // named at the end: "· 2 confirmed for the same dates".
   seesFirst: 'Client sees first',
   /** The space before the dot does not break (U+00A0), so a line never
       starts with the dot. It looks and reads as a plain space. */
   summaryJoin: '\u00A0· ',
+  /** Spec 009, section 6: the last part of the line while a double booking
+      waits to be settled. With one, its words are the title of that card in
+      the changelog, `logSameDates`: "2 confirmed for the same dates". With
+      two or more separate ones (6d) it counts them: "2 date conflicts". */
+  dateConflicts: (count: number) => `${count} date conflicts`,
+  // PROVISIONAL: the next one is heard by a screen reader only and is in no
+  // spec. Spec 009, 6b says what a press does and gives no words for it.
+  // Waiting for the copy review.
+  /** That part's name for a screen reader: the words that are seen first, so
+      a person who speaks to their computer can say what they read, then what
+      a press does: "2 confirmed for the same dates, show in the changelog". */
+  conflictInChangelog: (seen: string) => `${seen}, show in the changelog`,
 
   // ---- A card. Spec 002. -------------------------------------------------
   tagLead: 'Lead',
@@ -128,8 +156,10 @@ export const words = {
   editItinerary: (itinerary: string) => `Edit ${itinerary}`,
   /** The word after a faded card's name. Not on a cancelled card: its status says so. (Row 2a.) */
   inactive: 'Inactive',
-  /** A card's three-dot menu, in Title Case as the client's labels are. (Row 4.) */
-  menuMakeLead: 'Make This the Lead',
+  /** A card's three-dot menu, in Title Case as the client's labels are. (Row 4.)
+      Spec 008, section 5: the first is in a card's menu and in the changelog.
+      It was "Make This the Lead"; only the label changed. */
+  menuMakeLead: 'Promote to Lead',
   /** Spec 006, section 8. */
   menuMarkConfirmed: 'Mark as Confirmed',
   menuMoveTop: 'Move to Top (Favorite)',
@@ -241,32 +271,24 @@ export const words = {
   /** As now: the names of the two controls that open the changelog panel and fold it away. */
   showChangelog: (count: number) => `Show changelog (${count})`,
   hideChangelog: 'Hide changelog',
-  // Everything below is word for word from spec 005, "Copy".
-  /** On the folded strip: "1 to do", "2 to do". */
+  // Word for word from spec 005, "Copy".
+  /** On the folded strip: "1 to do", "2 to do". Also what a screen reader
+      hears for the number on the To Do chip. */
   toDoCount: (count: number) => `${count} to do`,
   /** The strip's name for a screen reader: "Show changelog (7), 1 to do". */
   showChangelogToDo: (count: number, toDo: number) => `Show changelog (${count}), ${toDo} to do`,
   today: 'Today',
   yesterday: 'Yesterday',
-  /** What happened. */
-  logItineraryCreated: 'Itinerary created',
-  logProposalCreated: 'Proposal created',
-  logConfirmed: 'Client confirmed',
-  logMadeLead: 'Made the lead',
-  logMadeInactive: 'Made inactive',
-  logMadeActive: 'Made active',
-  logFrom: (name: string) => `Made from ${name}`,
-  /** In a "Client confirmed" entry with something to do. Since spec 006 (row
-      3d) it no longer says the card will move: it stays where it is. */
-  toDoAsk: (lead: string) => `The lead is ${lead}. Make this one the lead instead?`,
-  /** The panel's buttons. Make This the Lead is `menuMakeLead`, as in a card's menu. */
+  /** The panel's buttons. Promote to Lead is `menuMakeLead`, as in a card's
+      menu; in the panel it is on a card with no clash only (spec 009, 1c). */
   goToItinerary: 'Go to Itinerary',
   goToProposal: 'Go to Proposal',
   seeChanges: 'See Changes',
   hideChanges: 'Hide Changes',
   /** A button's name for a screen reader also says which itinerary: "Go to Itinerary: Japan for Christmas". */
   buttonFor: (button: string, itinerary: string) => `${button}: ${itinerary}`,
-  /** The plain-words line: what a proposal changes from the itinerary it was made from. */
+  /** The plain-words line: what a proposal changes from the itinerary it was
+      made from, or an edit from the itinerary as it was. */
   nightsLonger: (count: number) => `${count} ${count === 1 ? 'night' : 'nights'} longer`,
   nightsShorter: (count: number) => `${count} ${count === 1 ? 'night' : 'nights'} shorter`,
   newDates: 'New dates',
@@ -277,6 +299,150 @@ export const words = {
   priceLess: (amount: string) => `${amount} less`,
   /** Between two facts on one line. */
   logJoin: ' · ',
+
+  // ---- The changelog as cards. Spec 008. ---------------------------------
+  /** What happened: an entry's title (section 3). The first six are spec 005's. */
+  logItineraryCreated: 'Itinerary created',
+  logItineraryEdited: 'Itinerary edited',
+  logProposalCreated: 'Proposal created',
+  logConfirmed: 'Client confirmed',
+  logMarkedConfirmed: 'Marked as confirmed',
+  logPayment: 'Client made payment',
+  logMadeLead: 'Made the lead',
+  logMadeInactive: 'Made inactive',
+  logMadeActive: 'Made active',
+  /** The title of a double booking that is still to settle (section 4):
+      "2 confirmed for the same dates". */
+  logSameDates: (count: number) => `${count} confirmed for the same dates`,
+  /** Spec 009. The title of that card once cancelling left no clash on it
+      (3e), and of the new entry a cancelling writes (3f). */
+  logResolved: 'Conflict resolved',
+  logCancelled: 'Itinerary cancelled',
+
+  /** Who did it, when the event names nobody: the person using the prototype. */
+  you: 'You',
+  /** Where the client's first name is not known (spec 008, "Copy"). The
+      second form starts a sentence. */
+  theClient: 'the client',
+  theClientFirst: 'The client',
+
+  /** The one sentence of an entry (sections 3 and 4). `who` is "You" or a
+      colleague's name; `client` is the client's first name. */
+  saysCreated: (who: string, name: string): Sentence => [`${who} created `, heavier(name), '.'],
+  saysEdited: (who: string, name: string): Sentence => [`${who} made some changes to `, heavier(name), '.'],
+  saysProposal: (who: string, name: string, original: string): Sentence => [
+    `${who} made `,
+    heavier(name),
+    ' as a proposal from ',
+    heavier(original),
+    '.',
+  ],
+  saysPaid: (client: string, amount: string, name: string): Sentence => [
+    `${client} paid ${amount} for `,
+    heavier(name),
+    '.',
+  ],
+  saysMadeLead: (who: string, name: string): Sentence => [`${who} made `, heavier(name), ' the lead.'],
+  /** After it, when the lead before is known. */
+  saysLeadBefore: (before: string): Sentence => [' The lead before was ', heavier(before), '.'],
+  saysMadeInactive: (who: string, name: string): Sentence => [`${who} made `, heavier(name), ' inactive.'],
+  saysMadeActive: (who: string, name: string): Sentence => [`${who} made `, heavier(name), ' active again.'],
+  /** "Claire said yes to [name]." and, when the designer marked it, "You
+      marked [name] as confirmed for Claire." (11a). In a double booking one
+      short sentence follows it: one of those below. */
+  saysConfirmed: (client: string, name: string): Sentence => [`${client} said yes to `, heavier(name), '.'],
+  saysMarkedConfirmed: (who: string, name: string, client: string): Sentence => [
+    `${who} marked `,
+    heavier(name),
+    ` as confirmed for ${client}.`,
+  ],
+  /** A double booking (4b) whose itinerary is not the lead: two in it, then
+      three or more (11b). `others` is how many besides this one. */
+  thenStillConfirmed: (other: string): Sentence => [' ', heavier(other), ' is still confirmed too.'],
+  thenOthersStillConfirmed: (others: number) => ` ${others} others are still confirmed too.`,
+  /** The same, whose itinerary is the lead. The card is otherwise the same
+      whichever is the lead: the sentence and the "Lead" tag say which
+      (spec 009, 1c). */
+  thenLeadButConfirmed: (other: string): Sentence => [" It's the lead, but ", heavier(other), ' is still confirmed.'],
+  thenLeadButOthersConfirmed: (others: number) => ` It's the lead, but ${others} others are still confirmed.`,
+  /** Settled with Keep Both, or Keep All 3. `count` is every one in the clash. */
+  thenKeptBoth: ' You kept both on purpose.',
+  thenKeptAll: (count: number) => ` You kept all ${count} on purpose.`,
+  /** Spec 009, 3e and 3f: "You cancelled [name]." It is the sentence of the
+      entry "Itinerary cancelled", and the first of the card "Conflict
+      resolved", where "[other] is the lead." follows it while the lead is
+      one of the itineraries left on that card. */
+  saysCancelled: (who: string, name: string): Sentence => [`${who} cancelled `, heavier(name), '.'],
+  thenIsLead: (other: string): Sentence => [' ', heavier(other), ' is the lead.'],
+
+  /** The quiet line of a payment (section 3). */
+  leftToPay: (amount: string) => `${amount} left to pay`,
+  paidInFull: 'Paid in full',
+
+  /** "Next:" and the one short step after it (sections 2c, 3 and 4). */
+  next: 'Next:',
+  nextShare: (client: string) => `Share it with ${client} when it's ready.`,
+  nextSayWhatChanged: (client: string) => `Let ${client} know what changed.`,
+  nextSendProposal: (client: string) => `Send it to ${client} for a yes.`,
+  nextPromote: "Make it the lead if this is the one you're going with.",
+  /** Spec 009, 1b and 1d: a double booking, with two in the clash, then with
+      three or more. `count` is every one in it. */
+  nextCancelOne: "Cancel the one you don't need, or keep both if that's the plan.",
+  nextCancelOnes: (count: number) => `Cancel the ones you don't need, or keep all ${count} if that's the plan.`,
+
+  /** The confirmed list (section 4b). The days are the ones that overlap. */
+  sameDates: (days: string) => `Same dates: ${days}`,
+  sameDatesKept: (days: string) => `Same dates: ${days}, kept on purpose`,
+  alsoConfirmed: 'Also confirmed, no clash',
+  /** The outlined button of a double booking, and its notice (4d); and the
+      two with three or more in the clash (11b): "Keep All 3". */
+  keepBoth: 'Keep Both',
+  bothStayConfirmed: 'Both stay confirmed.',
+  keepAll: (count: number) => `Keep All ${count}`,
+  allStayConfirmed: (count: number) => `All ${count} stay confirmed.`,
+
+  // ---- Cancelling from the changelog. Spec 009. ---------------------------
+  /** The outlined button under each itinerary of a clash (1a), and the red
+      button of the window that asks first (section 2). */
+  cancelItinerary: 'Cancel Itinerary',
+  /** The window (section 2): its title, the fee line, what happens to the
+      one that is left, and its outlined button. The other itinerary's name
+      stands before `staysLead` or `becomesLead`, set heavier. */
+  cancelTitle: 'Cancel this itinerary?',
+  cancellationFee: 'Cancellation fee',
+  noFee: 'No fee',
+  staysLead: ' stays confirmed and stays the lead.',
+  becomesLead: ' stays confirmed and becomes the lead.',
+  cantBringBack: "A cancelled booking can't be brought back.",
+  goBack: 'Go Back',
+  /** The quiet line of the entry "Itinerary cancelled" (3f): "Cancellation
+      fee $1,250.00"; with no fee it is `noFee`. */
+  feeLine: (amount: string) => `Cancellation fee ${amount}`,
+  /** The notice (3g), after the itinerary's name: "[name] is cancelled." */
+  isCancelled: ' is cancelled.',
+
+  /** What a screen reader hears after the name of a card in conflict, the
+      one with the yellow edge (section 10f): "Confirmed for the same dates
+      as Japan for Christmas"; with more than one, "as A and B", "as A, B
+      and C". Not seen on screen. */
+  conflictWith: (names: string[]) => `Confirmed for the same dates as ${listed(names)}`,
+
+  /** The filter chips (section 6a), in their order. */
+  filterAll: 'All',
+  filterToDo: 'To Do',
+  filterCreated: 'Created',
+  filterEdited: 'Edited',
+  filterProposals: 'Proposals',
+  filterConfirmed: 'Confirmed',
+  filterPayments: 'Payments',
+  filterOther: 'Other',
+  // PROVISIONAL: the next two are heard by a screen reader only and are in
+  // no spec. Spec 008 asks that it "is told which chip is on and how many
+  // entries show" and gives no words for it. Waiting for the copy review.
+  /** The name of the row of chips: the design system's own example for it. */
+  filterLabel: 'Show in the changelog',
+  /** Said when the chip that is on changes: "Showing 2 of 9 entries". */
+  filterShowing: (shown: number, all: number) => `Showing ${shown} of ${all} ${all === 1 ? 'entry' : 'entries'}`,
 } as const
 
 /** Every control that is a placeholder: the prototype stops at the press and

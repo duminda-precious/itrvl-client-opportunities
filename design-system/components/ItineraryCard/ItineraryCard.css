@@ -55,6 +55,29 @@
    border"; asked, "1 px"; ledger F-75; spec 006, Revision 2, row R8): a
    card passed `favorite` has its edge in the kit's orange. See "The
    favorite" under the card's own rule, and under "Faded". No new token.
+   Since 2026-12-23 (owner, "add a border around those itinerary items ...
+   Only when there's a conflict. Probably a yellow border"; ledger F-89;
+   spec 008, section 10): a card passed `conflict` has a 2 px edge in the
+   kit's amber. See "In conflict" under the card's own rule, and under
+   "Faded". By adding only; no new token.
+   Later that day (owner, "a slight yellow tint for the conflicting cards
+   ... almost white"; ledger F-92; spec 008, row 10g): the same card is
+   filled with a very light yellow in place of white. One new token,
+   --color-surface-conflict, made from two kit colours; the value is the
+   lead's judgment. See the rule after "In conflict".
+   Later still that day (owner, on seeing the built card: "Can you make the
+   background color lighter?"; ledger F-93) the token's value was made
+   lighter, in tokens.css. No rule here changed; only the figures in these
+   notes.
+   Also on 2026-12-23 (owner, with a picture of six chips: "Can we update
+   the chips component to this color and this design?", then "Chips keep
+   full colour" and "Inactive, darker words"; ledger F-94; spec 010): on a
+   faded card the status in its pill and the tags are no longer faded, and
+   the card's own "Inactive" tag is the new Tag/Grey. Under "Faded", the
+   rule that mutes the words no longer names them, and the rule that gave
+   "Lead" a white pill was removed; nothing was added here. The
+   chips' new colours are Status's and Tag's own (21 new names in
+   tokens.css, --color-chip-*); this file reads none of them.
    Tokens only. */
 
 /* ---- The list that holds the cards ----------------------------------- */
@@ -142,6 +165,66 @@
 .ds-itinerary-card--favorite:hover,
 .ds-itinerary-card--favorite:focus-within {
   border-color: var(--color-orange);
+}
+
+/* In conflict (`conflict`; since 2026-12-23, ledger F-89; spec 008, section
+   10): the itinerary is confirmed for the same dates as another confirmed
+   one. The edge is the kit's amber, --color-flag-amber-edge, as the
+   changelog's card for the same thing, and --border-width-strong, 2, wide,
+   on any variant.
+   How it is 2 wide and still moves nothing: the card's own 1 line takes the
+   amber, and a second line of 1 is drawn round the outside of it. That
+   second line is a box-shadow with no blur and no offset: a line, not a
+   shadow (the Tag draws its edge the same way), and it takes no room. So
+   the card is no larger, nothing in it or beside it moves, and the strip
+   and the picture sit inside the edge exactly as they did. The outer line
+   lies over 1 of the gap round the card.
+   It stays amber under the pointer and with the focus inside the card, as
+   the favorite's edge stays orange. These rules come after the favorite's,
+   so on a favorite in conflict the amber takes the orange's place (10c).
+   Amber on the page colour around the card is 2.32 : 1 and on the card
+   inside it 2.44 : 1 (the tint below; 2.50 on white, before the tint),
+   under the 3 : 1 a mark needs. The edge is not the only
+   sign: the page's words for it are read out after the card's name (see
+   ItineraryCard.tsx), and it is twice as wide as any other edge.
+   Not changed: the copy that follows the pointer while dragging (the rule
+   under "While dragging") still takes the hover green and the raised
+   shadow, in conflict or not, as it does for the favorite. */
+.ds-itinerary-card--conflict,
+.ds-itinerary-card--conflict:hover,
+.ds-itinerary-card--conflict:focus-within {
+  border-color: var(--color-flag-amber-edge);
+  box-shadow: 0 0 0 calc(var(--border-width-strong) - var(--border-width)) var(--color-flag-amber-edge);
+}
+
+/* The same card is filled with a very light yellow, almost white, in place
+   of white (owner, 2026-12-23, ledger F-92; spec 008, row 10g):
+   --color-surface-conflict, three parts Paper to one part the kit's amber
+   flag fill, #FFFCF6. It was half and half, #FFF9EC, until the owner asked
+   the same day for it lighter (ledger F-93). The share is the lead's
+   figure.
+   Only the name of the card's fill changes, so the tint goes wherever that
+   fill goes: at rest, under the pointer and with the focus inside (the fill
+   never depended on them), on every variant, on the copy that follows the
+   pointer while dragging, and on a faded card, where the rule under "Faded"
+   mixes this fill with the page colour as it mixes the white one (it paints
+   as #FDFAF5). The class is named twice so that this wins over the older
+   Inactive variant's own fill, which is written further down.
+   What keeps its own colour: the strip and its grip, the picture, the two
+   page-colour panels (--ds-itinerary-card-panel is not touched), the status
+   pill, the tags, and a proposal's button at an original's foot, which
+   stays white.
+   Measured on the tint (on white in brackets): text 19.76 : 1 (20.24);
+   muted text 5.20 (5.32); an icon, #928272, 3.62 (3.71); the warning icon
+   3.24 (3.32); dark green 13.02 (13.34); the amber edge's inner line 2.44
+   (2.50), still under the 3 : 1 a mark needs; its outer line lies on the
+   page colour, 2.32 as before. The tint against the page colour round the
+   card is 1.05 : 1 and against a white card 1.02 : 1: beside a white card
+   it is a faint difference, and the amber edge is what marks the card. The
+   page-colour panels inside it are 1.05 : 1 against the tint, where they
+   are 1.08 : 1 against white. */
+.ds-itinerary-card.ds-itinerary-card--conflict {
+  --ds-itinerary-card-fill: var(--color-surface-conflict);
 }
 
 /* ---- The handle strip, on the left, the full height of the card ------- */
@@ -318,8 +401,10 @@
 
 /* PROVISIONAL (spec 004, row 1b; open item O-99). The chip on the top right
    corner of the picture: the page passes a Tag/Outline holding the Booking
-   Reference. Its look waits for the client's screenshot of the builder's
-   card; only its place is settled here. It sits 6 in from the top and from
+   Reference. Since 2026-12-23 that tag is the Sand chip (owner: "All
+   sand"; spec 010); until then it was white. The client's screenshot of
+   the builder's card has still not come (O-99); only the chip's place is
+   settled here. It sits 6 in from the top and from
    the right, the room the kit keeps between lines inside a card, and is
    never wider than the picture less that room on both sides; the thumbnail
    clips what is left of a longer one. On a thumbnail made smaller by a
@@ -505,8 +590,8 @@
    are not seen. The comma after the stay follows the icon and keeps the
    text colour.
    On a faded card every name is already in the muted colour, so there the
-   icon alone marks the stay; it keeps its amber, as a status dot keeps its
-   tone (3.22 : 1 on the faded fill). */
+   icon alone marks the stay; it keeps its amber, as the status keeps its
+   own colour there (3.22 : 1 on the faded fill). */
 .ds-itinerary-card__stay--not-confirmed .ds-itinerary-card__stay-name {
   color: var(--color-text-secondary);
 }
@@ -767,9 +852,15 @@
      fainter;
    - every word is in the muted text colour, #76695C, and no value is heavier
      than regular;
-   - the strip and the grip and the tags take their quiet colours;
-   - the status dot keeps its own tone (red, green, amber) and loses only its
-     soft ring (spec 002, UX round 1 of 2026-12-08, row 5);
+   - the strip and the grip take their quiet colours;
+   - the chips are not faded (since 2026-12-23; owner: "Chips keep full
+     colour"; spec 010, section 4): the status in its pill and the tags,
+     "Lead" among them, keep their fill, their edge and their words. Until
+     then their words turned muted and "Lead" turned white. The region, a
+     Tag/Label, is not a chip: it is in the muted colour on every card;
+   - a Status with no pill, if a page puts one on a card, is faded as
+     before: its word muted, its dot in its own tone (red, green, amber)
+     without its soft ring (spec 002, UX round 1 of 2026-12-08, row 5);
    - the actions (the eye, Edit Itinerary and More) are untouched, at full
      strength, and so is an open menu.
    Nothing here stops a press: every control on a faded card can still be
@@ -793,16 +884,39 @@
   border-color: color-mix(in srgb, var(--color-orange) calc(var(--opacity-inactive) * 100%), transparent);
 }
 
+/* A faded card in conflict (since 2026-12-23, ledger F-89; spec 008, 10e):
+   both lines of its amber edge are faded the way the favorite's orange edge
+   above is, by the same figure, at rest, under the pointer and with the
+   focus inside it. Its fill is the faded tint, #FDFAF5, from the rule above
+   (ledger F-92 and F-93; spec 008, row 10g). As painted: the inner line, on
+   that fill, #E5C070; the outer line, on the page colour, #E3BE70. The inner
+   line is 1.67 : 1 against the faded tint inside it; the outer line is
+   1.64 : 1 against the page colour outside it. After the favorite's rule,
+   so the amber wins here too. */
+.ds-itinerary-card--conflict.ds-itinerary-card--faded,
+.ds-itinerary-card--conflict.ds-itinerary-card--faded:hover,
+.ds-itinerary-card--conflict.ds-itinerary-card--faded:focus-within {
+  border-color: color-mix(in srgb, var(--color-flag-amber-edge) calc(var(--opacity-inactive) * 100%), transparent);
+  box-shadow: 0 0 0 calc(var(--border-width-strong) - var(--border-width))
+    color-mix(in srgb, var(--color-flag-amber-edge) calc(var(--opacity-inactive) * 100%), transparent);
+}
+
 /* Every word in the muted text colour. Each of these sets its own colour,
-   so each is named. */
+   so each is named.
+   Not the chips, since 2026-12-23 (owner: "Chips keep full colour"; spec
+   010, section 4): a Status in its pill and a Tag are no longer named here,
+   so each keeps its own words. Measured, the muted colour would be 4.39 : 1
+   on the green chip, 4.02 on the red, 3.53 on the grey, 4.31 on the orange
+   and 2.51 on the dark one, each under the 4.5 : 1 small text needs.
+   A Status with no pill is still named: it is not a chip. Tag/Label needs
+   no naming: its own colour is the muted one on every card. */
 .ds-itinerary-card--faded .ds-itinerary-card__name,
 .ds-itinerary-card--faded .ds-itinerary-card__changes,
 .ds-itinerary-card--faded .ds-change-list,
 .ds-itinerary-card--faded .ds-change-list__rows,
 .ds-itinerary-card--faded .ds-facts,
-.ds-itinerary-card--faded .ds-status,
-.ds-itinerary-card--faded .ds-flag,
-.ds-itinerary-card--faded .ds-tag {
+.ds-itinerary-card--faded .ds-status:not(.ds-status--pill),
+.ds-itinerary-card--faded .ds-flag {
   color: var(--color-text-secondary);
 }
 
@@ -819,17 +933,16 @@
   font-weight: var(--font-weight-regular);
 }
 
-/* Tag/Solid ("Lead") takes the quiet look of Tag/Outline: the white pill
-   with its thin edge, the word in the muted colour. */
-.ds-itinerary-card--faded .ds-tag.ds-tag--solid {
-  background: var(--color-tag-fill);
-  box-shadow: inset 0 0 0 var(--border-width) var(--color-tag-edge);
-}
+/* (Until 2026-12-23 a rule here gave Tag/Solid, "Lead", a white pill with a
+   thin edge on a faded card. It is gone: "Lead" keeps its dark green there,
+   as every chip keeps its colours; spec 010, section 4.) */
 
-/* The status dot keeps the colour of its own tone, so a cancelled card still
-   reads as cancelled when it is faded (spec 002, UX round 1 of 2026-12-08,
-   row 5; until then it turned to the neutral sand). It still has no ring: the
-   row names the dot's colour only. The word still says which status it is. */
+/* The dot of a Status with no pill keeps the colour of its own tone (spec
+   002, UX round 1 of 2026-12-08, row 5; until then it turned to the neutral
+   sand). It still has no ring: the row names the dot's colour only. The word
+   still says which status it is. Since 2026-12-23 a Status in its pill has
+   no dot, so this is for Status/Plain alone; the page puts none on a card
+   today. */
 .ds-itinerary-card--faded .ds-status .ds-status__dot {
   box-shadow: none;
 }
@@ -871,9 +984,10 @@
 /* A picture is not a word: it fades by opacity, and so does the older tile.
    Only the picture: nothing else on the card is see-through. Since
    2026-12-10 the opacity is on the picture's own box, not on the whole
-   thumbnail, so the chip on the picture (`photoChip`) is not see-through:
-   it is a Tag, and fades by colour with every other Tag on the card (its
-   word in the muted text colour, 5.32:1 on its white pill). */
+   thumbnail, so the chip on the picture (`photoChip`) is not see-through.
+   Since 2026-12-23 it is not faded at all: it is a Tag, the Sand chip, and
+   keeps its full colours as every chip on a faded card does (its words
+   17.23 : 1 on its fill). */
 .ds-itinerary-card--faded .ds-itinerary-card__picture,
 .ds-itinerary-card--faded .ds-itinerary-card__tile {
   opacity: var(--opacity-inactive);

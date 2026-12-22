@@ -1,0 +1,220 @@
+/* FilterChip: one chip in a row of filters, and the row that holds them
+   (spec 008, section 6; added 2026-12-22).
+
+   FilterChip/Off: the kit's chip colours: a white pill with a Sand 40 edge
+   and the text colour ("Chip: white pill with a sand border").
+   FilterChip/On: dark green with white words, as the current choice of the
+   SegmentedControl, whose height, type and letter spacing the chip has in
+   both looks.
+
+   The chip is drawn 32 tall and answers a press over --target-min, 44: its
+   press area reaches 6 above and below it. A chip is never drawn narrower
+   than 44, so its press area never reaches sideways into a neighbour.
+
+   The row is ONE LINE THAT SCROLLS SIDEWAYS (owner, 2026-12-22, ledger F-88;
+   spec 008, 6d). It draws no scroll bar. A chip that is cut off by an end of
+   the row fades out there, which is how the row says there is more.
+   FilterChip.tsx measures the chips and tells this file how much to fade.
+
+   No shadow: a chip sits on the page. Tokens only. */
+
+.ds-filter-chips {
+  /* Between two chips: the kit's "6 to 8, flags in a row". */
+  --ds-filter-chips-gap: var(--space-1-5);
+  /* The longest fade: 24. THE KEEPER'S PICK, not the owner's. README.md has
+     the other steps, 16 and 32. */
+  --ds-filter-chips-fade: var(--space-6);
+
+  /* A box that scrolls cuts off whatever reaches outside it. Two things
+     reach outside a chip: its press area, 6 above and below, and its focus
+     ring, 4 on every side. So the box keeps that room inside itself, as
+     padding, and takes it back outside, as margin: the chips stand exactly
+     where they would without it, and the row takes 32 of height. */
+  --ds-filter-chips-reach: calc((var(--target-min) - var(--size-control-small)) / 2);
+  --ds-filter-chips-ring: calc(var(--focus-width) + var(--focus-offset));
+
+  /* How far the box runs out past its place at each end. A page that wants
+     the row to reach the edge of its container sets, on the row or on
+     anything round it, --ds-filter-chips-run-start or --ds-filter-chips-run-end
+     to the distance to that edge. Never less than the ring's 4. The first
+     chip stays where it was: only the box grows. */
+  --ds-filter-chips-room-start: max(var(--ds-filter-chips-ring), var(--ds-filter-chips-run-start, 0px));
+  --ds-filter-chips-room-end: max(var(--ds-filter-chips-ring), var(--ds-filter-chips-run-end, 0px));
+
+  /* The fade at each end, from two measures FilterChip.tsx writes on the row
+     as it moves: how much of the chip that is cut off there is in view
+     (seen), and a number that is 1 when a chip is cut off there and 0 when
+     none is (ease). With neither, as on a row that fits, the fade is 0. */
+  --ds-filter-chips-fade-start: calc(
+    min(var(--ds-filter-chips-fade), var(--ds-filter-chips-seen-start, 0px)) * var(--ds-filter-chips-ease-start, 0)
+  );
+  --ds-filter-chips-fade-end: calc(
+    min(var(--ds-filter-chips-fade), var(--ds-filter-chips-seen-end, 0px)) * var(--ds-filter-chips-ease-end, 0)
+  );
+
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--ds-filter-chips-gap);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: calc(100% + var(--ds-filter-chips-room-start) + var(--ds-filter-chips-room-end));
+  margin-block: calc(-1 * var(--ds-filter-chips-reach));
+  margin-inline: calc(-1 * var(--ds-filter-chips-room-start)) calc(-1 * var(--ds-filter-chips-room-end));
+  padding-block: var(--ds-filter-chips-reach);
+  padding-inline: var(--ds-filter-chips-room-start) var(--ds-filter-chips-room-end);
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* How clear of each end a chip is brought when it is pressed or takes
+     keyboard focus: by the longest fade, so it is clear of the fade and a
+     part of the next chip shows; and never less than the room at that end.
+     FilterChip.tsx reads it, and so does the browser when it brings a chip
+     into view itself. */
+  scroll-padding-inline: max(var(--ds-filter-chips-room-start), var(--ds-filter-chips-fade))
+    max(var(--ds-filter-chips-room-end), var(--ds-filter-chips-fade));
+  /* At its end the row stops: a sideways swipe does not go on to the page. */
+  overscroll-behavior-x: contain;
+  /* No scroll bar is drawn. */
+  scrollbar-width: none;
+  /* The fade. A mask has no colour of its own: black shows what is under
+     it, transparent hides it, so the fade works on any background. */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--ds-filter-chips-fade-start),
+    black calc(100% - var(--ds-filter-chips-fade-end)),
+    transparent
+  );
+}
+
+/* No scroll bar, for the browsers that do not read scrollbar-width. */
+.ds-filter-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.ds-filter-chip {
+  --ds-filter-chip-height: var(--size-control-small);
+  /* The room at each side of the words: 10, the side padding of the kit's
+     tag. THE KEEPER'S PICK, not the owner's. README.md has the other steps,
+     12 and 14. */
+  --ds-filter-chip-side: var(--space-2-5);
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-width: var(--target-min);
+  min-height: var(--ds-filter-chip-height);
+  margin: 0;
+  /* The edge is a real border, so it takes its width out of the padding and
+     the words stand where the token says. */
+  padding: 0 calc(var(--ds-filter-chip-side) - var(--border-width));
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-control);
+  letter-spacing: var(--letter-spacing-control);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-standard) var(--easing-standard),
+    border-color var(--duration-standard) var(--easing-standard),
+    color var(--duration-standard) var(--easing-standard);
+}
+
+/* The area that answers a press: --target-min tall, reaching out evenly
+   above and below the chip, and exactly as wide as the chip. It starts from
+   the outside of the edge, so the edge's width is taken off first. */
+.ds-filter-chip::after {
+  content: '';
+  position: absolute;
+  inset-block: calc(min(0px, (var(--ds-filter-chip-height) - var(--target-min)) / 2) - var(--border-width));
+  inset-inline: calc(-1 * var(--border-width));
+}
+
+/* Off, under the pointer or pressed: the fill an outlined button takes. */
+.ds-filter-chip:hover,
+.ds-filter-chip:active {
+  background: var(--color-surface-fill);
+}
+
+.ds-filter-chip:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* On. The edge takes the fill's colour, so the chip is the same size on and
+   off and nothing beside it moves. */
+.ds-filter-chip[aria-pressed='true'] {
+  border-color: var(--color-selected);
+  background: var(--color-selected);
+  color: var(--color-on-action);
+}
+
+/* On, under the pointer or pressed: a press turns it off, so it answers.
+   The kit's hover of a solid dark green fill, without the main button's
+   lift and shadow. */
+.ds-filter-chip[aria-pressed='true']:hover,
+.ds-filter-chip[aria-pressed='true']:active {
+  border-color: var(--color-action-hover);
+  background: var(--color-action-hover);
+}
+
+/* The number: the kit's count badge, dark green with a white number. It
+   stands as far from the chip's end as from its top and bottom, as the
+   round mark in the kit's tag does. */
+.ds-filter-chip--count {
+  padding-inline-end: calc((var(--ds-filter-chip-height) - var(--size-count)) / 2 - var(--border-width));
+}
+
+.ds-filter-chip__count {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: var(--size-count);
+  height: var(--size-count);
+  padding: 0 var(--space-1-5);
+  border-radius: var(--radius-full);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font-size: var(--font-size-count);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--duration-standard) var(--easing-standard),
+    color var(--duration-standard) var(--easing-standard);
+}
+
+/* On a chip that is on, the badge turns round: white with a dark green
+   number, so it stands out from the dark green fill. */
+.ds-filter-chip[aria-pressed='true'] .ds-filter-chip__count {
+  background: var(--color-on-action);
+  color: var(--color-action);
+}
+
+/* Words for a screen reader only: what it hears for the number. */
+.ds-filter-chip__unseen {
+  position: absolute;
+  width: var(--border-width);
+  height: var(--border-width);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Reduced motion: colours still change, at once. Nothing here moves. */
+@media (prefers-reduced-motion: reduce) {
+  .ds-filter-chip,
+  .ds-filter-chip__count {
+    transition: none;
+  }
+}

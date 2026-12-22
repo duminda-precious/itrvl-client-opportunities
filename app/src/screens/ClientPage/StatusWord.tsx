@@ -3,7 +3,8 @@ import type { StatusToneName } from '@ds/components/Status/Status.tsx'
 import type { BookingStatus, Itinerary } from '../../data/types.ts'
 import { words } from './words.ts'
 
-// Which booking status gets which dot (spec 002, "Statuses").
+// Which booking status gets which tone (spec 002, "Statuses"). The tone
+// colours the whole pill on a card, and the dot in the left menu (spec 010).
 const TONES: Record<BookingStatus, StatusToneName> = {
   Quoted: 'neutral',
   Confirmed: 'green',
@@ -21,7 +22,8 @@ function shownStatus(itinerary: Itinerary): { tone: StatusToneName; word: string
   return { tone: TONES[itinerary.status], word: itinerary.status }
 }
 
-/** The status on a card: the dot and the word, in the sand pill. */
+/** The status on a card: the word alone, in a pill of its status's colour,
+    with no dot (spec 010). */
 export function StatusWord({ itinerary }: { itinerary: Itinerary }) {
   const { tone, word } = shownStatus(itinerary)
   return (

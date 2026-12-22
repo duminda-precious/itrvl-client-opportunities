@@ -3,13 +3,13 @@ import { Icon } from '../Icon/Icon.tsx'
 import type { IconName } from '../Icon/Icon.tsx'
 import './Tag.css'
 
-/** Tag/Outline, Tag/Solid, Tag/Label or Tag/Favorite. */
-export type TagVariant = 'outline' | 'solid' | 'label' | 'favorite'
+/** Tag/Outline, Tag/Solid, Tag/Label, Tag/Favorite or Tag/Grey. */
+export type TagVariant = 'outline' | 'solid' | 'label' | 'favorite' | 'grey'
 
 export type TagProps = {
   /** The word or two that name the kind: "Lead", "Africa", "Rest of World", "Proposal". */
   children: ReactNode
-  /** Tag/Outline: the white pill with a thin edge ("Proposal"). Tag/Solid: the pill filled dark green ("Lead"). Tag/Label: small capitals with no pill (the region). Tag/Favorite: the pill filled pale orange, with an orange edge and its icon in orange ("Favorite", with `icon="tabler-star"`; owner, 2026-12-17; ledger F-75; spec 006, Revision 2, row R7). Left out, it is Tag/Outline. */
+  /** Which look. Since 2026-12-23 (owner; ledger F-94; spec 010) every pill is a chip: a fill, a darker edge of the same colour and dark words. Tag/Outline: the Sand chip ("Proposal", "Replaced by ...", the booking reference); it keeps the name it had as a white pill. Tag/Solid: the Dark chip, dark green ("Lead"). Tag/Favorite: the Orange chip, its icon in the kit's orange ("Favorite", with `icon="tabler-star"`). Tag/Grey: the Grey chip ("Inactive"). Tag/Label: small capitals with no pill (the region); not a chip. Left out, it is Tag/Outline. */
   variant?: TagVariant
   /** An icon drawn before the words, by its name in the Icon set: `tabler-star` before "Favorite" (owner, 2026-12-16; spec 006, row 2a). Drawn small, in the colour of the words; in Tag/Favorite, in orange. It is a mark, not a word: a screen reader does not meet it. Left out, the tag is as it was. */
   icon?: IconName

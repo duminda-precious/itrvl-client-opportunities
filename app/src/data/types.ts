@@ -50,6 +50,11 @@ export type Itinerary = {
   /** A proposal has its own place: it is made inactive by its own eye, and
       not by its parent's (spec 002, row 11c). */
   place: Place
+  /** SAMPLE. What cancelling the whole itinerary costs, as the confirm
+      window shows it before the itinerary is cancelled from the changelog
+      (spec 009, sections 2 and 5). Left out, there is no fee. No source
+      gives a fee: every amount in the sample is made up. */
+  cancellationFee?: number
   /** Given, this itinerary is a proposal: a changed copy of the itinerary with
       this id (its original), which the client has not yet said yes to. It is
       an itinerary of its own, with its own Booking Reference, dates, stays,
@@ -65,7 +70,8 @@ export type Opportunity = {
   group: 'current' | 'past'
   /** The id of the lead itinerary. None while the opportunity is empty.
       It can be any itinerary, active or not, wherever it stands in
-      `itineraries`; only "Make This the Lead" changes it (spec 006, section 3). */
+      `itineraries`; only "Promote to Lead" changes it (spec 006, section 3;
+      named so since spec 008). */
   leadId: string | null
   /** In the agent's order, active and inactive alike, proposals included:
       each stands where the agent put it. The first is the favorite, the one
@@ -76,28 +82,67 @@ export type Opportunity = {
   log?: LogEvent[]
 }
 
+/** What an "Itinerary edited" event keeps of the itinerary as it was before
+    the edit: only the facts the changelog compares, and of those only the
+    ones that the edit changed (spec 008, section 9). */
+export type ItineraryBefore = Partial<Pick<Itinerary, 'start' | 'end' | 'nights' | 'stays' | 'travelers' | 'sellPrice'>>
+
 /** One thing that happened to an itinerary of an opportunity. */
 export type LogEvent = {
   /** When, as year-month-day, a T, then hour:minute on a 24-hour clock: "2026-10-03T10:12". */
   at: string
-  /** An itinerary was created, made the lead, made inactive or made active,
-      or the client confirmed it (spec 005, section 7). */
-  what: 'created' | 'lead' | 'inactive' | 'active' | 'confirmed'
+  /** An itinerary was created, edited, made the lead, made inactive or made
+      active; or the client confirmed it, or made a payment for it (spec 005,
+      section 7; spec 008, section 9); or it was cancelled from the changelog
+      (spec 009, 3f). */
+  what: 'created' | 'edited' | 'lead' | 'inactive' | 'active' | 'confirmed' | 'payment' | 'cancelled'
   /** The id of the itinerary it happened to. */
   itineraryId: string
+  /** Who did it, by name: "Sarah Lee". Left out, it was the person using the
+      prototype, and the changelog says "You". Not for what the client does:
+      a payment, and a "confirmed" that is not `marked` (spec 008, section 2). */
+  by?: string
   /** For "created": the id of the itinerary it was made from, only when it
       was made as a proposal. A copy of any other itinerary has no connection
       to the first (decision 2026-12-14). Kept apart from the itinerary's
       `parentId`: the changelog says what it was when it was made (spec 005,
       sections 3 and 7). */
   fromId?: string
+  /** For "edited": what the itinerary was before the edit. Left out, there
+      is nothing to compare, and the changelog shows no changes. */
+  before?: ItineraryBefore
   /** For "lead": the id of the itinerary that was the lead before it. Left out
       when that is not known (spec 005, section 7). */
   leadBeforeId?: string
+  /** For "confirmed": the designer marked the itinerary as confirmed for the
+      client, with Mark as Confirmed. Left out, the client confirmed it
+      (spec 008, section 3). */
+  marked?: boolean
+  /** For "confirmed": how the designer settled the double booking this
+      event stands for (spec 008, 4c and section 9; spec 009). "kept-both":
+      Keep Both was pressed; it stands for this itinerary together with every
+      itinerary on its dates that was confirmed before this event, and those
+      are no longer in conflict with each other (section 10d). One confirmed
+      after this event is not among them. "cancelled": Cancel Itinerary was
+      pressed on its card and left no clash there (spec 009, 3e); `cancelledId`
+      says which itinerary. Left out, it is not settled. */
+  settled?: 'kept-both' | 'cancelled'
+  /** For "confirmed" settled as "cancelled": the id of the itinerary whose
+      cancelling resolved the double booking. */
+  cancelledId?: string
+  /** For "payment": the amount the client paid. */
+  amount?: number
+  /** For "cancelled": the cancellation fee, as the confirm window showed it.
+      Left out, there was no fee. SAMPLE, as the itinerary's own. */
+  fee?: number
 }
 
 export type Client = {
   name: string
+  /** The client's First Name alone, for a sentence that calls the client by
+      it. Empty when it is not known: the page then says "the client"
+      (spec 008, "Copy"). */
+  firstName: string
   email: string
   /** Each client has one Assigned Agent (decision 2026-12-03). It can be
       changed from the client header (spec 004, row 2b). */

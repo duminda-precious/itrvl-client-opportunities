@@ -25,6 +25,8 @@ export type OpportunityPanelProps = {
   onItineraryMove: (itinerary: Itinerary, toIndex: number) => void
   /** Go to a card of this opportunity (spec 006, section 7). */
   onGoTo: (itineraryId: string) => void
+  /** Go to an entry of this opportunity's changelog, by its place in the log (spec 009, 6b). */
+  onGoToEntry: (eventIndex: number) => void
   /** The card the page went to, if any (spec 005, section 5; spec 006, section 7). */
   goneTo: GoneTo | null
   onLeave: (target: LeaveTarget) => void
@@ -41,6 +43,7 @@ export function OpportunityPanel({
   onItineraryAction,
   onItineraryMove,
   onGoTo,
+  onGoToEntry,
   goneTo,
   onLeave,
 }: OpportunityPanelProps) {
@@ -162,6 +165,7 @@ export function OpportunityPanel({
           onAction={onItineraryAction}
           onMove={onItineraryMove}
           onGoTo={onGoTo}
+          onGoToEntry={onGoToEntry}
           goneTo={goneTo}
           onLeave={onLeave}
         />

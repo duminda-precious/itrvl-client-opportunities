@@ -63,6 +63,7 @@ Files: `Dialog.tsx`, `ChoiceList.tsx`, `Dialog.css`. The close control is a Butt
 |---|---|
 | Put the main button last, and make it say what happens ("Make Lead"). | Use "OK" and "Yes". |
 | Give one button `autoFocus`: the main one for a confirmation, the name field for a form, the chosen radio in a ChoiceList. | Open a dialog on top of a dialog. |
+| For a confirm that cannot be taken back, make the last button Button/Destructive/Medium (red; since 2026-12-23, spec 009), put an outlined button that backs out before it, and give `autoFocus` to the one that backs out: Go Back, then Cancel Itinerary. | Give the red button `autoFocus`, or use it for a confirm that can be undone: that keeps the dark green Button/Primary/Medium. |
 | On failure, keep the dialog open and say that nothing changed. | Close the dialog and show the failure somewhere else. |
 | Use a dialog for a question that needs an answer before going on. | Use it for a message that needs no answer: that is a Notice. |
 

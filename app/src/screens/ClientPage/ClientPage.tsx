@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Button } from '@ds/components/Button/Button.tsx'
 import { EmptyState } from '@ds/components/EmptyState/EmptyState.tsx'
@@ -11,13 +11,17 @@ import { sampleAgents } from '../../data/sample.ts'
 import type { Client, Itinerary, Opportunity } from '../../data/types.ts'
 import { Changelog } from './Changelog.tsx'
 import { changelogOf, toDoCountOf } from './changelog.ts'
+import type { ConfirmedRow } from './changelog.ts'
 import {
   activeCountOf,
+  cancelItinerary,
   duplicate,
   favoriteOf,
   inactiveCountOf,
   isInactive,
+  keepBoth,
   leadOf,
+  logOf,
   makeLead,
   markConfirmed,
   moveTo,
@@ -28,10 +32,13 @@ import {
   cardControlIds,
   cardId,
   CHANGELOG_PANEL_ID,
+  confirmedRowId,
   eyeId,
   focusFirst,
   goToCard,
   HIDE_CHANGELOG_ID,
+  keepBothId,
+  logEntryId,
   menuItemId,
   NEW_OPPORTUNITY_ID,
   SHOW_CHANGELOG_ID,
@@ -231,6 +238,16 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
   // The agent picked in the Change Assigned Agent window. Null while it is
   // closed (spec 004, row 2b).
   const [agentPick, setAgentPick] = useState<string | null>(null)
+  // The Cancel Itinerary that was pressed in the changelog: on which
+  // opportunity, on which entry, for which itinerary. Null while the window
+  // that asks first is closed (spec 009, section 2).
+  const [cancelAsk, setCancelAsk] = useState<{ opportunityId: string; eventIndex: number; itineraryId: string } | null>(
+    null,
+  )
+  // The entry of the changelog the page was asked to show, and for which
+  // opportunity: the double booking named in the banner above the list
+  // (spec 009, 6b). Null again as soon as the changelog has shown it.
+  const [entryAsked, setEntryAsked] = useState<{ opportunityId: string; eventIndex: number } | null>(null)
   const counter = useRef(0)
 
   // Where focus goes once the page has been drawn again, when a change takes
@@ -382,7 +399,7 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
         break
       }
       case 'make-lead': {
-        // Make This the Lead: the lead changes and the card stays where it
+        // Promote to Lead: the lead changes and the card stays where it
         // is; so does the favorite (spec 006, row 3b).
         const changed = makeLead(opportunity, itinerary.id, nowStamp())
         if (changed === opportunity) break
@@ -398,7 +415,8 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
       }
       case 'mark-confirmed': {
         // Mark as Confirmed: the proposal's status changes and the changelog
-        // writes "Client confirmed", where it then offers Make This the Lead.
+        // writes "Marked as confirmed", where it then offers Promote to
+        // Lead, or shows the double booking (spec 008, sections 3 and 4).
         // No notice asks for it (spec 006, section 9). Undo puts the status
         // back and takes the changelog's entry away.
         const changed = markConfirmed(opportunity, itinerary.id, nowStamp())
@@ -459,14 +477,97 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
     focusNext.current = () => goToCard(itineraryId)
   }
 
-  /** Make This the Lead in the changelog: the same change as in a card's
-      menu, with its notice and its Undo, then to the card, which stays
-      where it is in the list (spec 006, row 3b). */
+  /** The double booking at the end of the banner above the list (spec 009,
+      6b): the changelog opens if it is folded, and shows the card that asks
+      about it, which takes keyboard focus; the changelog does that itself,
+      and puts its filter back to All when the chip that is on hides the
+      card. The designer pressed for it, so the changelog is open by hand:
+      it stays open from one opportunity to the next, until it is folded.
+      Focus is sent to the card and not to the arrow that folds the panel,
+      so this is not told as a press on the strip. */
+  const goToEntry = (opportunity: Opportunity, eventIndex: number) => {
+    setChangelogState((before) => ({ ...before, byHand: true }))
+    setEntryAsked({ opportunityId: opportunity.id, eventIndex })
+  }
+
+  /** The changelog has shown that card: nothing is asked any more. */
+  const shownEntry = useCallback(() => setEntryAsked(null), [])
+
+  /** Promote to Lead in the changelog, on a card with no clash: the same
+      change as in a card's menu, with its notice and its Undo, then to the
+      card, which stays where it is in the list (spec 006, row 3b). Undo
+      puts the changelog back too. */
   const makeLeadFromLog = (opportunity: Opportunity, itineraryId: string) => {
     const itinerary = opportunity.itineraries.find((one) => one.id === itineraryId)
     if (!itinerary) return
     onItineraryAction(opportunity, itinerary, 'make-lead')
     goTo(itineraryId)
+  }
+
+  /** Keep Both in the changelog (spec 008, 4d): the double booking is
+      settled, and no status and no lead changes. A notice says so, with
+      Undo, which brings the entry back as it was, and focus to its Keep Both
+      button. Closing the notice sends focus to the entry's first row, which
+      stands where the button was; or, when the entry is not in view, to the
+      control that folds or opens the changelog. Right after the press the
+      changelog places focus itself. */
+  const keepBothFromLog = (opportunity: Opportunity, eventIndex: number, said: string) => {
+    const changed = keepBoth(opportunity, eventIndex)
+    if (changed === opportunity) return
+    const row = confirmedRowId(eventIndex, logOf(opportunity)[eventIndex].itineraryId)
+    applyWithUndo(withOpportunity(opportunity.id, () => changed), said, [
+      keepBothId(eventIndex),
+      row,
+      HIDE_CHANGELOG_ID,
+      SHOW_CHANGELOG_ID,
+    ])
+  }
+
+  /** The red button of the window that asks before an itinerary is cancelled
+      (spec 009, section 3). The itinerary is Cancelled; the one that is left
+      is the lead; the changelog writes "Itinerary cancelled". The row is
+      read again from the changelog as it is now, so a second press, or a
+      press for an itinerary that is no longer Confirmed, changes nothing.
+      The notice has no Undo, since the window has said there is no way back;
+      and it takes the place of any notice that was on screen, so no earlier
+      Undo is left that could bring the itinerary back with it.
+      Focus goes to the entry: the one that was just resolved, or, while a
+      clash is still left, the one that asks about it now (3h). Where the
+      chips do not show that entry, to the chip that is on. */
+  const cancelFromLog = (opportunity: Opportunity, eventIndex: number, row: ConfirmedRow | null) => {
+    setCancelAsk(null)
+    const plan = row?.cancel
+    if (!row || !plan) return
+    const changed = cancelItinerary(opportunity, row.itineraryId, nowStamp(), {
+      eventIndex,
+      leadId: plan.lead?.itineraryId,
+      resolves: plan.resolves,
+    })
+    if (changed === opportunity) return
+    setData(withOpportunity(opportunity.id, () => changed))
+
+    // While a clash is left it is asked about by its newest yes, which may be
+    // another entry now: when this entry's own itinerary is the one cancelled.
+    const asksNow = changelogOf(changed, today, client.firstName)
+      .days.flatMap((day) => day.entries)
+      .find(
+        (entry) =>
+          entry.toDo && entry.confirmed?.clash?.rows.some((other) => plan.leftIds.includes(other.itineraryId)),
+      )
+    const entryId = logEntryId(plan.resolves ? eventIndex : (asksNow?.index ?? eventIndex))
+    say(
+      <>
+        <strong>{row.name}</strong>
+        {words.isCancelled}
+      </>,
+      undefined,
+      undefined,
+      [entryId, HIDE_CHANGELOG_ID, SHOW_CHANGELOG_ID],
+    )
+    focusNext.current = () => {
+      if (document.getElementById(entryId)) focusFirst([entryId])
+      else document.querySelector<HTMLElement>(`#${CHANGELOG_PANEL_ID} [aria-pressed="true"]`)?.focus()
+    }
   }
 
   // ---- Opportunity actions ------------------------------------------
@@ -543,7 +644,18 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
 
   // The changelog of the opportunity that is open in the middle.
   const today = dayOf(nowStamp())
-  const changelog = showing ? changelogOf(showing, today) : null
+  const changelog = showing ? changelogOf(showing, today, client.firstName) : null
+
+  // The row the window is asking about, as the changelog has it now: its
+  // Cancel Itinerary is offered only while its itinerary is Confirmed and in
+  // a clash that is still to settle. Without it the window is closed.
+  const cancelling =
+    cancelAsk !== null && cancelAsk.opportunityId === showing?.id
+      ? (changelog?.days
+          .flatMap((day) => day.entries)
+          .find((entry) => entry.index === cancelAsk.eventIndex)
+          ?.confirmed?.clash?.rows.find((row) => row.itineraryId === cancelAsk.itineraryId && row.cancel) ?? null)
+      : null
 
   const current = data.opportunities.filter((opportunity) => opportunity.group === 'current')
   const past = data.opportunities.filter((opportunity) => opportunity.group === 'past')
@@ -721,6 +833,7 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
                     onItineraryAction={(itinerary, action) => onItineraryAction(opportunity, itinerary, action)}
                     onItineraryMove={(itinerary, toIndex) => onItineraryMove(opportunity, itinerary, toIndex)}
                     onGoTo={goTo}
+                    onGoToEntry={(eventIndex) => goToEntry(opportunity, eventIndex)}
                     goneTo={goneTo}
                     onLeave={leave}
                   />
@@ -782,7 +895,18 @@ export function ClientPage({ client, away, onOpenDetails, onAssignAgent }: Clien
               open={changelogOpen}
               onOpenChange={toggleChangelog}
               onGoTo={goTo}
-              onMakeLead={(itineraryId) => makeLeadFromLog(showing, itineraryId)}
+              onPromote={(itineraryId) => makeLeadFromLog(showing, itineraryId)}
+              onKeepBoth={(eventIndex, said) => keepBothFromLog(showing, eventIndex, said)}
+              onCancelAsk={(eventIndex, itineraryId) =>
+                setCancelAsk({ opportunityId: showing.id, eventIndex, itineraryId })
+              }
+              // While the subpage is showing, the window is closed, as the
+              // two below.
+              cancelling={away ? null : cancelling}
+              onCancelBack={() => setCancelAsk(null)}
+              onCancelItinerary={() => cancelFromLog(showing, cancelAsk?.eventIndex ?? -1, cancelling)}
+              showEntry={entryAsked?.opportunityId === showing.id ? entryAsked.eventIndex : null}
+              onEntryShown={shownEntry}
             />
           ) : null}
         </div>

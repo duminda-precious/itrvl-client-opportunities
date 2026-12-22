@@ -1,4 +1,7 @@
-/* Status: a 7px dot with a soft ring, then the word (kit, Status).
+/* Status: the booking status of an itinerary, as a word.
+   Status/Plain: a 7px dot with a soft ring, then the word (kit, Status).
+   Status/Pill, since 2026-12-23 (owner; ledger F-94; spec 010): the word in
+   a pill of its tone's colour, with no dot.
    Never colour alone: the word is always there. Tokens only. */
 
 .ds-status {
@@ -42,17 +45,54 @@
   box-shadow: 0 0 0 var(--size-status-ring) var(--color-status-red-ring);
 }
 
-/* Status/Pill: in a list, the status sits in a sand pill. 24 tall since
-   2026-12-17, the height of the tags beside it on a card's top row
-   (--size-status-pill follows --size-tag); the kit draws it 26. The lead's
-   judgment, not the owner's pick (spec 007, row C6; ledger F-81). The dot
-   with its ring is 13 across (7 and 3 each side) and stands centred in the
-   pill: 5.5 above and below. */
+/* Status/Pill: in a list and on a card, the status is a chip: a fully round
+   pill with a fill, a 1 wide edge and the word, each in the colour of its
+   tone. Since 2026-12-23 (owner, with a picture of six chips: "Can we
+   update the chips component to this color and this design?", then "Remove
+   the dot"; ledger F-94; spec 010) it has no dot: the component draws none
+   in a pill, so the pill is narrower by the dot (7) and the gap after it
+   (8), and its own colour shows the status. Until then every pill was Sand
+   80 with no edge, and the dot carried the tone.
+   The edge is drawn inside the pill, as Tag draws its own, so the pill is
+   no taller and no wider for it.
+   24 tall since 2026-12-17, the height of the tags beside it on a card's
+   top row (--size-status-pill follows --size-tag); the kit draws it 26.
+   The lead's judgment, not the owner's pick (spec 007, row C6; ledger
+   F-81). The owner kept the sizes on 2026-12-23: the height, the 12 at
+   each side and the 12 px words are as they were.
+   The four tones, measured from the token values (the word on the fill;
+   the edge on the fill, then on the white card):
+   - neutral, Sand, "Quoted": 17.23 : 1; edge 1.25 and 1.47, under 3 : 1;
+   - green, "Confirmed": 13.75 : 1; edge 3.58 and 4.34;
+   - amber, Yellow, "1 of 4 stays not confirmed": 10.92 : 1; edge 2.27 and
+     2.50, under 3 : 1;
+   - red, "Cancelled": 7.42 : 1; edge 5.18 and 6.87.
+   No edge is the only sign: the word is in the pill. */
 .ds-status--pill {
   box-sizing: border-box;
   min-height: var(--size-status-pill);
   padding: 0 var(--space-3);
   border-radius: var(--radius-full);
-  background: var(--color-surface-fill);
+  background: var(--color-chip-sand-fill);
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-chip-sand-edge);
+  color: var(--color-chip-sand-text);
   font-size: var(--font-size-caption);
+}
+
+.ds-status--pill.ds-status--green {
+  background: var(--color-chip-green-fill);
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-chip-green-edge);
+  color: var(--color-chip-green-text);
+}
+
+.ds-status--pill.ds-status--amber {
+  background: var(--color-chip-yellow-fill);
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-chip-yellow-edge);
+  color: var(--color-chip-yellow-text);
+}
+
+.ds-status--pill.ds-status--red {
+  background: var(--color-chip-red-fill);
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-chip-red-edge);
+  color: var(--color-chip-red-text);
 }

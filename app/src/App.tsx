@@ -47,8 +47,10 @@ export default function App() {
 
   // The header on both pages, the New Opportunity window and the top bar
   // follow the saved First Name, Last Name and Email Address (row 6).
+  // The changelog calls the client by the saved First Name (spec 008).
   const client: Client = {
     name: fullName(details),
+    firstName: details.firstName.trim(),
     email: details.email,
     assignedAgent,
   }
