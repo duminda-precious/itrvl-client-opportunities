@@ -58,6 +58,8 @@ The owner: "If there's a conflict or double confirmation, it should be mentioned
 - **6d.** Two or more separate double bookings to settle: "2 date conflicts", and a press goes to the newest (LJ).
 - **6e.** Never in a past opportunity, nor for confirmed itineraries on other dates. The banner looks as it does otherwise: same colours, icon and size; the line wraps when it is long (LJ).
 - **6f.** With no open proposals the part before it is left out, as today (spec 006, 6b).
+- **6g.** The lead's name and the mention each keep a whole press area, 44 px tall, also when the line wraps and the mention stands right under the lead's name. Neither lies over the other, and nothing seen moves (O, 2026-12-23, O-264).
+- **6h.** The dot before the mention shows only when the mention stands on the same line as the part before it. When the mention wraps, no dot is left at the end of the line above, and none starts the new line (O, 2026-12-23, O-264).
 
 ## Components used
 
@@ -104,3 +106,5 @@ Dialog, Button, Icon, Tag, Notice.
 - **Fail, low (row 15):** when the mention wraps to right under the lead's name, the lead's press area is 31 px tall, not 44 (O-264). Not so with the sample as it loads.
 - **Findings only:** a dot is left at the end of the line above when the mention wraps (O-264); at 1360 px the open changelog covers the whole mention (O-262).
 - **Not checked:** a real phone and motion; a real screen reader, touch, Firefox, Safari, browser zoom; a past opportunity with a double booking (read in the code only); three or more separate double bookings, four or more in one clash.
+
+**6g and 6h (the fixes for O-264), built 2026-12-23: not checked.** Not seen in the app by anyone, nor by the verifier: the owner said "Not now" to the preview. Type check and lint pass; the builder tried the two rules on a hand-made copy of the banner only (O-265).

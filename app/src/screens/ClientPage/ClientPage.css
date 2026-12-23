@@ -561,14 +561,78 @@
 
 /* The double booking at the end of the line (spec 009, section 6): a
    Button/Inline in a span of that weight, as the lead's name is. The area
-   that answers a press is as tall as the lead's (--target-min), but it
-   reaches down only, where the lead's reaches evenly up and down. When the
-   line wraps, the lead's name can stand on the line above this part, and an
-   area that reached up would lie over the lower half of that name. This
-   part is the last thing in the banner, so under it there is only the
-   banner's own room and the gap before the first card. */
+   that answers a press is as tall as any (--target-min), but it reaches
+   down only. When the line wraps, the lead's name can stand on the line
+   right above this part, and an area that reached up would lie over that
+   name. This part is the last thing in the banner, so under it there is
+   only the banner's own room and the gap before the first card. */
 .cp-summary .cp-summary__conflict::after {
   inset-block: 0 min(0px, calc(100% - var(--target-min)));
+}
+
+/* While that part is in the line, the lead's area reaches up only, by as
+   much (spec 009, row 6g). Reaching evenly up and down, as Button/Inline
+   does, its lower 12 lay under the double booking's area whenever that part
+   stood right under the name, and 31 of the 44 answered for the lead. Now
+   the one area ends where the other starts, and each is whole.
+   What the lead's area then lies over: on a later line, the line of the
+   banner's own words above it, none of which is a control. On the first
+   line, the banner's own room (14 and its edge) and then 9.4 of the 16
+   between the banner and the opportunity's name line; the buttons of that
+   line answer to 5 below it, so 1.6 stays free between the two.
+   A name that wraps on to two lines reaches up by what it lacks, and one
+   on three or more is its own box. With no double booking in the line the
+   area is Button/Inline's own, as before. */
+.cp-summary:has(.cp-summary__conflict) .cp-summary__lead::after {
+  inset-block: min(0px, calc(100% - var(--target-min))) 0;
+}
+
+/* The dot before the double booking is seen only while that part stands on
+   the same line as what is before it (spec 009, row 6h). When the part
+   goes to a new line, the line above does not end with a dot and the new
+   one does not start with one.
+   The join is set in two pieces. The room, the gap and the dot, stands in
+   the line as it always did and keeps its width, but is not seen. The
+   break after it is the one space where the line may end, and it draws the
+   dot that is seen: over the room's own, so the dot stands where it stood.
+   A browser gives a space at the end of a line no width at all, and what
+   is drawn is as wide as four of that space, so when the double booking
+   wraps there is nothing to draw in. Nothing is measured in script, and no
+   word moves: only whether the dot is drawn changes.
+   The drawn dot is cut by its own box alone. It takes no room and answers
+   no press, so it clips no focus ring and lies over no area of the lead's
+   name or the double booking. It is not read out, and not copied: the
+   letters a screen reader gets are the room's and the break's. Where a
+   person has their own colours forced on the page, the room's dot is seen
+   too, in the same place, and stays at the end of the line as it did. */
+.cp-summary__dot-room {
+  color: transparent;
+}
+
+.cp-summary__dot {
+  position: relative;
+}
+
+/* No top or bottom is given, so it stands on the line where it is written. */
+.cp-summary__dot::before {
+  /* The second line also says: nothing to read out. A browser that does
+     not know it keeps the first. */
+  content: attr(data-dot);
+  content: attr(data-dot) / '';
+  position: absolute;
+  inset-inline: -400% 100%;
+  overflow: hidden;
+  text-align: end;
+  pointer-events: none;
+}
+
+/* The lead's name and the room after it, where the double booking comes
+   right after that name. A line may break between a button and the gap
+   after it, even a gap that does not break, and would then start with the
+   dot; kept together, the name goes to the new line with it. The name's
+   own words still wrap inside the name: Button/Inline sets that itself. */
+.cp-summary__keep {
+  white-space: nowrap;
 }
 
 /* ---- While a card is dragged -------------------------------------------- */

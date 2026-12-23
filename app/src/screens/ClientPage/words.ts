@@ -100,8 +100,12 @@ export const words = {
   // Since spec 009, section 6, a double booking that waits to be settled is
   // named at the end: "· 2 confirmed for the same dates".
   seesFirst: 'Client sees first',
-  /** The space before the dot does not break (U+00A0), so a line never
-      starts with the dot. It looks and reads as a plain space. */
+  /** The space before the dot does not break (U+00A0), so after plain words
+      a line never starts with the dot. It looks and reads as a plain space.
+      The banner sets the join before the double booking in two pieces, cut
+      after the dot (spec 009, row 6h; `JOIN_ROOM` and `JOIN_BREAK` in
+      ItineraryList.tsx): that dot is seen only while the double booking is
+      on the same line. The cut needs the dot to be followed by a space. */
   summaryJoin: '\u00A0· ',
   /** Spec 009, section 6: the last part of the line while a double booking
       waits to be settled. With one, its words are the title of that card in

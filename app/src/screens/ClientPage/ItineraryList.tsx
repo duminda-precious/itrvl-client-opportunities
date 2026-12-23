@@ -76,6 +76,16 @@ const SCROLL_STEP = 14
     so it is not read out or copied (spec 006, Revision 1, row R5). */
 const spoken = (text: string) => text.replaceAll('\u2060', '')
 
+// The join before the double booking in the line above the list, in the two
+// pieces that line sets it in (spec 009, row 6h). `summaryJoin` is a space
+// that does not break, the dot, and a space where the line may break. The
+// room is all of it up to and with the dot; the break is the space after
+// it; the dot alone is what the break draws while it has its width. Read in
+// that order the pieces are `summaryJoin`, letter for letter.
+const JOIN_ROOM = words.summaryJoin.trimEnd()
+const JOIN_BREAK = words.summaryJoin.slice(JOIN_ROOM.length)
+const JOIN_DOT = words.summaryJoin.trim()
+
 /** A press on a handle, from the moment the pointer goes down. */
 type Gesture = {
   id: string
@@ -154,6 +164,9 @@ export function ItineraryList({ opportunity, onAction, onMove, onGoTo, onGoToEnt
     doubleBookings.length === 1
       ? words.logSameDates(doubleBookings[0].count)
       : words.dateConflicts(doubleBookings.length)
+  // In that line the double booking stands right after the lead's name when
+  // there is a lead and no open proposal to name between the two.
+  const conflictFollowsLead = lead !== undefined && openProposalCount === 0 && doubleBookings.length > 0
 
   // ---- Measuring -------------------------------------------------------
 
@@ -734,6 +747,21 @@ export function ItineraryList({ opportunity, onAction, onMove, onGoTo, onGoToEnt
       : null),
   })
 
+  // Two pieces of the line above the list, which the line sets in one of two
+  // places (see there). The lead's name: a Button/Inline that goes to the
+  // lead's card, in a span that gives it the weight of the other names.
+  const leadInLine = lead ? (
+    <span className="cp-summary__name">
+      <Button variant="inline" className="cp-summary__lead" onClick={() => onGoTo(lead.id)}>
+        {lead.name}
+      </Button>
+    </span>
+  ) : null
+  // The room of the join before the double booking: the gap and the dot, in
+  // the line but not seen. What is seen of the dot is drawn by the break
+  // after it.
+  const conflictJoinRoom = <span className="cp-summary__dot-room">{JOIN_ROOM}</span>
+
   return (
     <div className="cp-itins" ref={rootRef} data-dragging={isDragging ? '' : undefined}>
       {/* The line above the list (spec 006, section 6): who the client sees
@@ -751,7 +779,14 @@ export function ItineraryList({ opportunity, onAction, onMove, onGoTo, onGoToEnt
           are. It is a Button/Inline too, in a span of the same weight; a
           press shows that card in the changelog, the newest of several. A
           screen reader hears the words that are seen and then what a press
-          does, and that it works the changelog panel. */}
+          does, and that it works the changelog panel.
+          The join before that part is set in two pieces, so that its dot is
+          seen only while the part stands on the same line as what is before
+          it (row 6h): the room, then the break, which draws the dot. The
+          letters are the join's own, in its order, so the line reads and is
+          copied as before. Where the part comes right after the lead's name,
+          the room is kept with that name: a line may otherwise break between
+          a button and the gap after it, and would then start with the dot. */}
       {cards.length > 0 ? (
         <Banner className="cp-summary">
           <span className="cp-summary__quiet">{words.seesFirst}</span>{' '}
@@ -762,11 +797,14 @@ export function ItineraryList({ opportunity, onAction, onMove, onGoTo, onGoToEnt
                 {words.summaryJoin}
                 {words.tagLead}
               </span>{' '}
-              <span className="cp-summary__name">
-                <Button variant="inline" onClick={() => onGoTo(lead.id)}>
-                  {lead.name}
-                </Button>
-              </span>
+              {conflictFollowsLead ? (
+                <span className="cp-summary__keep">
+                  {leadInLine}
+                  {conflictJoinRoom}
+                </span>
+              ) : (
+                leadInLine
+              )}
             </>
           ) : null}
           {openProposalCount > 0 ? (
@@ -777,7 +815,10 @@ export function ItineraryList({ opportunity, onAction, onMove, onGoTo, onGoToEnt
           ) : null}
           {doubleBookings.length > 0 ? (
             <>
-              <span className="cp-summary__quiet">{words.summaryJoin}</span>
+              {conflictFollowsLead ? null : conflictJoinRoom}
+              <span className="cp-summary__quiet cp-summary__dot" data-dot={JOIN_DOT}>
+                {JOIN_BREAK}
+              </span>
               <span className="cp-summary__name">
                 <Button
                   variant="inline"
